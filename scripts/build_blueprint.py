@@ -212,7 +212,7 @@ def main() -> None:
     out_dir = ROOT / "site" / "blueprint"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "index.html"
-    out_path.write_text(page, encoding="utf-8")
+    out_path.write_text(page, encoding="utf-8", newline="\n")
     print(f"Wrote {out_path} ({len(page):,} bytes, {len(axioms)} audited declarations)")
 
 

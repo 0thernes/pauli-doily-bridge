@@ -73,7 +73,7 @@ def main() -> None:
     results_dir = ROOT / "results"
     results_dir.mkdir(exist_ok=True)
     ref_path = results_dir / "dense_projector_reference.json"
-    ref_path.write_text(json.dumps(wasm_ref) + "\n", encoding="utf-8")
+    ref_path.write_text(json.dumps(wasm_ref) + "\n", encoding="utf-8", newline="\n")
 
     summary = {
         "engine": "python-numpy-dense-projectors",
@@ -99,7 +99,7 @@ def main() -> None:
         ],
     }
     summary_path = results_dir / "python_verify.json"
-    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in summary.items() if k != "witness_k_by_half"}, indent=2))
     print("Max witness k across 32 projected halves:", max(x["k"] for x in summary["witness_k_by_half"]))
     print("Witness k list:", [(x["slots"], x["k"]) for x in summary["witness_k_by_half"]])

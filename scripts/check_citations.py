@@ -114,7 +114,7 @@ def live_verify(entries: dict[str, dict[str, str]]) -> dict[str, object]:
             raise RuntimeError(f"Entry {key} lacks both DOI and arXiv identifier")
         results[key] = rec
     report["entries"] = results
-    OUT_PATH.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    OUT_PATH.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     return report
 
 
@@ -123,8 +123,8 @@ def main() -> int:
     parser.add_argument("--live", action="store_true", help="Also query Crossref & arXiv APIs live.")
     args = parser.parse_args()
 
-    bib_text = BIB_PATH.read_text(encoding="utf-8")
-    tex_text = TEX_PATH.read_text(encoding="utf-8")
+    bib_text = BIB_PATH.read_text(encoding="utf-8", newline="\n")
+    tex_text = TEX_PATH.read_text(encoding="utf-8", newline="\n")
     entries = parse_bib(bib_text)
     cited = cited_keys(tex_text)
 
