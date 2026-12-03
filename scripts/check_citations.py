@@ -123,8 +123,8 @@ def main() -> int:
     parser.add_argument("--live", action="store_true", help="Also query Crossref & arXiv APIs live.")
     args = parser.parse_args()
 
-    bib_text = BIB_PATH.read_text(encoding="utf-8", newline="\n")
-    tex_text = TEX_PATH.read_text(encoding="utf-8", newline="\n")
+    bib_text = BIB_PATH.read_text(encoding="utf-8")
+    tex_text = TEX_PATH.read_text(encoding="utf-8")
     entries = parse_bib(bib_text)
     cited = cited_keys(tex_text)
 
