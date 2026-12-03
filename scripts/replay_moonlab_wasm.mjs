@@ -17,7 +17,7 @@ const MOONLAB_DIR = new URL("third_party/moonlab/", ROOT);
 
 // 1. Verify pinned upstream Moonlab SHA-256 checksums before loading
 const EXPECTED_SHA256 = {
-  "moonlab.js": "a59ca4d8ff5d015f3acccec82ddcebf7ed1acbb7a8e4d9433bb2efc7b9905673",
+  "moonlab.js": "40d9ba95c0de395c43dbeaf4ee88e44f48abd4020d0cbe0bbd42aff9074e528a",
   "moonlab.wasm": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950",
 };
 const observedHashes = {};

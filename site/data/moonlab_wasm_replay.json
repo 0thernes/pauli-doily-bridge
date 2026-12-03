@@ -3,7 +3,7 @@
   "upstream_repo": "https://github.com/tsotchke/moonlab",
   "pinned_commit": "cd3b2347e3739327548708073d7e4ac710cc6a6c",
   "pinned_sha256": {
-    "moonlab.js": "a59ca4d8ff5d015f3acccec82ddcebf7ed1acbb7a8e4d9433bb2efc7b9905673",
+    "moonlab.js": "40d9ba95c0de395c43dbeaf4ee88e44f48abd4020d0cbe0bbd42aff9074e528a",
     "moonlab.wasm": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950"
   },
   "canonical_fnv1a_64": "2d6e76ef4b00f0e0",

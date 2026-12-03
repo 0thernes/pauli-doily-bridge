@@ -84,7 +84,7 @@ def main() -> int:
         print(f"PASS: MANIFEST.sha256 verified ({len(current)} artifacts).")
         return 0
 
-    manifest.write_text("\n".join(current) + "\n", encoding="utf-8")
+    manifest.write_text("\n".join(current) + "\n", encoding="utf-8", newline="\n")
     print(f"Wrote MANIFEST.sha256 ({len(current)} artifacts).")
     return 0
 

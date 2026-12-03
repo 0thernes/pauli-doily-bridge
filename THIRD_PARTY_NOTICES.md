@@ -9,7 +9,7 @@ open-source artifacts are vendored with their upstream license and cryptographic
 - **License:** MIT License (full text retained in `third_party/moonlab/LICENSE` and `site/vendor/moonlab/LICENSE`)
 - **Vendored Paths:**
   - `third_party/moonlab/moonlab.js` & `site/vendor/moonlab/moonlab.js`
-    - SHA-256: `a59ca4d8ff5d015f3acccec82ddcebf7ed1acbb7a8e4d9433bb2efc7b9905673`
+    - SHA-256 (LF-normalized matching upstream Git blob `08814417`): `40d9ba95c0de395c43dbeaf4ee88e44f48abd4020d0cbe0bbd42aff9074e528a`
   - `third_party/moonlab/moonlab.wasm` & `site/vendor/moonlab/moonlab.wasm`
     - SHA-256: `96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950`
 - **Usage Scope:** Classical CPU WebAssembly statevector simulation for independent cross-checking of
