@@ -23,7 +23,12 @@ sanitize: src/doily_bridge.c src/fuzz_doily.c | build
 	./build/doily_bridge_san --verify
 	./build/fuzz_doily_san 100000
 
+# Optional clang libFuzzer harness (requires clang with libfuzzer runtime)
+libfuzzer: src/libfuzzer_doily.c | build
+	clang -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=fuzzer,address,undefined src/libfuzzer_doily.c -o build/libfuzzer_doily
+	./build/libfuzzer_doily -runs=50000
+
 clean:
 	rm -rf build
 
-.PHONY: all test sanitize clean
+.PHONY: all test sanitize libfuzzer clean

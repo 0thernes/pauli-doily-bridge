@@ -354,3 +354,26 @@ footer.site-footer {
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+
+/* Accessibility skip-link and reduced-motion compliance (WCAG 2.2 AA) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  background: var(--accent-strong);
+  color: #fff;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  font-weight: 700;
+  z-index: 999;
+}
+.skip-link:focus {
+  left: 0.75rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

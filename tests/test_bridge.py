@@ -1,23 +1,28 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
 """
-Comprehensive verification, property-based (Hypothesis), cross-engine parity,
-and real source-code mutation tests for `pauli-doily-bridge`.
+Comprehensive verification, property-based (Hypothesis), metamorphic, differential
+(against reference/naive_oracle.py), negative/regression, accessibility/CSP, and
+provenance tests for `pauli-doily-bridge`.
 """
 
 from __future__ import annotations
 
 import json
-from pathlib import Path
-import subprocess
 import sys
+from pathlib import Path
+from typing import cast
 
-from hypothesis import given, settings, strategies as st
 import numpy as np
 import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+if str(ROOT / "src") not in sys.path:
+    sys.path.append(str(ROOT / "src"))
+if str(ROOT) not in sys.path:
+    sys.path.append(str(ROOT))
 
 from pauli_doily_bridge.oracle import (  # noqa: E402
     BASIS_8Q,
@@ -33,10 +38,13 @@ from pauli_doily_bridge.oracle import (  # noqa: E402
     gf2_rank4,
     pairing_matrix,
     pauli_word_matrix_endian,
-    standard_test_states,
     triple_sign,
     words_commute,
     xor_words,
+)
+from reference.naive_oracle import (  # noqa: E402
+    naive_canonical_fnv1a_64,
+    naive_pairing_rank,
 )
 
 EXPECTED_DIGEST = "2d6e76ef4b00f0e0"
@@ -51,6 +59,8 @@ def test_two_qubit_doily_exact_invariants() -> None:
     summary = analyze_doily(lines)
     assert summary["contextuality_degree"] == 3
     assert summary["optimal_sheet_count"] == 640
+    assert summary["first_optimal_mask"] == 0
+    assert summary["first_gauge_fixed_witness_k"] == 0
     assert summary["negative_line_count"] == 3
     assert summary["positive_line_count"] == 12
 
@@ -83,13 +93,26 @@ def test_eight_qubit_solid_and_all_35_cuts() -> None:
                 an = analyze_doily(ls)
                 assert an["contextuality_degree"] == 3
                 assert an["optimal_sheet_count"] == 640
-                assert an["negative_line_count"] in (3, 5, 7)
-                neg_counts[an["negative_line_count"]] = neg_counts.get(an["negative_line_count"], 0) + 1
-                side_indices.append([(l.a, l.b, l.c) for l in ls])
+                neg_c = cast(int, an["negative_line_count"])
+                assert neg_c in (3, 5, 7)
+                neg_counts[neg_c] = neg_counts.get(neg_c, 0) + 1
+                side_indices.append([(ln.a, ln.b, ln.c) for ln in ls])
             assert side_indices[0] == side_indices[1]
 
     assert rank_counts == {0: 1, 2: 18, 4: 16}
     assert neg_counts == {3: 3, 5: 16, 7: 13}
+
+
+def test_differential_parity_with_independent_naive_oracle() -> None:
+    """Differential test against completely independent unoptimized reference/naive_oracle.py (B11, B12)."""
+    digest, rank_hist, neg_hist = naive_canonical_fnv1a_64()
+    assert digest == canonical_fnv1a_64() == EXPECTED_DIGEST
+    assert rank_hist == {0: 1, 2: 18, 4: 16}
+    assert neg_hist == {3: 3, 5: 16, 7: 13}
+
+    # Regression check (B07): strict bool rejection on slot indices
+    with pytest.raises(TypeError):
+        naive_pairing_rank([True, 1, 2, 3])  # type: ignore[list-item]
 
 
 def test_cross_engine_fnv1a_parity_and_receipts() -> None:
@@ -116,28 +139,45 @@ def test_cross_engine_fnv1a_parity_and_receipts() -> None:
 
 
 def test_mutation_controls_sign_flip_and_drop_line() -> None:
-    """Deliberate mutations must alter contextuality degree or optimal count detectably."""
+    """Deliberate mutations must alter contextuality degree or optimal count detectably (B06)."""
     words = generate_words(GENS_2Q)
     lines = compile_lines(words)
 
-    # Mutation 1: Make all 15 lines positive (+1) -> non-contextual (d = 0)
-    all_pos = [SignedLine(l.a, l.b, l.c, l.word_a, l.word_b, l.word_c, 1) for l in lines]
+    all_pos = [SignedLine(ln.a, ln.b, ln.c, ln.word_a, ln.word_b, ln.word_c, 1) for ln in lines]
     assert analyze_doily(all_pos)["contextuality_degree"] == 0
 
-    # Mutation 2: Flip one negative line (XX,ZZ,YY) to +1 -> parity becomes even (2 neg lines -> d = 2)
     flipped = [
-        SignedLine(l.a, l.b, l.c, l.word_a, l.word_b, l.word_c, 1 if l.a == 5 and l.b == 10 else l.sign)
-        for l in lines
+        SignedLine(ln.a, ln.b, ln.c, ln.word_a, ln.word_b, ln.word_c, 1 if ln.a == 5 and ln.b == 10 else ln.sign)
+        for ln in lines
     ]
     assert analyze_doily(flipped)["contextuality_degree"] == 2
 
-    # Mutation 3: Rank-0 cut 1278|3456 is NOT a doily (35 commuting lines, not 15)
     gens_r0 = ["".join(g[s] for s in (0, 1, 6, 7)) for g in BASIS_8Q]
     assert len(compile_lines(generate_words(gens_r0))) == 35
 
-    # Mutation 4: Rank-2 cut 1234|5678 is NOT a doily (19 commuting lines, not 15)
     gens_r2 = ["".join(g[s] for s in (0, 1, 2, 3)) for g in BASIS_8Q]
     assert len(compile_lines(generate_words(gens_r2))) == 19
+
+
+def test_metamorphic_gauge_orbit_invariance() -> None:
+    """Metamorphic test (B14): shifting any valuation by any of 16 GF(2)^4 linear characters preserves miss count."""
+    lines = compile_lines(generate_words(GENS_2Q))
+    triples = [(ln.a, ln.b, ln.c, 1 if ln.sign == -1 else 0) for ln in lines]
+
+    def count_misses(sheet: dict[int, int]) -> int:
+        return sum(1 for a, b, c, neg in triples if (sheet[a] ^ sheet[b] ^ sheet[c]) != neg)
+
+    rng = np.random.default_rng(20261203)
+    for _ in range(32):
+        bits = rng.integers(0, 2, size=15)
+        base = {m: int(bits[m - 1]) for m in range(1, 16)}
+        base_m = count_misses(base)
+        for alpha in range(16):
+            shifted = {
+                m: base[m] ^ (bin(alpha & m).count("1") & 1)
+                for m in range(1, 16)
+            }
+            assert count_misses(shifted) == base_m
 
 
 @settings(max_examples=200, deadline=None)
@@ -146,7 +186,7 @@ def test_mutation_controls_sign_flip_and_drop_line() -> None:
     data=st.data(),
 )
 def test_property_symbolic_vs_dense_matrix_pauli_algebra(n: int, data: st.DataObject) -> None:
-    """Hypothesis property test: symbolic commutation and triple_sign match exact 2^n x 2^n matrices."""
+    """Hypothesis property test: symbolic commutation and triple_sign match exact 2^n x 2^n matrices (B10)."""
     alphabet = st.sampled_from(["I", "X", "Y", "Z"])
     w1 = "".join(data.draw(st.lists(alphabet, min_size=n, max_size=n)))
     w2 = "".join(data.draw(st.lists(alphabet, min_size=n, max_size=n)))
@@ -184,15 +224,34 @@ def test_property_random_pure_state_zero_wrong_parity_mass(
     state = raw / np.linalg.norm(raw)
     res = dense_projector_probs(line.word_a, line.word_b, line.word_c, state, little_endian=True)
     assert res["sign"] == line.sign
-    assert res["wrong_parity_mass"] < 1e-14
-    assert res["sum"] == pytest.approx(1.0, abs=1e-14)
+    assert cast(float, res["wrong_parity_mass"]) < 1e-14
+    assert cast(float, res["sum"]) == pytest.approx(1.0, abs=1e-14)
+
+
+def test_observatory_html_wcag_and_zero_cdn_csp() -> None:
+    """Verify WCAG 2.2 AA basics and zero-CDN CSP across all site HTML pages (A38)."""
+    html_pages = [
+        ROOT / "site" / "index.html",
+        ROOT / "site" / "doily-bridge.html",
+        ROOT / "site" / "splits-and-replay.html",
+        ROOT / "site" / "tsotchke-bridge.html",
+        ROOT / "site" / "blueprint" / "index.html",
+    ]
+    for page in html_pages:
+        assert page.exists(), f"Missing observatory page: {page}"
+        txt = page.read_text(encoding="utf-8")
+        assert 'lang="en"' in txt
+        assert 'name="viewport"' in txt
+        assert "Content-Security-Policy" in txt
+        assert 'class="skip-link"' in txt
+        assert 'id="main-content"' in txt
+        assert "cdn.jsdelivr" not in txt and "unpkg.com" not in txt and "fonts.googleapis" not in txt
 
 
 def test_lean_axioms_receipt_zero_classical_choice() -> None:
-    """If Lean axioms receipt is present, verify zero sorryAx, zero _native, zero Classical.choice."""
+    """Verify Lean axioms receipt has zero sorryAx, zero _native, zero Classical.choice."""
     ax_path = ROOT / "results" / "lean_axioms.txt"
-    if not ax_path.exists():
-        pytest.skip("lean_axioms.txt not generated yet")
+    assert ax_path.exists(), "results/lean_axioms.txt missing"
     txt = ax_path.read_text(encoding="utf-8")
     assert "sorryAx" not in txt
     assert "_native" not in txt

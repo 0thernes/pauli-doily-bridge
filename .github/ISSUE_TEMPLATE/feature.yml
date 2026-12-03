@@ -1,0 +1,19 @@
+name: Feature / Mathematical Extension
+description: Suggest a new finite-geometry configuration, formal theorem, or verification target.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Mathematical or Engineering Proposal
+      placeholder: Describe the exact configuration, theorem statement, or simulator bridge to add.
+    validations:
+      required: true
+  - type: textarea
+    id: falsifiability
+    attributes:
+      label: Falsifiability & Independent Verification Plan
+      placeholder: How should this extension be verified across Lean 4 and executable engines?
+    validations:
+      required: false

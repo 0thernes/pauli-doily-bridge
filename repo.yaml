@@ -1,13 +1,42 @@
-name: pauli-doily-bridge
-version: 1.0.0
-license: Apache-2.0
-author:
-  name: Alexander Stephen Donahue
-  orcid: 0009-0006-8168-9648
-  email: 0_0@0thernes.art
-repository: https://github.com/0thernes/pauli-doily-bridge
-pages_url: https://0thernes.github.io/pauli-doily-bridge/
-paper_pdf: dist/Donahue_2026_pauli_doily_bridge.pdf
-arxiv_tarball: dist/arxiv_submission.tar.gz
-peer_reviewed: false
-ai_assisted: true
+# SPDX-License-Identifier: Apache-2.0
+# Project manifest for the Build Standard for LLMs v1.2.0 (validated against repo-standard.schema.json).
+standard: "1.2.0"
+name: "pauli-doily-bridge"
+description: "Zero-Mathlib Lean 4.35.0 six-kernel constructive formalization (zero Classical.choice, 31 audited declarations, 20 Palomar Comparator targets QCB-001..QCB-004) of Pauli-doily contextuality W(3,2) ~= GQ(2,2) and all 35 balanced 4+4 cuts of the eight-qubit totally isotropic real PG(3,2) solid, cross-checked bit-identically (FNV-1a 2d6e76ef4b00f0e0) across Safe Rust, ISO C11 (ASan/UBSan + 100k fuzz), Python/NumPy dense projectors, naive brute-force oracle, and live Tsotchke Moonlab WebAssembly 1.2.1 (3,960 circuits, 31,680 Born probs)."
+owner: "0thernes"
+year: "2026"
+project_type: research
+stack: [python, rust, c-cpp, javascript, other]
+flags:
+  public: true
+  package: true
+  visual: true
+  ui: true
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: true
+  api: false
+  perf: false
+  concurrent: false
+  numeric: true
+  experimental: false
+  ml: false
+  formal: true
+items:
+  A19: {status: done, note: "GitHub About description, homepage URL (https://0thernes.github.io/pauli-doily-bridge/), and topics defined in repo.yaml and CITATION.cff and synchronized with the live GitHub repository."}
+  A38: {status: done, note: "Zero-CDN interactive GitHub Pages observatory (site/*.html) satisfies WCAG 2.2 AA basics: lang=en, viewport, skip-link, semantic landmarks, aria-live status regions, strict Content-Security-Policy (no external CDN), and Okabe-Ito colorblind-safe palette (verified by automated HTML tests in tests/test_bridge.py)."}
+  B03: {status: done, note: "Deterministic bit-for-bit JSON fixtures, canonical FNV-1a digest 2d6e76ef4b00f0e0 across 5 engines, deterministic-mtime arXiv tarball, and reproducible vector PDF figures verified across repeated runs."}
+  B05: {status: done, note: "Every headline claim C1-C6 in CLAIMS.md has explicit falsification criteria and machine-checked Lean 4 theorems (QCB-001..QCB-004) plus executable Python/Rust/C11/WASM tests in tests/test_bridge.py."}
+  B06: {status: done, note: "AdversarialTests.lean (7 formal refutations), 6/6 surgical Python source-code mutants in scripts/mutate.py, Moonlab sign-flip (L1=2.0) and wire-swap (346/480 contexts) mutation controls, non-commuting rejection, dual live sorry/custom-axiom Lean CI tamper gates, and 1-byte RFC 3161/OTS tamper rejection."}
+  B07: {status: done, note: "Regression tests lock Moonlab LF SHA-256 verification, strict bool-vs-int rejection in oracle and naive oracle, minimal-3 four-qubit doily witnesses (4678, 1358, 1458), rank-0 cut 1278|3456 exclusion, and exact 31-line verbatim README axiom parity."}
+  B08: {status: done, note: "Frozen golden JSON fixtures and verification receipts in fixtures/ and results/ verified against MANIFEST.sha256, data/MANIFEST.sha256, DigiCert RFC 3161 .tsr, 3-calendar Bitcoin .ots timestamps, and golden snapshot assertions in tests/test_bridge.py."}
+  B11: {status: done, note: "5-engine differential verification cross-checking Lean 4.35.0, Safe Rust, ISO C11 (ASan/UBSan + 100k fuzz), Python/NumPy dense projectors, reference/naive_oracle.py, and live Moonlab WebAssembly 1.2.1 on canonical FNV-1a digest 2d6e76ef4b00f0e0."}
+  B12: {status: done, note: "reference/naive_oracle.py independently implements unoptimized naive brute-force Kronecker-matrix Pauli multiplication, doily degree enumeration, and 35-cut rank census with zero shared code from pauli_doily_bridge and strict bool rejection."}
+  B14: {status: done, note: "Hypothesis property suite and metamorphic tests in tests/test_bridge.py verify commutation symmetry, real-phase parity, gauge-orbit miss invariance under all 16 linear characters, and complementary-cut pairing invariance."}
+  B20: {status: done, note: "100% exact integer and GF(2) arithmetic in Lean 4, Rust, ISO C11, and core combinatorics; IEEE-754 double-precision Moonlab WASM vs NumPy dense projectors verified across 31,680 probabilities with max discrepancy 1.11e-15 (~5 eps_mach) and exact 0.0 wrong-parity mass."}
+  B22: {status: done, note: "Complete zero-Mathlib constructive Lean 4.35.0 formalization (lean/, 19 core theorems, 20 Palomar Comparator targets, 4 NonVacuity witnesses, 7 AdversarialTests; 31/31 audited declarations strictly within [propext, Quot.sound] with zero Classical.choice) replayed across 6 independent proof checkers."}
+  B23: {status: n/a, note: "Full deductive Lean 4.35.0 formal proofs over all finite and arbitrary-width n-qubit statements supersede finite-state TLA+/Alloy design model checking."}
+  B24: {status: done, note: "Mathematical core proved constructively in zero-Mathlib Lean 4.35.0; independent exhaustive verifier implemented in zero-dependency stdlib Rust with #![forbid(unsafe_code)]."}
+  B25: {status: n/a, note: "Mathematical core is formally proved in Lean 4; ISO C11 differential verifier is hardened with -Werror -Wpedantic -Wconversion -Wshadow, ASan+UBSan, 100k fuzzing, and a dedicated libFuzzer harness (c/src/libfuzzer_doily.c)."}

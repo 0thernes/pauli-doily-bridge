@@ -1,0 +1,10 @@
+Pauli–Doily–Moonlab Bridge (pauli-doily-bridge)
+Copyright 2026 Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)
+
+Source code in this repository is licensed under the Apache License, Version 2.0
+(see LICENSE). White paper prose, figures, and documentation are licensed under
+Creative Commons Attribution 4.0 International (see LICENSE-DOCS).
+
+Third-party artifacts vendored in third_party/moonlab/ retain their upstream MIT
+license; see THIRD_PARTY_NOTICES.md for pinned commit hashes, SHA-256 digests,
+and full license attribution.

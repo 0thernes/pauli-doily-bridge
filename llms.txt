@@ -1,0 +1,29 @@
+# pauli-doily-bridge
+
+> Zero-Mathlib Lean 4.35.0 six-kernel formalization (31 audited declarations strictly within `[propext, Quot.sound]`, zero `Classical.choice`, zero `sorry`) and five-engine bit-identical verification (`2d6e76ef4b00f0e0`) bridging finite-geometry Pauli contextuality (`W(3,2) ~= GQ(2,2)` and all 35 balanced `4+4` cuts of the eight-qubit totally isotropic real `PG(3,2)` solid) with live Tsotchke Moonlab WebAssembly 1.2.1 simulation (`3,960` circuits, `31,680` Born probabilities), Hamiltonian commuting measurement grouping, and quantum geometric tensor spin spectroscopy.
+
+- Live Observatory: https://0thernes.github.io/pauli-doily-bridge/
+- White Paper PDF (v1.1.0, 14 pages, 0 warnings): https://0thernes.github.io/pauli-doily-bridge/Donahue_2026_pauli_doily_bridge.pdf
+- Interactive Lean 4 Blueprint: https://0thernes.github.io/pauli-doily-bridge/blueprint/
+- Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)
+
+## Core Documentation
+- [README.md](README.md): Overview, Quickstart, Usage, verbatim 31-line Lean 4 `#print axioms` audit, and 5-engine summary.
+- [CLAIMS.md](CLAIMS.md): Epistemic claims ledger (C1–C6) with explicit falsification criteria.
+- [REPLICATION.md](REPLICATION.md): Step-by-step clean-clone reproduction protocol and replication log.
+- [LIMITATIONS.md](LIMITATIONS.md): Honest verification boundaries and classical-simulation scope.
+- [AGENTS.md](AGENTS.md): Canonical operating rules and verification commands for AI agents.
+- [docs/architecture.md](docs/architecture.md): Six-layer verification and five-engine parity architecture.
+- [docs/verification.md](docs/verification.md): Six-kernel Lean 4.35.0 Palomar Comparator and differential testing protocol.
+- [docs/reviews/10-pass-adversarial-review.md](docs/reviews/10-pass-adversarial-review.md): Complete 10-pass adversarial audit log.
+- [lean/STATEMENT_FIDELITY.md](lean/STATEMENT_FIDELITY.md): Line-by-line fidelity audit mapping formal Lean statements to manuscript theorems.
+
+## Key Source Modules
+- [lean/Challenge.lean](lean/Challenge.lean): Frozen mathematical statements for `QCB-001`–`QCB-004`.
+- [lean/PauliDoilyBridge/DoilyContextuality.lean](lean/PauliDoilyBridge/DoilyContextuality.lean): Pure-kernel `d = 3` (4-uniform 10-grid cover) and `16 * 40 = 640` gauge quotient proof.
+- [lean/PauliDoilyBridge/EightQubitSplits.lean](lean/PauliDoilyBridge/EightQubitSplits.lean): All 35 balanced `4+4` cuts, rank histogram `{0:1, 2:18, 4:16}`, 8-edge parity law, and 32 projected 4Q linear doilies.
+- [rust/src/main.rs](rust/src/main.rs): Zero-dependency `#![forbid(unsafe_code)]` Rust exact verifier.
+- [c/src/doily_bridge.c](c/src/doily_bridge.c): Strict ISO C11 verifier + ASan/UBSan + fuzz suite.
+- [src/pauli_doily_bridge/oracle.py](src/pauli_doily_bridge/oracle.py): Python/NumPy exact dense $2^n \times 2^n$ projector oracle.
+- [reference/naive_oracle.py](reference/naive_oracle.py): Independent unoptimized brute-force reference oracle.
+- [scripts/replay_moonlab_wasm.mjs](scripts/replay_moonlab_wasm.mjs): Live pinned Moonlab WebAssembly 1.2.1 Clifford-diagonalized replay.

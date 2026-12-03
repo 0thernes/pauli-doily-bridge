@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# GitHub Issue labels (10 Build Standard v1.2.0 finding classes + workflow labels)
+# name	color	description
+bug	d73a4a	Code or proof behavior that violates its specification
+error	b60205	Failure or incorrect mathematical/computational output
+issue	fbca04	General problem or defect requiring investigation
+problem	e99695	Structural or algorithmic obstacle
+concern	fef2c0	Soundness, epistemic, or maintainability risk
+dilemma	c5def5	Design trade-off requiring an explicit ADR decision
+conflict	f9d0c4	Contradiction between code, proofs, docs, or standards
+gap	bfdadc	Missing required proof, test, doc, or standard item
+hole	d4c5f9	Logical or security loophole in verification or bounds
+blindspot	c2e0c6	Unchecked assumption, edge case, or platform boundary
+formal-lean	0072b2	Lean 4.35.0 formalization or six-kernel checker
+citation-provenance	009e73	Bibliography, SHA-256 manifest, RFC 3161, or OTS proof
+documentation	1d76db	Manuscript, README, docs, or blueprint

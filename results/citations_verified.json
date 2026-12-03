@@ -1,178 +1,131 @@
 {
-  "dois": {
-    "10.1016/0375-9601(90)90172-K": {
+  "total_entries": 14,
+  "entries": {
+    "aaronson2004improved": {
+      "type": "article",
+      "title_bib": "Improved simulation of stabilizer circuits",
+      "source": "crossref",
+      "doi": "10.1103/PhysRevA.70.052328",
       "status": "OK",
-      "title": "Incompatible results of quantum measurements",
-      "authors": [
-        "Peres, Asher"
-      ],
-      "journal": "Physics Letters A",
-      "volume": "151",
-      "page": "107-108",
-      "year": 1990
+      "retracted": false,
+      "title_api": "Improved simulation of stabilizer circuits"
     },
-    "10.1103/PhysRevLett.65.3373": {
+    "carneiro2024lean4lean": {
+      "type": "misc",
+      "title_bib": "{Lean4Lean}: Verifying a typechecker for {Lean}, in {Lean}",
+      "source": "arxiv",
+      "eprint": "2403.14064",
       "status": "OK",
-      "title": "Simple unified form for the major no-hidden-variables theorems",
-      "authors": [
-        "Mermin, N. David"
-      ],
-      "journal": "Physical Review Letters",
-      "volume": "65",
-      "page": "3373-3376",
-      "year": 1990
+      "retracted": false,
+      "title_api": "Lean4Lean: Verifying a Typechecker for Lean, in Lean"
     },
-    "10.1103/RevModPhys.65.803": {
+    "mathlib2020lean": {
+      "type": "inproceedings",
+      "title_bib": "The {Lean} mathematical library",
+      "source": "crossref",
+      "doi": "10.1145/3372885.3373824",
       "status": "OK",
-      "title": "Hidden variables and the two theorems of John Bell",
-      "authors": [
-        "Mermin, N. David"
-      ],
-      "journal": "Reviews of Modern Physics",
-      "volume": "65",
-      "page": "803-815",
-      "year": 1993
+      "retracted": false,
+      "title_api": "The lean mathematical library"
     },
-    "10.1088/1751-8113/41/37/375303": {
+    "mermin1990simple": {
+      "type": "article",
+      "title_bib": "Simple unified form for the major no-hidden-variables theorems",
+      "source": "crossref",
+      "doi": "10.1103/PhysRevLett.65.3373",
       "status": "OK",
-      "title": "Spectral properties of entanglement witnesses",
-      "authors": [
-        "Sarbicki, G"
-      ],
-      "journal": "Journal of Physics A: Mathematical and Theoretical",
-      "volume": "41",
-      "page": "375303",
-      "year": 2008
+      "retracted": false,
+      "title_api": "Simple unified form for the major no-hidden-variables theorems"
     },
-    "10.22331/q-2025-01-20-1601": {
+    "mermin1993hidden": {
+      "type": "article",
+      "title_bib": "Hidden variables and the two theorems of {John Bell}",
+      "source": "crossref",
+      "doi": "10.1103/RevModPhys.65.803",
       "status": "OK",
-      "title": "Hexagons govern three-qubit contextuality",
-      "authors": [
-        "Saniga, Metod",
-        "Holweck, Fr\u00e9d\u00e9ric",
-        "Kelleher, Colm",
-        "Muller, Axel",
-        "Giorgetti, Alain",
-        "Boutray, Henri de"
-      ],
-      "journal": "Quantum",
-      "volume": "9",
-      "page": "1601",
-      "year": 2025
+      "retracted": false,
+      "title_api": "Hidden variables and the two theorems of John Bell"
     },
-    "10.1063/1.5141458": {
+    "muller2022multiqubit": {
+      "type": "misc",
+      "title_bib": "Multi-qubit doilies: enumeration for all ranks and classification for ranks four and five",
+      "source": "arxiv",
+      "eprint": "2206.03599",
       "status": "OK",
-      "title": "Measurement optimization in the variational quantum eigensolver using a minimum clique cover",
-      "authors": [
-        "Verteletskyi, Vladyslav",
-        "Yen, Tzu-Ching",
-        "Izmaylov, Artur F."
-      ],
-      "journal": "The Journal of Chemical Physics",
-      "volume": "152",
-      "page": "",
-      "year": 2020
+      "retracted": false,
+      "title_api": "Multi-qubit doilies: enumeration for all ranks and classification for ranks four and five"
     },
-    "10.1103/PhysRevE.76.022101": {
+    "payne2009finite": {
+      "type": "book",
+      "title_bib": "Finite Generalized Quadrangles",
+      "source": "crossref",
+      "doi": "10.4171/066",
       "status": "OK",
-      "title": "Fidelity, dynamic structure factor, and susceptibility in critical phenomena",
-      "authors": [
-        "You, Wen-Long",
-        "Li, Ying-Wai",
-        "Gu, Shi-Jian"
-      ],
-      "journal": "Physical Review E",
-      "volume": "76",
-      "page": "",
-      "year": 2007
+      "retracted": false,
+      "title_api": "Finite Generalized Quadrangles"
     },
-    "10.1038/s41567-021-01269-1": {
+    "peres1990incompatible": {
+      "type": "article",
+      "title_bib": "Incompatible results of quantum measurements",
+      "source": "crossref",
+      "doi": "10.1016/0375-9601(90)90172-K",
       "status": "OK",
-      "title": "Insufficient evidence for ageing in protein dynamics",
-      "authors": [
-        "Goychuk, Igor",
-        "P\u00f6schel, Thorsten"
-      ],
-      "journal": "Nature Physics",
-      "volume": "17",
-      "page": "773-774",
-      "year": 2021
+      "retracted": false,
+      "title_api": "Incompatible results of quantum measurements"
     },
-    "10.1103/PhysRevB.103.224434": {
+    "saniga2006multiple": {
+      "type": "misc",
+      "title_bib": "Multiple qubits as symplectic polar spaces of order two",
+      "source": "arxiv",
+      "eprint": "quant-ph/0612179",
       "status": "OK",
-      "title": "Witnessing entanglement in quantum magnets using neutron scattering",
-      "authors": [
-        "Scheie, A.",
-        "Laurell, Pontus",
-        "Samarakoon, A. M.",
-        "Lake, B.",
-        "Nagler, S. E.",
-        "Granroth, G. E."
-      ],
-      "journal": "Physical Review B",
-      "volume": "103",
-      "page": "",
-      "year": 2021
+      "retracted": false,
+      "title_api": "Multiple Qubits as Symplectic Polar Spaces of Order Two"
     },
-    "10.1103/PhysRevA.70.052328": {
+    "saniga2025hexagons": {
+      "type": "article",
+      "title_bib": "Hexagons govern three-qubit contextuality",
+      "source": "crossref",
+      "doi": "10.22331/q-2025-01-20-1601",
       "status": "OK",
-      "title": "Improved simulation of stabilizer circuits",
-      "authors": [
-        "Aaronson, Scott",
-        "Gottesman, Daniel"
-      ],
-      "journal": "Physical Review A",
-      "volume": "70",
-      "page": "",
-      "year": 2004
+      "retracted": false,
+      "title_api": "Hexagons govern three-qubit contextuality"
     },
-    "10.1016/0375-9601(90)90790-U": {
+    "scheie2021witnessing": {
+      "type": "article",
+      "title_bib": "Witnessing entanglement in quantum magnets using neutron scattering",
+      "source": "crossref",
+      "doi": "10.1103/PhysRevB.103.224434",
       "status": "OK",
-      "title": "Absence of vector chiral order in the two-dimensional antiferromagnetic Heisenberg model",
-      "authors": [
-        "Kawarabayashi, Tohru",
-        "Suzuki, Masuo"
-      ],
-      "journal": "Physics Letters A",
-      "volume": "143",
-      "page": "17-19",
-      "year": 1990
-    }
-  },
-  "arxiv": {
-    "2206.03599": {
-      "status": "OK",
-      "title": "Multi-qubit doilies: enumeration for all ranks and classification for ranks four and five",
-      "authors": [
-        "Axel Muller",
-        "Metod Saniga",
-        "Alain Giorgetti",
-        "Henri De Boutray",
-        "Fr\u00e9d\u00e9ric Holweck"
-      ],
-      "year": "2022"
+      "retracted": false,
+      "title_api": "Witnessing entanglement in quantum magnets using neutron scattering"
     },
-    "2409.15249": {
+    "scheie2024tutorial": {
+      "type": "misc",
+      "title_bib": "Tutorial: Extracting entanglement signatures from neutron spectroscopy",
+      "source": "arxiv",
+      "eprint": "2409.15249",
       "status": "OK",
-      "title": "Tutorial: Extracting entanglement signatures from neutron spectroscopy",
-      "authors": [
-        "Allen Scheie",
-        "Pontus Laurell",
-        "Wolfgang Simeth",
-        "Elbio Dagotto",
-        "D. Alan Tennant"
-      ],
-      "year": "2024"
+      "retracted": false,
+      "title_api": "Tutorial: Extracting entanglement signatures from neutron spectroscopy"
     },
-    "1907.03358": {
+    "verteletskyi2020measurement": {
+      "type": "article",
+      "title_bib": "Measurement optimization in the variational quantum eigensolver using a minimum clique cover",
+      "source": "crossref",
+      "doi": "10.1063/1.5141458",
       "status": "OK",
-      "title": "Measurement Optimization in the Variational Quantum Eigensolver Using a Minimum Clique Cover",
-      "authors": [
-        "Vladyslav Verteletskyi",
-        "Tzu-Ching Yen",
-        "Artur F. Izmaylov"
-      ],
-      "year": "2019"
+      "retracted": false,
+      "title_api": "Measurement optimization in the variational quantum eigensolver using a minimum clique cover"
+    },
+    "you2007fidelity": {
+      "type": "article",
+      "title_bib": "Fidelity, dynamic structure factor, and susceptibility in critical phenomena",
+      "source": "crossref",
+      "doi": "10.1103/PhysRevE.76.022101",
+      "status": "OK",
+      "retracted": false,
+      "title_api": "Fidelity, dynamic structure factor, and susceptibility in critical phenomena"
     }
   }
 }

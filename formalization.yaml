@@ -1,6 +1,6 @@
 schema_version: 1
 name: pauli-doily-bridge
-version: 1.0.0
+version: 1.1.0
 lean_toolchain: leanprover/lean4:v4.35.0
 mathlib: false
 permitted_axioms:
@@ -11,6 +11,13 @@ forbidden_axioms:
   - Classical.choice
   - Lean.ofReduceBool
   - Lean.trustCompiler
+kernels:
+  - lean
+  - leanchecker-paranoid
+  - lean4lean
+  - nanoda
+  - con-leche
+  - con-ron
 palomar_config: lean/comparator.json
 verify_axioms_script: lean/VerifyAxioms.lean
 audited_declarations: 31

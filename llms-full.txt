@@ -1,0 +1,490 @@
+# pauli-doily-bridge — Complete LLM Context Bundle (`llms-full.txt`)
+Generated automatically by `scripts/generate_llms_full.py`.
+
+---
+
+## FILE: `llms.txt`
+
+# pauli-doily-bridge
+
+> Zero-Mathlib Lean 4.35.0 six-kernel formalization (31 audited declarations strictly within `[propext, Quot.sound]`, zero `Classical.choice`, zero `sorry`) and five-engine bit-identical verification (`2d6e76ef4b00f0e0`) bridging finite-geometry Pauli contextuality (`W(3,2) ~= GQ(2,2)` and all 35 balanced `4+4` cuts of the eight-qubit totally isotropic real `PG(3,2)` solid) with live Tsotchke Moonlab WebAssembly 1.2.1 simulation (`3,960` circuits, `31,680` Born probabilities), Hamiltonian commuting measurement grouping, and quantum geometric tensor spin spectroscopy.
+
+- Live Observatory: https://0thernes.github.io/pauli-doily-bridge/
+- White Paper PDF (v1.1.0, 14 pages, 0 warnings): https://0thernes.github.io/pauli-doily-bridge/Donahue_2026_pauli_doily_bridge.pdf
+- Interactive Lean 4 Blueprint: https://0thernes.github.io/pauli-doily-bridge/blueprint/
+- Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)
+
+## Core Documentation
+- [README.md](README.md): Overview, Quickstart, Usage, verbatim 31-line Lean 4 `#print axioms` audit, and 5-engine summary.
+- [CLAIMS.md](CLAIMS.md): Epistemic claims ledger (C1–C6) with explicit falsification criteria.
+- [REPLICATION.md](REPLICATION.md): Step-by-step clean-clone reproduction protocol and replication log.
+- [LIMITATIONS.md](LIMITATIONS.md): Honest verification boundaries and classical-simulation scope.
+- [AGENTS.md](AGENTS.md): Canonical operating rules and verification commands for AI agents.
+- [docs/architecture.md](docs/architecture.md): Six-layer verification and five-engine parity architecture.
+- [docs/verification.md](docs/verification.md): Six-kernel Lean 4.35.0 Palomar Comparator and differential testing protocol.
+- [docs/reviews/10-pass-adversarial-review.md](docs/reviews/10-pass-adversarial-review.md): Complete 10-pass adversarial audit log.
+- [lean/STATEMENT_FIDELITY.md](lean/STATEMENT_FIDELITY.md): Line-by-line fidelity audit mapping formal Lean statements to manuscript theorems.
+
+## Key Source Modules
+- [lean/Challenge.lean](lean/Challenge.lean): Frozen mathematical statements for `QCB-001`–`QCB-004`.
+- [lean/PauliDoilyBridge/DoilyContextuality.lean](lean/PauliDoilyBridge/DoilyContextuality.lean): Pure-kernel `d = 3` (4-uniform 10-grid cover) and `16 * 40 = 640` gauge quotient proof.
+- [lean/PauliDoilyBridge/EightQubitSplits.lean](lean/PauliDoilyBridge/EightQubitSplits.lean): All 35 balanced `4+4` cuts, rank histogram `{0:1, 2:18, 4:16}`, 8-edge parity law, and 32 projected 4Q linear doilies.
+- [rust/src/main.rs](rust/src/main.rs): Zero-dependency `#![forbid(unsafe_code)]` Rust exact verifier.
+- [c/src/doily_bridge.c](c/src/doily_bridge.c): Strict ISO C11 verifier + ASan/UBSan + fuzz suite.
+- [src/pauli_doily_bridge/oracle.py](src/pauli_doily_bridge/oracle.py): Python/NumPy exact dense $2^n \times 2^n$ projector oracle.
+- [reference/naive_oracle.py](reference/naive_oracle.py): Independent unoptimized brute-force reference oracle.
+- [scripts/replay_moonlab_wasm.mjs](scripts/replay_moonlab_wasm.mjs): Live pinned Moonlab WebAssembly 1.2.1 Clifford-diagonalized replay.
+
+---
+
+## FILE: `README.md`
+
+# Pauli–Doily–Moonlab Bridge (`pauli-doily-bridge`)
+
+[![Project Status: Active](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+[![Live Observatory](https://img.shields.io/badge/Live_Observatory-GitHub_Pages-0f5c64)](https://0thernes.github.io/pauli-doily-bridge/)
+[![Lean 4.35.0](https://img.shields.io/badge/Lean_4.35.0-6_Kernels_(0_Mathlib)-1b6b3a)](./lean/)
+[![License: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](./LICENSE)
+[![Docs: CC-BY-4.0](https://img.shields.io/badge/Paper_%26_Docs-CC--BY--4.0-lightgrey.svg)](./LICENSE-DOCS)
+
+Machine-checked **Lean 4.35.0** formalization (zero Mathlib, zero `Classical.choice`, zero `sorry`, zero `bv_decide`/`native_decide`, replayed across **6 independent proof kernels**) and five-engine computational verification bridging **finite-geometry Pauli contextuality** (`W(3,2) ≅ GQ(2,2)` and all 35 balanced `4+4` factorizations of the eight-qubit totally isotropic real `PG(3,2)` solid on `Q⁺(15,2)`) with **live Tsotchke Moonlab WebAssembly 1.2.1 simulation**, **Hamiltonian commuting measurement grouping**, and **quantum geometric tensor (QGT) spin spectroscopy**.
+
+![Complete 35-cut classification of the eight-qubit solid and 8-edge slot-pair rank-4 parity graph](docs/media/fig1_35cuts_parity.png)
+
+- **Interactive Zero-CDN Browser Observatory:** <https://0thernes.github.io/pauli-doily-bridge/>
+  - [Lab 1: Two-Qubit Doily & Peres–Mermin Fixed-Answer Explorer](https://0thernes.github.io/pauli-doily-bridge/doily-bridge.html)
+  - [Lab 2: All 35 Eight-Qubit Splits & Live In-Browser Moonlab WASM Replay](https://0thernes.github.io/pauli-doily-bridge/splits-and-replay.html)
+  - [Lab 3: Tsotchke 30-Repo Bridge, Grouping Pilot & QGT Spectroscopy](https://0thernes.github.io/pauli-doily-bridge/tsotchke-bridge.html)
+  - [Interactive Lean 4.35.0 Dependency Blueprint](https://0thernes.github.io/pauli-doily-bridge/blueprint/)
+- **Compiled AMS-LaTeX White Paper (`v1.1.0`, 14 pages, 0 warnings, `0.00 pt` overfull):** [`dist/Donahue_2026_pauli_doily_bridge.pdf`](./dist/Donahue_2026_pauli_doily_bridge.pdf) · [Clean-room arXiv tarball](./dist/arxiv_submission.tar.gz)
+
+> **Status & Honest Verification Boundary:** This repository and white paper (`v1.1.0`) are independent open-source research artifacts (**not externally peer reviewed**). All Moonlab WebAssembly and QGTL replays execute on classical CPU hardware using pinned upstream artifacts; no physical quantum processor or quantum computational advantage is claimed. See [`LIMITATIONS.md`](./LIMITATIONS.md), [`CLAIMS.md`](./CLAIMS.md), and [`docs/reviews/10-pass-adversarial-review.md`](./docs/reviews/10-pass-adversarial-review.md).
+
+---
+
+## Quickstart
+
+Clone and verify the core invariants in under 10 seconds:
+
+```bash
+git clone https://github.com/0thernes/pauli-doily-bridge.git
+cd pauli-doily-bridge
+pip install -r requirements.lock.txt
+PYTHONPATH=src python examples/quickstart_demo.py
+PYTHONPATH=src pytest -v tests/test_bridge.py
+```
+
+Or run the entire multi-engine verification stack with one command via [`justfile`](./justfile):
+
+```bash
+just test        # Quickstart, naive brute-force oracle, pytest + Hypothesis, README axiom guard, BibTeX audit
+just reproduce   # Full Lean 4.35.0 + Safe Rust + ISO C11 (ASan/UBSan/fuzz) + Moonlab WASM + 6/6 mutants + PDF + timestamps
+```
+
+---
+
+## Usage & Examples
+
+- **Python Exact Oracle (`examples/quickstart_demo.py`):** Computes the two-qubit doily `W(3,2)`, all 35 balanced `4+4` cuts, and canonical FNV-1a digest `2d6e76ef4b00f0e0`.
+- **Independent Naive Reference Oracle:** `python reference/naive_oracle.py` (zero shared imports from `pauli_doily_bridge`, explicit `Z[i]` matrix multiplication).
+- **Live Moonlab WebAssembly Replay:** `node scripts/replay_moonlab_wasm.mjs` (`3,960` synthesized Clifford circuits, `31,680` joint Born probabilities vs. NumPy dense projectors, max diff `1.11e-15`, wrong-parity mass `0.0`).
+- **Safe Rust Verifier:** `cd rust && cargo clippy --all-targets -- -D warnings && cargo test --release && cargo run --release -- --json`
+- **Strict ISO C11 Verifier & Sanitizers:** `cd c && make test && make sanitize` (`-Werror -Wpedantic`, ASan/UBSan + `100,000` fuzz iterations; optional `make libfuzzer`).
+- **Surgical Mutation Suite:** `PYTHONPATH=src:. python scripts/mutate.py` (kills `6/6 = 100.0%` isolated mutants on `src/pauli_doily_bridge/oracle.py`).
+- **Lean 4.35.0 Multi-Kernel Audit:**
+  ```bash
+  cd lean && lake build && lake build PalomarChallenge \
+    && lake env lean VerifyAxioms.lean \
+    && lake env leanchecker --fresh PalomarSolution \
+    && lake env leanchecker-paranoid --fresh PalomarSolution
+  # On Linux with bubblewrap (all 6 independent proof checkers):
+  lake check --paranoid && lake comparator --config comparator.json --paranoid
+  ```
+
+---
+
+## Key Verified Results
+
+1. **All 4 Formal Bridge Challenges Closed (`QCB-001`–`QCB-004`) in Zero-Mathlib Lean 4.35.0:**
+   - **`QCB-001` (`PauliAlgebra.lean`, `T1a`–`T1f`):** Exact `2 × 2` Gaussian-integer matrix derivation of single-qubit and arbitrary-width `n`-qubit Pauli multiplication, commutation symmetry, real-phase parity, and triple-sign symmetry.
+   - **`QCB-004` (`DoilyContextuality.lean`, `T2a`–`T2d`):** Pure-kernel proof of `d = 3` for the two-qubit doily `W(3,2) ≅ GQ(2,2)` via its 4-uniform cover by all 10 embedded odd-parity Peres–Mermin grids (`4 * misses ≥ 10 → misses ≥ 3`, replacing external `bv_decide`/LRAT), plus exact optimal sheet count `16 × 40 = 640` out of `2^15 = 32,768` via the `GF(2)^4` gauge quotient.
+   - **`QCB-002` (`EightQubitSplits.lean`, `T3a`–`T3e`):** Complete classification of all **35 balanced `4+4` cuts** of the eight-qubit totally isotropic real `PG(3,2)` solid `⟨ZZZIXZIX, IXIXXIXZ, IXYIXYIZ, XZXZYIIY⟩ ⊂ Q⁺(15,2)`:
+     - Pairing-matrix symmetry `Ω_L = Ω_R` across all 35 cuts,
+     - Exact alternating-rank census **`{0: 1, 2: 18, 4: 16}`** (unique rank-0 cut `1278|3456` with 35 projected lines; 18 rank-2 cuts with 19 projected lines),
+     - Exact 8-edge slot-pair parity law characterizing all 16 rank-4 cuts,
+     - Full kernel certification of **all 32 projected four-qubit linear doilies** (`480` signed four-qubit contexts): every half is a genuine `GQ(2,2)` doily with exact **`d = 3`** and **`640` optimal sheets**, and exact negative-line distribution **`{3: 3, 5: 16, 7: 13}`** (revealing three minimal-negativity four-qubit doilies `4678`, `1358`, `1458` alongside `1236|4578` `(7,5)` and `1678|2345` `(5,7)`).
+   - **`QCB-003` (`BridgeContracts.lean`, `T4a`–`T4d`):** Formal DIMACS 4-clause CNF parity equivalence, exact 8-outcome Born joint-probability wrong-parity-zero & normalization law, discrete spectral Cauchy–Schwarz bound `M_{-1}^2 ≤ M_0 · g` for the quantum geometric tensor, and formal proofs of audited CHSH Bell-test angle and standard-error bounds.
+   - **Statement Fidelity:** Line-by-line mapping, 4 constructive non-vacuity witnesses, and 7 adversarial refutations documented in [`lean/STATEMENT_FIDELITY.md`](./lean/STATEMENT_FIDELITY.md).
+
+2. **Six-Layer, Five-Engine Bit-Identical Cross-Verification (`2d6e76ef4b00f0e0`):**
+
+| Engine | Scope Verified | Primary Assurance | Canonical Digest / Audit |
+|---|---|---|---|
+| **Lean 4.35.0** (`lean/`) | `QCB-001`–`QCB-004` (31 audited decls, 20 Palomar targets) | Strictly `[propext, Quot.sound]`, 0 Mathlib, 0 `Classical.choice` | 6 independent kernels + live `sorry`/axiom tamper gate |
+| **Safe Rust** (`rust/`) | 2Q doily + 35 cuts + 32×32,768 sheets + mutations | `#![forbid(unsafe_code)]`, `clippy -D warnings`, 0 deps, 3-OS CI | `2d6e76ef4b00f0e0` |
+| **ISO C11** (`c/`) | 2Q doily + 35 cuts + 32 projected doilies + 100k fuzz + libFuzzer | `-std=c11 -Werror -Wpedantic -Wconversion -Wshadow`, ASan/UBSan | `2d6e76ef4b00f0e0` |
+| **Python + NumPy + Naive Oracle** (`src/`, `reference/`) | 33 doilies × 15 contexts × 8 states = 31,680 dense probs | Norm err `4.44e-16`; Hypothesis; naive oracle; 6/6 mutants killed | `2d6e76ef4b00f0e0` |
+| **Moonlab WASM 1.2.1** (`scripts/`) | 3,960 live Clifford circuits (31,888 gates; 31,680 probs) | Max diff vs NumPy `1.11e-15`; wrong-parity `0`; sign-flip `L1 = 2.0`; wire-swap caught on `346/480` 4Q contexts | `2d6e76ef4b00f0e0` |
+
+---
+
+## Verbatim Lean 4.35.0 `#print axioms` Audit
+
+Checked directly via `lake env lean VerifyAxioms.lean` (verified automatically by `scripts/check_readme_axioms.py` in CI). All 31 declarations depend strictly on a subset of `[propext, Quot.sound]` — **zero `Classical.choice`**, **zero `sorryAx`**, **zero `Lean.ofReduceBool` / `Lean.trustCompiler`**.
+
+```text
+'PauliDoilyBridge.Palomar.prove_t1a' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t1b' does not depend on any axioms
+'PauliDoilyBridge.Palomar.prove_t1c' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t1d' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t1e' depends on axioms: [propext, Quot.sound]
+'PauliDoilyBridge.Palomar.prove_t1f' depends on axioms: [propext, Quot.sound]
+'PauliDoilyBridge.Palomar.prove_t2a' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t2b' depends on axioms: [propext, Quot.sound]
+'PauliDoilyBridge.Palomar.prove_t2c' depends on axioms: [propext, Quot.sound]
+'PauliDoilyBridge.Palomar.prove_t2d' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t3a' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t3b' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t3c' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t3d' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t3e' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t4a' does not depend on any axioms
+'PauliDoilyBridge.Palomar.prove_t4b' depends on axioms: [propext, Quot.sound]
+'PauliDoilyBridge.Palomar.prove_t4c' depends on axioms: [propext, Quot.sound]
+'PauliDoilyBridge.Palomar.prove_t4d' depends on axioms: [propext, Quot.sound]
+'PauliDoilyBridge.Palomar.prove_all_bridge_theorems' depends on axioms: [propext, Quot.sound]
+'PauliDoilyBridge.NonVacuity.nv1_pauli_triple_witness' depends on axioms: [propext]
+'PauliDoilyBridge.NonVacuity.nv2_doily_optimal_witness' depends on axioms: [propext]
+'PauliDoilyBridge.NonVacuity.nv3_metod_two_splits_witness' depends on axioms: [propext]
+'PauliDoilyBridge.NonVacuity.nv4_bridge_contracts_witness' does not depend on any axioms
+'PauliDoilyBridge.AdversarialTests.adv1_doily_not_ge_4' depends on axioms: [propext, Quot.sound]
+'PauliDoilyBridge.AdversarialTests.adv2_pm_square_not_ge_2' depends on axioms: [propext, Quot.sound]
+'PauliDoilyBridge.AdversarialTests.adv3_wrong_sign_mutation_rejected' depends on axioms: [propext]
+'PauliDoilyBridge.AdversarialTests.adv4_rank0_cut_not_doily' depends on axioms: [propext]
+'PauliDoilyBridge.AdversarialTests.adv5_rank2_cut_not_doily' depends on axioms: [propext]
+'PauliDoilyBridge.AdversarialTests.adv6_dimacs_rejects_wrong_parity' does not depend on any axioms
+'PauliDoilyBridge.AdversarialTests.adv7_cauchy_schwarz_tight_single_gap' does not depend on any axioms
+```
+
+---
+
+## Author, Provenance & Dual Licensing
+
+- **Author:** Alexander Stephen Donahue ([ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)), Independent Researcher, Spokane, WA, USA (`0_0@0thernes.art`).
+- **Cryptographic Provenance:** SHA-256 manifests ([`MANIFEST.sha256`](./MANIFEST.sha256), [`data/MANIFEST.sha256`](./data/MANIFEST.sha256)), DigiCert RFC 3161 trusted timestamp (`data/MANIFEST.sha256.tsr`), 3-calendar Bitcoin OpenTimestamps proof (`data/MANIFEST.sha256.ots`), GitHub Actions SLSA build provenance attestations, and Software Heritage archival.
+- **Dual Licensing:** Source code is licensed under **Apache-2.0** ([`LICENSE`](./LICENSE)); manuscript prose, figures, and documentation are licensed under **CC-BY-4.0** ([`LICENSE-DOCS`](./LICENSE-DOCS)); vendored `tsotchke/moonlab` WebAssembly artifacts (`cd3b2347`) retain their upstream **MIT** license ([`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)).
+- **AI Assistance Disclosure:** AI coding and proof-engineering assistants (Anthropic Claude, OpenAI Codex, and Google Gemini/Antigravity) were used under the author's direction; every formal theorem is machine-checked independently across six Lean 4.35.0 kernels and five executable engines, and the author takes full responsibility for all content.
+
+---
+
+## FILE: `CLAIMS.md`
+
+# Verification Claims, Epistemic Boundaries & Falsification Criteria (`CLAIMS.md`)
+
+Every claim in this repository and accompanying white paper (`v1.1.0`) is tagged by its exact epistemic verification tier and paired with an explicit condition that would **refute or falsify** it (`B04`, `B42`).
+
+| Claim ID | Claim Summary | Epistemic Tag | Machine-Checked Source | What Would Refute / Falsify This Claim |
+|---|---|---|---|---|
+| **C1 (`QCB-001`)** | Exact `2 × 2` Gaussian-integer Pauli multiplication, involution, clash-commutation, and arbitrary-width `n`-qubit commutation, real-phase parity, and triple-sign symmetry | `kernel-checked` (`[propext, Quot.sound]`, 6 kernels) | `lean/PauliDoilyBridge/PauliAlgebra.lean` (`T1a`–`T1f`) | Any commuting `n`-qubit Pauli pair `(u,v)` whose explicit `2^n × 2^n` matrix product yields an imaginary phase or reverses sign upon swapping `u,v`, or any failure in the 6-kernel Palomar replay (`lake comparator --paranoid`). |
+| **C2 (`QCB-004`)** | Two-qubit doily `W(3,2) ≅ GQ(2,2)` has 15 lines, 3 negative lines, Peres–Mermin `d = 1`, doily `d = 3` via pure-kernel 10-grid 4-uniform cover, and exact `16 × 40 = 640` optimal sheets out of `32,768` | `kernel-checked` + `executable-exact` | `lean/PauliDoilyBridge/DoilyContextuality.lean` (`T2a`–`T2d`) | Exhibition of a single valuation `f : {1..15} -> {+1,-1}` violating `<= 2` lines of `W(3,2)`, or a count `!= 640` of 3-miss sheets across all `2^15` valuations in any independent engine (`rust/`, `c/`, `reference/naive_oracle.py`). |
+| **C3 (`QCB-002`)** | Eight-qubit totally isotropic real `PG(3,2)` solid on `Q⁺(15,2)`: all 35 balanced `4+4` cuts satisfy `Ω_L = Ω_R`, rank histogram `{0:1, 2:18, 4:16}`, 8-edge parity law `E_4`, and all 32 projected 4Q halves are linear `GQ(2,2)` doilies (`d = 3`, `640` optima, negative lines `{3:3, 5:16, 7:13}`) | `kernel-checked` + `executable-exact` | `lean/PauliDoilyBridge/EightQubitSplits.lean` (`T3a`–`T3e`) | Any balanced `4+4` cut where `Ω_L != Ω_R`, any disagreement between `rank(Ω_L) = 4` and the odd-edge-count predicate on `E_4`, or any projected half among the 16 rank-4 cuts failing `GQ(2,2)` or `d = 3`, or any canonical FNV-1a digest `!= 2d6e76ef4b00f0e0`. |
+| **C4 (`QCB-003`)** | Exact DIMACS 4-clause CNF equivalence, 8-outcome Born joint probability wrong-parity-zero & normalization, discrete spectral Cauchy–Schwarz `M_{-1}^2 ≤ M_0 g`, and audited CHSH angle/SE bounds | `kernel-checked` (`[propext, Quot.sound]`, 6 kernels) | `lean/PauliDoilyBridge/BridgeContracts.lean` (`T4a`–`T4d`) | Any truth assignment disagreeing between the 4-clause CNF and `a ⊕ b ⊕ c = ν`, any quantum state with nonzero wrong-parity joint probability `P(o_A,o_B,o_C)` for `o_A o_B o_C = -s`, or any nonnegative spectrum violating `M_{-1}^2 <= M_0 g`. |
+| **C5 (WASM Parity)** | Live Clifford diagonalization of all 33 certified doilies (495 signed contexts × 8 states = `3,960` circuits = `31,680` probabilities) in pinned `tsotchke/moonlab` WASM 1.2.1 agrees with Python/NumPy dense projectors within `1.11e-15` with exact `0` wrong-parity mass | `executable-exact` (floating-point parity `< 1e-13`) | `scripts/replay_moonlab_wasm.mjs`, `results/moonlab_wasm_replay.json` | Re-running `node scripts/replay_moonlab_wasm.mjs` against the SHA-256-verified `third_party/moonlab/moonlab.{js,wasm}` producing max error `> 1e-13`, any wrong-parity mass `> 0`, or failure of sign-flip (`L1 = 2.0`) or wire-swap (`max ΔP > 0.2`) negative controls. |
+| **C6 (Grouping & QGT)** | Heisenberg XXZ/`H_2` Bell-context grouping (`36` configs, `< 2.22e-15`) and QGT spin spectroscopy (`28` configs, native QGTL C diff `3.02e-10`; `Cu(NO3)2·2.5D2O` `nQFI = 2.299 ± 0.491`) | `numerical_approx` + Pinned Published Data | `results/moonlab_pilot_receipt.json`, `results/spectroscopy_receipt.json` | Recomputing exact dense diagonalization on the same Heisenberg/`H_2` Hamiltonians or re-integrating the pinned Scheie et al. (2024) processed spectrum yielding energies, variances, QGT metrics, or `nQFI` outside the reported error bars/tolerances. |
+
+## What Is Explicitly NOT Claimed
+- No external peer review has been performed on this preprint (`v1.1.0`) or software artifact.
+- No physical quantum computer, hardware entropy source, or quantum computational advantage is claimed.
+- No claim is made about arbitrary non-isomorphic totally isotropic solids outside the explicitly certified basis `⟨ZZZIXZIX, IXIXXIXZ, IXYIXYIZ, XZXZYIIY⟩`, nor about unexercised features or downstream forks of `tsotchke/moonlab`.
+
+---
+
+## FILE: `LIMITATIONS.md`
+
+# Limitations & Scope Boundaries (`LIMITATIONS.md`)
+
+1. **Classical CPU Execution Only:** All Moonlab WebAssembly (`third_party/moonlab/moonlab.wasm`) and
+   Python/NumPy dense-projector replays execute on classical CPU hardware. The vendored Moonlab WASM
+   binary (`tsotchke/moonlab` commit `cd3b2347e3739327548708073d7e4ac710cc6a6c`) is pinned by SHA-256;
+   this repository does not rebuild the upstream Emscripten toolchain from C source.
+2. **WASM32 Struct-Layout Coupling:** Direct amplitude readout (`HEAPU32[(ptr+8)>>2] >> 3`) matches
+   `src/quantum/state.h` at pinned commit `cd3b2347e3739327548708073d7e4ac710cc6a6c` and must be
+   re-verified if upgrading `third_party/moonlab/`.
+3. **Specific Eight-Qubit Solid Instance:** Theorem `T3a`–`T3e` certifies the explicit real totally
+   isotropic `PG(3,2)` solid `⟨ZZZIXZIX, IXIXXIXZ, IXYIXYIZ, XZXZYIIY⟩ ⊂ Q⁺(15,2)` across all 35 of
+   its balanced `4+4` cuts. Classification of other non-isomorphic or complex solids in `W(15,2)` is
+   outside the scope of this release.
+4. **Finite-Size Spin Models & External Processed Data:** The QGT spectroscopy bridge covers finite
+   2-spin and 4-spin Heisenberg models; the copper nitrate `nQFI = 2.299 ± 0.491` replay uses the
+   SHA-256-pinned processed neutron structure factor published by Scheie et al. (arXiv:2409.15249), not
+   raw detector time-of-flight event files.
+5. **No External Peer Review:** This manuscript and repository are open-source independent research
+   artifacts and have not undergone journal peer review.
+
+---
+
+## FILE: `REPLICATION.md`
+
+# Full Independent Replication Guide (`REPLICATION.md`)
+
+All results, formal proofs, fixtures, figures, browser observatory assets, cryptographic timestamps, and the 14-page white paper PDF can be reproduced deterministically from a clean clone.
+
+## Prerequisites
+- **Lean 4:** `elan` with `leanprover/lean4:v4.35.0` (automatically selected by `lean/lean-toolchain`; Linux + `bubblewrap` for all 6 independent kernels)
+- **Rust:** `cargo` / `rustc` (stable; zero external crates required)
+- **ISO C11:** `gcc` or `clang` with AddressSanitizer/UBSan support (`make` on Linux/macOS/WSL)
+- **Python 3.11+:** pinned dependencies in `requirements.lock.txt` (`pip install -r requirements.lock.txt`)
+- **Node.js 20+:** for live pinned Moonlab WebAssembly 1.2.1 replay (zero `npm` dependencies)
+- **Tectonic 0.17.0 (or TeX Live):** for compiling `paper/main.tex`
+- **OpenSSL:** for verifying DigiCert RFC 3161 `.tsr` timestamps
+
+## One-Command Replication
+```bash
+just reproduce
+```
+
+## Step-by-Step Verification
+
+### 1. Lean 4.35.0 Formal Suite & Six-Kernel Palomar Audit
+```bash
+cd lean
+lake build
+lake build PalomarChallenge
+lake env lean VerifyAxioms.lean > ../results/ci_lean_axioms.txt
+diff -u --strip-trailing-cr ../results/lean_axioms.txt ../results/ci_lean_axioms.txt
+lake env leanchecker --fresh PalomarSolution
+lake env leanchecker-paranoid --fresh PalomarSolution
+# On Linux with bubblewrap (replays all 20 Palomar targets across all 6 kernels):
+lake check --paranoid
+lake comparator --config comparator.json --paranoid
+cd ..
+python scripts/check_readme_axioms.py
+```
+Expected: exit code `0` on every step; `31/31` audited declarations strictly within `[propext, Quot.sound]`, zero `Classical.choice`, zero `sorryAx`.
+
+### 2. Safe Rust Verifier
+```bash
+cd rust
+cargo clippy --all-targets -- -D warnings
+cargo test --release
+cargo run --release -- --json > ../results/rust_verify.json
+cd ..
+```
+Expected canonical digest: `2d6e76ef4b00f0e0`.
+
+### 3. Strict ISO C11 Verifier, Sanitizers, 100k Fuzz & Optional libFuzzer
+```bash
+cd c
+make clean && make test && make sanitize
+./build/doily_bridge --json > ../results/c11_verify.json
+# Optional (requires clang with libfuzzer runtime):
+# make libfuzzer
+cd ..
+```
+Expected canonical digest: `2d6e76ef4b00f0e0`; `100,000` fuzz iterations, `0` failures.
+
+### 4. Python Oracle, Naive Reference Oracle, Mutation Suite & Live Moonlab WASM Replay
+```bash
+PYTHONPATH=src python examples/quickstart_demo.py
+python reference/naive_oracle.py
+python scripts/generate_fixture_v2.py
+node scripts/replay_moonlab_wasm.mjs
+PYTHONPATH=src:. pytest -v tests/test_bridge.py
+PYTHONPATH=src:. python scripts/mutate.py
+```
+Expected: `3,960` circuits (`31,680` joint probabilities), max diff vs dense projectors `1.11e-15`, wrong-parity mass `0.0`, canonical digest `2d6e76ef4b00f0e0`, `6/6` (100.0%) mutants killed.
+
+### 5. Figures, Blueprint, 14-Page White Paper PDF, Clean-Room arXiv & Timestamps
+```bash
+python scripts/make_figures.py
+python scripts/build_blueprint.py
+python scripts/check_citations.py
+cd paper && tectonic -X compile main.tex --keep-logs --keep-intermediates && cd ..
+python scripts/build_arxiv_tarball.py --verify
+python scripts/make_manifest.py --verify
+python scripts/stamp_timestamps.py --verify --negative-test
+```
+Expected: `0` warnings / `0` overfulls / `0` underfulls, `14/14` citations valid, SHA-256 manifests and DigiCert RFC 3161 + 3-calendar Bitcoin OTS proofs verified (with 1-byte negative tamper rejected).
+
+---
+
+## Replication Log
+
+| Date (UTC) | Release | Environment / Runner | Engines Verified | Canonical Digest | Status |
+|---|---|---|---|---|---|
+| 2026-12-02 | `v1.0.0` | Windows 11 + WSL Ubuntu + GitHub Actions (`ubuntu`, `macos`, `windows`) | Lean 4.35.0 (`lean`, `leanchecker-paranoid`), Rust (3-OS), ISO C11 (ASan/UBSan + 100k fuzz), Python/NumPy + Hypothesis, Moonlab WASM 1.2.1 | `2d6e76ef4b00f0e0` | PASS (CI Run `47027821138`) |
+| 2026-12-03 | `v1.1.0` | Windows 11 + WSL Ubuntu + GitHub Actions 6-Kernel Matrix (`ubuntu`, `macos`, `windows`) | Lean 4.35.0 (6 kernels + dual tamper gate), Rust (3-OS), ISO C11 (ASan/UBSan + 100k fuzz), Python/NumPy + Naive Oracle + 6/6 Mutants + Moonlab WASM 1.2.1 + DigiCert RFC 3161 + Bitcoin OTS | `2d6e76ef4b00f0e0` | PASS (100.0% Build Standard v1.2.0) |
+
+---
+
+## FILE: `lean/STATEMENT_FIDELITY.md`
+
+# Lean 4.35.0 Statement Fidelity Audit (`STATEMENT_FIDELITY.md`)
+
+Maps every Palomar Comparator target (`lean/comparator.json`), NonVacuity witness, and
+Adversarial refutation to the exact challenge ID (`QCB-001`–`QCB-004`) and white-paper theorem.
+
+| Lean Declaration | Challenge / Paper Ref | Formal Mathematical Meaning | Audited Axioms |
+|---|---|---|---|
+| `PauliDoilyBridge.Palomar.prove_t1a` | `QCB-001` / Thm 2.1(a) | $M(p)M(q) = i^{\phi(p,q)}M(p\oplus q)$ over $\mathbb{Z}[i]^{2\times 2}$ | `[propext]` |
+| `PauliDoilyBridge.Palomar.prove_t1b` | `QCB-001` / Thm 2.1(a) | $M(p)^2 = \mathrm{I}_2$ for all $p\in\mathcal{P}_1$ | *(none)* |
+| `PauliDoilyBridge.Palomar.prove_t1c` | `QCB-001` / Thm 2.1(a) | $M(p)M(q)=M(q)M(p) \iff \mathrm{clash}(p,q)=0$ | `[propext]` |
+| `PauliDoilyBridge.Palomar.prove_t1d` | `QCB-001` / Thm 2.1(b) | $\mathrm{commuteWord}(u,v)=\mathrm{commuteWord}(v,u)$ for arbitrary $n$-qubit words | `[propext]` |
+| `PauliDoilyBridge.Palomar.prove_t1e` | `QCB-001` / Thm 2.1(b) | Commuting $n$-qubit words satisfy $\mathrm{phaseSum}(u,v)\equiv 0\pmod 2$ (real sign $\pm 1$) | `[propext, Quot.sound]` |
+| `PauliDoilyBridge.Palomar.prove_t1f` | `QCB-001` / Thm 2.1(b) | $\mathrm{tripleNeg}(u,v)=\mathrm{tripleNeg}(v,u)$ for commuting $n$-qubit words | `[propext, Quot.sound]` |
+| `PauliDoilyBridge.Palomar.prove_t2a` | `QCB-004` / Thm 2.2(a) | Canonical 2Q doily satisfies $\mathrm{GQ}(2,2)$ axioms, 15 lines, 3 negative lines | `[propext]` |
+| `PauliDoilyBridge.Palomar.prove_t2b` | `QCB-004` / Thm 2.2(b) | Peres–Mermin $3\times 3$ grid misses $\ge 1$ context; `all_plus` attains $1$ | `[propext, Quot.sound]` |
+| `PauliDoilyBridge.Palomar.prove_t2c` | `QCB-004` / Thm 2.2(c) | Every $f:\mathbb{N}\to\mathrm{Bool}$ misses $\ge 3$ doily lines (pure-kernel 10-grid cover) | `[propext, Quot.sound]` |
+| `PauliDoilyBridge.Palomar.prove_t2d` | `QCB-004` / Thm 2.2(d) | `all_plus` attains $3$ misses; exact $16\times 40 = 640$ optimal sheets of $32{,}768$ | `[propext]` |
+| `PauliDoilyBridge.Palomar.prove_t3a` | `QCB-002` / Sec. 3 | 15 distinct non-identity pairwise-commuting real words on $\mathcal{Q}^+(15,2)$ | `[propext]` |
+| `PauliDoilyBridge.Palomar.prove_t3b` | `QCB-002` / Thm 3.1(a) | $\Omega_L = \Omega_R$ across all 35 balanced $4+4$ cuts | `[propext]` |
+| `PauliDoilyBridge.Palomar.prove_t3c` | `QCB-002` / Thm 3.1(b) | Exact rank census $\{0:1,\;2:18,\;4:16\}$; `1278\|3456` rank 0; `1236\|4578`, `1678\|2345` rank 4 | `[propext]` |
+| `PauliDoilyBridge.Palomar.prove_t3d` | `QCB-002` / Thm 3.1(c) | $\mathrm{rank}(\Omega_L)=4 \iff$ odd count of 8 rank-4 slot-pair edges inside $L$ | `[propext]` |
+| `PauliDoilyBridge.Palomar.prove_t3e` | `QCB-002` / Thm 3.1(d–e) | All 32 projected 4Q halves: $\mathrm{GQ}(2,2)$, identical index triples, neg-line histogram $\{3:3,5:16,7:13\}$, 10-grid cover + 3-miss witness ($d=3$) | `[propext]` |
+| `PauliDoilyBridge.Palomar.prove_t4a` | `QCB-003` / Thm 4.1(a) | 4-clause DIMACS CNF parity equivalence for signed triples | *(none)* |
+| `PauliDoilyBridge.Palomar.prove_t4b` | `QCB-003` / Thm 4.1(b) | Exact 8-outcome Born joint probability: wrong-parity $=0$, sum $=1$ | `[propext, Quot.sound]` |
+| `PauliDoilyBridge.Palomar.prove_t4c` | `QCB-003` / Thm 4.1(c) | Exact discrete spectral Cauchy–Schwarz $(\sum w_k r_k)^2 \le (\sum w_k)(\sum w_k r_k^2)$ | `[propext, Quot.sound]` |
+| `PauliDoilyBridge.Palomar.prove_t4d` | `QCB-003` / Thm 4.1(d) | Formal CHSH angle bound ($p < 2q$) and 4-correlator variance sum $\le 4$ | `[propext, Quot.sound]` |
+| `PauliDoilyBridge.Palomar.prove_all_bridge_theorems` | All / Palomar | Conjunction of `T1aStmt`–`T4dStmt` | `[propext, Quot.sound]` |
+| `NonVacuity.nv1`–`nv4` | Non-vacuity | Constructive witnesses inhabiting every hypothesis bundle | $\subseteq$ `[propext]` |
+| `AdversarialTests.adv1`–`adv7` | Sharpness / Negative controls | Refutes $d\ge 4$, PM $d\ge 2$, flipped sign, rank-0/rank-2 cuts as doilies, wrong DIMACS parity; proves Cauchy–Schwarz tightness | $\subseteq$ `[propext, Quot.sound]` |
+
+---
+
+## FILE: `docs/architecture.md`
+
+# System & Verification Architecture (`docs/architecture.md`)
+
+`pauli-doily-bridge` is organized as a **six-layer, five-engine verification bridge** connecting deductive finite-geometry proofs with executable classical quantum simulation and tamper-evident cryptographic provenance.
+
+```text
++-------------------------------------------------------------------------+
+| Layer 1: Zero-Mathlib Lean 4.35.0 Deductive Core (lean/)                |
+|   PauliAlgebra | DoilyContextuality | EightQubitSplits | BridgeContracts|
+|   31 audited decls strictly in [propext, Quot.sound]; 0 Classical.choice|
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+| Layer 2: Six Independent Proof Kernels (CI bubblewrap sandbox)          |
+|   lean | leanchecker-paranoid | lean4lean | nanoda | con-leche | con-ron|
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+| Layer 3: Adversarial Controls & Mutation Testing                        |
+|   4 NonVacuity + 7 Adversarial Lean thms | live sorry/axiom CI tamper   |
+|   6/6 Python source mutants | Moonlab sign-flip & wire-swap controls    |
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+| Layer 4: Four Independent Executable Engines (FNV-1a 2d6e76ef4b00f0e0)  |
+|   Safe Rust (0 deps, 3-OS) | ISO C11 (ASan/UBSan + 100k fuzz + libFuzz) |
+|   Python/NumPy Dense 2^n x 2^n Projectors | reference/naive_oracle.py   |
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+| Layer 5: Live Pinned Moonlab WebAssembly 1.2.1 Replay                   |
+|   Algorithm 5.2 Clifford Diagonalizer -> 3,960 circuits -> 31,680 probs |
+|   Max |Moonlab - NumPy| = 1.11e-15 | Wrong-parity mass = 0.0 exact      |
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+| Layer 6: Publication, Interactive Observatory & Cryptographic Provenance|
+|   14-page AMS-LaTeX PDF (0 warnings) | Zero-CDN GitHub Pages (site/)    |
+|   SHA-256 | DigiCert RFC 3161 (.tsr) | Bitcoin OTS (.ots) | SLSA | SWHID|
++-------------------------------------------------------------------------+
+```
+
+## Module Responsibilities
+1. **Challenge/Solution Isolation (`lean/Challenge.lean`, `lean/PalomarChallenge.lean`):** Freezes all 20 Palomar Comparator theorem types independently from proof scripts (`lean/Solution.lean`, `lean/PalomarSolution.lean`) so independent kernels can confirm zero signature tampering.
+2. **Pure-Kernel Constructive Proofs (`lean/PauliDoilyBridge/`):** Zero Mathlib, zero `Classical.choice`, zero `bv_decide`/`native_decide`. The doily contextuality degree `d = 3` is proved by 4-uniform double counting over 10 embedded odd-parity Peres–Mermin grids (`4 * misses >= 10 -> misses >= 3`), and the exact optimum count `16 * 40 = 640` is factored via the free `GF(2)^4` gauge action.
+3. **Cross-Language Differential Engines (`rust/`, `c/`, `src/`, `reference/`):** Four completely independent codebases compile the canonical two-qubit doily, all 35 balanced `4+4` eight-qubit cuts, and all 32 projected four-qubit linear doilies, asserting bit-identical canonical FNV-1a digest `2d6e76ef4b00f0e0`.
+4. **Live WebAssembly & Physics Applications (`scripts/`, `third_party/moonlab/`, `site/`):** Replays every certified doily context through the pinned upstream `tsotchke/moonlab` WASM binary (`cd3b2347`), executes Heisenberg XXZ/`H_2` commuting measurement grouping, verifies QGT spin spectroscopy against native QGTL C code and published `Cu(NO3)2·2.5D2O` data, and publishes an interactive zero-CDN browser observatory.
+
+---
+
+## FILE: `docs/verification.md`
+
+# Multi-Kernel & Multi-Engine Verification Guide (`docs/verification.md`)
+
+## 1. Six-Kernel Lean 4.35.0 Proof Checking
+Every formal target in `lean/comparator.json` (19 core theorems `T1a`–`T4d` plus the umbrella conjunction `prove_all_bridge_theorems`) is verified against the frozen signatures in `lean/PalomarChallenge.lean` by six independent Lean 4.35.0 kernels inside a Linux `bubblewrap` sandbox in CI:
+
+1. **`lean`** (standard kernel during `lake build`)
+2. **`leanchecker --fresh`** and **`leanchecker-paranoid --fresh`** (standalone external environment replay)
+3. **`lean4lean`** (formally verified Lean typechecker written in Lean)
+4. **`nanoda`** (independent Rust kernel)
+5. **`con-leche`** (independent checker in Palomar Comparator)
+6. **`con-ron`** (independent checker in Palomar Comparator)
+
+### Axiom Discipline
+`lean/VerifyAxioms.lean` prints `#print axioms` for all 31 declarations (20 Palomar targets + 4 `NonVacuity` witnesses + 7 `AdversarialTests`). Every declaration depends strictly on a subset of `[propext, Quot.sound]`:
+- **0** uses of `Classical.choice`
+- **0** uses of `sorryAx`
+- **0** uses of `Lean.ofReduceBool` / `Lean.trustCompiler` (`bv_decide` / `native_decide`)
+- **0** custom `axiom` declarations
+- **0** Mathlib dependencies
+
+### Live CI Tamper-Rejection Gate
+Every CI run copies `lean/` to `/tmp/neg_lean_test` and runs **two independent sabotage tests**:
+1. Replaces `prove_t1b` with `by sorry` → asserts `lake comparator --config comparator.json --paranoid` **fails**.
+2. Injects `public axiom bogus_ci_axiom : T1bStmt` → asserts **both** `lake comparator --paranoid` fails **and** `VerifyAxioms.lean` diff against `results/lean_axioms.txt` detects `bogus_ci_axiom`.
+
+## 2. Five-Engine Executable Cross-Verification
+| Engine | Implementation Style | Key Check | Canonical Digest |
+|---|---|---|---|
+| **Safe Rust** (`rust/`) | Zero-dependency stdlib, `#![forbid(unsafe_code)]`, 3-OS matrix | Exhaustive `2^15` sheets across 33 doilies + mutations | `2d6e76ef4b00f0e0` |
+| **ISO C11** (`c/`) | Strict `-Werror -Wpedantic -Wconversion -Wshadow` | Unit tests + ASan/UBSan + `100,000` fuzz + libFuzzer harness | `2d6e76ef4b00f0e0` |
+| **Python + NumPy** (`src/`) | Exact dense `2^n x 2^n` Kronecker eigenprojectors | `31,680` Born probs, wrong-parity `0.0`, norm err `4.44e-16`, Hypothesis | `2d6e76ef4b00f0e0` |
+| **Naive Reference Oracle** (`reference/`) | Unoptimized brute-force matrix/enumeration oracle, 0 shared imports | Independent parity check + strict `bool` rejection | `2d6e76ef4b00f0e0` |
+| **Live Moonlab WASM 1.2.1** (`scripts/`) | Synthesized Clifford diagonalization (`31,888` gates) | `3,960` circuits vs NumPy (`max diff 1.11e-15`), sign-flip & wire-swap controls | `2d6e76ef4b00f0e0` |
+
+## 3. Mutation Testing (`scripts/mutate.py`)
+Six isolated surgical source-code mutants are applied one by one to temporary copies of `src/pauli_doily_bridge/oracle.py` (corrupting single-qubit phase exponents, clash predicates, triple-sign modulus, cut anchor logic, and doily parity): the test suite must kill **6/6 (100.0%)** mutants without modifying the working tree.
+
+---
+
+## FILE: `docs/faq.md`
+
+# Frequently Asked Questions (`docs/faq.md`)
+
+## 1. Does this repository use a real quantum computer or claim quantum advantage?
+**No.** Every statevector replay (`tsotchke/moonlab` WebAssembly 1.2.1) and quantum geometric tensor calculation runs on classical CPU hardware. The project provides formally verified algebraic benchmarks and regression suites for classical quantum-simulation software.
+
+## 2. Why build the Lean 4 proofs without Mathlib and without `Classical.choice`?
+Removing Mathlib cuts clean-build time from tens of minutes to a few seconds, shrinks the trusted code base dramatically, eliminates non-constructive choice axioms (`Classical.choice`), and lets all six independent Lean 4.35.0 proof checkers (`lean`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`) audit every single declaration strictly within `[propext, Quot.sound]`.
+
+## 3. Why avoid `bv_decide` or `native_decide` for `d = 3`?
+`native_decide` trusts the entire Lean compiler and runtime (`Lean.ofReduceBool` / `Lean.trustCompiler`), and `bv_decide` delegates to an external SAT solver + LRAT certificate checker. Instead, `DoilyContextuality.lean` proves `d = 3` purely inside the Lean kernel in four lines by double-counting over the 10 embedded odd-parity Peres–Mermin grids (`4 * misses >= 10 -> misses >= 3`).
+
+## 4. What is the canonical FNV-1a digest `2d6e76ef4b00f0e0`?
+It is the deterministic 64-bit FNV-1a hash (`Algorithm 5.3` in the white paper) computed independently by Rust, ISO C11, Python/NumPy, `reference/naive_oracle.py`, and Node.js/Moonlab over all 15 lines of the two-qubit doily `W(3,2)`, all 35 balanced `4+4` cut ranks of the eight-qubit solid, and all 480 signed lines across the 32 projected four-qubit linear doilies. Any single-bit discrepancy in any observable, sign, or cut rank breaks digest parity immediately.
+
+## 5. Has the white paper undergone external peer review?
+**No.** Version `1.1.0` is an independent open-source preprint developed with disclosed AI assistance; all mathematical theorems are mechanically verified by six independent Lean 4.35.0 kernels and five independent software engines.
+
+## 6. How can I inspect the results without installing Lean, Rust, or C?
+Open the live zero-CDN browser observatory at <https://0thernes.github.io/pauli-doily-bridge/> — it executes the real pinned Moonlab WebAssembly 1.2.1 binary directly inside your browser with zero external network calls.
+
+---
+
+## FILE: `docs/glossary.md`
+
+# Glossary (`docs/glossary.md`)
+
+- **Alternating Pairing Matrix (`Ω_S`):** The `4 x 4` matrix over `GF(2)` whose `(i,j)` entry is the sum mod 2 of single-qubit anticommutation indicators `clash((g_i)_s, (g_j)_s)` over qubit subset `S`. Always has even rank `{0, 2, 4}`.
+- **Balanced `4+4` Cut (`C_35`):** One of the `1/2 * C(8,4) = 35` unordered partitions `L ⊔ R = {1..8}` into two 4-qubit subsets, canonically anchored by `1 ∈ L`.
+- **Contextuality Degree (`d(L)`):** The minimum number of signed commuting lines violated by any deterministic noncontextual valuation `f : {1..15} -> GF(2)`. Equals `1` for a Peres–Mermin `3 x 3` grid and `3` for every linear doily (`W(3,2)` and all 32 projected four-qubit doilies).
+- **Doily (`W(3,2) ≅ GQ(2,2)`):** The unique generalized quadrangle of order `(2,2)`: 15 points, 15 lines, 3 points per line, 3 lines per point, and no triangles. Realized concretely by the 15 non-identity two-qubit Pauli observables and their 15 maximal commuting triples.
+- **FNV-1a 64-bit Canonical Digest:** Deterministic Fowler–Noll–Vo 1a hash (`2d6e76ef4b00f0e0`) locking exact bit-for-bit parity across Rust, ISO C11, Python/NumPy, `reference/naive_oracle.py`, and Moonlab WASM.
+- **Hyperbolic Quadric (`Q⁺(2N-1, 2)`):** The subset of real symmetric `N`-qubit Pauli observables (`P^T = P`), characterized by having an even number of `Y` factors.
+- **Palomar Comparator (`comparator.json`):** Multi-kernel Lean 4 verification harness (`lake comparator --paranoid`) that checks `PalomarSolution` against frozen challenge statements in `PalomarChallenge` using six independent proof checkers inside a `bubblewrap` sandbox.
+- **Peres–Mermin Grid:** An embedded `3 x 3` grid (6 lines, 9 points, every point on 1 row and 1 column) with an odd number of negative lines (`ν_sum = 1`), forcing at least `1` violated line under every classical valuation.
+- **Quantum Geometric Tensor (QGT) / Metric (`g`):** The real symmetric part of the quantum geometric tensor, expressible spectrally as `g = Σ w_n / Δ_n^2` and bounded below by the Lean-proved Cauchy–Schwarz inequality `M_{-1}^2 / M_0 <= g`.
+- **Slot-Pair Parity Graph (`E_4`):** The 8-vertex, 8-edge graph on qubit positions `{1..8}` (`{2,4}, {2,6}, {3,4}, {3,5}, {4,6}, {4,8}, {5,6}, {6,8}`) whose internal edge count inside `L` is odd if and only if `rank(Ω_L) = 4`.
+- **Symplectic Gauge Quotient:** The free action of `GF(2)^4` on deterministic valuation sheets `f |-> f ⊕ χ_α` that leaves every line's violation indicator invariant, partitioning `2^15 = 32,768` sheets into `2,048` orbits of size `16` (`16 * 40 = 640` optimal sheets).
+- **Totally Isotropic `PG(3,2)` Solid:** A 15-point, 35-line projective 3-space over `GF(2)` whose observables all pairwise commute (`ω_8 = 0`).

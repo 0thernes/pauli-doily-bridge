@@ -1,0 +1,23 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{py,rs,c,h,lean,js,mjs,ts,toml,yaml,yml,json,tex,bib,sh,ps1,md}]
+indent_style = space
+
+[*.{py,rs,c,h}]
+indent_size = 4
+
+[*.{lean,js,mjs,ts,toml,yaml,yml,json,tex,bib,sh,ps1,md,html,css}]
+indent_size = 2
+
+[Makefile]
+indent_style = tab
+
+[justfile]
+indent_style = space
+indent_size = 2

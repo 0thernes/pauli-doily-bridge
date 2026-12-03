@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -16,6 +17,14 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 FIG_DIR = ROOT / "paper" / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
+MEDIA_DIR = ROOT / "docs" / "media"
+MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def _save_fig(fig: plt.Figure, stem: str) -> None:
+    fig.savefig(FIG_DIR / f"{stem}.pdf", bbox_inches="tight")
+    fig.savefig(MEDIA_DIR / f"{stem}.png", dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
 
 plt.rcParams.update({
     "font.family": "serif",
@@ -32,7 +41,6 @@ plt.rcParams.update({
 
 def fig1_35cuts_parity() -> None:
     ds = json.loads((ROOT / "fixtures" / "pauli-doily-bridge-v2.json").read_text(encoding="utf-8"))
-    cuts = ds["cuts"]
     pairs = ds["eight_qubit_solid"]["rank4_edge_pairs_1based"]
 
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(10.5, 3.2), layout="constrained")
@@ -48,7 +56,7 @@ def fig1_35cuts_parity() -> None:
         linewidth=0.8,
         width=0.58,
     )
-    for b, c in zip(bars, counts):
+    for b, c in zip(bars, counts, strict=True):
         ax1.text(b.get_x() + b.get_width() / 2, c + 0.45, str(c), ha="center", va="bottom", fontweight="bold")
     ax1.set_ylim(0, 22)
     ax1.set_ylabel("Number of balanced 4+4 cuts")
@@ -69,7 +77,7 @@ def fig1_35cuts_parity() -> None:
         linewidth=0.8,
         width=0.55,
     )
-    for b, c in zip(bars2, ys):
+    for b, c in zip(bars2, ys, strict=True):
         ax2.text(b.get_x() + b.get_width() / 2, c + 0.4, str(c), ha="center", va="bottom", fontweight="bold")
     ax2.set_ylim(0, 20)
     ax2.set_ylabel("Projected 4-qubit linear doilies")
@@ -81,7 +89,7 @@ def fig1_35cuts_parity() -> None:
     # Panel C: 8-vertex rank-4 slot-pair parity graph (8 edges) with 1236|4578 highlighted
     left_set = {1, 2, 3, 6}
     angles = [math.pi / 2 - (s - 1) * 2 * math.pi / 8 for s in range(1, 9)]
-    coords = {s: (math.cos(a), math.sin(a)) for s, a in zip(range(1, 9), angles)}
+    coords = {s: (math.cos(a), math.sin(a)) for s, a in zip(range(1, 9), angles, strict=True)}
     for u, v in pairs:
         x0, y0 = coords[u]
         x1, y1 = coords[v]
@@ -111,8 +119,7 @@ def fig1_35cuts_parity() -> None:
     ax3.text(0, -1.32, "8 edges: 1 in L (teal), 1 in R (gold), 6 cross", ha="center", va="center", fontsize=7.6, color="#3a464d")
     ax3.set_title("(c) Slot-pair parity graph (1236|4578)")
 
-    fig.savefig(FIG_DIR / "fig1_35cuts_parity.pdf", bbox_inches="tight")
-    plt.close(fig)
+    _save_fig(fig, "fig1_35cuts_parity")
 
 
 def fig2_moonlab_parity() -> None:
@@ -169,8 +176,7 @@ def fig2_moonlab_parity() -> None:
     ax2.grid(axis="y", color="#e3e6e4", linewidth=0.6)
     ax2.set_axisbelow(True)
 
-    fig.savefig(FIG_DIR / "fig2_moonlab_parity.pdf", bbox_inches="tight")
-    plt.close(fig)
+    _save_fig(fig, "fig2_moonlab_parity")
 
 
 def fig3_qgt_spectroscopy() -> None:
@@ -200,16 +206,70 @@ def fig3_qgt_spectroscopy() -> None:
         ax.grid(color="#e3e6e4", linewidth=0.6)
         ax.legend(frameon=False, fontsize=7.6)
 
-    fig.savefig(FIG_DIR / "fig3_qgt_spectroscopy.pdf", bbox_inches="tight")
-    plt.close(fig)
+    _save_fig(fig, "fig3_qgt_spectroscopy")
+
+
+def fig4_verification_stack() -> None:
+    import matplotlib.patches as patches
+
+    fig, ax = plt.subplots(figsize=(10.4, 3.35), layout="constrained")
+    ax.set_xlim(0, 10.4)
+    ax.set_ylim(0, 3.35)
+    ax.axis("off")
+
+    boxes = [
+        (0.15, 2.05, 3.1, 1.05, "#e2f1f2", "#0f5c64",
+         "Layer 1: Zero-Mathlib Lean 4.35.0",
+         "31 audited decls (QCB-001..004)\nStrictly [propext, Quot.sound]\nZero Classical.choice · Zero sorry"),
+        (3.65, 2.05, 3.1, 1.05, "#e6f5ec", "#1b6b3a",
+         "Layer 2: 6 Independent Kernels",
+         "lake check & comparator --paranoid\nlean · leanchecker · lean4lean\nnanoda · con-leche · con-ron"),
+        (7.15, 2.05, 3.1, 1.05, "#fbf3df", "#9a6b16",
+         "Layer 3: Adversarial Controls",
+         "4 NonVacuity + 7 Adversarial thms\nLive sorry & custom-axiom CI tamper\n6/6 isolated Python source mutants"),
+        (0.15, 0.35, 3.1, 1.15, "#eef2fa", "#2f4f75",
+         "Layer 4: 4 Executable Engines",
+         "Safe Rust (0 deps, 3-OS) · ISO C11\n(ASan/UBSan + 100k fuzz) · NumPy\nDense Projectors · Naive Oracle"),
+        (3.65, 0.35, 3.1, 1.15, "#e2f1f2", "#0f5c64",
+         "Layer 5: Live Moonlab WASM 1.2.1",
+         "33 doilies · 495 signed contexts\n3,960 Clifford circuits · 31,680 probs\nMax diff 1.11e-15 · wrong-par = 0"),
+        (7.15, 0.35, 3.1, 1.15, "#f5eef8", "#5a3278",
+         "Layer 6: Cryptographic Provenance",
+         "FNV-1a 2d6e76ef4b00f0e0 · SHA-256\nDigiCert RFC 3161 .tsr · Bitcoin .ots\nSLSA Attestation · SWHID · Pages"),
+    ]
+
+    for x, y, w, h, fc, ec, title, body in boxes:
+        rect = patches.FancyBboxPatch(
+            (x, y), w, h, boxstyle="round,pad=0.06,rounding_size=0.10",
+            facecolor=fc, edgecolor=ec, linewidth=1.4,
+        )
+        ax.add_patch(rect)
+        ax.text(x + w / 2, y + h - 0.20, title, ha="center", va="top",
+                fontsize=8.8, fontweight="bold", color="#1a2126")
+        ax.text(x + w / 2, y + h - 0.44, body, ha="center", va="top",
+                fontsize=7.6, color="#2d3a42", linespacing=1.3)
+
+    arrow_kw = dict(arrowstyle="->,head_width=0.22,head_length=0.28", color="#4b5a63", lw=1.4)
+    ax.annotate("", xy=(3.60, 2.57), xytext=(3.30, 2.57), arrowprops=arrow_kw)
+    ax.annotate("", xy=(7.10, 2.57), xytext=(6.80, 2.57), arrowprops=arrow_kw)
+    ax.annotate("", xy=(3.60, 0.92), xytext=(3.30, 0.92), arrowprops=arrow_kw)
+    ax.annotate("", xy=(7.10, 0.92), xytext=(6.80, 0.92), arrowprops=arrow_kw)
+    ax.annotate("", xy=(1.70, 1.56), xytext=(1.70, 2.00), arrowprops=arrow_kw)
+    ax.annotate("", xy=(5.20, 1.56), xytext=(5.20, 2.00), arrowprops=arrow_kw)
+    ax.annotate("", xy=(8.70, 1.56), xytext=(8.70, 2.00), arrowprops=arrow_kw)
+
+    _save_fig(fig, "fig4_verification_stack")
 
 
 def main() -> None:
     fig1_35cuts_parity()
     fig2_moonlab_parity()
     fig3_qgt_spectroscopy()
+    fig4_verification_stack()
     for f in sorted(FIG_DIR.glob("*.pdf")):
         print(f"Generated {f.name}: {f.stat().st_size:,} bytes")
+    for f in sorted(MEDIA_DIR.glob("*.png")):
+        print(f"Generated docs/media/{f.name}: {f.stat().st_size:,} bytes")
 
 
 if __name__ == "__main__":

@@ -8,8 +8,8 @@ mapping Challenges QCB-001..QCB-004 and all 31 audited declarations with verbati
 from __future__ import annotations
 
 import html
-from pathlib import Path
 import re
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -59,7 +59,7 @@ def main() -> None:
     pos = {n[0]: (n[4], n[5]) for n in NODES}
 
     edges_svg = []
-    for nid, _, _, _, x, y, deps, _ in NODES:
+    for _nid, _, _, _, x, y, deps, _ in NODES:
         for d in deps:
             x0, y0 = pos[d]
             edges_svg.append(
@@ -106,6 +106,7 @@ def main() -> None:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
   <title>Lean 4.35.0 Formalization Blueprint | Pauli–Doily–Moonlab Observatory</title>
   <link rel="stylesheet" href="../assets/style.css">
   <style>
@@ -115,11 +116,12 @@ def main() -> None:
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="../index.html">
         <span>Pauli–Doily–Moonlab Observatory</span>
-        <span class="brand-badge">Lean 4.35.0 Blueprint</span>
+        <span class="brand-badge">v1.1.0 · 6 Kernels</span>
       </a>
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="../index.html">Overview</a>
@@ -132,9 +134,9 @@ def main() -> None:
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero">
-      <div class="kicker">Zero-Mathlib · Zero-Classical.choice · Zero-sorry · Palomar Comparator Certified</div>
+      <div class="kicker">Zero-Mathlib · Zero-Classical.choice · Zero-sorry · 6-Kernel Palomar Comparator Certified</div>
       <h1>Interactive Lean 4.35.0 Dependency Blueprint</h1>
       <p class="lead">
         Complete theorem dependency graph closing all four formal challenges (<code>QCB-001</code>&ndash;<code>QCB-004</code>)
@@ -145,7 +147,7 @@ def main() -> None:
 
     <section class="section-card">
       <h2>1. Theorem Dependency Graph (19 Core Theorems + Palomar Umbrella)</h2>
-      <div id="nodeDetail" class="callout">Click any theorem node below to view its challenge ID, source module, and formal statement summary.</div>
+      <div id="nodeDetail" class="callout" aria-live="polite">Click any theorem node below to view its challenge ID, source module, and formal statement summary.</div>
       <div class="bp-wrap">
         <svg viewBox="0 0 900 730" width="900" height="730" role="img" aria-label="Lean 4 theorem dependency graph">
           <defs>

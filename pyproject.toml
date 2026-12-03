@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: Apache-2.0
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pauli-doily-bridge"
+version = "1.1.0"
+description = "Machine-checked Pauli-doily contextuality, eight-qubit solid factorizations, and multi-engine quantum-simulator verification."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Alexander Stephen Donahue", email = "0_0@0thernes.art" },
+]
+keywords = [
+  "pauli-contextuality",
+  "generalized-quadrangle",
+  "symplectic-polar-space",
+  "lean4",
+  "quantum-verification",
+  "moonlab",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = [
+  "matplotlib>=3.8",
+  "pytest>=8.0",
+  "hypothesis>=6.100",
+  "ruff>=0.8",
+  "mypy>=1.11",
+]
+
+[project.urls]
+Homepage = "https://0thernes.github.io/pauli-doily-bridge/"
+Repository = "https://github.com/0thernes/pauli-doily-bridge"
+Documentation = "https://github.com/0thernes/pauli-doily-bridge/tree/main/docs"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+ignore_missing_imports = true

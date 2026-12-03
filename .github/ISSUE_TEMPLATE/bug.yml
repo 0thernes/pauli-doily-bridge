@@ -1,0 +1,37 @@
+name: Bug / Defect Report
+description: Report a mathematical discrepancy, formalization issue, simulator mismatch, or build failure.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting a defect. Please include exact commands and toolchain versions so we can reproduce it deterministically.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Lean 4.35.0 formal suite (lean/)
+        - Safe Rust verifier (rust/)
+        - ISO C11 verifier / fuzzer (c/)
+        - Python oracle / naive oracle / mutation suite
+        - Moonlab WebAssembly replay (scripts/replay_moonlab_wasm.mjs)
+        - Browser observatory (site/)
+        - White paper / LaTeX / citations (paper/)
+        - Provenance / CI / Build Standard audit
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Expected vs. Observed Behavior
+      placeholder: State the exact command run, expected digest/result, and observed output.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "OS, Lean version, Rust/C11 compiler, Python version, Node.js version"
+    validations:
+      required: true

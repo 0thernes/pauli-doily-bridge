@@ -1,0 +1,11 @@
+---
+description: Canonical project and Build Standard v1.2.0 rules for pauli-doily-bridge (delegates to AGENTS.md)
+globs: ["**/*"]
+alwaysApply: true
+---
+
+Follow `AGENTS.md` as the single source of truth for `pauli-doily-bridge`:
+- Keep Lean 4.35.0 proofs strictly within `[propext, Quot.sound]` (zero `Classical.choice`, zero `sorry`, zero Mathlib, zero `bv_decide`/`native_decide`).
+- Maintain bit-exact canonical FNV-1a digest `2d6e76ef4b00f0e0` across Rust, ISO C11, Python/NumPy, `reference/naive_oracle.py`, and Moonlab WASM 1.2.1.
+- Commit directly to `main`; never introduce PR templates, git hooks, secrets, or local filesystem paths.
+- Keep `README.md` axiom block, `MANIFEST.sha256`, `data/MANIFEST.sha256`, and `dist/Donahue_2026_pauli_doily_bridge.pdf` synchronized after any change.

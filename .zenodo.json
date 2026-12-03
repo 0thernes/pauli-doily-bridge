@@ -1,0 +1,38 @@
+{
+  "title": "Machine-Checked Pauli–Doily Contextuality, Eight-Qubit Solid Factorizations, and Multi-Engine Quantum-Simulator Verification",
+  "description": "Zero-Mathlib Lean 4.35.0 six-kernel constructive formalization (31 audited declarations strictly within [propext, Quot.sound], zero Classical.choice, zero sorry) and five-engine computational verification bridging finite-geometry Pauli contextuality (W(3,2) ~= GQ(2,2) and all 35 balanced 4+4 factorizations of the eight-qubit totally isotropic real PG(3,2) solid) with live Tsotchke Moonlab WebAssembly simulation, Hamiltonian measurement grouping, and quantum geometric tensor spectroscopy.",
+  "upload_type": "software",
+  "version": "1.1.0",
+  "publication_date": "2026-12-03",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "orcid": "0009-0006-8168-9648",
+      "affiliation": "Independent Researcher, Spokane, WA, USA"
+    }
+  ],
+  "keywords": [
+    "Pauli contextuality",
+    "generalized quadrangle GQ(2,2)",
+    "symplectic polar spaces",
+    "eight-qubit totally isotropic solid",
+    "Lean 4 formal verification",
+    "multi-kernel proof auditing",
+    "Moonlab WebAssembly",
+    "quantum geometric tensor"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/pauli-doily-bridge",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://0thernes.github.io/pauli-doily-bridge/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

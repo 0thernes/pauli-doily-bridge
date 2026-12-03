@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live Browser Observatory
+    url: https://0thernes.github.io/pauli-doily-bridge/
+    about: Inspect the two-qubit doily, all 35 eight-qubit cuts, live Moonlab WASM replay, and Lean 4 Blueprint.
+  - name: Security Policy
+    url: https://github.com/0thernes/pauli-doily-bridge/blob/main/SECURITY.md
+    about: Report security vulnerabilities privately instead of opening a public issue.

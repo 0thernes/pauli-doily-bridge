@@ -1,0 +1,12 @@
+name: Question / Replication Inquiry
+description: Ask about replication steps, mathematical notation, or browser observatory usage.
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      placeholder: Please reference specific theorem IDs, file paths, or white paper sections where helpful.
+    validations:
+      required: true
