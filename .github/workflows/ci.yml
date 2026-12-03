@@ -51,8 +51,8 @@ jobs:
               shutil.copytree(lean_dir, dst)
               sol = dst / "PalomarSolution.lean"
               txt = sol.read_text(encoding="utf-8")
-              assert "t1b_pauli_involution" in txt
-              sol.write_text(txt.replace("t1b_pauli_involution", "by sorry"), encoding="utf-8")
+              assert "Solution.prove_t1b" in txt
+              sol.write_text(txt.replace("Solution.prove_t1b", "by sorry"), encoding="utf-8")
               r = subprocess.run(["lake", "build", "PalomarSolution"], cwd=dst, capture_output=True, text=True)
               r2 = subprocess.run(["lake", "env", "lean", "VerifyAxioms.lean"], cwd=dst, capture_output=True, text=True)
               combined = r.stdout + r.stderr + r2.stdout + r2.stderr
