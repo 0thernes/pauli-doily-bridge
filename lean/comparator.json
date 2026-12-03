@@ -1,0 +1,31 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "PauliDoilyBridge.Palomar.prove_t1a",
+    "PauliDoilyBridge.Palomar.prove_t1b",
+    "PauliDoilyBridge.Palomar.prove_t1c",
+    "PauliDoilyBridge.Palomar.prove_t1d",
+    "PauliDoilyBridge.Palomar.prove_t1e",
+    "PauliDoilyBridge.Palomar.prove_t1f",
+    "PauliDoilyBridge.Palomar.prove_t2a",
+    "PauliDoilyBridge.Palomar.prove_t2b",
+    "PauliDoilyBridge.Palomar.prove_t2c",
+    "PauliDoilyBridge.Palomar.prove_t2d",
+    "PauliDoilyBridge.Palomar.prove_t3a",
+    "PauliDoilyBridge.Palomar.prove_t3b",
+    "PauliDoilyBridge.Palomar.prove_t3c",
+    "PauliDoilyBridge.Palomar.prove_t3d",
+    "PauliDoilyBridge.Palomar.prove_t3e",
+    "PauliDoilyBridge.Palomar.prove_t4a",
+    "PauliDoilyBridge.Palomar.prove_t4b",
+    "PauliDoilyBridge.Palomar.prove_t4c",
+    "PauliDoilyBridge.Palomar.prove_t4d",
+    "PauliDoilyBridge.Palomar.prove_all_bridge_theorems"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

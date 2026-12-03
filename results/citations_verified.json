@@ -1,0 +1,178 @@
+{
+  "dois": {
+    "10.1016/0375-9601(90)90172-K": {
+      "status": "OK",
+      "title": "Incompatible results of quantum measurements",
+      "authors": [
+        "Peres, Asher"
+      ],
+      "journal": "Physics Letters A",
+      "volume": "151",
+      "page": "107-108",
+      "year": 1990
+    },
+    "10.1103/PhysRevLett.65.3373": {
+      "status": "OK",
+      "title": "Simple unified form for the major no-hidden-variables theorems",
+      "authors": [
+        "Mermin, N. David"
+      ],
+      "journal": "Physical Review Letters",
+      "volume": "65",
+      "page": "3373-3376",
+      "year": 1990
+    },
+    "10.1103/RevModPhys.65.803": {
+      "status": "OK",
+      "title": "Hidden variables and the two theorems of John Bell",
+      "authors": [
+        "Mermin, N. David"
+      ],
+      "journal": "Reviews of Modern Physics",
+      "volume": "65",
+      "page": "803-815",
+      "year": 1993
+    },
+    "10.1088/1751-8113/41/37/375303": {
+      "status": "OK",
+      "title": "Spectral properties of entanglement witnesses",
+      "authors": [
+        "Sarbicki, G"
+      ],
+      "journal": "Journal of Physics A: Mathematical and Theoretical",
+      "volume": "41",
+      "page": "375303",
+      "year": 2008
+    },
+    "10.22331/q-2025-01-20-1601": {
+      "status": "OK",
+      "title": "Hexagons govern three-qubit contextuality",
+      "authors": [
+        "Saniga, Metod",
+        "Holweck, Fr\u00e9d\u00e9ric",
+        "Kelleher, Colm",
+        "Muller, Axel",
+        "Giorgetti, Alain",
+        "Boutray, Henri de"
+      ],
+      "journal": "Quantum",
+      "volume": "9",
+      "page": "1601",
+      "year": 2025
+    },
+    "10.1063/1.5141458": {
+      "status": "OK",
+      "title": "Measurement optimization in the variational quantum eigensolver using a minimum clique cover",
+      "authors": [
+        "Verteletskyi, Vladyslav",
+        "Yen, Tzu-Ching",
+        "Izmaylov, Artur F."
+      ],
+      "journal": "The Journal of Chemical Physics",
+      "volume": "152",
+      "page": "",
+      "year": 2020
+    },
+    "10.1103/PhysRevE.76.022101": {
+      "status": "OK",
+      "title": "Fidelity, dynamic structure factor, and susceptibility in critical phenomena",
+      "authors": [
+        "You, Wen-Long",
+        "Li, Ying-Wai",
+        "Gu, Shi-Jian"
+      ],
+      "journal": "Physical Review E",
+      "volume": "76",
+      "page": "",
+      "year": 2007
+    },
+    "10.1038/s41567-021-01269-1": {
+      "status": "OK",
+      "title": "Insufficient evidence for ageing in protein dynamics",
+      "authors": [
+        "Goychuk, Igor",
+        "P\u00f6schel, Thorsten"
+      ],
+      "journal": "Nature Physics",
+      "volume": "17",
+      "page": "773-774",
+      "year": 2021
+    },
+    "10.1103/PhysRevB.103.224434": {
+      "status": "OK",
+      "title": "Witnessing entanglement in quantum magnets using neutron scattering",
+      "authors": [
+        "Scheie, A.",
+        "Laurell, Pontus",
+        "Samarakoon, A. M.",
+        "Lake, B.",
+        "Nagler, S. E.",
+        "Granroth, G. E."
+      ],
+      "journal": "Physical Review B",
+      "volume": "103",
+      "page": "",
+      "year": 2021
+    },
+    "10.1103/PhysRevA.70.052328": {
+      "status": "OK",
+      "title": "Improved simulation of stabilizer circuits",
+      "authors": [
+        "Aaronson, Scott",
+        "Gottesman, Daniel"
+      ],
+      "journal": "Physical Review A",
+      "volume": "70",
+      "page": "",
+      "year": 2004
+    },
+    "10.1016/0375-9601(90)90790-U": {
+      "status": "OK",
+      "title": "Absence of vector chiral order in the two-dimensional antiferromagnetic Heisenberg model",
+      "authors": [
+        "Kawarabayashi, Tohru",
+        "Suzuki, Masuo"
+      ],
+      "journal": "Physics Letters A",
+      "volume": "143",
+      "page": "17-19",
+      "year": 1990
+    }
+  },
+  "arxiv": {
+    "2206.03599": {
+      "status": "OK",
+      "title": "Multi-qubit doilies: enumeration for all ranks and classification for ranks four and five",
+      "authors": [
+        "Axel Muller",
+        "Metod Saniga",
+        "Alain Giorgetti",
+        "Henri De Boutray",
+        "Fr\u00e9d\u00e9ric Holweck"
+      ],
+      "year": "2022"
+    },
+    "2409.15249": {
+      "status": "OK",
+      "title": "Tutorial: Extracting entanglement signatures from neutron spectroscopy",
+      "authors": [
+        "Allen Scheie",
+        "Pontus Laurell",
+        "Wolfgang Simeth",
+        "Elbio Dagotto",
+        "D. Alan Tennant"
+      ],
+      "year": "2024"
+    },
+    "1907.03358": {
+      "status": "OK",
+      "title": "Measurement Optimization in the Variational Quantum Eigensolver Using a Minimum Clique Cover",
+      "authors": [
+        "Vladyslav Verteletskyi",
+        "Tzu-Ching Yen",
+        "Artur F. Izmaylov"
+      ],
+      "year": "2019"
+    }
+  }
+}

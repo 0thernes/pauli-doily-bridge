@@ -1,0 +1,521 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+"""
+Exact Python + NumPy independent oracle for the Pauli–Doily–Moonlab bridge.
+
+Independently reproduces:
+1. Two-qubit doily W(3,2) ≅ GQ(2,2) (15 points, 15 signed lines, d = 3, 640 optima).
+2. Eight-qubit totally isotropic real PG(3,2) solid (15 words, 35 lines, Q+(15,2)).
+3. All 35 balanced 4+4 cuts: pairing symmetry, exact rank histogram {0:1, 2:18, 4:16},
+   edge-parity characterization, and all 32 projected four-qubit linear doilies.
+4. Canonical 64-bit FNV-1a digest matching Rust (`rust-safe-zero-dep`) and C11 (`c11-strict`)
+   bit-for-bit (`2d6e76ef4b00f0e0`).
+5. Exact dense-matrix projector replay of all 33 doilies (495 signed contexts) across
+   computational basis, uniform superposition, GHZ/Bell entangled, and non-Clifford states.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from itertools import combinations
+from typing import Dict, List, Sequence, Tuple
+import numpy as np
+
+GENS_2Q: Tuple[str, ...] = ("XI", "ZI", "IX", "IZ")
+BASIS_8Q: Tuple[str, ...] = (
+    "ZZZIXZIX",
+    "IXIXXIXZ",
+    "IXYIXYIZ",
+    "XZXZYIIY",
+)
+CHAR_TO_CODE: Dict[str, int] = {"I": 0, "X": 1, "Y": 2, "Z": 3}
+CODE_TO_CHAR: Tuple[str, ...] = ("I", "X", "Y", "Z")
+
+
+def _compute_rank4_pairs() -> Tuple[Tuple[int, int], ...]:
+    """All 2-slot pairs (i, j) whose 4-generator projection has full GF(2) rank 4."""
+    pairs: List[Tuple[int, int]] = []
+    for i in range(8):
+        for j in range(i + 1, 8):
+            rows = [
+                CHAR_TO_CODE[g[i]] + 4 * CHAR_TO_CODE[g[j]]
+                for g in BASIS_8Q
+            ]
+            r = 0
+            rs = list(rows)
+            for col in range(4):
+                piv = next((k for k in range(r, 4) if (rs[k] >> col) & 1), None)
+                if piv is None:
+                    continue
+                rs[r], rs[piv] = rs[piv], rs[r]
+                for k in range(r + 1, 4):
+                    if (rs[k] >> col) & 1:
+                        rs[k] ^= rs[r]
+                r += 1
+            if r == 4:
+                pairs.append((i, j))
+    return tuple(pairs)
+
+
+RANK4_PAIRS: Tuple[Tuple[int, int], ...] = _compute_rank4_pairs()
+
+_PAULI_MATS: Dict[str, np.ndarray] = {
+    "I": np.array([[1, 0], [0, 1]], dtype=np.complex128),
+    "X": np.array([[0, 1], [1, 0]], dtype=np.complex128),
+    "Y": np.array([[0, -1j], [1j, 0]], dtype=np.complex128),
+    "Z": np.array([[1, 0], [0, -1]], dtype=np.complex128),
+}
+
+
+@dataclass(frozen=True)
+class SignedLine:
+    a: int
+    b: int
+    c: int
+    word_a: str
+    word_b: str
+    word_c: str
+    sign: int  # +1 or -1
+
+
+def _phase1(a: int, b: int) -> int:
+    if a == 0 or b == 0 or a == b:
+        return 0
+    if (a, b) in ((1, 2), (2, 3), (3, 1)):
+        return 1
+    return 3
+
+
+def _clash1(a: int, b: int) -> int:
+    return 1 if (a != 0 and b != 0 and a != b) else 0
+
+
+def encode_word(word: str) -> Tuple[int, ...]:
+    return tuple(CHAR_TO_CODE[ch] for ch in word)
+
+
+def decode_word(codes: Sequence[int]) -> str:
+    return "".join(CODE_TO_CHAR[c] for c in codes)
+
+
+def words_commute(w1: str, w2: str) -> bool:
+    assert len(w1) == len(w2)
+    cl = sum(_clash1(CHAR_TO_CODE[a], CHAR_TO_CODE[b]) for a, b in zip(w1, w2))
+    return (cl & 1) == 0
+
+
+def triple_sign(w1: str, w2: str) -> int:
+    assert len(w1) == len(w2)
+    assert words_commute(w1, w2), f"Non-commuting pair: {w1}, {w2}"
+    ph = sum(_phase1(CHAR_TO_CODE[a], CHAR_TO_CODE[b]) for a, b in zip(w1, w2))
+    assert (ph & 1) == 0, f"Imaginary phase on commuting pair: {w1}, {w2}"
+    return -1 if (ph % 4) == 2 else 1
+
+
+def xor_words(w1: str, w2: str) -> str:
+    return decode_word(CHAR_TO_CODE[a] ^ CHAR_TO_CODE[b] for a, b in zip(w1, w2))
+
+
+def generate_words(gens: Sequence[str]) -> List[str]:
+    assert len(gens) == 4
+    n = len(gens[0])
+    out = ["I" * n]
+    for mask in range(1, 16):
+        cur = [0] * n
+        for bit in range(4):
+            if (mask >> bit) & 1:
+                for k, ch in enumerate(gens[bit]):
+                    cur[k] ^= CHAR_TO_CODE[ch]
+        out.append(decode_word(cur))
+    return out
+
+
+def compile_lines(words: Sequence[str]) -> List[SignedLine]:
+    assert len(words) == 16
+    lines: List[SignedLine] = []
+    for a in range(1, 16):
+        for b in range(a + 1, 16):
+            c = a ^ b
+            if c <= b:
+                continue
+            if words_commute(words[a], words[b]):
+                s = triple_sign(words[a], words[b])
+                assert xor_words(words[a], words[b]) == words[c]
+                lines.append(SignedLine(a, b, c, words[a], words[b], words[c], s))
+    return lines
+
+
+def gauge_fixed_mask_to_full(k: int) -> int:
+    """Convert 11-bit gauge-fixed mask (0..2047) with generator bits 1,2,4,8 set to 0 into 15-bit mask."""
+    non_gens = (3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15)
+    full = 0
+    for idx, m in enumerate(non_gens):
+        if (k >> idx) & 1:
+            full |= 1 << (m - 1)
+    return full
+
+
+def analyze_doily(lines: Sequence[SignedLine]) -> Dict[str, object]:
+    """Exhaustively test all 2^15 = 32,768 deterministic ±1 assignments."""
+    assert len(lines) == 15
+    triples = [(l.a - 1, l.b - 1, l.c - 1, 1 if l.sign == -1 else 0) for l in lines]
+    assigns = np.arange(32768, dtype=np.uint32)
+    misses = np.zeros(32768, dtype=np.uint8)
+    for ia, ib, ic, neg in triples:
+        ba = (assigns >> ia) & 1
+        bb = (assigns >> ib) & 1
+        bc = (assigns >> ic) & 1
+        misses += ((ba ^ bb ^ bc) != neg).astype(np.uint8)
+    best = int(misses.min())
+    opt_count = int(np.sum(misses == best))
+    first_witness = int(np.flatnonzero(misses == best)[0])
+    # Also find smallest gauge-fixed 11-bit witness k in 0..2047
+    first_gauge_k = next(
+        k for k in range(2048) if int(misses[gauge_fixed_mask_to_full(k)]) == best
+    )
+    neg_count = sum(1 for l in lines if l.sign == -1)
+    return {
+        "contextuality_degree": best,
+        "optimal_sheet_count": opt_count,
+        "first_optimal_mask": first_witness,
+        "first_gauge_fixed_witness_k": first_gauge_k,
+        "negative_line_count": neg_count,
+        "positive_line_count": 15 - neg_count,
+    }
+
+
+def pairing_matrix(slots: Sequence[int]) -> List[List[int]]:
+    mat: List[List[int]] = []
+    for i in range(4):
+        row: List[int] = []
+        for j in range(4):
+            cl = sum(_clash1(CHAR_TO_CODE[BASIS_8Q[i][s]], CHAR_TO_CODE[BASIS_8Q[j][s]]) for s in slots)
+            row.append(cl & 1)
+        mat.append(row)
+    return mat
+
+
+def gf2_rank4(mat: Sequence[Sequence[int]]) -> int:
+    rows = [sum((mat[i][j] & 1) << j for j in range(4)) for i in range(4)]
+    r = 0
+    for col in range(4):
+        piv = next((i for i in range(r, 4) if (rows[i] >> col) & 1), None)
+        if piv is None:
+            continue
+        rows[r], rows[piv] = rows[piv], rows[r]
+        for i in range(r + 1, 4):
+            if (rows[i] >> col) & 1:
+                rows[i] ^= rows[r]
+        r += 1
+    return r
+
+
+def all_35_cuts() -> List[Tuple[Tuple[int, int, int, int], Tuple[int, int, int, int]]]:
+    cuts: List[Tuple[Tuple[int, int, int, int], Tuple[int, int, int, int]]] = []
+    for b, c, d in combinations(range(1, 8), 3):
+        left = (0, b, c, d)
+        right = tuple(s for s in range(8) if s not in left)
+        cuts.append((left, right))
+    assert len(cuts) == 35
+    return cuts
+
+
+def fnv1a_update(h: int, data: bytes) -> int:
+    for byte in data:
+        h ^= byte
+        h = (h * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return h
+
+
+def canonical_fnv1a_64() -> str:
+    """Bit-exact FNV-1a 64-bit digest matching Rust and C11 verifiers."""
+    h = 0xCBF29CE484222325
+    w2 = generate_words(GENS_2Q)
+    l2 = compile_lines(w2)
+    for line in l2:
+        s = "-1" if line.sign == -1 else "+1"
+        h = fnv1a_update(h, f"W32:{line.word_a},{line.word_b},{line.word_c}:{s}\n".encode())
+    for left, right in all_35_cuts():
+        ml = pairing_matrix(left)
+        mr = pairing_matrix(right)
+        assert ml == mr
+        rk = gf2_rank4(ml)
+        llbl = "".join(str(s + 1) for s in left)
+        rlbl = "".join(str(s + 1) for s in right)
+        h = fnv1a_update(h, f"CUT:{llbl}|{rlbl}={rk}\n".encode())
+        if rk == 4:
+            for lbl, slots in ((llbl, left), (rlbl, right)):
+                gens = ["".join(g[s] for s in slots) for g in BASIS_8Q]
+                ws = generate_words(gens)
+                ls = compile_lines(ws)
+                for line in ls:
+                    s = "-1" if line.sign == -1 else "+1"
+                    h = fnv1a_update(
+                        h, f"{lbl}:{line.word_a},{line.word_b},{line.word_c}:{s}\n".encode()
+                    )
+    return f"{h:016x}"
+
+
+def pauli_word_matrix(word: str) -> np.ndarray:
+    """Exact 2^n x 2^n Pauli matrix in Moonlab little-endian qubit indexing (word[0] -> bit 0)."""
+    return pauli_word_matrix_endian(word, little_endian=True)
+
+
+def pauli_word_matrix_endian(word: str, *, little_endian: bool = True) -> np.ndarray:
+    factors = list(reversed(word)) if little_endian else list(word)
+    mat = np.array([[1.0 + 0.0j]], dtype=np.complex128)
+    for ch in factors:
+        mat = np.kron(mat, _PAULI_MATS[ch])
+    return mat
+
+
+def dense_projector_probs(
+    word_a: str,
+    word_b: str,
+    word_c: str,
+    state: np.ndarray,
+    *,
+    little_endian: bool = True,
+) -> Dict[str, object]:
+    """
+    Compute exact joint Born probabilities for all 8 outcomes (oa, ob, oc) in {+1, -1}^3
+    using direct matrix multiplication of orthogonal projectors P_o = (I + o * O) / 2.
+    """
+    dim = 1 << len(word_a)
+    assert state.shape == (dim,)
+    eye = np.eye(dim, dtype=np.complex128)
+    ma = pauli_word_matrix_endian(word_a, little_endian=little_endian)
+    mb = pauli_word_matrix_endian(word_b, little_endian=little_endian)
+    mc = pauli_word_matrix_endian(word_c, little_endian=little_endian)
+
+    assert np.allclose(ma @ mb, mb @ ma, atol=1e-14)
+    prod = ma @ mb
+    if np.allclose(prod, mc, atol=1e-14):
+        sign = 1
+    elif np.allclose(prod, -mc, atol=1e-14):
+        sign = -1
+    else:
+        raise AssertionError(f"Matrix product {word_a}*{word_b} != ±{word_c}")
+
+    outcomes: Dict[str, float] = {}
+    wrong_parity_mass = 0.0
+    for oa in (1, -1):
+        pa = 0.5 * (eye + oa * ma)
+        for ob in (1, -1):
+            pb = 0.5 * (eye + ob * mb)
+            for oc in (1, -1):
+                pc = 0.5 * (eye + oc * mc)
+                proj = pa @ pb @ pc
+                val = complex(np.vdot(state, proj @ state))
+                assert abs(val.imag) < 1e-13, f"Non-real projector probability: {val}"
+                p = float(val.real)
+                assert p >= -1e-13, f"Negative probability: {p}"
+                p = max(0.0, p)
+                key = f"{'+' if oa > 0 else '-'}{'+' if ob > 0 else '-'}{'+' if oc > 0 else '-'}"
+                outcomes[key] = p
+                if oa * ob * oc != sign:
+                    wrong_parity_mass += p
+    return {
+        "sign": sign,
+        "outcomes": outcomes,
+        "sum": float(sum(outcomes.values())),
+        "wrong_parity_mass": float(wrong_parity_mass),
+    }
+
+
+def standard_test_states(n_qubits: int) -> Dict[str, np.ndarray]:
+    """Deterministic family of pure n-qubit states matching Moonlab WASM preparation circuits."""
+    dim = 1 << n_qubits
+    states: Dict[str, np.ndarray] = {}
+    for idx in (0, 1, dim - 2, dim - 1):
+        v = np.zeros(dim, dtype=np.complex128)
+        v[idx] = 1.0
+        states[f"basis_{idx:0{n_qubits}b}"] = v
+    states["plus_all"] = np.full(dim, 1.0 / np.sqrt(dim), dtype=np.complex128)
+    ghz = np.zeros(dim, dtype=np.complex128)
+    ghz[0] = 1.0 / np.sqrt(2.0)
+    ghz[-1] = 1.0 / np.sqrt(2.0)
+    states["ghz_plus"] = ghz
+    ghzi = np.zeros(dim, dtype=np.complex128)
+    ghzi[0] = 1.0 / np.sqrt(2.0)
+    ghzi[-1] = 1.0j / np.sqrt(2.0)
+    states["ghz_phase_i"] = ghzi
+
+    ry = lambda th: np.array(
+        [[np.cos(th / 2), -np.sin(th / 2)], [np.sin(th / 2), np.cos(th / 2)]], dtype=np.complex128
+    )
+    rz = lambda th: np.array(
+        [[np.exp(-0.5j * th), 0], [0, np.exp(0.5j * th)]], dtype=np.complex128
+    )
+    h = np.array([[1, 1], [1, -1]], dtype=np.complex128) / np.sqrt(2.0)
+
+    def apply_1q(vec: np.ndarray, q: int, u: np.ndarray) -> np.ndarray:
+        out = vec.copy()
+        step = 1 << q
+        for base in range(0, dim, 2 * step):
+            for offset in range(step):
+                i0 = base + offset
+                i1 = i0 + step
+                a0, a1 = vec[i0], vec[i1]
+                out[i0] = u[0, 0] * a0 + u[0, 1] * a1
+                out[i1] = u[1, 0] * a0 + u[1, 1] * a1
+        return out
+
+    def apply_cnot(vec: np.ndarray, ctrl: int, tgt: int) -> np.ndarray:
+        out = vec.copy()
+        cmask = 1 << ctrl
+        tmask = 1 << tgt
+        for idx in range(dim):
+            if (idx & cmask) and not (idx & tmask):
+                j = idx | tmask
+                out[idx], out[j] = vec[j], vec[idx]
+        return out
+
+    v = np.zeros(dim, dtype=np.complex128)
+    v[0] = 1.0
+    v = apply_1q(v, 0, ry(np.pi / 3.0))
+    v = apply_1q(v, 0, rz(np.pi / 5.0))
+    v = apply_1q(v, 1, h)
+    v = apply_cnot(v, 0, 1)
+    if n_qubits == 4:
+        v = apply_1q(v, 2, ry(np.pi / 4.0))
+        v = apply_1q(v, 3, rz(np.pi / 7.0))
+        v = apply_cnot(v, 1, 2)
+        v = apply_cnot(v, 2, 3)
+        v = apply_1q(v, 3, h)
+    states["non_clifford_tilted"] = v
+    return states
+
+
+def build_bridge_dataset() -> Dict[str, object]:
+    """Build the complete v2 canonical bridge fixture across all 35 cuts and 33 doilies."""
+    w2 = generate_words(GENS_2Q)
+    l2 = compile_lines(w2)
+    a2 = analyze_doily(l2)
+
+    w8 = generate_words(BASIS_8Q)
+    l8 = compile_lines(w8)
+    assert len(l8) == 35
+    assert all(w.count("Y") % 2 == 0 for w in w8[1:])
+
+    cuts_out: List[Dict[str, object]] = []
+    doilies_out: List[Dict[str, object]] = [
+        {
+            "id": "two-qubit-doily",
+            "title": "Canonical two-qubit doily W(3,2)",
+            "qubits": 2,
+            "slots": [1, 2],
+            "generators": list(GENS_2Q),
+            "words": w2[1:],
+            "lines": [
+                {"a": l.a, "b": l.b, "c": l.c, "words": [l.word_a, l.word_b, l.word_c], "sign": l.sign}
+                for l in l2
+            ],
+            **a2,
+        }
+    ]
+
+    rank_hist = {"0": 0, "2": 0, "4": 0}
+    neg_hist: Dict[str, int] = {}
+
+    for left, right in all_35_cuts():
+        ml = pairing_matrix(left)
+        mr = pairing_matrix(right)
+        assert ml == mr
+        rk = gf2_rank4(ml)
+        rank_hist[str(rk)] += 1
+        llbl = "".join(str(s + 1) for s in left)
+        rlbl = "".join(str(s + 1) for s in right)
+        inside_edges = sum(1 for i, j in RANK4_PAIRS if i in left and j in left)
+        assert (rk == 4) == (inside_edges % 2 == 1)
+
+        cut_entry: Dict[str, object] = {
+            "id": f"{llbl}|{rlbl}",
+            "left_slots": [s + 1 for s in left],
+            "right_slots": [s + 1 for s in right],
+            "left_label": llbl,
+            "right_label": rlbl,
+            "alternating_rank": rk,
+            "inside_rank4_edges": inside_edges,
+            "pairing_matrix": ml,
+            "produces_doily_pair": rk == 4,
+            "featured": f"{llbl}|{rlbl}" in ("1236|4578", "1678|2345", "1278|3456"),
+        }
+
+        if rk == 4:
+            halves_meta = {}
+            side_triples = []
+            for side_name, lbl, slots in (("left", llbl, left), ("right", rlbl, right)):
+                gens = ["".join(g[s] for s in slots) for g in BASIS_8Q]
+                ws = generate_words(gens)
+                ls = compile_lines(ws)
+                assert len(ls) == 15
+                an = analyze_doily(ls)
+                assert an["contextuality_degree"] == 3
+                assert an["optimal_sheet_count"] == 640
+                side_triples.append([(l.a, l.b, l.c) for l in ls])
+                nk = str(an["negative_line_count"])
+                neg_hist[nk] = neg_hist.get(nk, 0) + 1
+                halves_meta[side_name] = {
+                    "doily_id": f"cut-{llbl}-{rlbl}-{side_name}-{lbl}",
+                    "label": lbl,
+                    "negative_line_count": an["negative_line_count"],
+                    "contextuality_degree": an["contextuality_degree"],
+                    "optimal_sheet_count": an["optimal_sheet_count"],
+                    "first_gauge_fixed_witness_k": an["first_gauge_fixed_witness_k"],
+                }
+                doilies_out.append(
+                    {
+                        "id": f"cut-{llbl}-{rlbl}-{side_name}-{lbl}",
+                        "title": f"Projected 4-qubit doily {lbl} (from {llbl}|{rlbl})",
+                        "cut_id": f"{llbl}|{rlbl}",
+                        "side": side_name,
+                        "qubits": 4,
+                        "slots": [s + 1 for s in slots],
+                        "generators": gens,
+                        "words": ws[1:],
+                        "lines": [
+                            {"a": l.a, "b": l.b, "c": l.c, "words": [l.word_a, l.word_b, l.word_c], "sign": l.sign}
+                            for l in ls
+                        ],
+                        **an,
+                    }
+                )
+            assert side_triples[0] == side_triples[1]
+            cut_entry["left_doily"] = halves_meta["left"]
+            cut_entry["right_doily"] = halves_meta["right"]
+        else:
+            gens_l = ["".join(g[s] for s in left) for g in BASIS_8Q]
+            ws_l = generate_words(gens_l)
+            ls_l = compile_lines(ws_l)
+            cut_entry["projected_commuting_line_count"] = len(ls_l)
+
+        cuts_out.append(cut_entry)
+
+    return {
+        "schema_version": "pauli-doily-bridge-v2",
+        "canonical_fnv1a_64": canonical_fnv1a_64(),
+        "eight_qubit_solid": {
+            "basis": list(BASIS_8Q),
+            "point_count": 15,
+            "line_count": 35,
+            "words": w8[1:],
+            "lines": [
+                {"a": l.a, "b": l.b, "c": l.c, "words": [l.word_a, l.word_b, l.word_c], "sign": l.sign}
+                for l in l8
+            ],
+            "rank4_edge_pairs_1based": [[i + 1, j + 1] for i, j in RANK4_PAIRS],
+        },
+        "summary": {
+            "total_balanced_cuts": 35,
+            "rank_histogram": rank_hist,
+            "projected_doilies_count": 32,
+            "total_doilies_count": 33,
+            "total_signed_doily_contexts": 495,
+            "projected_negative_line_histogram": dict(sorted(neg_hist.items(), key=lambda kv: int(kv[0]))),
+            "all_doilies_contextuality_degree": 3,
+            "all_doilies_optimal_sheet_count": 640,
+        },
+        "cuts": cuts_out,
+        "doilies": doilies_out,
+    }

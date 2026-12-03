@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 1: Two-Qubit Doily &amp; Peres–Mermin Bridge | Pauli–Doily–Moonlab Observatory</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <style>
+    .obs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 0.55rem; margin: 0.75rem 0 1rem; }
+    .obs-btn {
+      border: 1.5px solid var(--border); border-radius: 8px; padding: 0.5rem 0.4rem;
+      background: var(--surface); cursor: pointer; text-align: center; font-family: var(--mono);
+      transition: transform 0.08s ease, border-color 0.1s ease;
+    }
+    .obs-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .obs-btn.plus { background: var(--ok-soft); border-color: #7cc097; color: #114b27; }
+    .obs-btn.minus { background: var(--danger-soft); border-color: #dc8d8d; color: #871c1c; }
+    .obs-btn .w { font-weight: 700; font-size: 1rem; display: block; }
+    .obs-btn .v { font-size: 0.76rem; }
+    .pm-grid { display: grid; grid-template-columns: repeat(4, minmax(64px, 1fr)); gap: 0.4rem; max-width: 440px; }
+    .pm-cell {
+      border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem; text-align: center;
+      font-family: var(--mono); font-size: 0.88rem; background: var(--surface-alt);
+    }
+    .pm-cell.status-ok { background: var(--ok-soft); color: var(--ok); font-weight: 700; }
+    .pm-cell.status-miss { background: var(--danger-soft); color: var(--danger); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span>Pauli–Doily–Moonlab Observatory</span>
+        <span class="brand-badge">Lab 1</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./doily-bridge.html" aria-current="page">Doily &amp; Peres–Mermin</a>
+        <a href="./splits-and-replay.html">35 Cuts &amp; Live Moonlab WASM</a>
+        <a href="./tsotchke-bridge.html">Tsotchke Bridge &amp; Spectroscopy</a>
+        <a href="./blueprint/index.html">Lean 4 Blueprint</a>
+        <a href="./Donahue_2026_pauli_doily_bridge.pdf">White Paper (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="kicker">Lab 1 · Interactive Finite Geometry &amp; Contextuality Degree</div>
+      <h1>Two-Qubit Doily <em>W(3,2) &cong; GQ(2,2)</em> &amp; Embedded Peres–Mermin Square</h1>
+      <p class="lead">
+        Click any of the 15 non-identity two-qubit Pauli observables below to flip its classical pre-assigned outcome
+        (&plusmn;1). The Lean 4.35.0 kernel theorem <code>t2c_doily_lower_bound_pure_kernel</code> proves that the 10
+        embedded Peres–Mermin grids cover all 15 doily lines 4-uniformly, forcing
+        <code>4 &times; misses &ge; 10 &rArr; misses &ge; 3</code> for every single one of the 32,768 deterministic sheets.
+      </p>
+      <div class="btn-row">
+        <button class="btn" id="btnAllPlus">Reset: All +1 (Optimal: 3 misses)</button>
+        <button class="btn secondary" id="btnRandom">Random Sheet</button>
+        <button class="btn secondary" id="btnSweep">Exhaustive 32,768-Sheet Browser Sweep</button>
+        <button class="btn secondary" id="btnMutateFlip">Negative Control: Flip (XX,ZZ,YY) Sign</button>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="section-card">
+        <h2>1. Classical Pre-Assignment Sheet (15 Observables)</h2>
+        <p style="color:var(--ink-muted);margin-top:0">
+          Click any observable tile to toggle <code>+1</code> / <code>&minus;1</code>.
+        </p>
+        <div class="obs-grid" id="obsGrid" role="group" aria-label="15 two-qubit Pauli observables"></div>
+        <div id="liveSummary" class="callout"></div>
+        <div id="sweepOutput" style="margin-top:0.75rem"></div>
+      </section>
+
+      <section class="section-card">
+        <h2>2. Canonical Embedded Peres–Mermin 3&times;3 Grid</h2>
+        <p style="color:var(--ink-muted);margin-top:0">
+          Rows multiply to <code>+II</code>; first two columns multiply to <code>+II</code>; third column
+          (<code>XX, ZZ, YY</code>) multiplies to <code>&minus;II</code>. Every classical sheet misses &ge;1 context
+          (Lean theorem <code>t2b_mermin_square_exact_1</code>).
+        </p>
+        <div class="pm-grid" id="pmGrid"></div>
+        <h3>10-Grid 4-Uniform Cover Meter</h3>
+        <div id="gridCoverMeter" class="callout"></div>
+      </section>
+    </div>
+
+    <section class="section-card">
+      <h2>3. All 15 Signed Doily Lines &amp; Parity Check</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Indices (Masks)</th>
+              <th>Commuting Triple (A, B, C)</th>
+              <th>Quantum Product Sign</th>
+              <th>Classical Product v(A)v(B)v(C)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="linesTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Lab 1 &middot; Pure client-side verification matching Lean 4.35.0 <code>DoilyContextuality.lean</code></span>
+      <span><a href="./splits-and-replay.html">Next: All 35 Eight-Qubit Splits &amp; Live Moonlab WASM &rarr;</a></span>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    // Canonical 2-qubit doily lines matching Lean DoilyContextuality.lean & fixtures/pauli-doily-bridge-v2.json
+    const WORDS = [
+      null,
+      "XI", "ZI", "YI", "IX", "XX", "ZX", "YX",
+      "IZ", "XZ", "ZZ", "YZ", "IY", "XY", "ZY", "YY"
+    ];
+    const BASE_LINES = [
+      [1, 4, 5, 1], [1, 8, 9, 1], [1, 12, 13, 1],
+      [2, 4, 6, 1], [2, 8, 10, 1], [2, 12, 14, 1],
+      [3, 4, 7, 1], [3, 8, 11, 1], [3, 12, 15, 1],
+      [5, 10, 15, -1], [5, 11, 14, 1], [6, 9, 15, 1],
+      [6, 11, 13, -1], [7, 9, 14, -1], [7, 10, 13, 1]
+    ];
+    // Canonical 3x3 Peres-Mermin square (rows: XI,IX,XX; IZ,ZI,ZZ; XZ,ZX,YY)
+    const PM_CELLS = [
+      [1, 4, 5],
+      [8, 2, 10],
+      [9, 6, 15]
+    ];
+    // All 10 embedded 3x3 grids (by 0-based index into BASE_LINES)
+    const TEN_GRIDS = [
+      [0, 4, 11, 1, 3, 9],
+      [0, 5, 14, 2, 3, 10],
+      [1, 3, 14, 0, 4, 13],
+      [1, 5, 11, 2, 4, 12],
+      [2, 3, 11, 0, 5, 12],
+      [2, 4, 14, 1, 5, 13],
+      [6, 7, 8, 0, 1, 2],
+      [6, 4, 12, 3, 7, 14],
+      [6, 5, 9, 3, 8, 13],
+      [7, 5, 10, 4, 8, 11]
+    ];
+    // Dynamically discover all 10 exact embedded 3x3 grids from BASE_LINES so there is zero typo risk!
+    function findTenGrids(lines) {
+      const disj = (a, b) => {
+        const s = new Set([a[0], a[1], a[2]]);
+        return !s.has(b[0]) && !s.has(b[1]) && !s.has(b[2]);
+      };
+      const seen = new Set();
+      const grids = [];
+      for (let i = 0; i < 15; i++) {
+        for (let j = i + 1; j < 15; j++) {
+          if (!disj(lines[i], lines[j])) continue;
+          for (let k = j + 1; k < 15; k++) {
+            if (!disj(lines[i], lines[k]) || !disj(lines[j], lines[k])) continue;
+            const pts = new Set([
+              lines[i][0], lines[i][1], lines[i][2],
+              lines[j][0], lines[j][1], lines[j][2],
+              lines[k][0], lines[k][1], lines[k][2]
+            ]);
+            const cols = [];
+            for (let c = 0; c < 15; c++) {
+              if (c === i || c === j || c === k) continue;
+              if (pts.has(lines[c][0]) && pts.has(lines[c][1]) && pts.has(lines[c][2])) cols.push(c);
+            }
+            if (cols.length === 3) {
+              const g = [i, j, k, ...cols].sort((x, y) => x - y);
+              const key = g.join(",");
+              if (!seen.has(key)) {
+                seen.add(key);
+                grids.push(g);
+              }
+            }
+          }
+        }
+      }
+      return grids;
+    }
+
+    let mutatedSign = false;
+    const vals = new Array(16).fill(1); // 1..15 -> +1 or -1
+
+    function currentLines() {
+      return BASE_LINES.map(([a, b, c, s], idx) => [a, b, c, (mutatedSign && idx === 9) ? 1 : s]);
+    }
+
+    function render() {
+      const lines = currentLines();
+      const grids = findTenGrids(lines);
+
+      // 1. Observable buttons
+      const obsGrid = document.getElementById("obsGrid");
+      obsGrid.innerHTML = "";
+      for (let m = 1; m <= 15; m++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "obs-btn " + (vals[m] > 0 ? "plus" : "minus");
+        btn.innerHTML = `<span class="w">${WORDS[m]}</span><span class="v">m=${m} · ${vals[m] > 0 ? "+1" : "−1"}</span>`;
+        btn.addEventListener("click", () => {
+          vals[m] = -vals[m];
+          render();
+        });
+        obsGrid.appendChild(btn);
+      }
+
+      // 2. Evaluate all 15 lines
+      let misses = 0;
+      const lineMissFlags = lines.map(([a, b, c, s]) => {
+        const prod = vals[a] * vals[b] * vals[c];
+        const miss = prod !== s;
+        if (miss) misses++;
+        return miss;
+      });
+
+      const live = document.getElementById("liveSummary");
+      live.className = "callout" + (mutatedSign ? " bad" : (misses === 3 ? "" : " warn"));
+      live.innerHTML =
+        `<strong>Current assignment misses: <span class="mono">${misses} / 15</span> lines</strong> ` +
+        (mutatedSign
+          ? `<span class="pill bad">MUTATED NEGATIVE CONTROL: (XX,ZZ,YY) flipped to +II</span> (parity broken; minimum drops to d = 2!)`
+          : misses === 3
+            ? `<span class="pill ok">OPTIMAL SHEET (d = 3 attained!)</span>`
+            : `<span class="pill warn">Suboptimal (minimum possible is d = 3)</span>`);
+
+      // 3. Peres-Mermin 3x3 grid
+      const pm = document.getElementById("pmGrid");
+      pm.innerHTML = "";
+      const rowSigns = [1, 1, 1];
+      const colSigns = [1, 1, mutatedSign ? 1 : -1];
+      let pmMiss = 0;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const m = PM_CELLS[r][c];
+          const div = document.createElement("div");
+          div.className = "pm-cell";
+          div.innerHTML = `<strong>${WORDS[m]}</strong><br><span style="color:${vals[m]>0?'var(--ok)':'var(--danger)'}">${vals[m]>0?'+1':'−1'}</span>`;
+          pm.appendChild(div);
+        }
+        const prod = vals[PM_CELLS[r][0]] * vals[PM_CELLS[r][1]] * vals[PM_CELLS[r][2]];
+        const ok = prod === rowSigns[r];
+        if (!ok) pmMiss++;
+        const st = document.createElement("div");
+        st.className = "pm-cell " + (ok ? "status-ok" : "status-miss");
+        st.innerHTML = `Row ${r + 1}<br>${ok ? "OK (+1)" : "MISS"}`;
+        pm.appendChild(st);
+      }
+      for (let c = 0; c < 3; c++) {
+        const prod = vals[PM_CELLS[0][c]] * vals[PM_CELLS[1][c]] * vals[PM_CELLS[2][c]];
+        const ok = prod === colSigns[c];
+        if (!ok) pmMiss++;
+        const st = document.createElement("div");
+        st.className = "pm-cell " + (ok ? "status-ok" : "status-miss");
+        st.innerHTML = `Col ${c + 1}<br>${ok ? "OK" : "MISS"} (${colSigns[c]>0?'+1':'−1'})`;
+        pm.appendChild(st);
+      }
+      const tot = document.createElement("div");
+      tot.className = "pm-cell " + (pmMiss >= 1 ? "status-miss" : "status-ok");
+      tot.innerHTML = `PM misses<br>${pmMiss} / 6`;
+      pm.appendChild(tot);
+
+      // 4. 10-grid cover meter
+      let oddGrids = 0;
+      let missedGridSum = 0;
+      for (const g of grids) {
+        const prodSign = g.reduce((acc, idx) => acc * lines[idx][3], 1);
+        if (prodSign === -1) oddGrids++;
+        const gMiss = g.reduce((acc, idx) => acc + (lineMissFlags[idx] ? 1 : 0), 0);
+        missedGridSum += gMiss;
+      }
+      const meter = document.getElementById("gridCoverMeter");
+      meter.className = "callout" + (oddGrids === 10 ? "" : " bad");
+      meter.innerHTML =
+        `Embedded 3&times;3 grids found: <strong>${grids.length}</strong> &middot; Odd-parity (contextual) grids: <strong>${oddGrids} / 10</strong><br>` +
+        `4-uniform double count: <code>4 &times; misses = ${4 * misses} = &Sigma;<sub>G</sub> misses(G) = ${missedGridSum} &ge; ${oddGrids}</code>` +
+        (oddGrids === 10 ? ` &rArr; <strong><code>misses &ge; &lceil;10/4&rceil; = 3</code></strong>.` : ` &rArr; <strong>Mutation broke 4-uniform odd parity!</strong>`);
+
+      // 5. Lines table
+      const tb = document.getElementById("linesTbody");
+      tb.innerHTML = "";
+      lines.forEach(([a, b, c, s], i) => {
+        const prod = vals[a] * vals[b] * vals[c];
+        const ok = prod === s;
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          `<td class="mono">${i + 1}</td>` +
+          `<td class="mono">(${a}, ${b}, ${c})</td>` +
+          `<td class="mono"><strong>${WORDS[a]}</strong>, <strong>${WORDS[b]}</strong>, <strong>${WORDS[c]}</strong></td>` +
+          `<td class="mono">${s > 0 ? "+II" : "−II"}</td>` +
+          `<td class="mono">${prod > 0 ? "+1" : "−1"}</td>` +
+          `<td><span class="pill ${ok ? "ok" : "bad"}">${ok ? "SATISFIED" : "MISSED"}</span></td>`;
+        tb.appendChild(tr);
+      });
+    }
+
+    document.getElementById("btnAllPlus").addEventListener("click", () => {
+      mutatedSign = false;
+      document.getElementById("btnMutateFlip").textContent = "Negative Control: Flip (XX,ZZ,YY) Sign";
+      vals.fill(1);
+      render();
+    });
+    document.getElementById("btnRandom").addEventListener("click", () => {
+      for (let m = 1; m <= 15; m++) vals[m] = Math.random() < 0.5 ? 1 : -1;
+      render();
+    });
+    document.getElementById("btnMutateFlip").addEventListener("click", () => {
+      mutatedSign = !mutatedSign;
+      document.getElementById("btnMutateFlip").textContent = mutatedSign
+        ? "Restore True Sign (XX,ZZ,YY = −II)"
+        : "Negative Control: Flip (XX,ZZ,YY) Sign";
+      render();
+    });
+    document.getElementById("btnSweep").addEventListener("click", () => {
+      const t0 = performance.now();
+      const lines = currentLines();
+      const negs = lines.map(([a, b, c, s]) => [a - 1, b - 1, c - 1, s < 0 ? 1 : 0]);
+      let best = 15, cnt = 0;
+      const hist = new Array(16).fill(0);
+      for (let mask = 0; mask < 32768; mask++) {
+        let m = 0;
+        for (let i = 0; i < 15; i++) {
+          const [ia, ib, ic, n] = negs[i];
+          if ((((mask >> ia) ^ (mask >> ib) ^ (mask >> ic)) & 1) !== n) m++;
+        }
+        hist[m]++;
+        if (m < best) { best = m; cnt = 1; }
+        else if (m === best) cnt++;
+      }
+      const dt = (performance.now() - t0).toFixed(1);
+      const nonZero = hist.map((c, k) => c > 0 ? `${k} misses: ${c}` : null).filter(Boolean).join(" &middot; ");
+      document.getElementById("sweepOutput").innerHTML =
+        `<div class="callout ${mutatedSign ? "bad" : ""}">` +
+        `<strong>Exhaustive 2<sup>15</sup> = 32,768 sheet sweep completed in ${dt} ms:</strong><br>` +
+        `Minimum misses <strong><code>d = ${best}</code></strong> attained on <strong><code>${cnt}</code></strong> sheets.<br>` +
+        `<span class="mono" style="font-size:0.8rem">${nonZero}</span></div>`;
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,573 @@
+{
+  "model": {
+    "kernel_sha256": "0e626617064f3a65d52ac863c44c624747dde941d6cd7519e01f1d58c7a3e9ef",
+    "difference_step": 1e-05,
+    "units": "J = 1, h in units of J",
+    "maximum_metric_disagreement": 3.017113225922685e-10,
+    "maximum_phase_shift_difference": 1.0602629885170245e-14,
+    "rows": [
+      {
+        "spins": 2,
+        "h_over_J": -1.5,
+        "drive": "staggered pair",
+        "variance": 0.10000000000000009,
+        "global_gap": 2.08113883008419,
+        "metric_spectral": 0.009999999999999995,
+        "inverse_moment": 0.03162277660168378,
+        "metric_lower_bound_from_variance_and_response": 0.009999999999999981,
+        "variance_over_global_gap_squared": 0.023088615702040714,
+        "allowed_peaks": [
+          {
+            "gap": 3.1622776601683795,
+            "weight": 0.09999999999999996
+          }
+        ],
+        "metric_native_qgtl": 0.010000000001148444
+      },
+      {
+        "spins": 2,
+        "h_over_J": -1.5,
+        "drive": "uniform",
+        "variance": 0.0,
+        "global_gap": 2.08113883008419,
+        "metric_spectral": 0.0,
+        "inverse_moment": 0.0,
+        "metric_lower_bound_from_variance_and_response": 0.0,
+        "variance_over_global_gap_squared": 0.0,
+        "allowed_peaks": [],
+        "metric_native_qgtl": 0.0
+      },
+      {
+        "spins": 2,
+        "h_over_J": -0.5,
+        "drive": "staggered pair",
+        "variance": 0.5000000000000001,
+        "global_gap": 1.2071067811865475,
+        "metric_spectral": 0.2500000000000001,
+        "inverse_moment": 0.3535533905932739,
+        "metric_lower_bound_from_variance_and_response": 0.2500000000000001,
+        "variance_over_global_gap_squared": 0.3431457505076199,
+        "allowed_peaks": [
+          {
+            "gap": 1.414213562373095,
+            "weight": 0.5000000000000001
+          }
+        ],
+        "metric_native_qgtl": 0.25000000002993017
+      },
+      {
+        "spins": 2,
+        "h_over_J": -0.5,
+        "drive": "uniform",
+        "variance": 0.0,
+        "global_gap": 1.2071067811865475,
+        "metric_spectral": 0.0,
+        "inverse_moment": 0.0,
+        "metric_lower_bound_from_variance_and_response": 0.0,
+        "variance_over_global_gap_squared": 0.0,
+        "allowed_peaks": [],
+        "metric_native_qgtl": 0.0
+      },
+      {
+        "spins": 2,
+        "h_over_J": 0.0,
+        "drive": "staggered pair",
+        "variance": 0.9999999999999998,
+        "global_gap": 1.0,
+        "metric_spectral": 0.9999999999999996,
+        "inverse_moment": 0.9999999999999996,
+        "metric_lower_bound_from_variance_and_response": 0.9999999999999993,
+        "variance_over_global_gap_squared": 0.9999999999999998,
+        "allowed_peaks": [
+          {
+            "gap": 1.0,
+            "weight": 0.9999999999999996
+          }
+        ],
+        "metric_native_qgtl": 0.99999999970929
+      },
+      {
+        "spins": 2,
+        "h_over_J": 0.0,
+        "drive": "uniform",
+        "variance": 0.0,
+        "global_gap": 1.0,
+        "metric_spectral": 0.0,
+        "inverse_moment": 0.0,
+        "metric_lower_bound_from_variance_and_response": 0.0,
+        "variance_over_global_gap_squared": 0.0,
+        "allowed_peaks": [],
+        "metric_native_qgtl": 0.0
+      },
+      {
+        "spins": 2,
+        "h_over_J": 0.25,
+        "drive": "staggered pair",
+        "variance": 0.7999999999999998,
+        "global_gap": 1.0590169943749475,
+        "metric_spectral": 0.6399999999999996,
+        "inverse_moment": 0.7155417527999323,
+        "metric_lower_bound_from_variance_and_response": 0.6399999999999993,
+        "variance_over_global_gap_squared": 0.7133195520107674,
+        "allowed_peaks": [
+          {
+            "gap": 1.118033988749895,
+            "weight": 0.7999999999999996
+          }
+        ],
+        "metric_native_qgtl": 0.6399999999617825
+      },
+      {
+        "spins": 2,
+        "h_over_J": 0.25,
+        "drive": "uniform",
+        "variance": 0.0,
+        "global_gap": 1.0590169943749475,
+        "metric_spectral": 0.0,
+        "inverse_moment": 0.0,
+        "metric_lower_bound_from_variance_and_response": 0.0,
+        "variance_over_global_gap_squared": 0.0,
+        "allowed_peaks": [],
+        "metric_native_qgtl": 0.0
+      },
+      {
+        "spins": 2,
+        "h_over_J": 0.5,
+        "drive": "staggered pair",
+        "variance": 0.5000000000000001,
+        "global_gap": 1.2071067811865475,
+        "metric_spectral": 0.2500000000000001,
+        "inverse_moment": 0.3535533905932739,
+        "metric_lower_bound_from_variance_and_response": 0.2500000000000001,
+        "variance_over_global_gap_squared": 0.3431457505076199,
+        "allowed_peaks": [
+          {
+            "gap": 1.414213562373095,
+            "weight": 0.5000000000000001
+          }
+        ],
+        "metric_native_qgtl": 0.25000000002993017
+      },
+      {
+        "spins": 2,
+        "h_over_J": 0.5,
+        "drive": "uniform",
+        "variance": 0.0,
+        "global_gap": 1.2071067811865475,
+        "metric_spectral": 0.0,
+        "inverse_moment": 0.0,
+        "metric_lower_bound_from_variance_and_response": 0.0,
+        "variance_over_global_gap_squared": 0.0,
+        "allowed_peaks": [],
+        "metric_native_qgtl": 0.0
+      },
+      {
+        "spins": 2,
+        "h_over_J": 1.0,
+        "drive": "staggered pair",
+        "variance": 0.20000000000000007,
+        "global_gap": 1.618033988749895,
+        "metric_spectral": 0.03999999999999998,
+        "inverse_moment": 0.08944271909999155,
+        "metric_lower_bound_from_variance_and_response": 0.03999999999999995,
+        "variance_over_global_gap_squared": 0.07639320225002105,
+        "allowed_peaks": [
+          {
+            "gap": 2.23606797749979,
+            "weight": 0.19999999999999993
+          }
+        ],
+        "metric_native_qgtl": 0.04000000000499519
+      },
+      {
+        "spins": 2,
+        "h_over_J": 1.0,
+        "drive": "uniform",
+        "variance": 0.0,
+        "global_gap": 1.618033988749895,
+        "metric_spectral": 0.0,
+        "inverse_moment": 0.0,
+        "metric_lower_bound_from_variance_and_response": 0.0,
+        "variance_over_global_gap_squared": 0.0,
+        "allowed_peaks": [],
+        "metric_native_qgtl": 0.0
+      },
+      {
+        "spins": 2,
+        "h_over_J": 1.5,
+        "drive": "staggered pair",
+        "variance": 0.10000000000000009,
+        "global_gap": 2.08113883008419,
+        "metric_spectral": 0.009999999999999995,
+        "inverse_moment": 0.03162277660168378,
+        "metric_lower_bound_from_variance_and_response": 0.009999999999999981,
+        "variance_over_global_gap_squared": 0.023088615702040714,
+        "allowed_peaks": [
+          {
+            "gap": 3.1622776601683795,
+            "weight": 0.09999999999999996
+          }
+        ],
+        "metric_native_qgtl": 0.010000000001148444
+      },
+      {
+        "spins": 2,
+        "h_over_J": 1.5,
+        "drive": "uniform",
+        "variance": 0.0,
+        "global_gap": 2.08113883008419,
+        "metric_spectral": 0.0,
+        "inverse_moment": 0.0,
+        "metric_lower_bound_from_variance_and_response": 0.0,
+        "variance_over_global_gap_squared": 0.0,
+        "allowed_peaks": [],
+        "metric_native_qgtl": 0.0
+      },
+      {
+        "spins": 4,
+        "h_over_J": -1.5,
+        "drive": "staggered pair",
+        "variance": 0.1004346102433652,
+        "global_gap": 0.8952148795680888,
+        "metric_spectral": 0.01000274459268091,
+        "inverse_moment": 0.03162438472356784,
+        "metric_lower_bound_from_variance_and_response": 0.009957739734548318,
+        "variance_over_global_gap_squared": 0.1253224320526778,
+        "allowed_peaks": [
+          {
+            "gap": 1.017211208562901,
+            "weight": 2.079959497355424e-05
+          },
+          {
+            "gap": 2.9008163408400125,
+            "weight": 0.02277755803600237
+          },
+          {
+            "gap": 3.012542578926532,
+            "weight": 0.001343368929697763
+          },
+          {
+            "gap": 3.256392483590732,
+            "weight": 0.07451701533166355
+          },
+          {
+            "gap": 4.20235420376039,
+            "weight": 0.0017758683510286624
+          }
+        ],
+        "metric_native_qgtl": 0.010002744592683474
+      },
+      {
+        "spins": 4,
+        "h_over_J": -1.5,
+        "drive": "uniform",
+        "variance": 3.184401802240791e-33,
+        "global_gap": 0.8952148795680888,
+        "metric_spectral": 2.5809734881830918e-33,
+        "inverse_moment": 2.8667435011505315e-33,
+        "metric_lower_bound_from_variance_and_response": 0.0,
+        "variance_over_global_gap_squared": 3.973500544510846e-33,
+        "allowed_peaks": [],
+        "metric_native_qgtl": 1.1562660985793482e-21
+      },
+      {
+        "spins": 4,
+        "h_over_J": -0.5,
+        "drive": "staggered pair",
+        "variance": 0.49233079425161397,
+        "global_gap": 0.8714982731396627,
+        "metric_spectral": 0.2506383734385792,
+        "inverse_moment": 0.34870183759562173,
+        "metric_lower_bound_from_variance_and_response": 0.2469741339811891,
+        "variance_over_global_gap_squared": 0.6482222575675928,
+        "allowed_peaks": [
+          {
+            "gap": 0.9904798572058245,
+            "weight": 0.023290962077714798
+          },
+          {
+            "gap": 1.415378770607627,
+            "weight": 0.4437194114690537
+          },
+          {
+            "gap": 2.0958377069935916,
+            "weight": 0.004947426260345054
+          },
+          {
+            "gap": 2.1594218681617714,
+            "weight": 0.01862961586517073
+          },
+          {
+            "gap": 2.4884830745699817,
+            "weight": 0.0017433785793297726
+          }
+        ],
+        "metric_native_qgtl": 0.25063837347610907
+      },
+      {
+        "spins": 4,
+        "h_over_J": -0.5,
+        "drive": "uniform",
+        "variance": 3.1518078717433326e-33,
+        "global_gap": 0.8714982731396627,
+        "metric_spectral": 2.522887103389936e-33,
+        "inverse_moment": 2.7799573489990292e-33,
+        "metric_lower_bound_from_variance_and_response": 0.0,
+        "variance_over_global_gap_squared": 4.149795295958324e-33,
+        "allowed_peaks": [],
+        "metric_native_qgtl": 1.1687293042145519e-21
+      },
+      {
+        "spins": 4,
+        "h_over_J": 0.0,
+        "drive": "staggered pair",
+        "variance": 0.9939935020206552,
+        "global_gap": 0.8779986582777177,
+        "metric_spectral": 1.0499723109412267,
+        "inverse_moment": 1.0120860293444087,
+        "metric_lower_bound_from_variance_and_response": 1.0305078742585643,
+        "variance_over_global_gap_squared": 1.2894242713363657,
+        "allowed_peaks": [
+          {
+            "gap": 0.8779986582777177,
+            "weight": 0.5318268392413451
+          },
+          {
+            "gap": 1.116515138991168,
+            "weight": 0.4424422784513292
+          },
+          {
+            "gap": 1.9550316197046187,
+            "weight": 0.019724384327981164
+          }
+        ],
+        "metric_native_qgtl": 1.0499723106395153
+      },
+      {
+        "spins": 4,
+        "h_over_J": 0.0,
+        "drive": "uniform",
+        "variance": 5.27227167639136e-32,
+        "global_gap": 0.8779986582777177,
+        "metric_spectral": 3.987382553667298e-32,
+        "inverse_moment": 4.3744116404893765e-32,
+        "metric_lower_bound_from_variance_and_response": 0.0,
+        "variance_over_global_gap_squared": 6.839275157029167e-32,
+        "allowed_peaks": [],
+        "metric_native_qgtl": 2.792886650201344e-22
+      },
+      {
+        "spins": 4,
+        "h_over_J": 0.25,
+        "drive": "staggered pair",
+        "variance": 0.7910433173444593,
+        "global_gap": 0.8613917848211952,
+        "metric_spectral": 0.6589936307972479,
+        "inverse_moment": 0.7156747391908674,
+        "metric_lower_bound_from_variance_and_response": 0.6474870858341164,
+        "variance_over_global_gap_squared": 1.0661021395634762,
+        "allowed_peaks": [
+          {
+            "gap": 0.9363422317457224,
+            "weight": 0.23395975334162458
+          },
+          {
+            "gap": 1.1761174055925163,
+            "weight": 0.5347264670176857
+          },
+          {
+            "gap": 1.9131973992345148,
+            "weight": 0.002838921994436015
+          },
+          {
+            "gap": 2.013053139386147,
+            "weight": 0.018983110793447333
+          },
+          {
+            "gap": 2.217994257596197,
+            "weight": 0.0005350641972650291
+          }
+        ],
+        "metric_native_qgtl": 0.6589936308022811
+      },
+      {
+        "spins": 4,
+        "h_over_J": 0.25,
+        "drive": "uniform",
+        "variance": 5.836266685914922e-35,
+        "global_gap": 0.8613917848211952,
+        "metric_spectral": 6.091645454829214e-35,
+        "inverse_moment": 5.731908776146401e-35,
+        "metric_lower_bound_from_variance_and_response": 0.0,
+        "variance_over_global_gap_squared": 7.865632974189638e-35,
+        "allowed_peaks": [],
+        "metric_native_qgtl": 4.195758807920885e-21
+      },
+      {
+        "spins": 4,
+        "h_over_J": 0.5,
+        "drive": "staggered pair",
+        "variance": 0.4923307942516143,
+        "global_gap": 0.8714982731396632,
+        "metric_spectral": 0.2506383734385786,
+        "inverse_moment": 0.3487018375956209,
+        "metric_lower_bound_from_variance_and_response": 0.24697413398118778,
+        "variance_over_global_gap_squared": 0.6482222575675924,
+        "allowed_peaks": [
+          {
+            "gap": 0.9904798572058248,
+            "weight": 0.02329096207771483
+          },
+          {
+            "gap": 1.4153787706076277,
+            "weight": 0.4437194114690528
+          },
+          {
+            "gap": 2.0958377069935916,
+            "weight": 0.004947426260344872
+          },
+          {
+            "gap": 2.159421868161771,
+            "weight": 0.018629615865170812
+          },
+          {
+            "gap": 2.4884830745699817,
+            "weight": 0.0017433785793297494
+          }
+        ],
+        "metric_native_qgtl": 0.25063837347425993
+      },
+      {
+        "spins": 4,
+        "h_over_J": 0.5,
+        "drive": "uniform",
+        "variance": 1.1237426606079766e-35,
+        "global_gap": 0.8714982731396632,
+        "metric_spectral": 1.2906293315051427e-35,
+        "inverse_moment": 1.1728264517074879e-35,
+        "metric_lower_bound_from_variance_and_response": 0.0,
+        "variance_over_global_gap_squared": 1.4795641728882715e-35,
+        "allowed_peaks": [],
+        "metric_native_qgtl": 1.091200279222784e-21
+      },
+      {
+        "spins": 4,
+        "h_over_J": 1.0,
+        "drive": "staggered pair",
+        "variance": 0.19842132223262954,
+        "global_gap": 0.8878348214372085,
+        "metric_spectral": 0.039535390104347624,
+        "inverse_moment": 0.08820847318412008,
+        "metric_lower_bound_from_variance_and_response": 0.039213198732500544,
+        "variance_over_global_gap_squared": 0.2517236327794684,
+        "allowed_peaks": [
+          {
+            "gap": 1.012732050954392,
+            "weight": 0.00042267418848647567
+          },
+          {
+            "gap": 2.18218981444945,
+            "weight": 0.15973999374060177
+          },
+          {
+            "gap": 2.546552372894157,
+            "weight": 0.00010002265629048485
+          },
+          {
+            "gap": 2.588501695085043,
+            "weight": 0.03582182773373795
+          },
+          {
+            "gap": 3.2851991405304446,
+            "weight": 0.0023368039135124217
+          }
+        ],
+        "metric_native_qgtl": 0.03953539011396817
+      },
+      {
+        "spins": 4,
+        "h_over_J": 1.0,
+        "drive": "uniform",
+        "variance": 1.246711004802304e-32,
+        "global_gap": 0.8878348214372085,
+        "metric_spectral": 2.5084261202760093e-33,
+        "inverse_moment": 4.713228347253743e-33,
+        "metric_lower_bound_from_variance_and_response": 0.0,
+        "variance_over_global_gap_squared": 1.5816174371978345e-32,
+        "allowed_peaks": [],
+        "metric_native_qgtl": 9.35164013122413e-22
+      },
+      {
+        "spins": 4,
+        "h_over_J": 1.5,
+        "drive": "staggered pair",
+        "variance": 0.10043461024336664,
+        "global_gap": 0.8952148795680888,
+        "metric_spectral": 0.010002744592680914,
+        "inverse_moment": 0.03162438472356784,
+        "metric_lower_bound_from_variance_and_response": 0.009957739734548176,
+        "variance_over_global_gap_squared": 0.1253224320526796,
+        "allowed_peaks": [
+          {
+            "gap": 1.0172112085629033,
+            "weight": 2.07995949735593e-05
+          },
+          {
+            "gap": 2.9008163408400134,
+            "weight": 0.02277755803600237
+          },
+          {
+            "gap": 3.0125425789265337,
+            "weight": 0.0013433689296977387
+          },
+          {
+            "gap": 3.2563924835907323,
+            "weight": 0.0745170153316636
+          },
+          {
+            "gap": 4.202354203760391,
+            "weight": 0.0017758683510286576
+          }
+        ],
+        "metric_native_qgtl": 0.010002744592493234
+      },
+      {
+        "spins": 4,
+        "h_over_J": 1.5,
+        "drive": "uniform",
+        "variance": 3.788824671428643e-33,
+        "global_gap": 0.8952148795680888,
+        "metric_spectral": 2.4788215658649358e-34,
+        "inverse_moment": 9.541397077522655e-34,
+        "metric_lower_bound_from_variance_and_response": 0.0,
+        "variance_over_global_gap_squared": 4.727700155295746e-33,
+        "allowed_peaks": [],
+        "metric_native_qgtl": 2.2579509943802406e-22
+      }
+    ]
+  },
+  "eshkol_energy_curvature": {
+    "status": "passed",
+    "version": "Eshkol Compiler v1.3.6-evolve",
+    "executable_sha256": "4c71b6a06f7df77cc1dda983a963e0c035e39873247b0f1c667e5a1a811df681",
+    "fields_checked": 7,
+    "maximum_difference_at_printed_precision": 5.551115123125783e-16
+  },
+  "copper_nitrate": {
+    "source": "https://raw.githubusercontent.com/asche1/EntanglementWitnessesTutorial/9b1d5ebeb066cd1de029c0edf9eedb516d6f7274/CopperNitrate_dimer/CopperNitrate_Swq_2pid.dat",
+    "sha256": "8f531888de224cd0af202c511819fa56199b12365d4814e6ea3f8ab268ae6cb3",
+    "data_class": "published processed neutron spectrum",
+    "bins": 68,
+    "energy_range_meV": [
+      0.1725663716814161,
+      1.8026548672566374
+    ],
+    "temperature_K": 0.3,
+    "nQFI": 2.3445046540054015,
+    "statistical_sigma": 0.01900807685244855,
+    "normalization_relative_sigma": 0.2,
+    "combined_sigma": 0.46928604271994717,
+    "negative_signal_bins": 24,
+    "nQFI_if_negative_bins_clipped": 2.3781526055561617
+  }
+}

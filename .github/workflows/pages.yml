@@ -1,0 +1,43 @@
+name: Deploy GitHub Pages Observatory
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify site assets present
+        run: |
+          test -f site/index.html
+          test -f site/doily-bridge.html
+          test -f site/splits-and-replay.html
+          test -f site/tsotchke-bridge.html
+          test -f site/blueprint/index.html
+          test -f site/Donahue_2026_pauli_doily_bridge.pdf
+          test -f site/vendor/moonlab/moonlab.wasm
+          touch site/.nojekyll
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

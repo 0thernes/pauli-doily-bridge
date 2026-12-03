@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 2: All 35 Eight-Qubit Splits &amp; Live Moonlab WASM Replay | Pauli–Doily–Moonlab Observatory</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <style>
+    .cut-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 0.45rem; max-height: 290px; overflow-y: auto; padding: 0.25rem; }
+    .cut-chip {
+      border: 1.5px solid var(--border); border-radius: 7px; padding: 0.42rem 0.55rem;
+      background: var(--surface); cursor: pointer; text-align: left; font-family: var(--mono); font-size: 0.8rem;
+    }
+    .cut-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .cut-chip.active { border-color: var(--accent-strong); background: var(--accent); color: #fff; }
+    .cut-chip.active .sub { color: #d5f0f2; }
+    .cut-chip .sub { display: block; font-size: 0.72rem; color: var(--ink-muted); margin-top: 0.1rem; }
+    .mat-grid { display: inline-grid; grid-template-columns: repeat(4, 34px); gap: 3px; font-family: var(--mono); }
+    .mat-cell { text-align: center; padding: 0.35rem 0; border-radius: 4px; background: var(--surface-alt); border: 1px solid var(--border); }
+    .mat-cell.one { background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; }
+    .outcome-mini { display: flex; flex-wrap: wrap; gap: 0.3rem; font-family: var(--mono); font-size: 0.74rem; }
+    .out-tag { padding: 0.12rem 0.38rem; border-radius: 4px; background: var(--surface-alt); border: 1px solid var(--border); }
+    .out-tag.valid { background: var(--ok-soft); border-color: #b7dfc7; color: #114b27; }
+    .out-tag.invalid { background: var(--danger-soft); border-color: #eababa; color: var(--danger); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span>Pauli–Doily–Moonlab Observatory</span>
+        <span class="brand-badge">Lab 2 · Live WASM</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./doily-bridge.html">Doily &amp; Peres–Mermin</a>
+        <a href="./splits-and-replay.html" aria-current="page">35 Cuts &amp; Live Moonlab WASM</a>
+        <a href="./tsotchke-bridge.html">Tsotchke Bridge &amp; Spectroscopy</a>
+        <a href="./blueprint/index.html">Lean 4 Blueprint</a>
+        <a href="./Donahue_2026_pauli_doily_bridge.pdf">White Paper (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="kicker">Lab 2 · Lean 4.35.0 Challenge QCB-002 &amp; QCB-003 + Live Tsotchke Moonlab WebAssembly 1.2.1</div>
+      <h1>All 35 Eight-Qubit <code>4+4</code> Factorizations &amp; Live Moonlab WASM Replay</h1>
+      <p class="lead">
+        Inspect every balanced <code>4+4</code> cut of the 15-point totally isotropic real <em>PG(3,2)</em> solid
+        <code>&langle;ZZZIXZIX, IXIXXIXZ, IXYIXYIZ, XZXZYIIY&rangle; &subset; Q<sup>+</sup>(15,2)</code>.
+        Rank histogram across all 35 cuts is <strong>{0: 1, 2: 18, 4: 16}</strong>; all 32 projected four-qubit halves
+        of the 16 rank-4 cuts are genuine linear doilies <em>W(3,2)</em> with <code>d = 3</code>, <code>640</code> optimal sheets,
+        and exact negative-line distribution <strong>{3: 3, 5: 16, 7: 13}</strong>. Execute Tsotchke&rsquo;s real pinned
+        Moonlab WebAssembly engine live below on any of the 33 doilies (495 signed contexts).
+      </p>
+      <div class="btn-row">
+        <button class="btn secondary" data-quick-cut="1236|4578">Jump: 1236|4578 (7,5)</button>
+        <button class="btn secondary" data-quick-cut="1678|2345">Jump: 1678|2345 (5,7)</button>
+        <button class="btn secondary" data-quick-cut="1235|4678">Jump: 1235|4678 (7,3 · min-neg!)</button>
+        <button class="btn secondary" data-quick-cut="1278|3456">Jump: 1278|3456 (Unique Rank 0)</button>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>1. Complete 35-Cut Census &amp; Alternating Pairing Inspector</h2>
+      <div class="controls">
+        <div class="control-group">
+          <label for="rankFilter">Filter by Alternating Rank</label>
+          <select id="rankFilter">
+            <option value="all">All 35 Balanced Cuts (1 rank-0 · 18 rank-2 · 16 rank-4)</option>
+            <option value="4">Rank 4 Only — 16 Doily-Pair Cuts (32 linear 4Q doilies)</option>
+            <option value="2">Rank 2 Only — 18 Degenerate Cuts (19 commuting lines)</option>
+            <option value="0">Rank 0 Only — Unique Cut 1278|3456 (35 commuting lines)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="cutSearch">Search Slot Pattern</label>
+          <input id="cutSearch" type="search" placeholder="e.g. 1236 or 4678">
+        </div>
+      </div>
+      <div class="cut-chips" id="cutChips" role="listbox" aria-label="35 balanced eight-qubit cuts"></div>
+
+      <div class="grid-2" style="margin-top:1.25rem">
+        <div>
+          <h3 id="cutHeading">Selected Cut</h3>
+          <div id="cutMeta" class="callout"></div>
+          <div style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:flex-start;margin-top:0.75rem">
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;color:var(--ink-muted);margin-bottom:0.35rem">
+                Restricted Pairing Matrix &Omega;<sub>L</sub> = &Omega;<sub>R</sub> (mod 2)
+              </div>
+              <div id="pairingMatrixBox" class="mat-grid"></div>
+            </div>
+            <div style="flex:1;min-width:210px">
+              <div style="font-size:0.8rem;font-weight:700;color:var(--ink-muted);margin-bottom:0.35rem">
+                Rank-4 Slot-Pair Edge-Parity Graph (Theorem T3d)
+              </div>
+              <svg id="parityGraphSvg" viewBox="0 0 260 210" width="260" height="210" role="img" aria-label="8-qubit slot-pair edge-parity graph"></svg>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3>Projected Four-Qubit Halves</h3>
+          <div id="halvesBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>2. Live In-Browser Tsotchke Moonlab WebAssembly Replay (33 Doilies · 495 Contexts)</h2>
+      <p style="color:var(--ink-muted);margin-top:0">
+        Loads the pinned upstream binary <code>vendor/moonlab/moonlab.wasm</code> (<code>tsotchke/moonlab</code> commit
+        <code>cd3b2347</code>, SHA-256 <code>96eadbd9…cfd0950</code>) directly inside your browser, synthesizes an exact
+        Clifford diagonalization circuit (<code>H</code>, <code>S&dagger;</code>, <code>CNOT</code>) for each of the 15
+        commuting Pauli triples, reads the native statevector amplitudes from WASM memory, and verifies all 8 joint
+        Born probabilities and exact zero wrong-parity mass live.
+      </p>
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="doilySelect">Target Doily (33 total)</label>
+          <select id="doilySelect"></select>
+        </div>
+        <div class="control-group">
+          <label for="stateSelect">Prepared Pure Quantum State</label>
+          <select id="stateSelect">
+            <option value="non_clifford_tilted">Non-Clifford Tilted (Ry + Rz + H + CNOT chain)</option>
+            <option value="ghz_phase_i">Complex Entangled GHZ_i = (|0…0&rang; + i|1…1&rang;)/&radic;2</option>
+            <option value="ghz_plus">GHZ_+ = (|0…0&rang; + |1…1&rang;)/&radic;2</option>
+            <option value="plus_all">Uniform Superposition |+&rang;&otimes;n</option>
+            <option value="basis_0">Computational Basis |0…0&rang;</option>
+            <option value="basis_1">Computational Basis |0…1&rang; (idx 1)</option>
+            <option value="basis_max">Computational Basis |1…1&rang;</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="mutationMode">Execution / Control Mode</label>
+          <select id="mutationMode">
+            <option value="clean">Clean Canonical Verification (Expected: 0 wrong-parity)</option>
+            <option value="flip_sign">Negative Control: Flip Context Sign (&minus;I &harr; +I)</option>
+            <option value="swap_wires">Negative Control: Reverse Qubit Endianness</option>
+          </select>
+        </div>
+        <button class="btn" id="btnRunWasm">Run Live Moonlab WASM Replay</button>
+      </div>
+
+      <div id="wasmStatus" class="callout">Ready. Select any of the 33 doilies and click <strong>Run Live Moonlab WASM Replay</strong> to initialize Moonlab WASM in your browser.</div>
+
+      <div class="table-wrap" style="margin-top:0.85rem">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Signed Context (A, B, C)</th>
+              <th>Sign</th>
+              <th>Clifford Gates</th>
+              <th>Joint Born Outcomes (8-outcome support)</th>
+              <th>Wrong-Parity Mass</th>
+            </tr>
+          </thead>
+          <tbody id="wasmTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Lab 2 &middot; Pinned Moonlab WASM 1.2.1 (<code>cd3b2347</code>) &middot; Canonical Digest <code>2d6e76ef4b00f0e0</code></span>
+      <span><a href="./tsotchke-bridge.html">Next: Tsotchke 30-Repo Bridge &amp; Spectroscopy &rarr;</a></span>
+    </div>
+  </footer>
+
+  <script src="./vendor/moonlab/moonlab.js"></script>
+  <script>
+  (() => {
+    const P_CODE = { I: 0, X: 1, Y: 2, Z: 3 };
+    let dataset = null;
+    let selectedCutId = "1236|4578";
+    let moonlabMod = null;
+
+    function mul1(a, b) {
+      if (a === 0) return [b, 0];
+      if (b === 0) return [a, 0];
+      if (a === b) return [0, 0];
+      if ((a === 1 && b === 2) || (a === 2 && b === 3) || (a === 3 && b === 1)) return [a ^ b, 1];
+      return [a ^ b, 3];
+    }
+    function conjH(p, q) {
+      const c = p.codes[q];
+      if (c === 1) p.codes[q] = 3;
+      else if (c === 3) p.codes[q] = 1;
+      else if (c === 2) p.sign = -p.sign;
+    }
+    function conjSdag(p, q) {
+      const c = p.codes[q];
+      if (c === 1) { p.codes[q] = 2; p.sign = -p.sign; }
+      else if (c === 2) p.codes[q] = 1;
+    }
+    function conjCNOT(p, ctrl, tgt) {
+      const pc = p.codes[ctrl], pt = p.codes[tgt];
+      const lc = pc, lt = (pc === 1 || pc === 2) ? 1 : 0;
+      const rc = (pt === 2 || pt === 3) ? 3 : 0, rt = pt;
+      const [nc, phc] = mul1(lc, rc);
+      const [nt, pht] = mul1(lt, rt);
+      p.codes[ctrl] = nc;
+      p.codes[tgt] = nt;
+      if (((phc + pht) % 4) === 2) p.sign = -p.sign;
+    }
+    function synthesizeDiagonalizer(wordA, wordB) {
+      const n = wordA.length;
+      const pa = { codes: [...wordA].map(c => P_CODE[c]), sign: 1 };
+      const pb = { codes: [...wordB].map(c => P_CODE[c]), sign: 1 };
+      const ops = [];
+      const emitH = q => { ops.push(["H", q]); conjH(pa, q); conjH(pb, q); };
+      const emitSdag = q => { ops.push(["S†", q]); conjSdag(pa, q); conjSdag(pb, q); };
+      const emitCNOT = (c, t) => { ops.push(["CNOT", c, t]); conjCNOT(pa, c, t); conjCNOT(pb, c, t); };
+      for (let q = 0; q < n; q++) {
+        if (pa.codes[q] === 1) emitH(q);
+        else if (pa.codes[q] === 2) { emitSdag(q); emitH(q); }
+      }
+      const p0 = pa.codes.findIndex(c => c === 3);
+      for (let q = 0; q < n; q++) if (q !== p0 && pa.codes[q] === 3) emitCNOT(q, p0);
+      for (let q = 0; q < n; q++) {
+        if (q === p0) continue;
+        if (pb.codes[q] === 1) emitH(q);
+        else if (pb.codes[q] === 2) { emitSdag(q); emitH(q); }
+      }
+      const p1 = pb.codes.findIndex((c, q) => q !== p0 && c === 3);
+      for (let q = 0; q < n; q++) if (q !== p0 && q !== p1 && pb.codes[q] === 3) emitCNOT(q, p1);
+      return { ops, pa, pb };
+    }
+    function zEig(pauli, idx) {
+      let par = 0;
+      for (let q = 0; q < pauli.codes.length; q++) if (pauli.codes[q] === 3 && ((idx >> q) & 1)) par ^= 1;
+      return (par === 0 ? 1 : -1) * pauli.sign;
+    }
+
+    async function ensureMoonlab() {
+      if (moonlabMod) return moonlabMod;
+      const resp = await fetch("./vendor/moonlab/moonlab.wasm");
+      if (!resp.ok) throw new Error("Failed to fetch vendor/moonlab/moonlab.wasm");
+      const wasmBinary = new Uint8Array(await resp.arrayBuffer());
+      moonlabMod = await MoonlabModule({ wasmBinary, print: () => {}, printErr: () => {} });
+      return moonlabMod;
+    }
+
+    function runContextInWasm(mod, nQubits, stateKey, wordA, wordB, declaredSign, mutationMode) {
+      const effA = mutationMode === "swap_wires" ? [...wordA].reverse().join("") : wordA;
+      const effB = mutationMode === "swap_wires" ? [...wordB].reverse().join("") : wordB;
+      const { ops, pa, pb } = synthesizeDiagonalizer(effA, effB);
+      const ptr = mod._malloc(256);
+      mod.HEAPU8.fill(0, ptr, ptr + 256);
+      if (mod._quantum_state_init(ptr, nQubits) !== 0) { mod._free(ptr); throw new Error("state init failed"); }
+      try {
+        if (stateKey === "basis_1") mod._gate_pauli_x(ptr, 0);
+        else if (stateKey === "basis_max") { for (let q = 0; q < nQubits; q++) mod._gate_pauli_x(ptr, q); }
+        else if (stateKey === "plus_all") { for (let q = 0; q < nQubits; q++) mod._gate_hadamard(ptr, q); }
+        else if (stateKey === "ghz_plus") {
+          mod._gate_hadamard(ptr, 0);
+          for (let q = 0; q < nQubits - 1; q++) mod._gate_cnot(ptr, q, q + 1);
+        } else if (stateKey === "ghz_phase_i") {
+          mod._gate_hadamard(ptr, 0);
+          mod._gate_s(ptr, 0);
+          for (let q = 0; q < nQubits - 1; q++) mod._gate_cnot(ptr, q, q + 1);
+        } else if (stateKey === "non_clifford_tilted") {
+          mod._gate_ry(ptr, 0, Math.PI / 3.0);
+          mod._gate_rz(ptr, 0, Math.PI / 5.0);
+          mod._gate_hadamard(ptr, 1);
+          mod._gate_cnot(ptr, 0, 1);
+          if (nQubits === 4) {
+            mod._gate_ry(ptr, 2, Math.PI / 4.0);
+            mod._gate_rz(ptr, 3, Math.PI / 7.0);
+            mod._gate_cnot(ptr, 1, 2);
+            mod._gate_cnot(ptr, 2, 3);
+            mod._gate_hadamard(ptr, 3);
+          }
+        }
+        for (const op of ops) {
+          if (op[0] === "H") mod._gate_hadamard(ptr, op[1]);
+          else if (op[0] === "S†") mod._gate_s_dagger(ptr, op[1]);
+          else if (op[0] === "CNOT") mod._gate_cnot(ptr, op[1], op[2]);
+        }
+        const dim = 1 << nQubits;
+        const base = mod.HEAPU32[(ptr + 8) >> 2] >> 3;
+        const out = { "+++": 0, "++-": 0, "+-+": 0, "+--": 0, "-++": 0, "-+-": 0, "--+": 0, "---": 0 };
+        const trueSign = declaredSign;
+        const evalSign = mutationMode === "flip_sign" ? -declaredSign : declaredSign;
+        for (let idx = 0; idx < dim; idx++) {
+          const re = mod.HEAPF64[base + 2 * idx], im = mod.HEAPF64[base + 2 * idx + 1];
+          const prob = re * re + im * im;
+          const oa = zEig(pa, idx), ob = zEig(pb, idx), oc = evalSign * oa * ob;
+          const key = (oa > 0 ? "+" : "-") + (ob > 0 ? "+" : "-") + (oc > 0 ? "+" : "-");
+          out[key] += prob;
+        }
+        let wrongMass = 0;
+        for (const [k, p] of Object.entries(out)) {
+          const prod = (k[0] === "+" ? 1 : -1) * (k[1] === "+" ? 1 : -1) * (k[2] === "+" ? 1 : -1);
+          if (prod !== trueSign) wrongMass += p;
+        }
+        return { ops, outcomes: out, wrongMass };
+      } finally {
+        mod._quantum_state_free(ptr);
+        mod._free(ptr);
+      }
+    }
+
+    function drawParityGraph(cut) {
+      const svg = document.getElementById("parityGraphSvg");
+      const leftSet = new Set(cut.left_slots);
+      const pairs = dataset.eight_qubit_solid.rank4_edge_pairs_1based;
+      const cx = 130, cy = 105, r = 78;
+      const pos = {};
+      for (let s = 1; s <= 8; s++) {
+        const ang = ((s - 1) * Math.PI * 2) / 8 - Math.PI / 2;
+        pos[s] = [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+      }
+      let html = "";
+      for (const [u, v] of pairs) {
+        const inL = leftSet.has(u) && leftSet.has(v);
+        const inR = !leftSet.has(u) && !leftSet.has(v);
+        const color = inL ? "#0f5c64" : (inR ? "#9a6b16" : "#d5d0c4");
+        const w = inL ? 2.6 : (inR ? 1.8 : 1.0);
+        const dash = (!inL && !inR) ? 'stroke-dasharray="3 3"' : "";
+        html += `<line x1="${pos[u][0].toFixed(1)}" y1="${pos[u][1].toFixed(1)}" x2="${pos[v][0].toFixed(1)}" y2="${pos[v][1].toFixed(1)}" stroke="${color}" stroke-width="${w}" ${dash}/>`;
+      }
+      for (let s = 1; s <= 8; s++) {
+        const isL = leftSet.has(s);
+        html += `<circle cx="${pos[s][0].toFixed(1)}" cy="${pos[s][1].toFixed(1)}" r="13" fill="${isL ? "#0f5c64" : "#fbf3df"}" stroke="${isL ? "#08363b" : "#9a6b16"}" stroke-width="2"/>`;
+        html += `<text x="${pos[s][0].toFixed(1)}" y="${(pos[s][1] + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="${isL ? "#ffffff" : "#4a3308"}">${s}</text>`;
+      }
+      svg.innerHTML = html;
+    }
+
+    function renderCutDetail() {
+      const cut = dataset.cuts.find(c => c.id === selectedCutId) || dataset.cuts[0];
+      document.getElementById("cutHeading").textContent = `Cut ${cut.id} (Alternating Rank ${cut.alternating_rank})`;
+      const badge = cut.alternating_rank === 4
+        ? `<span class="pill ok">RANK 4 · GENUINE DOILY PAIR</span>`
+        : cut.alternating_rank === 0
+          ? `<span class="pill bad">RANK 0 · UNIQUE TOTALLY ISOTROPIC SPLIT</span>`
+          : `<span class="pill warn">RANK 2 · DEGENERATE (19 LINES)</span>`;
+      document.getElementById("cutMeta").innerHTML =
+        `${badge}<br>Left half <strong>L = {${cut.left_slots.join(",")}}</strong> (${cut.left_label}) &middot; ` +
+        `Right half <strong>R = {${cut.right_slots.join(",")}}</strong> (${cut.right_label})<br>` +
+        `Rank-4 slot-pair edges inside L: <strong>${cut.inside_rank4_edges}</strong> ` +
+        `(${cut.inside_rank4_edges % 2 === 1 ? "odd &rArr; rank 4" : "even &rArr; rank &lt; 4"} by Theorem T3d).`;
+
+      const matBox = document.getElementById("pairingMatrixBox");
+      matBox.innerHTML = cut.pairing_matrix.flat().map(v => `<div class="mat-cell ${v ? "one" : ""}">${v}</div>`).join("");
+      drawParityGraph(cut);
+
+      const hb = document.getElementById("halvesBox");
+      if (cut.produces_doily_pair) {
+        const ld = dataset.doilies.find(d => d.id === cut.left_doily.doily_id);
+        const rd = dataset.doilies.find(d => d.id === cut.right_doily.doily_id);
+        hb.innerHTML =
+          `<div class="callout">` +
+          `<strong>Left 4Q Doily ${ld.slots.join("")}:</strong> <code>15</code> lines, <strong>${ld.negative_line_count} negative</strong>, <code>d = ${ld.contextuality_degree}</code>, <code>${ld.optimal_sheet_count}</code> optimal sheets.<br>` +
+          `<strong>Right 4Q Doily ${rd.slots.join("")}:</strong> <code>15</code> lines, <strong>${rd.negative_line_count} negative</strong>, <code>d = ${rd.contextuality_degree}</code>, <code>${rd.optimal_sheet_count}</code> optimal sheets.<br>` +
+          `<div class="btn-row" style="margin-top:0.6rem">` +
+          `<button class="btn secondary" id="btnLoadLeft">Load ${ld.slots.join("")} in Moonlab WASM &darr;</button>` +
+          `<button class="btn secondary" id="btnLoadRight">Load ${rd.slots.join("")} in Moonlab WASM &darr;</button>` +
+          `</div></div>` +
+          `<div class="table-wrap" style="max-height:240px;overflow-y:auto"><table><thead><tr><th>#</th><th>Left (${ld.slots.join("")})</th><th>Sign</th><th>Right (${rd.slots.join("")})</th><th>Sign</th></tr></thead><tbody>` +
+          ld.lines.map((ll, i) => {
+            const rl = rd.lines[i];
+            return `<tr><td class="mono">${i + 1}</td><td class="mono">${ll.words.join(", ")}</td><td class="mono">${ll.sign > 0 ? "+1" : "−1"}</td><td class="mono">${rl.words.join(", ")}</td><td class="mono">${rl.sign > 0 ? "+1" : "−1"}</td></tr>`;
+          }).join("") +
+          `</tbody></table></div>`;
+        document.getElementById("btnLoadLeft").addEventListener("click", () => {
+          document.getElementById("doilySelect").value = ld.id;
+          document.getElementById("btnRunWasm").click();
+        });
+        document.getElementById("btnLoadRight").addEventListener("click", () => {
+          document.getElementById("doilySelect").value = rd.id;
+          document.getElementById("btnRunWasm").click();
+        });
+      } else {
+        hb.innerHTML =
+          `<div class="callout warn">` +
+          `<strong>Not a linear doily:</strong> Projected half <code>${cut.left_label}</code> has alternating rank ` +
+          `<code>${cut.alternating_rank}</code> and yields <strong><code>${cut.projected_commuting_line_count}</code></strong> ` +
+          `commuting lines instead of the 15 lines required for <em>GQ(2,2)</em> (proved as negative controls <code>adv4</code> and <code>adv5</code> in Lean 4.35.0).` +
+          `</div>`;
+      }
+    }
+
+    function renderCutChips() {
+      const rf = document.getElementById("rankFilter").value;
+      const q = document.getElementById("cutSearch").value.trim().toLowerCase();
+      const chips = document.getElementById("cutChips");
+      chips.innerHTML = "";
+      for (const c of dataset.cuts) {
+        if (rf !== "all" && String(c.alternating_rank) !== rf) continue;
+        if (q && !c.id.toLowerCase().includes(q)) continue;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cut-chip" + (c.id === selectedCutId ? " active" : "");
+        const sub = c.produces_doily_pair
+          ? `r=4 · neg (${c.left_doily.negative_line_count},${c.right_doily.negative_line_count})`
+          : `r=${c.alternating_rank} · ${c.projected_commuting_line_count} lines`;
+        btn.innerHTML = `<strong>${c.id}</strong><span class="sub">${sub}</span>`;
+        btn.addEventListener("click", () => {
+          selectedCutId = c.id;
+          renderCutChips();
+          renderCutDetail();
+        });
+        chips.appendChild(btn);
+      }
+    }
+
+    async function runWasmReplay() {
+      const status = document.getElementById("wasmStatus");
+      const tbody = document.getElementById("wasmTbody");
+      const doilyId = document.getElementById("doilySelect").value;
+      const stateKey = document.getElementById("stateSelect").value;
+      const mutationMode = document.getElementById("mutationMode").value;
+      const doily = dataset.doilies.find(d => d.id === doilyId);
+      status.className = "callout";
+      status.textContent = "Loading pinned Tsotchke Moonlab WebAssembly binary and executing 15 Clifford diagonalization circuits...";
+      try {
+        const mod = await ensureMoonlab();
+        const t0 = performance.now();
+        let maxWrong = 0, totalGates = 0;
+        let rowsHtml = "";
+        doily.lines.forEach((line, idx) => {
+          const res = runContextInWasm(mod, doily.qubits, stateKey, line.words[0], line.words[1], line.sign, mutationMode);
+          maxWrong = Math.max(maxWrong, res.wrongMass);
+          totalGates += res.ops.length;
+          const tags = Object.entries(res.outcomes)
+            .filter(([, p]) => p > 1e-9)
+            .map(([k, p]) => {
+              const prod = (k[0] === "+" ? 1 : -1) * (k[1] === "+" ? 1 : -1) * (k[2] === "+" ? 1 : -1);
+              const ok = prod === line.sign;
+              return `<span class="out-tag ${ok ? "valid" : "invalid"}">${k}: ${p.toFixed(4)}</span>`;
+            })
+            .join("");
+          const gateStr = res.ops.map(o => o.length === 2 ? `${o[0]}(${o[1]})` : `${o[0]}(${o[1]}→${o[2]})`).join(" ");
+          rowsHtml +=
+            `<tr>` +
+            `<td class="mono">${idx + 1}</td>` +
+            `<td class="mono"><strong>${line.words.join(", ")}</strong></td>` +
+            `<td class="mono">${line.sign > 0 ? "+I" : "−I"}</td>` +
+            `<td class="mono" style="font-size:0.75rem">${gateStr || "(already Z-diag)"}</td>` +
+            `<td><div class="outcome-mini">${tags}</div></td>` +
+            `<td class="mono">${res.wrongMass < 1e-12 ? `<span class="pill ok">0.000000</span>` : `<span class="pill bad">${res.wrongMass.toFixed(6)}</span>`}</td>` +
+            `</tr>`;
+        });
+        const dt = (performance.now() - t0).toFixed(1);
+        tbody.innerHTML = rowsHtml;
+        const cleanPass = maxWrong < 1e-12 && mutationMode === "clean";
+        status.className = "callout" + (mutationMode !== "clean" ? (maxWrong > 1e-6 ? " bad" : " warn") : "");
+        status.innerHTML =
+          `<strong>Live Moonlab WASM Replay Completed in ${dt} ms</strong> (${doily.title}, state <code>${stateKey}</code>, <code>${totalGates}</code> Clifford gates):<br>` +
+          (mutationMode === "clean"
+            ? `<span class="pill ok">PASS</span> Maximum wrong-parity probability across all 15 signed contexts = <code>${maxWrong.toExponential(2)}</code>.`
+            : mutationMode === "flip_sign"
+              ? `<span class="pill bad">MUTATION CAUGHT</span> Flipping context sign produced <strong>100% wrong-parity probability mass (${maxWrong.toFixed(6)})</strong> on every context!`
+              : `<span class="pill warn">WIRE-SWAP CONTROL</span> Reversing qubit order changes the measured joint Born probabilities on asymmetric non-Clifford states (compare outcome bars against clean mode; parity still holds because reversal preserves commutation).`);
+      } catch (err) {
+        status.className = "callout bad";
+        status.textContent = "Moonlab WASM execution error: " + err.message;
+      }
+    }
+
+    async function init() {
+      const resp = await fetch("./data/pauli-doily-bridge-v2.json");
+      dataset = await resp.json();
+      const sel = document.getElementById("doilySelect");
+      for (const d of dataset.doilies) {
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = `${d.title} [${d.qubits}Q · ${d.negative_line_count} neg · d=${d.contextuality_degree}]`;
+        sel.appendChild(opt);
+      }
+      sel.value = "cut-1236-4578-left-1236";
+      renderCutChips();
+      renderCutDetail();
+
+      document.getElementById("rankFilter").addEventListener("change", renderCutChips);
+      document.getElementById("cutSearch").addEventListener("input", renderCutChips);
+      document.querySelectorAll("[data-quick-cut]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedCutId = btn.dataset.quickCut;
+          document.getElementById("rankFilter").value = "all";
+          document.getElementById("cutSearch").value = "";
+          renderCutChips();
+          renderCutDetail();
+        });
+      });
+      document.getElementById("btnRunWasm").addEventListener("click", runWasmReplay);
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>

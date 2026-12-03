@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, Lean 4 formalization, or white paper, please cite it using these metadata."
+type: software
+title: "Machine-Checked Pauli–Doily Contextuality, Eight-Qubit Solid Factorizations, and Multi-Engine Quantum-Simulator Verification"
+version: 1.0.0
+date-released: 2026-12-02
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/pauli-doily-bridge"
+url: "https://0thernes.github.io/pauli-doily-bridge/"
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+keywords:
+  - Pauli contextuality
+  - generalized quadrangle GQ(2,2)
+  - symplectic polar spaces
+  - eight-qubit totally isotropic solid
+  - Lean 4 formal verification
+  - Moonlab WebAssembly
+  - quantum geometric tensor

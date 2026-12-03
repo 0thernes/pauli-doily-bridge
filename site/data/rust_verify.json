@@ -1,0 +1,29 @@
+{
+  "engine": "rust-safe-zero-dep",
+  "two_qubit_degree": 3,
+  "two_qubit_optima": 640,
+  "rank_histogram": {"0": 1, "2": 18, "4": 16},
+  "projected_doilies_checked": 32,
+  "total_signed_doily_contexts": 495,
+  "all_projected_degree_3": true,
+  "all_projected_optima_640": true,
+  "canonical_fnv1a_64": "2d6e76ef4b00f0e0",
+  "rank4_cuts": [
+    {"left": "1235", "right": "4678", "left_neg": 7, "right_neg": 3},
+    {"left": "1236", "right": "4578", "left_neg": 7, "right_neg": 5},
+    {"left": "1245", "right": "3678", "left_neg": 7, "right_neg": 5},
+    {"left": "1246", "right": "3578", "left_neg": 7, "right_neg": 5},
+    {"left": "1247", "right": "3568", "left_neg": 5, "right_neg": 7},
+    {"left": "1267", "right": "3458", "left_neg": 5, "right_neg": 7},
+    {"left": "1347", "right": "2568", "left_neg": 5, "right_neg": 7},
+    {"left": "1357", "right": "2468", "left_neg": 5, "right_neg": 5},
+    {"left": "1358", "right": "2467", "left_neg": 3, "right_neg": 7},
+    {"left": "1368", "right": "2457", "left_neg": 7, "right_neg": 5},
+    {"left": "1458", "right": "2367", "left_neg": 3, "right_neg": 5},
+    {"left": "1467", "right": "2358", "left_neg": 5, "right_neg": 7},
+    {"left": "1468", "right": "2357", "left_neg": 7, "right_neg": 5},
+    {"left": "1478", "right": "2356", "left_neg": 5, "right_neg": 7},
+    {"left": "1567", "right": "2348", "left_neg": 5, "right_neg": 5},
+    {"left": "1678", "right": "2345", "left_neg": 5, "right_neg": 7}
+  ]
+}

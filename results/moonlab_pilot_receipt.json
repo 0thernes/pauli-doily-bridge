@@ -1,0 +1,371 @@
+{
+  "modelSources": {
+    "spin": "https://github.com/tsotchke/moonlab/blob/cd3b2347e3739327548708073d7e4ac710cc6a6c/examples/tensor_network/ca_mps_var_d_heisenberg.c#L41-L59",
+    "h2": "https://github.com/tsotchke/moonlab/blob/cd3b2347e3739327548708073d7e4ac710cc6a6c/src/algorithms/vqe.c#L295-L309"
+  },
+  "engineRevision": "cd3b2347e3739327548708073d7e4ac710cc6a6c",
+  "engineSHA256": {
+    "moonlab.js": "a59ca4d8ff5d015f3acccec82ddcebf7ed1acbb7a8e4d9433bb2efc7b9905673",
+    "moonlab.wasm": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950"
+  },
+  "checks": "Group means and variances from the native Born probabilities agreed with Pauli-algebra predictions. An independent dense-matrix calculation checked the group predictions within 1e-11.",
+  "maxAbsoluteErrors": {
+    "energyVsDense": 8.881784197001252e-16,
+    "groupMeanVsDense": 8.881784197001252e-16,
+    "groupVarianceVsDense": 2.220446049250313e-15,
+    "nativeEnergyVsPauli": 6.661338147750939e-16,
+    "nativeEstimatorVarianceVsPauli": 5.551115123125783e-17
+  },
+  "configurations": 36,
+  "modelChecks": [
+    {
+      "kind": "spin",
+      "delta": 0,
+      "state": "reference",
+      "energy": 0,
+      "localVariance": 0.03333333333333333,
+      "fullVariance": 0.03333333333333333
+    },
+    {
+      "kind": "spin",
+      "delta": 0,
+      "state": "parallel",
+      "energy": 0,
+      "localVariance": 0.03333333333333333,
+      "fullVariance": 0
+    },
+    {
+      "kind": "spin",
+      "delta": 0,
+      "state": "plus",
+      "energy": 1,
+      "localVariance": 0.016666666666666666,
+      "fullVariance": 0.008333333333333333
+    },
+    {
+      "kind": "spin",
+      "delta": 0,
+      "state": "tilted",
+      "energy": 0,
+      "localVariance": 0.03333333333333333,
+      "fullVariance": 0.008333333333333333
+    },
+    {
+      "kind": "spin",
+      "delta": 0,
+      "state": "singlet",
+      "energy": -2,
+      "localVariance": 0,
+      "fullVariance": 0
+    },
+    {
+      "kind": "spin",
+      "delta": 0,
+      "state": "molecular",
+      "energy": -0.44336000244892804,
+      "localVariance": 0.03169526590190405,
+      "fullVariance": 0.03169526590190405
+    },
+    {
+      "kind": "spin",
+      "delta": 0.5,
+      "state": "reference",
+      "energy": -0.5,
+      "localVariance": 0.05,
+      "fullVariance": 0.03333333333333333
+    },
+    {
+      "kind": "spin",
+      "delta": 0.5,
+      "state": "parallel",
+      "energy": 0.5,
+      "localVariance": 0.05,
+      "fullVariance": 0
+    },
+    {
+      "kind": "spin",
+      "delta": 0.5,
+      "state": "plus",
+      "energy": 1,
+      "localVariance": 0.03125,
+      "fullVariance": 0.0020833333333333333
+    },
+    {
+      "kind": "spin",
+      "delta": 0.5,
+      "state": "tilted",
+      "energy": 0.25,
+      "localVariance": 0.0546875,
+      "fullVariance": 0.009895833333333333
+    },
+    {
+      "kind": "spin",
+      "delta": 0.5,
+      "state": "singlet",
+      "energy": -2.5,
+      "localVariance": 0,
+      "fullVariance": 0
+    },
+    {
+      "kind": "spin",
+      "delta": 0.5,
+      "state": "molecular",
+      "energy": -0.943360002448928,
+      "localVariance": 0.04754289885285608,
+      "fullVariance": 0.031695265901904045
+    },
+    {
+      "kind": "spin",
+      "delta": 1,
+      "state": "reference",
+      "energy": -1,
+      "localVariance": 0.05,
+      "fullVariance": 0.03333333333333333
+    },
+    {
+      "kind": "spin",
+      "delta": 1,
+      "state": "parallel",
+      "energy": 1,
+      "localVariance": 0.05,
+      "fullVariance": 0
+    },
+    {
+      "kind": "spin",
+      "delta": 1,
+      "state": "plus",
+      "energy": 1,
+      "localVariance": 0.05,
+      "fullVariance": 0
+    },
+    {
+      "kind": "spin",
+      "delta": 1,
+      "state": "tilted",
+      "energy": 0.5,
+      "localVariance": 0.06875,
+      "fullVariance": 0.014583333333333334
+    },
+    {
+      "kind": "spin",
+      "delta": 1,
+      "state": "singlet",
+      "energy": -3,
+      "localVariance": 0,
+      "fullVariance": 0
+    },
+    {
+      "kind": "spin",
+      "delta": 1,
+      "state": "molecular",
+      "energy": -1.443360002448928,
+      "localVariance": 0.04754289885285608,
+      "fullVariance": 0.03169526590190406
+    },
+    {
+      "kind": "spin",
+      "delta": 1.5,
+      "state": "reference",
+      "energy": -1.5,
+      "localVariance": 0.05,
+      "fullVariance": 0.03333333333333333
+    },
+    {
+      "kind": "spin",
+      "delta": 1.5,
+      "state": "parallel",
+      "energy": 1.5,
+      "localVariance": 0.05,
+      "fullVariance": 0
+    },
+    {
+      "kind": "spin",
+      "delta": 1.5,
+      "state": "plus",
+      "energy": 1,
+      "localVariance": 0.08125,
+      "fullVariance": 0.0020833333333333333
+    },
+    {
+      "kind": "spin",
+      "delta": 1.5,
+      "state": "tilted",
+      "energy": 0.75,
+      "localVariance": 0.0921875,
+      "fullVariance": 0.022395833333333334
+    },
+    {
+      "kind": "spin",
+      "delta": 1.5,
+      "state": "singlet",
+      "energy": -3.5,
+      "localVariance": 0,
+      "fullVariance": 0
+    },
+    {
+      "kind": "spin",
+      "delta": 1.5,
+      "state": "molecular",
+      "energy": -1.943360002448928,
+      "localVariance": 0.04754289885285608,
+      "fullVariance": 0.03169526590190405
+    },
+    {
+      "kind": "spin",
+      "delta": 2,
+      "state": "reference",
+      "energy": -2,
+      "localVariance": 0.05,
+      "fullVariance": 0.03333333333333333
+    },
+    {
+      "kind": "spin",
+      "delta": 2,
+      "state": "parallel",
+      "energy": 2,
+      "localVariance": 0.05,
+      "fullVariance": 0
+    },
+    {
+      "kind": "spin",
+      "delta": 2,
+      "state": "plus",
+      "energy": 1,
+      "localVariance": 0.125,
+      "fullVariance": 0.008333333333333333
+    },
+    {
+      "kind": "spin",
+      "delta": 2,
+      "state": "tilted",
+      "energy": 1,
+      "localVariance": 0.125,
+      "fullVariance": 0.03333333333333333
+    },
+    {
+      "kind": "spin",
+      "delta": 2,
+      "state": "singlet",
+      "energy": -4,
+      "localVariance": 0,
+      "fullVariance": 0
+    },
+    {
+      "kind": "spin",
+      "delta": 2,
+      "state": "molecular",
+      "energy": -2.443360002448928,
+      "localVariance": 0.04754289885285608,
+      "fullVariance": 0.03169526590190407
+    },
+    {
+      "kind": "h2",
+      "delta": null,
+      "state": "reference",
+      "energy": -1.1218636009999998,
+      "localVariance": 0.0005456016522240036,
+      "fullVariance": 0.0005456016522240036
+    },
+    {
+      "kind": "h2",
+      "delta": null,
+      "state": "parallel",
+      "energy": -0.3485489609999999,
+      "localVariance": 0.0005456016522239999,
+      "fullVariance": 0.0005456016522239999
+    },
+    {
+      "kind": "h2",
+      "delta": null,
+      "state": "plus",
+      "energy": -0.15633766099999988,
+      "localVariance": 0.00528059368547538,
+      "fullVariance": 0.00528059368547538
+    },
+    {
+      "kind": "h2",
+      "delta": null,
+      "state": "tilted",
+      "energy": -0.5418776209999998,
+      "localVariance": 0.0024144001910937794,
+      "fullVariance": 0.0024144001910937794
+    },
+    {
+      "kind": "h2",
+      "delta": null,
+      "state": "singlet",
+      "energy": -0.5069199609999998,
+      "localVariance": 0.010556946015750425,
+      "fullVariance": 0.010556946015750425
+    },
+    {
+      "kind": "h2",
+      "delta": null,
+      "state": "molecular",
+      "energy": -1.142170640288229,
+      "localVariance": 0.0010375793666254746,
+      "fullVariance": 0.0010375793666254746
+    }
+  ],
+  "negativeControls": {
+    "localRejectsXXandYY": true,
+    "invalidBellYYSignRejectedOnAllOutcomes": 4,
+    "swappedH2SiteEnergyErrorHa": 1.59174968
+  },
+  "h2ModelGroundEnergyHa": -1.142170640288229,
+  "repeatExperiments": [
+    {
+      "kind": "spin",
+      "state": "parallel",
+      "runs": 96,
+      "shotsPerMethodPerRun": 240,
+      "local": {
+        "mean": 0.9713541666666661,
+        "empiricalVariance": 0.027012883771929806,
+        "predictedVariance": 0.025
+      },
+      "full": {
+        "mean": 1,
+        "empiricalVariance": 0,
+        "predictedVariance": 0
+      }
+    },
+    {
+      "kind": "spin",
+      "state": "tilted",
+      "runs": 96,
+      "shotsPerMethodPerRun": 240,
+      "local": {
+        "mean": 0.47213541666666653,
+        "empiricalVariance": 0.038024602521929816,
+        "predictedVariance": 0.034375
+      },
+      "full": {
+        "mean": 0.4901041666666665,
+        "empiricalVariance": 0.006693439327485374,
+        "predictedVariance": 0.007291666666666667
+      }
+    },
+    {
+      "kind": "h2",
+      "state": "molecular",
+      "runs": 96,
+      "shotsPerMethodPerRun": 240,
+      "local": {
+        "mean": -1.1456723051111102,
+        "empiricalVariance": 0.0004897053319565927,
+        "predictedVariance": 0.0005187896833127373
+      },
+      "full": {
+        "mean": -1.1427134419652776,
+        "empiricalVariance": 0.00039712298971855366,
+        "predictedVariance": 0.0005187896833127373
+      }
+    }
+  ],
+  "execution": {
+    "backend": "Moonlab CPU WebAssembly",
+    "singleQubitProjectiveMeasurements": 293760,
+    "randomSource": "Deterministic xorshift32 input to native projective measurements"
+  }
+}

@@ -1,0 +1,32 @@
+# Lean 4 build caches
+lean/.lake/
+
+# Rust build artifacts
+rust/target/
+
+# C build artifacts
+c/build/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.venv/
+
+# LaTeX build intermediates (keep paper/main.bbl for clean-room arXiv parity)
+paper/*.aux
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+
+# Large ephemeral dense-projector raw dump (regenerated deterministically by scripts/generate_fixture_v2.py)
+results/dense_projector_reference.json
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+{
+  "engine": "tsotchke-moonlab-wasm-1.2.1",
+  "upstream_repo": "https://github.com/tsotchke/moonlab",
+  "pinned_commit": "cd3b2347e3739327548708073d7e4ac710cc6a6c",
+  "pinned_sha256": {
+    "moonlab.js": "a59ca4d8ff5d015f3acccec82ddcebf7ed1acbb7a8e4d9433bb2efc7b9905673",
+    "moonlab.wasm": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950"
+  },
+  "canonical_fnv1a_64": "2d6e76ef4b00f0e0",
+  "doilies_replayed": 33,
+  "signed_contexts_replayed": 495,
+  "states_per_context": 8,
+  "total_circuit_executions": 3960,
+  "total_joint_probabilities_verified": 31680,
+  "cases_by_dimension": {
+    "two_qubit": 120,
+    "four_qubit_projected": 3840
+  },
+  "total_clifford_diagonalization_gates": 31888,
+  "max_abs_error_vs_numpy_dense_projectors": 1.1102230246251565e-15,
+  "max_wrong_parity_mass": 0,
+  "max_normalization_error": 1.5543122344752192e-15,
+  "negative_controls": {
+    "wrong_sign_mutation_l1_error": 2,
+    "wire_swap_mutation_max_diff": 0.6035533905932733,
+    "wire_swap_detected_contexts": 346,
+    "non_commuting_pair_rejected": true
+  }
+}

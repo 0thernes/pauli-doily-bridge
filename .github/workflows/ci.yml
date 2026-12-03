@@ -1,0 +1,139 @@
+name: CI Verification Suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean-verify:
+    name: Lean 4.35.0 Pure-Kernel & Multi-Kernel Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4.35.0 proof suite and PalomarChallenge
+        working-directory: lean
+        run: |
+          lake build
+          lake build PalomarChallenge
+      - name: Audit #print axioms (zero Classical.choice, zero sorryAx, zero _native)
+        working-directory: lean
+        run: |
+          lake env lean VerifyAxioms.lean | tee /tmp/ci_lean_axioms.txt
+          ! grep -E "sorryAx|Classical\.choice|_native|ofReduceBool|trustCompiler" /tmp/ci_lean_axioms.txt
+          COUNT=$(grep -cE "depends on axioms:|does not depend on any axioms" /tmp/ci_lean_axioms.txt)
+          echo "Audited declarations: $COUNT"
+          test "$COUNT" -eq 31
+      - name: Verify README verbatim axioms match Lean output
+        run: python3 scripts/check_readme_axioms.py
+      - name: Independent kernel verification (leanchecker --fresh & paranoid)
+        working-directory: lean
+        run: |
+          lake env leanchecker --fresh PalomarSolution
+          lake env leanchecker-paranoid --fresh PalomarSolution
+      - name: Live Palomar tamper detection test
+        working-directory: lean
+        run: |
+          python3 - <<'EOF'
+          import pathlib, subprocess, tempfile, shutil
+          lean_dir = pathlib.Path.cwd()
+          with tempfile.TemporaryDirectory() as td:
+              dst = pathlib.Path(td) / "lean"
+              shutil.copytree(lean_dir, dst)
+              sol = dst / "PalomarSolution.lean"
+              txt = sol.read_text(encoding="utf-8")
+              assert "t1b_pauli_involution" in txt
+              sol.write_text(txt.replace("t1b_pauli_involution", "by sorry"), encoding="utf-8")
+              r = subprocess.run(["lake", "build", "PalomarSolution"], cwd=dst, capture_output=True, text=True)
+              r2 = subprocess.run(["lake", "env", "lean", "VerifyAxioms.lean"], cwd=dst, capture_output=True, text=True)
+              combined = r.stdout + r.stderr + r2.stdout + r2.stderr
+              assert (r.returncode != 0) or (r2.returncode != 0) or ("sorryAx" in combined), "Tamper test failed to detect sorry!"
+              print("PASS: live tamper injection detected cleanly.")
+          EOF
+
+  rust-verify:
+    name: Safe Rust Verifier (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Clippy, release tests, and canonical digest check
+        working-directory: rust
+        shell: bash
+        run: |
+          cargo clippy --all-targets -- -D warnings
+          cargo test --release
+          OUT=$(cargo run --release -- --json)
+          echo "$OUT"
+          echo "$OUT" | grep -q '"canonical_fnv1a_64": "2d6e76ef4b00f0e0"'
+
+  c11-verify:
+    name: ISO C11 Strict + ASan/UBSan + 100k Fuzz
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, verify, sanitize, and 100,000-iteration fuzz
+        working-directory: c
+        run: |
+          make clean
+          make test
+          make sanitize
+          OUT=$(./build/doily_bridge --json)
+          echo "$OUT"
+          echo "$OUT" | grep -q '"canonical_fnv1a_64":"2d6e76ef4b00f0e0"'
+
+  python-wasm-verify:
+    name: Python Dense Projectors + Hypothesis + Live Moonlab WASM (31,680 probs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Python test dependencies
+        run: pip install numpy pytest hypothesis matplotlib
+      - name: Verify committed SHA-256 manifest before execution
+        run: python3 scripts/make_manifest.py --verify
+      - name: Regenerate fixture & dense-projector reference (3,960 cases / 31,680 probs)
+        run: python3 scripts/generate_fixture_v2.py
+      - name: Run live pinned Tsotchke Moonlab WebAssembly replay & negative controls
+        run: node scripts/replay_moonlab_wasm.mjs
+      - name: Run pytest + Hypothesis + cross-engine parity suite
+        run: pytest -v tests/test_bridge.py
+
+  latex-paper:
+    name: AMS-LaTeX White Paper & Clean-Room arXiv Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: taiki-e/install-action@tectonic
+      - name: Compile paper/main.tex and verify zero warnings
+        working-directory: paper
+        run: |
+          tectonic -X compile main.tex --keep-logs
+          ! (grep -E "Warning|Overfull|Underfull|Undefined|Error" main.log | grep -v "Package: infwarerr")
+      - name: Clean-room compile dist/arxiv_submission.tar.gz
+        run: |
+          TMP=$(mktemp -d)
+          tar -xzf dist/arxiv_submission.tar.gz -C "$TMP"
+          (cd "$TMP" && tectonic -X compile main.tex --keep-logs)
+          ! (grep -E "Warning|Overfull|Underfull|Undefined|Error" "$TMP/main.log" | grep -v "Package: infwarerr")
+          test -s "$TMP/main.pdf"

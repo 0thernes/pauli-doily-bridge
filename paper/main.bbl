@@ -1,0 +1,65 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{aaronson2004improved}
+Scott Aaronson and Daniel Gottesman, \emph{Improved simulation of stabilizer
+  circuits}, Physical Review A \textbf{70} (2004), 052328,
+  \url{https://doi.org/10.1103/PhysRevA.70.052328}.
+
+\bibitem{mermin1990simple}
+N.~David Mermin, \emph{Simple unified form for the major no-hidden-variables
+  theorems}, Physical Review Letters \textbf{65} (1990), 3373--3376,
+  \url{https://doi.org/10.1103/PhysRevLett.65.3373}.
+
+\bibitem{mermin1993hidden}
+\bysame, \emph{Hidden variables and the two theorems of {John Bell}}, Reviews
+  of Modern Physics \textbf{65} (1993), 803--815,
+  \url{https://doi.org/10.1103/RevModPhys.65.803}.
+
+\bibitem{muller2022multiqubit}
+Axel Muller, Metod Saniga, Alain Giorgetti, Henri de~Boutray, and
+  Fr{\'e}d{\'e}ric Holweck, \emph{Multi-qubit doilies: enumeration for all
+  ranks and classification for ranks four and five}, 2022,
+  \url{https://arxiv.org/abs/2206.03599}.
+
+\bibitem{peres1990incompatible}
+Asher Peres, \emph{Incompatible results of quantum measurements}, Physics
+  Letters A \textbf{151} (1990), 107--108,
+  \url{https://doi.org/10.1016/0375-9601(90)90172-K}.
+
+\bibitem{saniga2025hexagons}
+Metod Saniga, Fr{\'e}d{\'e}ric Holweck, Colm Kelleher, Axel Muller, Alain
+  Giorgetti, and Henri de~Boutray, \emph{Hexagons govern three-qubit
+  contextuality}, Quantum \textbf{9} (2025), 1601,
+  \url{https://doi.org/10.22331/q-2025-01-20-1601}.
+
+\bibitem{scheie2021witnessing}
+A.~Scheie, Pontus Laurell, A.~M. Samarakoon, B.~Lake, S.~E. Nagler, G.~E.
+  Granroth, S.~Okamoto, G.~Alvarez, and D.~A. Tennant, \emph{Witnessing
+  entanglement in quantum magnets using neutron scattering}, Physical Review B
+  \textbf{103} (2021), 224434,
+  \url{https://doi.org/10.1103/PhysRevB.103.224434}.
+
+\bibitem{scheie2024tutorial}
+Allen Scheie, Pontus Laurell, Wolfgang Simeth, Elbio Dagotto, and D.~Alan
+  Tennant, \emph{Tutorial: Extracting entanglement signatures from neutron
+  spectroscopy}, 2024, \url{https://arxiv.org/abs/2409.15249}.
+
+\bibitem{verteletskyi2020measurement}
+Vladyslav Verteletskyi, Tzu-Ching Yen, and Artur~F. Izmaylov, \emph{Measurement
+  optimization in the variational quantum eigensolver using a minimum clique
+  cover}, The Journal of Chemical Physics \textbf{152} (2020), 124114,
+  \url{https://doi.org/10.1063/1.5141458}.
+
+\bibitem{you2007fidelity}
+Wen-Long You, Ying-Wai Li, and Shi-Jian Gu, \emph{Fidelity, dynamic structure
+  factor, and susceptibility in critical phenomena}, Physical Review E
+  \textbf{76} (2007), 022101, \url{https://doi.org/10.1103/PhysRevE.76.022101}.
+
+\end{thebibliography}

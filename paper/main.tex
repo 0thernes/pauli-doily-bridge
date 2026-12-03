@@ -1,0 +1,484 @@
+% SPDX-License-Identifier: Apache-2.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+
+\setlength{\textwidth}{6.25in}
+\setlength{\textheight}{8.75in}
+\setlength{\oddsidemargin}{0.125in}
+\setlength{\evensidemargin}{0.125in}
+\setlength{\topmargin}{-0.15in}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\GQ}{\mathrm{GQ}}
+\newcommand{\QQ}{\mathcal{Q}}
+\newcommand{\WW}{\mathcal{W}}
+\newcommand{\Id}{\mathrm{I}}
+
+\title[Pauli--Doily Contextuality and Classical Simulator Verification]{%
+  Machine-Checked Pauli--Doily Contextuality, Eight-Qubit Solid Factorizations,%
+  \\and Multi-Engine Quantum-Simulator Verification}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 2, 2026}
+
+\subjclass[2020]{Primary 81P13, 51E12; Secondary 68V20, 81P68}
+\keywords{Pauli contextuality, generalized quadrangle $\GQ(2,2)$, symplectic polar spaces,
+  eight-qubit totally isotropic solid, Lean~4 formal verification, Clifford diagonalization,
+  quantum geometric tensor}
+
+\begin{document}
+
+\begin{abstract}
+We construct and machine-verify an end-to-end mathematical and software bridge connecting
+finite-geometry Pauli contextuality with classical quantum-simulation, Hamiltonian measurement
+grouping, and spin-spectroscopy toolchains. Every core algebraic and combinatorial theorem is
+formalized in zero-Mathlib Lean~4.35.0 using pure constructive kernel proofs strictly within
+\texttt{[propext, Quot.sound]}---with zero \texttt{Classical.choice}, zero \texttt{sorry}, and
+zero external native checkers---closing four formal verification challenges
+(\texttt{QCB-001}--\texttt{QCB-004}). Specifically:
+(i) we derive the exact single-qubit and arbitrary-width $n$-qubit Pauli multiplication,
+commutation, and triple-sign laws from $2\times 2$ Gaussian-integer matrices;
+(ii) we prove purely in-kernel that the canonical two-qubit doily $\WW(3,2)\cong\GQ(2,2)$
+has exact contextuality degree $d=3$ via its $4$-uniform cover by $10$ embedded Peres--Mermin
+grids and attains $d=3$ on exactly $16\times 40 = 640$ of the $2^{15}=32{,}768$ deterministic
+sheets;
+(iii) we classify all $35$ balanced $4+4$ qubit factorizations of the eight-qubit totally
+isotropic real $\PG(3,2)$ solid on $\QQ^+(15,2)$, proving pairing-matrix symmetry
+$\Omega_L=\Omega_R$, the exact alternating-rank census $\{0:1,\;2:18,\;4:16\}$, a slot-pair
+edge-parity characterization of rank~$4$, and full certification of all $32$ projected
+four-qubit linear doilies ($d=3$, $640$ optimal sheets, negative-line count histogram
+$\{3:3,\;5:16,\;7:13\}$); and
+(iv) we prove exact DIMACS CNF parity equivalence, zero wrong-parity Born probability mass for
+arbitrary quantum states, discrete spectral Cauchy--Schwarz bounds for the quantum geometric
+tensor, and algebraic bounds for audited Bell-test defects.
+All $33$ certified doilies ($495$ signed contexts) are cross-verified to a bit-identical
+$64$-bit FNV-1a digest (\texttt{2d6e76ef4b00f0e0}) across Lean~4.35.0, Safe Rust, strict
+ISO~C11 (with ASan/UBSan and $100{,}000$ fuzz iterations), Python/NumPy dense projectors,
+and live Clifford-diagonalized execution in pinned Tsotchke Moonlab WebAssembly~1.2.1
+($3{,}960$ circuit executions, $31{,}680$ joint Born probabilities, maximum discrepancy
+$1.11\times 10^{-15}$, exact zero wrong-parity mass).
+\emph{Notice: this preprint is an independent research artifact and has not been externally
+peer reviewed.}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+State-independent quantum contextuality in multi-qubit Pauli groups exhibits a tight geometric
+structure governed by symplectic polar spaces $\WW(2N-1,2)$ and their embedded generalized
+quadrangles~\cite{peres1990incompatible,mermin1990simple,mermin1993hidden,muller2022multiqubit,saniga2025hexagons}.
+On two qubits, the $15$ non-identity Pauli observables and their $15$ maximal commuting triples
+form the doily $\WW(3,2)\cong\GQ(2,2)$: three triples multiply to $-\Id$, twelve multiply to
+$+\Id$, and no deterministic noncontextual value assignment $v\colon\{1,\dots,15\}\to\{+1,-1\}$
+can satisfy more than $12$ of the $15$ product constraints, giving exact contextuality degree
+$d=3$~\cite{muller2022multiqubit}. On higher numbers of qubits, linear four-qubit doilies
+arise naturally as balanced $4+4$ qubit restrictions of totally isotropic $\PG(3,2)$ solids
+embedded in the real hyperbolic quadric $\QQ^+(15,2)\subset\WW(15,2)$.
+
+In parallel, classical quantum-simulation ecosystems---exemplified by open-source C and WebAssembly
+statevector simulators, tensor-network codes, and quantum geometric tensor libraries such as
+\nolinkurl{tsotchke/moonlab} and \nolinkurl{tsotchke/quantum_geometric_tensor}---require strict
+algebraic regression tests that cannot be satisfied by single-observable unit checks alone.
+Auditing such codebases reveals recurring failure modes: omitted triple-product minus signs
+(e.g., treating $XX\cdot YY\cdot ZZ = -\Id$ as $+\Id$), qubit-endianness reversals,
+non-commuting measurement groupings, and subtle angle or standard-error formula defects.
+
+This work closes the gap between finite-geometry Pauli contextuality and executable simulator
+verification through four concrete contributions:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{Pure-Kernel Constructive Lean~4.35.0 Formalization (\texttt{QCB-001}--\texttt{QCB-004}).}
+        All $19$ core theorems, an umbrella Palomar Comparator contract, $4$ non-vacuity
+        witnesses, and $7$ adversarial sharpness/mutation refutations ($31$ audited declarations
+        total) compile with zero Mathlib dependencies, zero \texttt{Classical.choice}, zero
+        \texttt{sorry}, and zero external SAT/bitvector decision primitives
+        (\texttt{bv\_decide}/\texttt{native\_decide}), audited independently by both
+        \texttt{leanchecker} and \texttt{leanchecker-paranoid}.
+  \item \textbf{Complete $35$-Cut Census of the Eight-Qubit Totally Isotropic Real Solid.}
+        We formalize and certify every balanced $4+4$ partition of the eight-qubit totally
+        isotropic solid spanned by
+        $\langle\texttt{ZZZIXZIX},\texttt{IXIXXIXZ},\texttt{IXYIXYIZ},\texttt{XZXZYIIY}\rangle$,
+        proving pairing-matrix symmetry $\Omega_L=\Omega_R$, the exact rank histogram
+        $\{0:1,\;2:18,\;4:16\}$, a slot-pair edge-parity characterization of rank~$4$, and the
+        exact negative-line count distribution $\{3:3,\;5:16,\;7:13\}$ across all $32$
+        projected four-qubit linear doilies---identifying three minimal-negativity four-qubit
+        doilies (\texttt{4678}, \texttt{1358}, \texttt{1458}) alongside the previously examined
+        splits \texttt{1236|4578} and \texttt{1678|2345}.
+  \item \textbf{Five-Engine Cross-Verification Including Live Moonlab WebAssembly Replay.}
+        We verify exact bit-for-bit parity (FNV-1a $64$-bit digest \texttt{2d6e76ef4b00f0e0})
+        across Lean~4.35.0, Safe Rust (\texttt{\#![forbid(unsafe\_code)]}), strict ISO~C11
+        (ASan/UBSan plus $100{,}000$ fuzz iterations), Python/NumPy dense $2^n\times 2^n$
+        projectors, and live Clifford-diagonalized~\cite{aaronson2004improved} statevector
+        executions inside pinned Tsotchke Moonlab WebAssembly~1.2.1 across all $33$ doilies
+        ($495$ signed contexts $\times 8$ pure quantum states $= 3{,}960$ circuits $= 31{,}680$
+        joint Born probabilities), achieving maximum absolute error $1.11\times 10^{-15}$ and
+        exact zero wrong-parity probability mass.
+  \item \textbf{Physics Bridges and Zero-Install Browser Observatory.}
+        We connect the signed Bell doily context to Hamiltonian measurement
+        grouping~\cite{verteletskyi2020measurement} ($36$ verified XXZ and $\mathrm{H}_2$
+        configurations), prove the discrete spectral Cauchy--Schwarz bridge for the quantum
+        geometric tensor~\cite{you2007fidelity} against published
+        $\mathrm{Cu(NO_3)_2\cdot 2.5D_2O}$ neutron-scattering
+        data~\cite{scheie2021witnessing,scheie2024tutorial}, and publish a zero-CDN interactive
+        browser observatory at
+        \url{https://0thernes.github.io/pauli-doily-bridge/}.
+\end{enumerate}
+
+\section{Exact Pauli Algebra and Doily Contextuality}\label{sec:doily}
+
+Let $\mathcal{P}_1 = \{\Id, X, Y, Z\}$ be encoded by $\F_2^2$ integers $0,1,2,3$ with bitwise XOR
+addition. Define the single-qubit clash indicator $\mathrm{clash}(p,q)\in\{0,1\}$ by
+$\mathrm{clash}(p,q)=1$ iff $p,q\neq 0$ and $p\neq q$, and the quarter-turn phase exponent
+$\phi(p,q)\in\{0,1,2,3\}$ by $\phi(p,q)=1$ for $(p,q)\in\{(X,Y),(Y,Z),(Z,X)\}$,
+$\phi(p,q)=3$ for the reversed cyclic pairs, and $0$ otherwise. For $n$-qubit words
+$u=(u_1,\dots,u_n)$ and $v=(v_1,\dots,v_n)$ in $\mathcal{P}_1^n$, define
+\[
+  \mathrm{commute}(u,v) \iff \sum_{k=1}^{n}\mathrm{clash}(u_k,v_k) \equiv 0 \pmod{2},
+  \qquad
+  \Phi(u,v) = \sum_{k=1}^{n}\phi(u_k,v_k).
+\]
+
+\begin{theorem}[Multi-Qubit Pauli Algebra, Challenge \texttt{QCB-001}, Lean \texttt{T1a}--\texttt{T1f}]\label{thm:pauli}
+Representing $\mathcal{P}_1$ explicitly as $2\times 2$ matrices over the Gaussian integers
+$\mathbb{Z}[i]$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item For all $p,q\in\mathcal{P}_1$, $M(p)M(q) = i^{\phi(p,q)}M(p\oplus q)$, $M(p)^2=\Id_2$,
+        and $M(p)M(q)=M(q)M(p)$ if and only if $\mathrm{clash}(p,q)=0$.
+  \item For all equal-length $n$-qubit words $u,v$, commutation is symmetric
+        ($\mathrm{commute}(u,v)=\mathrm{commute}(v,u)$), every commuting pair satisfies
+        $\Phi(u,v)\equiv 0\pmod{2}$ (hence $P_u P_v = \pm P_{u\oplus v}$ with a real sign),
+        and the triple-sign parity $\mathrm{neg}(u,v)\coloneqq (\Phi(u,v)\bmod 4 = 2)$ is
+        symmetric: $\mathrm{neg}(u,v)=\mathrm{neg}(v,u)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Part~(a) is discharged by exact Gaussian-integer matrix arithmetic over all $4\times 4=16$ pairs
+in \texttt{PauliAlgebra.lean} (\texttt{t1a}--\texttt{t1c}). Part~(b) proceeds by structural
+induction on equal-length lists of $\mathcal{P}_1$ letters using the single-qubit parity identity
+$\phi(a,b)\equiv\mathrm{clash}(a,b)\pmod{2}$ and $\phi(a,b)+\phi(b,a)\equiv 0\pmod{4}$
+(\texttt{t1d}--\texttt{t1f}).
+\end{proof}
+
+Applying Theorem~\ref{thm:pauli} to the canonical two-qubit generator basis
+$(XI, ZI, IX, IZ)$ produces $15$ non-identity words $W_m$ ($m\in\{1,\dots,15\}$) and $15$
+commuting triples $L=(a,b,c,s)$ with $c=a\oplus b$ and $s\in\{+1,-1\}$. Three lines carry
+negative product sign: $(XX,ZZ,YY)$, $(ZX,YZ,XY)$, and $(YX,XZ,ZY)$.
+
+\begin{theorem}[Pure-Kernel Two-Qubit Doily Contextuality, \textup{\texttt{QCB-004}}, \textup{\texttt{T2a}--\texttt{T2d}}]\label{thm:doily}
+Let $\mathcal{L}_{\mathrm{2Q}}$ denote the $15$ signed commuting lines derived from $(XI,ZI,IX,IZ)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item $\mathcal{L}_{\mathrm{2Q}}$ satisfies the generalized quadrangle $\GQ(2,2)$ axioms
+        ($15$ points, $15$ lines of size~$3$, $3$ lines per point, unique collinearity from any
+        off-line point) with exactly $3$ negative lines (\textup{\texttt{t2a}}).
+  \item Every assignment $f\colon\{1,\dots,15\}\to\F_2$ misses at least one of the six contexts
+        in the canonical embedded Peres--Mermin $3\times 3$ grid, with equality at the all-plus
+        sheet $f\equiv 0$ (\textup{\texttt{t2b}}).
+  \item Every deterministic sheet $f$ satisfies $\mathrm{misses}(\mathcal{L}_{\mathrm{2Q}},f)\ge 3$
+        (\textup{\texttt{t2c}}).
+  \item The all-plus sheet attains $3$ misses, and across all $2^{15}=32{,}768$ deterministic
+        sheets, exactly $16\times 40 = 640$ attain the minimum $d=3$ (\textup{\texttt{t2d}}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For~(b), if all $6$ contexts of a $3\times 3$ grid with odd negative-line count were satisfied,
+XOR-summing all $6$ equations cancels every point variable twice, yielding $0=1$. For~(c), we
+explicitly verify in-kernel that $\mathcal{L}_{\mathrm{2Q}}$ is covered $4$-uniformly by $10$
+embedded odd-parity $3\times 3$ grids $G_1,\dots,G_{10}$: each line lies in exactly $4$ grids,
+so
+\[
+  4\cdot \mathrm{misses}(\mathcal{L}_{\mathrm{2Q}},f)
+  \;=\; \sum_{j=1}^{10}\mathrm{misses}(G_j,f)
+  \;\ge\; 10
+  \;\Longrightarrow\; \mathrm{misses}(\mathcal{L}_{\mathrm{2Q}},f) \ge 3.
+\]
+This pure-kernel double-counting proof completely replaces external SAT/bitvector decision
+checkers (\texttt{bv\_decide}/\texttt{LRAT}) and introduces zero \texttt{Classical.choice}.
+For~(d), adding any linear character $\chi_\alpha(m)=\langle\alpha,m\rangle_{\F_2}$
+($\alpha\in\F_2^4$) preserves every triple XOR $f(a)\oplus f(b)\oplus f(a\oplus b)$, partitioning
+the $2^{15}$ sheets into $2^{11}=2{,}048$ gauge-fixed orbits of size~$16$ (fixing the four
+generators $m\in\{1,2,4,8\}$ to~$0$). Exact kernel evaluation counts $40$ gauge-fixed optima,
+giving $16\times 40 = 640$.
+\end{proof}
+
+\section{All \texorpdfstring{$35$}{35} Balanced \texorpdfstring{$4+4$}{4+4} Splits of the Eight-Qubit Solid}\label{sec:splits}
+
+Consider the four eight-qubit Pauli generators
+\[
+  g_1 = \texttt{ZZZIXZIX},\quad
+  g_2 = \texttt{IXIXXIXZ},\quad
+  g_3 = \texttt{IXYIXYIZ},\quad
+  g_4 = \texttt{XZXZYIIY}.
+\]
+Their $15$ nonzero products span a totally isotropic $\PG(3,2)$ solid ($15$ points, $35$ lines)
+inside the symmetric (real) hyperbolic quadric $\QQ^+(15,2)\subset\WW(15,2)$ (every word has an
+even number of $Y$ factors, verified by \texttt{t3a}). Let $\mathcal{C}_{35}$ denote all
+$\frac{1}{2}\binom{8}{4}=35$ balanced $4+4$ partitions $L\sqcup R = \{1,\dots,8\}$ canonically
+anchored by $1\in L$. For any subset of qubit slots $S\subseteq\{1,\dots,8\}$, define the
+restricted $4\times 4$ alternating pairing matrix $\Omega_S\in\F_2^{4\times 4}$ by
+$(\Omega_S)_{ij} = \sum_{s\in S}\mathrm{clash}((g_i)_s,(g_j)_s)\bmod 2$.
+
+\begin{theorem}[Complete $35$-Cut Factorization and $32$-Doily Certification, \textup{\texttt{QCB-002}}, \textup{\texttt{T3a}--\texttt{T3e}}]\label{thm:splits}
+Across all $35$ balanced $4+4$ cuts $L\sqcup R\in\mathcal{C}_{35}$ of the eight-qubit solid
+$\langle g_1,g_2,g_3,g_4\rangle$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Pairing symmetry (\textup{\texttt{t3b}}):} $\Omega_L = \Omega_R$ for every cut
+        $L\sqcup R\in\mathcal{C}_{35}$.
+  \item \textbf{Exact rank census (\textup{\texttt{t3c}}):} $\mathrm{rank}_{\F_2}(\Omega_L)\in\{0,2,4\}$
+        with exact histogram $\{0:1,\;2:18,\;4:16\}$. The unique rank-$0$ cut is
+        \textup{\texttt{1278|3456}} ($35$ commuting projected lines per half); all $18$ rank-$2$ cuts
+        yield $19$ commuting projected lines per half.
+  \item \textbf{Edge-parity characterization (\textup{\texttt{t3d}}):} Let $E_4$ be the set of $2$-slot
+        pairs $\{i,j\}\subset\{1,\dots,8\}$ whose $4$-generator projection into $\F_2^4$ has full
+        rank~$4$. Then $\mathrm{rank}_{\F_2}(\Omega_L)=4$ if and only if an odd number of edges
+        in $E_4$ have both endpoints in $L$.
+  \item \textbf{Certification of all $32$ projected four-qubit doilies (\textup{\texttt{t3e}}):} For every
+        one of the $16$ rank-$4$ cuts ($32$ projected four-qubit halves, $480$ signed four-qubit
+        contexts total), both halves are genuine linear four-qubit doilies $\WW(3,2)\cong\GQ(2,2)$
+        sharing the identical $15$-triple index graph; every half admits a $4$-uniform cover by
+        $10$ embedded odd-parity Peres--Mermin grids ($d\ge 3$) and explicitly attains $3$ misses
+        at a certified gauge-fixed witness ($d=3$, $640$ optimal sheets).
+  \item \textbf{Exact negative-line distribution (\textup{\texttt{t3e}}):} Across the $32$ projected
+        four-qubit linear doilies, the number of negative lines is always odd and takes exact
+        values $\{3:3,\;5:16,\;7:13\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_35cuts_parity.pdf}
+  \caption{Complete $35$-cut classification of the eight-qubit totally isotropic real $\PG(3,2)$
+    solid spanned by $\langle g_1,g_2,g_3,g_4\rangle$:
+    (a)~exact alternating-rank histogram $\{0:1,\,2:18,\,4:16\}$;
+    (b)~negative-line distribution $\{3:3,\,5:16,\,7:13\}$ across all $32$ projected four-qubit
+    linear doilies (every doily has exact $d=3$ and $640$ optimal sheets);
+    (c)~the $8$-vertex slot-pair rank-$4$ parity graph with the split \texttt{1236|4578}
+    highlighted (dark teal edges lie inside $L=\{1,2,3,6\}$, gold inside $R=\{4,5,7,8\}$).}
+  \label{fig:cuts}
+\end{figure}
+
+Table~\ref{tab:rank4cuts} records the complete list of all $16$ rank-$4$ cuts together with their
+left/right negative-line counts and smallest certified $11$-bit gauge-fixed optimal witness
+indices $k_L,k_R$ proved in \texttt{EightQubitSplits.lean}. Notably, in addition to the
+$(7,5)$ and $(5,7)$ splits $\texttt{1236|4578}$ and $\texttt{1678|2345}$, the full census
+uncovers four distinct unordered negative-line pairings---$\{3,5\}$ ($1$ cut), $\{3,7\}$
+($2$ cuts), $\{5,5\}$ ($2$ cuts), and $\{5,7\}$ ($11$ cuts)---including three four-qubit linear
+doilies (\texttt{4678}, \texttt{1358}, \texttt{1458}) that achieve the minimal possible count of
+$3$ negative lines (matching the sign weight of the canonical two-qubit doily, with the all-plus
+sheet $k=0$ immediately optimal).
+
+\begin{table}[htbp]
+  \centering
+  \caption{All $16$ rank-$4$ balanced $4+4$ cuts of the eight-qubit totally isotropic solid
+    ($32$ projected four-qubit linear doilies, all with $15$ lines, exact $d=3$, and $640$ optimal
+    sheets). Columns $k_L,k_R$ list the smallest certified $11$-bit gauge-fixed witness masks
+    verified in Lean~4.35.0 (\texttt{t3e}).}
+  \label{tab:rank4cuts}
+  \small
+  \begin{tabular}{@{}cccccc|cccccc@{}}
+    \toprule
+    \# & Cut $L\mid R$ & $n^-_L$ & $n^-_R$ & $k_L$ & $k_R$ &
+    \# & Cut $L\mid R$ & $n^-_L$ & $n^-_R$ & $k_L$ & $k_R$ \\
+    \midrule
+    1  & \texttt{1235|4678} & 7 & \textbf{3} &  9 &  0 &  9 & \texttt{1358|2467} & \textbf{3} & 7 &  0 &  65 \\
+    2  & \texttt{1236|4578} & 7 & 5          & 18 & 17 & 10 & \texttt{1368|2457} & 7 & 5          &  9 &  51 \\
+    3  & \texttt{1245|3678} & 7 & 5          & 18 & 17 & 11 & \texttt{1458|2367} & \textbf{3} & 5 &  0 & 129 \\
+    4  & \texttt{1246|3578} & 7 & 5          &  3 & 10 & 12 & \texttt{1467|2358} & 5 & 7          & 10 & 136 \\
+    5  & \texttt{1247|3568} & 5 & 7          &  3 &  9 & 13 & \texttt{1468|2357} & 7 & 5          & 34 &  24 \\
+    6  & \texttt{1267|3458} & 5 & 7          &  3 & 111 & 14 & \texttt{1478|2356} & 5 & 7          & 51 &   9 \\
+    7  & \texttt{1347|2568} & 5 & 7          & 36 & 72 & 15 & \texttt{1567|2348} & 5 & 5          & 10 &  17 \\
+    8  & \texttt{1357|2468} & 5 & 5          & 40 & 130 & 16 & \texttt{1678|2345} & 5 & 7          & 10 &  17 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Quantum Probability, Grouping, and Spectroscopy Bridges}\label{sec:bridges}
+
+To turn finite-geometry contextuality into an executable verification harness for classical
+quantum simulators and physics libraries, we prove four exact bridge contracts in
+\texttt{BridgeContracts.lean} (Challenge~\texttt{QCB-003}):
+
+\begin{theorem}[Formal Bridge Contracts, \textup{\texttt{QCB-003}}, \textup{\texttt{T4a}--\texttt{T4d}}]\label{thm:bridge}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{DIMACS CNF equivalence (\textup{\texttt{t4a}}):} For every signed triple $(a,b,c,\mathrm{neg})$,
+        the four-clause CNF encoding is satisfied iff $a\oplus b\oplus c=\mathrm{neg}$.
+  \item \textbf{Exact joint Born probability parity (\textup{\texttt{t4b}}):} For any commuting Pauli
+        triple $(A,B,C)$ with $AB=sC$ ($s\in\{+1,-1\}$) and any quantum state with marginal
+        expectations $(m_A,m_B,m_C)$, the joint outcome probability
+        \[
+          P(o_A,o_B,o_C) = \frac{1}{8}\bigl(1 + o_A m_A + o_B m_B + o_C m_C
+          + s o_A o_B m_C + s o_A o_C m_B + s o_B o_C m_A + s o_A o_B o_C\bigr)
+        \]
+        vanishes identically whenever $o_A o_B o_C = -s$ and sums to~$1$ across all eight
+        outcomes $(o_A,o_B,o_C)\in\{+1,-1\}^3$.
+  \item \textbf{Spectroscopy Cauchy--Schwarz bound (\textup{\texttt{t4c}}):} For any finite non-negative
+        spectral weights $\{w_k\ge 0\}$ and reciprocal gaps $\{r_k\}$,
+        $\bigl(\sum_k w_k r_k\bigr)^2 \le \bigl(\sum_k w_k\bigr)\bigl(\sum_k w_k r_k^2\bigr)$,
+        yielding $M_{-1}^2/M_0 \le g = \sum_k w_k/\Delta_k^2$ for the Fubini--Study quantum
+        geometric metric~\cite{you2007fidelity}.
+  \item \textbf{Audited Bell-test bounds (\textup{\texttt{t4d}}):} For integers $p,q$ with $q>0$ and
+        $2(p-q)^2=q^2$, necessarily $p<2q$ (excluding naive $2\times$ CHSH angle bugs), and for
+        any four correlators $e_1,\dots,e_4\in[-1,1]$, $\sum_{j=1}^4(1-e_j^2)\le 4$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Live Clifford-Diagonalized Replay in Pinned Moonlab WebAssembly}
+
+For every commuting Pauli triple $(A,B,C=sAB)$ on $n\in\{2,4\}$ qubits, we synthesize an exact
+stabilizer diagonalization circuit $U\in\langle H,S^\dagger,\mathrm{CNOT}\rangle$
+(\cite{aaronson2004improved}) mapping $A$ to $\pm Z_{p_0}$ and $B$ to
+$\pm Z_{p_0}^\alpha Z_{p_1}$, so that all three operators become diagonal in the computational
+$Z$-basis. Executing $U|\psi\rangle$ inside the pinned upstream WebAssembly binary
+\texttt{tsotchke/moonlab} (commit \texttt{cd3b2347}, version~1.2.1, SHA-256 verified) across all
+$33$ certified doilies ($495$ signed contexts) and $8$ pure quantum states (four computational
+basis states, $|+\rangle^{\otimes n}$, $\mathrm{GHZ}_+$, complex-phase $\mathrm{GHZ}_i$, and a
+non-Clifford tilted $\mathrm{Ry}/\mathrm{Rz}/H/\mathrm{CNOT}$ state) executes $3{,}960$ circuits
+($31{,}888$ Clifford gates; $31{,}680$ individual joint Born probabilities).
+
+Compared against our independent Python/NumPy $2^n\times 2^n$ dense-projector oracle, the
+maximum absolute probability discrepancy across all $31{,}680$ probabilities is
+$1.11\times 10^{-15}$ ($\approx 5\varepsilon_{\mathrm{mach}}$), the maximum normalization error is
+$1.55\times 10^{-15}$, and the wrong-parity probability mass is \emph{identically zero} ($0.0$).
+Injecting deliberate mutations confirms high fault sensitivity (Figure~\ref{fig:moonlab}a):
+flipping the sign of $(XX,ZZ,YY)$ from $-\Id$ to $+\Id$ yields total variation error $L_1=2.0$
+($100\%$ wrong-parity mass); reversing qubit endianness diverges visibly on $346$ of $480$
+four-qubit contexts ($\max|\Delta P|=0.6036$); and non-commuting pairs such as $(XI,ZI)$ are
+rejected outright by the Clifford synthesizer.
+
+\subsection{Commuting Measurement Grouping and QGT Spin Spectroscopy}
+
+Embedding the negative two-qubit doily line $\{XX,YY,ZZ\}$ into the Heisenberg XXZ spin dimer
+$H(\Delta)=XX+YY+\Delta ZZ$ collapses three local qubit-wise commuting readout settings into a
+single entangled Bell basis~\cite{verteletskyi2020measurement}. Replayed across $36$
+configurations of the XXZ dimer and minimal-basis $\mathrm{H}_2$ in pinned Moonlab WASM
+($36\times 120 + 3\times 96\times 240$ shots $=293{,}760$ native single-qubit projective
+measurements), native Born energies and estimator variances match dense $4\times 4$ matrices to
+$<2.22\times 10^{-15}$ (Figure~\ref{fig:moonlab}b).
+
+Finally, evaluating the staggered-field Heisenberg $2$-spin dimer and $4$-spin alternating chain
+($28$ parameter/drive combinations, Figure~\ref{fig:spec}) verifies that the exact spectral
+quantum geometric metric $g=\sum w_n/\Delta_n^2$ satisfies the Lean-proved Cauchy--Schwarz lower
+bound $M_{-1}^2/M_0 \le g \le M_0/\Delta_{\min}^2$ (tight on single-gap $2$-spin dimers, strict
+on multi-peak $4$-spin chains; exact zero on the uniform-drive control), agrees with the pinned
+native QGTL C kernel to $3.02\times 10^{-10}$, and reproduces the published
+$\mathrm{Cu(NO_3)_2\cdot 2.5D_2O}$ inelastic neutron-scattering normalized Quantum Fisher
+Information $\mathrm{nQFI}=2.299\pm 0.491$ (rounding to $2.3\pm 0.5$ at
+$T=0.3\,\mathrm{K}$~\cite{scheie2021witnessing,scheie2024tutorial}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_moonlab_parity.pdf}
+  \caption{Live Tsotchke Moonlab WebAssembly~1.2.1 verification:
+    (a)~clean parity agreement across all $31{,}680$ joint Born probabilities vs.\ Python/NumPy
+    dense projectors alongside injected wire-swap and sign-flip negative mutation controls;
+    (b)~Heisenberg XXZ dimer ($\Delta=1$) shot-budget variance comparing local qubit-wise
+    commuting ($3$ bases) against full Bell doily context grouping ($1$ entangled basis).}
+  \label{fig:moonlab}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_qgt_spectroscopy.pdf}
+  \caption{Quantum geometric tensor spectroscopy bridge across staggered field $h/J$:
+    exact spectral metric $g=\sum w_n/\Delta_n^2$, pinned native QGTL C kernel (open circles,
+    max discrepancy $3.02\times 10^{-10}$), Lean-proved Cauchy--Schwarz lower bound
+    $M_{-1}^2/M_0$, and global-gap upper bound $M_0/\Delta_{\min}^2$ on
+    (a)~the $2$-spin dimer (single allowed gap; tight equality) and
+    (b)~the $4$-spin alternating chain (multi-peak separation).}
+  \label{fig:spec}
+\end{figure}
+
+\FloatBarrier
+
+\section{Cross-Engine Audit, Honest Boundaries, and Reproducibility}\label{sec:audit}
+
+Table~\ref{tab:engines} summarizes the five independent engines verifying this work. All four
+executable engines emit the identical canonical $64$-bit FNV-1a digest
+\texttt{2d6e76ef4b00f0e0} hashing all $15$ two-qubit doily lines, all $35$ cut ranks, and all
+$480$ projected four-qubit doily lines.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Independent cross-verification summary across five toolchains.}
+  \label{tab:engines}
+  \footnotesize
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Engine & Scope Certified & Primary Assurance Metric & Digest / Audit \\
+    \midrule
+    Lean~4.35.0 & \texttt{QCB-001}--\texttt{004} ($31$ decls) & Strictly \texttt{[propext, Quot.sound]} & \texttt{leanchecker-paranoid} \\
+    Safe Rust & $33$ doilies, $35$ cuts, controls & \texttt{forbid(unsafe\_code)}, $0$ deps & \texttt{2d6e76ef4b00f0e0} \\
+    ISO~C11 & $33$ doilies, $35$ cuts, $10^5$ fuzz & \texttt{-Werror -Wpedantic}, ASan/UBSan & \texttt{2d6e76ef4b00f0e0} \\
+    Python/NumPy & $31{,}680$ dense probs & Norm err $4.44\times 10^{-16}$; Hypothesis & \texttt{2d6e76ef4b00f0e0} \\
+    Moonlab WASM & $3{,}960$ Clifford circuits & Diff $1.11\times 10^{-15}$; wrong-par $=0$ & \texttt{2d6e76ef4b00f0e0} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{remark}[Honest Verification Boundaries and AI Disclosure]
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item All Moonlab WebAssembly and QGTL checks run on classical CPU hardware using pinned
+        upstream artifacts; no physical quantum processor or hardware advantage is claimed.
+  \item Every formal theorem in Sections~\ref{sec:doily}--\ref{sec:bridges} is kernel-checked
+        in Lean~4.35.0; empirical neutron-scattering numbers rely on the SHA-256-pinned processed
+        data of Scheie et~al.~\cite{scheie2024tutorial}.
+  \item This manuscript and its accompanying Lean~4, Rust, C11, Python, and browser code were
+        developed with AI-assisted coding and proof-engineering workflows; all mathematical
+        claims are independently machine-checked by the Lean~4.35.0 kernel and five executable
+        verifiers. This preprint has not undergone external peer review.
+\end{enumerate}
+\end{remark}
+
+\section*{Data and Code Availability}
+
+All Lean~4.35.0 proofs, Safe Rust and ISO~C11 verifiers, Python/NumPy oracle, Moonlab
+WebAssembly replay scripts, SHA-256 manifests, and the zero-CDN interactive browser observatory
+are publicly archived at \url{https://github.com/0thernes/pauli-doily-bridge} and deployed live
+at \url{https://0thernes.github.io/pauli-doily-bridge/}.
+
+\section*{Acknowledgments}
+
+The author thanks Metod Saniga for introducing the balanced $4+4$ eight-qubit totally isotropic
+solid factorizations and stimulating discussions on multi-qubit linear doilies, and acknowledges
+the open-source authors of \nolinkurl{tsotchke/moonlab},
+\nolinkurl{tsotchke/quantum_geometric_tensor},
+and the Scheie et~al.\ neutron-spectroscopy tutorial dataset.
+
+{\raggedright
+\bibliographystyle{amsplain}
+\bibliography{references}
+}
+
+\end{document}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pauli–Doily–Moonlab Observatory | Interactive Contextuality &amp; Verification Bridge</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span>Pauli–Doily–Moonlab Observatory</span>
+        <span class="brand-badge">v1.0.0</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="./index.html" aria-current="page">Overview</a>
+        <a href="./doily-bridge.html">Doily &amp; Peres–Mermin</a>
+        <a href="./splits-and-replay.html">35 Cuts &amp; Live Moonlab WASM</a>
+        <a href="./tsotchke-bridge.html">Tsotchke Bridge &amp; Spectroscopy</a>
+        <a href="./blueprint/index.html">Lean 4 Blueprint</a>
+        <a href="./Donahue_2026_pauli_doily_bridge.pdf">White Paper (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="kicker">Open-Source Browser Observatory · Zero-CDN · Lean 4.35.0 + Rust + C11 + Python + Moonlab WASM</div>
+      <h1>Finite-Geometry Pauli Contextuality &amp; Classical Quantum-Simulation Verification Bridge</h1>
+      <p class="lead">
+        Machine-checked Lean 4.35.0 proofs (zero <code>Classical.choice</code>, zero <code>sorry</code>, zero Mathlib)
+        and live in-browser Tsotchke Moonlab WebAssembly execution bridging the two-qubit doily
+        <em>W(3,2) &cong; GQ(2,2)</em>, all 35 balanced <code>4+4</code> factorizations of the eight-qubit totally isotropic
+        real <em>PG(3,2)</em> solid on <em>Q<sup>+</sup>(15,2)</em>, Hamiltonian commuting measurement grouping, and
+        quantum geometric tensor spin spectroscopy.
+      </p>
+      <div class="btn-row">
+        <a class="btn" href="./splits-and-replay.html">Launch 35-Cut &amp; Live Moonlab WASM Lab</a>
+        <a class="btn secondary" href="./doily-bridge.html">Explore 2-Qubit Doily &amp; Peres–Mermin</a>
+        <a class="btn secondary" href="./tsotchke-bridge.html">Tsotchke 30-Repo &amp; Spectroscopy Bridge</a>
+        <a class="btn secondary" href="./blueprint/index.html">Lean 4 Dependency Blueprint</a>
+        <a class="btn secondary" href="./Donahue_2026_pauli_doily_bridge.pdf">Read White Paper PDF</a>
+        <a class="btn secondary" href="https://github.com/0thernes/pauli-doily-bridge" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+
+      <div class="metrics-grid" aria-label="Verified quantitative summary">
+        <div class="metric">
+          <div class="val">33 / 495</div>
+          <div class="lbl">Certified linear doilies (1 two-qubit + 32 four-qubit) &amp; signed contexts</div>
+        </div>
+        <div class="metric">
+          <div class="val">1 : 18 : 16</div>
+          <div class="lbl">Exact alternating-rank census across all 35 eight-qubit 4+4 cuts</div>
+        </div>
+        <div class="metric">
+          <div class="val">d = 3 / 640</div>
+          <div class="lbl">Exact contextuality degree &amp; optimal fixed-sheet count on all 33 doilies</div>
+        </div>
+        <div class="metric">
+          <div class="val">31,680</div>
+          <div class="lbl">Live Moonlab WASM joint Born probabilities (max err 1.11&times;10<sup>&minus;15</sup>)</div>
+        </div>
+        <div class="metric">
+          <div class="val">31 / 31</div>
+          <div class="lbl">Lean 4.35.0 audited theorems strictly in <code>[propext, Quot.sound]</code></div>
+        </div>
+        <div class="metric">
+          <div class="val mono" style="font-size:1.05rem;padding-top:0.2rem">2d6e76ef4b00f0e0</div>
+          <div class="lbl">Bit-identical 64-bit FNV-1a digest across Rust, C11, Python &amp; WASM</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="Interactive laboratory modules">
+      <article class="card">
+        <span class="pill info">Lab 1 · Interactive Geometry</span>
+        <h2>Two-Qubit Doily &amp; Peres–Mermin Lab</h2>
+        <p>
+          Click any of the 15 two-qubit Pauli observables to flip its classical &plusmn;1 pre-assignment, watch all 15 lines
+          and all 10 embedded Peres–Mermin 3&times;3 grids update live, sweep all 32,768 sheets in-browser to recover
+          <code>d = 3</code> (640 optima), and inject sign mutations to test falsifiability.
+        </p>
+        <div class="btn-row" style="margin-top:auto">
+          <a class="btn secondary" href="./doily-bridge.html">Open Lab 1 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="pill ok">Lab 2 · Live WebAssembly</span>
+        <h2>All 35 Eight-Qubit Splits &amp; Moonlab WASM Replay</h2>
+        <p>
+          Inspect every one of the 35 balanced <code>4+4</code> cuts of the eight-qubit totally isotropic <em>PG(3,2)</em> solid
+          (including <code>1236|4578</code>, <code>1678|2345</code>, the three 3-negative-line projected doilies, and the unique
+          rank-0 cut <code>1278|3456</code>) and execute live Clifford diagonalization inside Tsotchke&rsquo;s pinned Moonlab
+          WebAssembly simulator right in your browser.
+        </p>
+        <div class="btn-row" style="margin-top:auto">
+          <a class="btn" href="./splits-and-replay.html">Open Lab 2 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="pill warn">Lab 3 · Ecosystem &amp; Physics</span>
+        <h2>Tsotchke 30-Repo Bridge, Grouping Pilot &amp; QGT Spectroscopy</h2>
+        <p>
+          Filter the 30-repository Tsotchke classical-quantum portfolio, explore the verified Moonlab commuting-context
+          Hamiltonian grouping pilot (Heisenberg XXZ &amp; H<sub>2</sub>), and inspect the quantum geometric tensor
+          Cauchy–Schwarz spectroscopy bridge against published Cu(NO<sub>3</sub>)<sub>2</sub>&middot;2.5D<sub>2</sub>O neutron data.
+        </p>
+        <div class="btn-row" style="margin-top:auto">
+          <a class="btn secondary" href="./tsotchke-bridge.html">Open Lab 3 &rarr;</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-card">
+      <h2>Five-Engine Cross-Verification Ledger</h2>
+      <p style="color:var(--ink-muted);margin-top:0">
+        Every combinatorial and quantum-probability claim in this repository is cross-checked by five independent toolchains
+        sharing zero implementation code and agreeing on the exact canonical FNV-1a 64-bit digest
+        <code>2d6e76ef4b00f0e0</code>.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Engine / Kernel</th>
+              <th>Scope Verified</th>
+              <th>Key Metric / Assurance</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lean 4.35.0</strong> (pure kernel, 0 Mathlib)</td>
+              <td>Challenges <code>QCB-001</code>&ndash;<code>QCB-004</code> (19 theorems + umbrella + 4 non-vacuity + 7 adversarial)</td>
+              <td>31/31 audited strictly in <code>[propext, Quot.sound]</code>; zero <code>Classical.choice</code>, zero <code>sorry</code>, zero <code>_native</code></td>
+              <td><span class="pill ok">VERIFIED</span></td>
+            </tr>
+            <tr>
+              <td><strong>Safe Rust</strong> (<code>#![forbid(unsafe_code)]</code>)</td>
+              <td>2-qubit doily + all 35 cuts + all 32 projected 4Q doilies (32,768 sheets &times; 33) + negative controls</td>
+              <td>Digest <code>2d6e76ef4b00f0e0</code>; <code>clippy -D warnings</code> clean; 0 dependencies</td>
+              <td><span class="pill ok">VERIFIED</span></td>
+            </tr>
+            <tr>
+              <td><strong>ISO C11</strong> (<code>-Wall -Wextra -Werror -Wpedantic</code>)</td>
+              <td>Exact 2Q + 35-cut + 32 projected doilies + ASan/UBSan + 100,000-iteration fuzz oracle</td>
+              <td>Digest <code>2d6e76ef4b00f0e0</code>; 100,000 fuzz iterations (54,035 commuting triples), 0 failures</td>
+              <td><span class="pill ok">VERIFIED</span></td>
+            </tr>
+            <tr>
+              <td><strong>Python + NumPy</strong> (dense 2<sup>n</sup>&times;2<sup>n</sup> projectors)</td>
+              <td>33 doilies &times; 15 contexts &times; 8 states = 3,960 cases (31,680 probabilities) + Hypothesis property suite</td>
+              <td>Digest <code>2d6e76ef4b00f0e0</code>; wrong-parity mass = <code>0.0</code>; max norm err <code>4.44&times;10<sup>&minus;16</sup></code></td>
+              <td><span class="pill ok">VERIFIED</span></td>
+            </tr>
+            <tr>
+              <td><strong>Tsotchke Moonlab WASM 1.2.1</strong> (pinned <code>cd3b234</code>)</td>
+              <td>Live Clifford diagonalization circuits (31,888 gates) across all 3,960 context/state pairs + mutation controls</td>
+              <td>Max diff vs NumPy = <code>1.11&times;10<sup>&minus;15</sup></code>; wrong-parity = <code>0</code>; sign-flip L1 = <code>2.0</code>; wire-swap caught on 346/480 4Q contexts</td>
+              <td><span class="pill ok">VERIFIED</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Honest Verification Boundary &amp; Attribution</h2>
+      <div class="callout warn">
+        <strong>Preprint &amp; Simulator Boundary:</strong> This work is an independent open-source research artifact
+        and has <strong>not been externally peer reviewed</strong>. All Moonlab WebAssembly replays execute on classical
+        CPU hardware using a pinned prebuilt binary (<code>tsotchke/moonlab</code> commit <code>cd3b2347</code>, MIT license);
+        no physical quantum processor or quantum hardware advantage is claimed.
+      </div>
+      <p style="margin-bottom:0;color:var(--ink-muted)">
+        Author: <strong>Alexander Stephen Donahue</strong>
+        (<a href="https://orcid.org/0009-0006-8168-9648" target="_blank" rel="noopener">ORCID 0009-0006-8168-9648</a>),
+        Independent Researcher, Spokane, WA, USA. Licensed under Apache-2.0 (see repository <code>THIRD_PARTY_NOTICES.md</code>
+        for pinned MIT-licensed Moonlab assets).
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Pauli–Doily–Moonlab Observatory &middot; Canonical Digest <code>2d6e76ef4b00f0e0</code></span>
+      <span><a href="https://github.com/0thernes/pauli-doily-bridge" target="_blank" rel="noopener">github.com/0thernes/pauli-doily-bridge</a> &middot; <a href="./Donahue_2026_pauli_doily_bridge.pdf">White Paper PDF</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+name: pauli-doily-bridge
+version: 1.0.0
+license: Apache-2.0
+author:
+  name: Alexander Stephen Donahue
+  orcid: 0009-0006-8168-9648
+  email: 0_0@0thernes.art
+repository: https://github.com/0thernes/pauli-doily-bridge
+pages_url: https://0thernes.github.io/pauli-doily-bridge/
+paper_pdf: dist/Donahue_2026_pauli_doily_bridge.pdf
+arxiv_tarball: dist/arxiv_submission.tar.gz
+peer_reviewed: false
+ai_assisted: true

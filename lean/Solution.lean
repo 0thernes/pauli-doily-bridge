@@ -1,0 +1,48 @@
+module
+-- SPDX-License-Identifier: Apache-2.0
+-- Copyright (c) 2026 Alexander Stephen Donahue
+
+public import Challenge
+public import PauliDoilyBridge
+
+/-!
+# Formal Solution (`Solution.lean`)
+
+Complete zero-`sorry`, zero-`Classical.choice` proofs of all 20 target statements.
+-/
+
+namespace Solution
+
+open Challenge
+open PauliDoilyBridge.PauliAlgebra
+open PauliDoilyBridge.DoilyContextuality
+open PauliDoilyBridge.EightQubitSplits
+open PauliDoilyBridge.BridgeContracts
+
+public theorem prove_t1a : T1aStmt := Pauli1.t1a_pauli1_mul_law
+public theorem prove_t1b : T1bStmt := Pauli1.t1b_pauli1_involution
+public theorem prove_t1c : T1cStmt := Pauli1.t1c_pauli1_comm_iff
+public theorem prove_t1d : T1dStmt := t1d_commuteWord_symm
+public theorem prove_t1e : T1eStmt := t1e_commute_phase_real
+public theorem prove_t1f : T1fStmt := t1f_tripleNeg_symm
+public theorem prove_t2a : T2aStmt := t2a_doily_gq22_axioms
+public theorem prove_t2b : T2bStmt := t2b_mermin_square_exact_1
+public theorem prove_t2c : T2cStmt := t2c_doily_lower_bound_pure_kernel
+public theorem prove_t2d : T2dStmt := t2d_doily_witness_and_exact_640
+public theorem prove_t3a : T3aStmt := t3a_solid_totally_isotropic_and_real
+public theorem prove_t3b : T3bStmt := t3b_cut_pairing_symmetry
+public theorem prove_t3c : T3cStmt := t3c_thirtyfive_cuts_exact_histogram
+public theorem prove_t3d : T3dStmt := t3d_edge_parity_characterization
+public theorem prove_t3e : T3eStmt := t3e_all_32_projected_doilies_certified
+public theorem prove_t4a : T4aStmt := t4a_dimacs_parity_equivalence
+public theorem prove_t4b : T4bStmt := t4b_wrong_parity_probability_zero
+public theorem prove_t4c : T4cStmt := t4c_spectroscopy_cauchy_schwarz
+public theorem prove_t4d : T4dStmt := t4d_tsotchke_bell_angle_and_se_audit
+
+public theorem prove_all_bridge_theorems : AllBridgeTheoremsStmt :=
+  ⟨prove_t1a, prove_t1b, prove_t1c, prove_t1d, prove_t1e, prove_t1f,
+   prove_t2a, prove_t2b, prove_t2c, prove_t2d,
+   prove_t3a, prove_t3b, prove_t3c, prove_t3d, prove_t3e,
+   prove_t4a, prove_t4b, prove_t4c, prove_t4d⟩
+
+end Solution

@@ -1,0 +1,9287 @@
+{
+  "schema_version": "pauli-doily-bridge-v2",
+  "canonical_fnv1a_64": "2d6e76ef4b00f0e0",
+  "eight_qubit_solid": {
+    "basis": [
+      "ZZZIXZIX",
+      "IXIXXIXZ",
+      "IXYIXYIZ",
+      "XZXZYIIY"
+    ],
+    "point_count": 15,
+    "line_count": 35,
+    "words": [
+      "ZZZIXZIX",
+      "IXIXXIXZ",
+      "ZYZXIZXY",
+      "IXYIXYIZ",
+      "ZYXIIXIY",
+      "IIYXIYXI",
+      "ZZXXXXXX",
+      "XZXZYIIY",
+      "YIYZZZIZ",
+      "XYXYZIXX",
+      "YXYYYZXI",
+      "XYZZZYIX",
+      "YXIZYXII",
+      "XZZYYYXY",
+      "YIIYZXXZ"
+    ],
+    "lines": [
+      {
+        "a": 1,
+        "b": 2,
+        "c": 3,
+        "words": [
+          "ZZZIXZIX",
+          "IXIXXIXZ",
+          "ZYZXIZXY"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 1,
+        "b": 4,
+        "c": 5,
+        "words": [
+          "ZZZIXZIX",
+          "IXYIXYIZ",
+          "ZYXIIXIY"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 1,
+        "b": 6,
+        "c": 7,
+        "words": [
+          "ZZZIXZIX",
+          "IIYXIYXI",
+          "ZZXXXXXX"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 1,
+        "b": 8,
+        "c": 9,
+        "words": [
+          "ZZZIXZIX",
+          "XZXZYIIY",
+          "YIYZZZIZ"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 1,
+        "b": 10,
+        "c": 11,
+        "words": [
+          "ZZZIXZIX",
+          "XYXYZIXX",
+          "YXYYYZXI"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 1,
+        "b": 12,
+        "c": 13,
+        "words": [
+          "ZZZIXZIX",
+          "XYZZZYIX",
+          "YXIZYXII"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 1,
+        "b": 14,
+        "c": 15,
+        "words": [
+          "ZZZIXZIX",
+          "XZZYYYXY",
+          "YIIYZXXZ"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 2,
+        "b": 4,
+        "c": 6,
+        "words": [
+          "IXIXXIXZ",
+          "IXYIXYIZ",
+          "IIYXIYXI"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 2,
+        "b": 5,
+        "c": 7,
+        "words": [
+          "IXIXXIXZ",
+          "ZYXIIXIY",
+          "ZZXXXXXX"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 2,
+        "b": 8,
+        "c": 10,
+        "words": [
+          "IXIXXIXZ",
+          "XZXZYIIY",
+          "XYXYZIXX"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 2,
+        "b": 9,
+        "c": 11,
+        "words": [
+          "IXIXXIXZ",
+          "YIYZZZIZ",
+          "YXYYYZXI"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 2,
+        "b": 12,
+        "c": 14,
+        "words": [
+          "IXIXXIXZ",
+          "XYZZZYIX",
+          "XZZYYYXY"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 2,
+        "b": 13,
+        "c": 15,
+        "words": [
+          "IXIXXIXZ",
+          "YXIZYXII",
+          "YIIYZXXZ"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 3,
+        "b": 4,
+        "c": 7,
+        "words": [
+          "ZYZXIZXY",
+          "IXYIXYIZ",
+          "ZZXXXXXX"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 3,
+        "b": 5,
+        "c": 6,
+        "words": [
+          "ZYZXIZXY",
+          "ZYXIIXIY",
+          "IIYXIYXI"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 3,
+        "b": 8,
+        "c": 11,
+        "words": [
+          "ZYZXIZXY",
+          "XZXZYIIY",
+          "YXYYYZXI"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 3,
+        "b": 9,
+        "c": 10,
+        "words": [
+          "ZYZXIZXY",
+          "YIYZZZIZ",
+          "XYXYZIXX"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 3,
+        "b": 12,
+        "c": 15,
+        "words": [
+          "ZYZXIZXY",
+          "XYZZZYIX",
+          "YIIYZXXZ"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 3,
+        "b": 13,
+        "c": 14,
+        "words": [
+          "ZYZXIZXY",
+          "YXIZYXII",
+          "XZZYYYXY"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 4,
+        "b": 8,
+        "c": 12,
+        "words": [
+          "IXYIXYIZ",
+          "XZXZYIIY",
+          "XYZZZYIX"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 4,
+        "b": 9,
+        "c": 13,
+        "words": [
+          "IXYIXYIZ",
+          "YIYZZZIZ",
+          "YXIZYXII"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 4,
+        "b": 10,
+        "c": 14,
+        "words": [
+          "IXYIXYIZ",
+          "XYXYZIXX",
+          "XZZYYYXY"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 4,
+        "b": 11,
+        "c": 15,
+        "words": [
+          "IXYIXYIZ",
+          "YXYYYZXI",
+          "YIIYZXXZ"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 5,
+        "b": 8,
+        "c": 13,
+        "words": [
+          "ZYXIIXIY",
+          "XZXZYIIY",
+          "YXIZYXII"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 5,
+        "b": 9,
+        "c": 12,
+        "words": [
+          "ZYXIIXIY",
+          "YIYZZZIZ",
+          "XYZZZYIX"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 5,
+        "b": 10,
+        "c": 15,
+        "words": [
+          "ZYXIIXIY",
+          "XYXYZIXX",
+          "YIIYZXXZ"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 5,
+        "b": 11,
+        "c": 14,
+        "words": [
+          "ZYXIIXIY",
+          "YXYYYZXI",
+          "XZZYYYXY"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 6,
+        "b": 8,
+        "c": 14,
+        "words": [
+          "IIYXIYXI",
+          "XZXZYIIY",
+          "XZZYYYXY"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 6,
+        "b": 9,
+        "c": 15,
+        "words": [
+          "IIYXIYXI",
+          "YIYZZZIZ",
+          "YIIYZXXZ"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 6,
+        "b": 10,
+        "c": 12,
+        "words": [
+          "IIYXIYXI",
+          "XYXYZIXX",
+          "XYZZZYIX"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 6,
+        "b": 11,
+        "c": 13,
+        "words": [
+          "IIYXIYXI",
+          "YXYYYZXI",
+          "YXIZYXII"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 7,
+        "b": 8,
+        "c": 15,
+        "words": [
+          "ZZXXXXXX",
+          "XZXZYIIY",
+          "YIIYZXXZ"
+        ],
+        "sign": -1
+      },
+      {
+        "a": 7,
+        "b": 9,
+        "c": 14,
+        "words": [
+          "ZZXXXXXX",
+          "YIYZZZIZ",
+          "XZZYYYXY"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 7,
+        "b": 10,
+        "c": 13,
+        "words": [
+          "ZZXXXXXX",
+          "XYXYZIXX",
+          "YXIZYXII"
+        ],
+        "sign": 1
+      },
+      {
+        "a": 7,
+        "b": 11,
+        "c": 12,
+        "words": [
+          "ZZXXXXXX",
+          "YXYYYZXI",
+          "XYZZZYIX"
+        ],
+        "sign": -1
+      }
+    ],
+    "rank4_edge_pairs_1based": [
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        8
+      ]
+    ]
+  },
+  "summary": {
+    "total_balanced_cuts": 35,
+    "rank_histogram": {
+      "0": 1,
+      "2": 18,
+      "4": 16
+    },
+    "projected_doilies_count": 32,
+    "total_doilies_count": 33,
+    "total_signed_doily_contexts": 495,
+    "projected_negative_line_histogram": {
+      "3": 3,
+      "5": 16,
+      "7": 13
+    },
+    "all_doilies_contextuality_degree": 3,
+    "all_doilies_optimal_sheet_count": 640
+  },
+  "cuts": [
+    {
+      "id": "1234|5678",
+      "left_slots": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "right_slots": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "left_label": "1234",
+      "right_label": "5678",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 2,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1235|4678",
+      "left_slots": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "right_slots": [
+        4,
+        6,
+        7,
+        8
+      ],
+      "left_label": "1235",
+      "right_label": "4678",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 1,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": false,
+      "left_doily": {
+        "doily_id": "cut-1235-4678-left-1235",
+        "label": "1235",
+        "negative_line_count": 7,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 9
+      },
+      "right_doily": {
+        "doily_id": "cut-1235-4678-right-4678",
+        "label": "4678",
+        "negative_line_count": 3,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 0
+      }
+    },
+    {
+      "id": "1236|4578",
+      "left_slots": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "right_slots": [
+        4,
+        5,
+        7,
+        8
+      ],
+      "left_label": "1236",
+      "right_label": "4578",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 1,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": true,
+      "left_doily": {
+        "doily_id": "cut-1236-4578-left-1236",
+        "label": "1236",
+        "negative_line_count": 7,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 18
+      },
+      "right_doily": {
+        "doily_id": "cut-1236-4578-right-4578",
+        "label": "4578",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 17
+      }
+    },
+    {
+      "id": "1237|4568",
+      "left_slots": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "right_slots": [
+        4,
+        5,
+        6,
+        8
+      ],
+      "left_label": "1237",
+      "right_label": "4568",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 0,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1238|4567",
+      "left_slots": [
+        1,
+        2,
+        3,
+        8
+      ],
+      "right_slots": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "left_label": "1238",
+      "right_label": "4567",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 0,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1245|3678",
+      "left_slots": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "right_slots": [
+        3,
+        6,
+        7,
+        8
+      ],
+      "left_label": "1245",
+      "right_label": "3678",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 1,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": false,
+      "left_doily": {
+        "doily_id": "cut-1245-3678-left-1245",
+        "label": "1245",
+        "negative_line_count": 7,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 18
+      },
+      "right_doily": {
+        "doily_id": "cut-1245-3678-right-3678",
+        "label": "3678",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 17
+      }
+    },
+    {
+      "id": "1246|3578",
+      "left_slots": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "right_slots": [
+        3,
+        5,
+        7,
+        8
+      ],
+      "left_label": "1246",
+      "right_label": "3578",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 3,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": false,
+      "left_doily": {
+        "doily_id": "cut-1246-3578-left-1246",
+        "label": "1246",
+        "negative_line_count": 7,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 3
+      },
+      "right_doily": {
+        "doily_id": "cut-1246-3578-right-3578",
+        "label": "3578",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 10
+      }
+    },
+    {
+      "id": "1247|3568",
+      "left_slots": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "right_slots": [
+        3,
+        5,
+        6,
+        8
+      ],
+      "left_label": "1247",
+      "right_label": "3568",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 1,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": false,
+      "left_doily": {
+        "doily_id": "cut-1247-3568-left-1247",
+        "label": "1247",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 3
+      },
+      "right_doily": {
+        "doily_id": "cut-1247-3568-right-3568",
+        "label": "3568",
+        "negative_line_count": 7,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 9
+      }
+    },
+    {
+      "id": "1248|3567",
+      "left_slots": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "right_slots": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "left_label": "1248",
+      "right_label": "3567",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 2,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1256|3478",
+      "left_slots": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "right_slots": [
+        3,
+        4,
+        7,
+        8
+      ],
+      "left_label": "1256",
+      "right_label": "3478",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 2,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1257|3468",
+      "left_slots": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "right_slots": [
+        3,
+        4,
+        6,
+        8
+      ],
+      "left_label": "1257",
+      "right_label": "3468",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 0,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1258|3467",
+      "left_slots": [
+        1,
+        2,
+        5,
+        8
+      ],
+      "right_slots": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "left_label": "1258",
+      "right_label": "3467",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 0,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1267|3458",
+      "left_slots": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "right_slots": [
+        3,
+        4,
+        5,
+        8
+      ],
+      "left_label": "1267",
+      "right_label": "3458",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 1,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": false,
+      "left_doily": {
+        "doily_id": "cut-1267-3458-left-1267",
+        "label": "1267",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 3
+      },
+      "right_doily": {
+        "doily_id": "cut-1267-3458-right-3458",
+        "label": "3458",
+        "negative_line_count": 7,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 111
+      }
+    },
+    {
+      "id": "1268|3457",
+      "left_slots": [
+        1,
+        2,
+        6,
+        8
+      ],
+      "right_slots": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "left_label": "1268",
+      "right_label": "3457",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 2,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1278|3456",
+      "left_slots": [
+        1,
+        2,
+        7,
+        8
+      ],
+      "right_slots": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "left_label": "1278",
+      "right_label": "3456",
+      "alternating_rank": 0,
+      "inside_rank4_edges": 0,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": true,
+      "projected_commuting_line_count": 35
+    },
+    {
+      "id": "1345|2678",
+      "left_slots": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "right_slots": [
+        2,
+        6,
+        7,
+        8
+      ],
+      "left_label": "1345",
+      "right_label": "2678",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 2,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1346|2578",
+      "left_slots": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "right_slots": [
+        2,
+        5,
+        7,
+        8
+      ],
+      "left_label": "1346",
+      "right_label": "2578",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 2,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1347|2568",
+      "left_slots": [
+        1,
+        3,
+        4,
+        7
+      ],
+      "right_slots": [
+        2,
+        5,
+        6,
+        8
+      ],
+      "left_label": "1347",
+      "right_label": "2568",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 1,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": false,
+      "left_doily": {
+        "doily_id": "cut-1347-2568-left-1347",
+        "label": "1347",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 36
+      },
+      "right_doily": {
+        "doily_id": "cut-1347-2568-right-2568",
+        "label": "2568",
+        "negative_line_count": 7,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 72
+      }
+    },
+    {
+      "id": "1348|2567",
+      "left_slots": [
+        1,
+        3,
+        4,
+        8
+      ],
+      "right_slots": [
+        2,
+        5,
+        6,
+        7
+      ],
+      "left_label": "1348",
+      "right_label": "2567",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 2,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1356|2478",
+      "left_slots": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "right_slots": [
+        2,
+        4,
+        7,
+        8
+      ],
+      "left_label": "1356",
+      "right_label": "2478",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 2,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1357|2468",
+      "left_slots": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "right_slots": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "left_label": "1357",
+      "right_label": "2468",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 1,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": false,
+      "left_doily": {
+        "doily_id": "cut-1357-2468-left-1357",
+        "label": "1357",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 40
+      },
+      "right_doily": {
+        "doily_id": "cut-1357-2468-right-2468",
+        "label": "2468",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 130
+      }
+    },
+    {
+      "id": "1358|2467",
+      "left_slots": [
+        1,
+        3,
+        5,
+        8
+      ],
+      "right_slots": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "left_label": "1358",
+      "right_label": "2467",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 1,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": false,
+      "left_doily": {
+        "doily_id": "cut-1358-2467-left-1358",
+        "label": "1358",
+        "negative_line_count": 3,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 0
+      },
+      "right_doily": {
+        "doily_id": "cut-1358-2467-right-2467",
+        "label": "2467",
+        "negative_line_count": 7,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 65
+      }
+    },
+    {
+      "id": "1367|2458",
+      "left_slots": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "right_slots": [
+        2,
+        4,
+        5,
+        8
+      ],
+      "left_label": "1367",
+      "right_label": "2458",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 0,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1368|2457",
+      "left_slots": [
+        1,
+        3,
+        6,
+        8
+      ],
+      "right_slots": [
+        2,
+        4,
+        5,
+        7
+      ],
+      "left_label": "1368",
+      "right_label": "2457",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 1,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": false,
+      "left_doily": {
+        "doily_id": "cut-1368-2457-left-1368",
+        "label": "1368",
+        "negative_line_count": 7,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 9
+      },
+      "right_doily": {
+        "doily_id": "cut-1368-2457-right-2457",
+        "label": "2457",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 51
+      }
+    },
+    {
+      "id": "1378|2456",
+      "left_slots": [
+        1,
+        3,
+        7,
+        8
+      ],
+      "right_slots": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "left_label": "1378",
+      "right_label": "2456",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 0,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1456|2378",
+      "left_slots": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "right_slots": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "left_label": "1456",
+      "right_label": "2378",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 2,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1457|2368",
+      "left_slots": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "right_slots": [
+        2,
+        3,
+        6,
+        8
+      ],
+      "left_label": "1457",
+      "right_label": "2368",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 0,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1458|2367",
+      "left_slots": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "right_slots": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "left_label": "1458",
+      "right_label": "2367",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 1,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": false,
+      "left_doily": {
+        "doily_id": "cut-1458-2367-left-1458",
+        "label": "1458",
+        "negative_line_count": 3,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 0
+      },
+      "right_doily": {
+        "doily_id": "cut-1458-2367-right-2367",
+        "label": "2367",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 129
+      }
+    },
+    {
+      "id": "1467|2358",
+      "left_slots": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "right_slots": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "left_label": "1467",
+      "right_label": "2358",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 1,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": false,
+      "left_doily": {
+        "doily_id": "cut-1467-2358-left-1467",
+        "label": "1467",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 10
+      },
+      "right_doily": {
+        "doily_id": "cut-1467-2358-right-2358",
+        "label": "2358",
+        "negative_line_count": 7,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 136
+      }
+    },
+    {
+      "id": "1468|2357",
+      "left_slots": [
+        1,
+        4,
+        6,
+        8
+      ],
+      "right_slots": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "left_label": "1468",
+      "right_label": "2357",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 3,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": false,
+      "left_doily": {
+        "doily_id": "cut-1468-2357-left-1468",
+        "label": "1468",
+        "negative_line_count": 7,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 34
+      },
+      "right_doily": {
+        "doily_id": "cut-1468-2357-right-2357",
+        "label": "2357",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 24
+      }
+    },
+    {
+      "id": "1478|2356",
+      "left_slots": [
+        1,
+        4,
+        7,
+        8
+      ],
+      "right_slots": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "left_label": "1478",
+      "right_label": "2356",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 1,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": false,
+      "left_doily": {
+        "doily_id": "cut-1478-2356-left-1478",
+        "label": "1478",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 51
+      },
+      "right_doily": {
+        "doily_id": "cut-1478-2356-right-2356",
+        "label": "2356",
+        "negative_line_count": 7,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 9
+      }
+    },
+    {
+      "id": "1567|2348",
+      "left_slots": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "right_slots": [
+        2,
+        3,
+        4,
+        8
+      ],
+      "left_label": "1567",
+      "right_label": "2348",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 1,
+      "pairing_matrix": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": false,
+      "left_doily": {
+        "doily_id": "cut-1567-2348-left-1567",
+        "label": "1567",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 10
+      },
+      "right_doily": {
+        "doily_id": "cut-1567-2348-right-2348",
+        "label": "2348",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 17
+      }
+    },
+    {
+      "id": "1568|2347",
+      "left_slots": [
+        1,
+        5,
+        6,
+        8
+      ],
+      "right_slots": [
+        2,
+        3,
+        4,
+        7
+      ],
+      "left_label": "1568",
+      "right_label": "2347",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 2,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1578|2346",
+      "left_slots": [
+        1,
+        5,
+        7,
+        8
+      ],
+      "right_slots": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "left_label": "1578",
+      "right_label": "2346",
+      "alternating_rank": 2,
+      "inside_rank4_edges": 0,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "produces_doily_pair": false,
+      "featured": false,
+      "projected_commuting_line_count": 19
+    },
+    {
+      "id": "1678|2345",
+      "left_slots": [
+        1,
+        6,
+        7,
+        8
+      ],
+      "right_slots": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "left_label": "1678",
+      "right_label": "2345",
+      "alternating_rank": 4,
+      "inside_rank4_edges": 1,
+      "pairing_matrix": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "produces_doily_pair": true,
+      "featured": true,
+      "left_doily": {
+        "doily_id": "cut-1678-2345-left-1678",
+        "label": "1678",
+        "negative_line_count": 5,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 10
+      },
+      "right_doily": {
+        "doily_id": "cut-1678-2345-right-2345",
+        "label": "2345",
+        "negative_line_count": 7,
+        "contextuality_degree": 3,
+        "optimal_sheet_count": 640,
+        "first_gauge_fixed_witness_k": 17
+      }
+    }
+  ],
+  "doilies": [
+    {
+      "id": "two-qubit-doily",
+      "title": "Canonical two-qubit doily W(3,2)",
+      "qubits": 2,
+      "slots": [
+        1,
+        2
+      ],
+      "generators": [
+        "XI",
+        "ZI",
+        "IX",
+        "IZ"
+      ],
+      "words": [
+        "XI",
+        "ZI",
+        "YI",
+        "IX",
+        "XX",
+        "ZX",
+        "YX",
+        "IZ",
+        "XZ",
+        "ZZ",
+        "YZ",
+        "IY",
+        "XY",
+        "ZY",
+        "YY"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 4,
+          "c": 5,
+          "words": [
+            "XI",
+            "IX",
+            "XX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "XI",
+            "IZ",
+            "XZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "XI",
+            "IY",
+            "XY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "ZI",
+            "IX",
+            "ZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 8,
+          "c": 10,
+          "words": [
+            "ZI",
+            "IZ",
+            "ZZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 12,
+          "c": 14,
+          "words": [
+            "ZI",
+            "IY",
+            "ZY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "c": 7,
+          "words": [
+            "YI",
+            "IX",
+            "YX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "YI",
+            "IZ",
+            "YZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "YI",
+            "IY",
+            "YY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 10,
+          "c": 15,
+          "words": [
+            "XX",
+            "ZZ",
+            "YY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "XX",
+            "YZ",
+            "ZY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 9,
+          "c": 15,
+          "words": [
+            "ZX",
+            "XZ",
+            "YY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "c": 13,
+          "words": [
+            "ZX",
+            "YZ",
+            "XY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 9,
+          "c": 14,
+          "words": [
+            "YX",
+            "XZ",
+            "ZY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "YX",
+            "ZZ",
+            "XY"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 0,
+      "first_gauge_fixed_witness_k": 0,
+      "negative_line_count": 3,
+      "positive_line_count": 12
+    },
+    {
+      "id": "cut-1235-4678-left-1235",
+      "title": "Projected 4-qubit doily 1235 (from 1235|4678)",
+      "cut_id": "1235|4678",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "generators": [
+        "ZZZX",
+        "IXIX",
+        "IXYX",
+        "XZXY"
+      ],
+      "words": [
+        "ZZZX",
+        "IXIX",
+        "ZYZI",
+        "IXYX",
+        "ZYXI",
+        "IIYI",
+        "ZZXX",
+        "XZXY",
+        "YIYZ",
+        "XYXZ",
+        "YXYY",
+        "XYZZ",
+        "YXIY",
+        "XZZY",
+        "YIIZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 4,
+          "c": 5,
+          "words": [
+            "ZZZX",
+            "IXYX",
+            "ZYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZZZX",
+            "XYXZ",
+            "YXYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "ZZZX",
+            "XZZY",
+            "YIIZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IXIX",
+            "IXYX",
+            "IIYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 8,
+          "c": 10,
+          "words": [
+            "IXIX",
+            "XZXY",
+            "XYXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 12,
+          "c": 14,
+          "words": [
+            "IXIX",
+            "XYZZ",
+            "XZZY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "c": 7,
+          "words": [
+            "ZYZI",
+            "IXYX",
+            "ZZXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "ZYZI",
+            "YIYZ",
+            "XYXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "ZYZI",
+            "YXIY",
+            "XZZY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 8,
+          "c": 13,
+          "words": [
+            "ZYXI",
+            "XZXY",
+            "YXIY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "ZYXI",
+            "YIYZ",
+            "XYZZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 9,
+          "c": 15,
+          "words": [
+            "IIYI",
+            "YIYZ",
+            "YIIZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "c": 13,
+          "words": [
+            "IIYI",
+            "YXYY",
+            "YXIY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZZXX",
+            "XZXY",
+            "YIIZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 11,
+          "c": 12,
+          "words": [
+            "ZZXX",
+            "YXYY",
+            "XYZZ"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 68,
+      "first_gauge_fixed_witness_k": 9,
+      "negative_line_count": 7,
+      "positive_line_count": 8
+    },
+    {
+      "id": "cut-1235-4678-right-4678",
+      "title": "Projected 4-qubit doily 4678 (from 1235|4678)",
+      "cut_id": "1235|4678",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        4,
+        6,
+        7,
+        8
+      ],
+      "generators": [
+        "IZIX",
+        "XIXZ",
+        "IYIZ",
+        "ZIIY"
+      ],
+      "words": [
+        "IZIX",
+        "XIXZ",
+        "XZXY",
+        "IYIZ",
+        "IXIY",
+        "XYXI",
+        "XXXX",
+        "ZIIY",
+        "ZZIZ",
+        "YIXX",
+        "YZXI",
+        "ZYIX",
+        "ZXII",
+        "YYXY",
+        "YXXZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 4,
+          "c": 5,
+          "words": [
+            "IZIX",
+            "IYIZ",
+            "IXIY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "IZIX",
+            "YIXX",
+            "YZXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "IZIX",
+            "YYXY",
+            "YXXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "XIXZ",
+            "IYIZ",
+            "XYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 8,
+          "c": 10,
+          "words": [
+            "XIXZ",
+            "ZIIY",
+            "YIXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 12,
+          "c": 14,
+          "words": [
+            "XIXZ",
+            "ZYIX",
+            "YYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "c": 7,
+          "words": [
+            "XZXY",
+            "IYIZ",
+            "XXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "XZXY",
+            "ZZIZ",
+            "YIXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "XZXY",
+            "ZXII",
+            "YYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 8,
+          "c": 13,
+          "words": [
+            "IXIY",
+            "ZIIY",
+            "ZXII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "IXIY",
+            "ZZIZ",
+            "ZYIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 9,
+          "c": 15,
+          "words": [
+            "XYXI",
+            "ZZIZ",
+            "YXXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "c": 13,
+          "words": [
+            "XYXI",
+            "YZXI",
+            "ZXII"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "XXXX",
+            "ZIIY",
+            "YXXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 11,
+          "c": 12,
+          "words": [
+            "XXXX",
+            "YZXI",
+            "ZYIX"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 0,
+      "first_gauge_fixed_witness_k": 0,
+      "negative_line_count": 3,
+      "positive_line_count": 12
+    },
+    {
+      "id": "cut-1236-4578-left-1236",
+      "title": "Projected 4-qubit doily 1236 (from 1236|4578)",
+      "cut_id": "1236|4578",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "generators": [
+        "ZZZZ",
+        "IXII",
+        "IXYY",
+        "XZXI"
+      ],
+      "words": [
+        "ZZZZ",
+        "IXII",
+        "ZYZZ",
+        "IXYY",
+        "ZYXX",
+        "IIYY",
+        "ZZXX",
+        "XZXI",
+        "YIYZ",
+        "XYXI",
+        "YXYZ",
+        "XYZY",
+        "YXIX",
+        "XZZY",
+        "YIIX"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 6,
+          "c": 7,
+          "words": [
+            "ZZZZ",
+            "IIYY",
+            "ZZXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZZZZ",
+            "XZXI",
+            "YIYZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "ZZZZ",
+            "XZZY",
+            "YIIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IXII",
+            "IXYY",
+            "IIYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 9,
+          "c": 11,
+          "words": [
+            "IXII",
+            "YIYZ",
+            "YXYZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 13,
+          "c": 15,
+          "words": [
+            "IXII",
+            "YXIX",
+            "YIIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "c": 6,
+          "words": [
+            "ZYZZ",
+            "ZYXX",
+            "IIYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "ZYZZ",
+            "YIYZ",
+            "XYXI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "ZYZZ",
+            "XYZY",
+            "YIIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 8,
+          "c": 12,
+          "words": [
+            "IXYY",
+            "XZXI",
+            "XYZY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 10,
+          "c": 14,
+          "words": [
+            "IXYY",
+            "XYXI",
+            "XZZY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 8,
+          "c": 13,
+          "words": [
+            "ZYXX",
+            "XZXI",
+            "YXIX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "ZYXX",
+            "YXYZ",
+            "XZZY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZZXX",
+            "XYXI",
+            "YXIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 11,
+          "c": 12,
+          "words": [
+            "ZZXX",
+            "YXYZ",
+            "XYZY"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 17,
+      "first_gauge_fixed_witness_k": 18,
+      "negative_line_count": 7,
+      "positive_line_count": 8
+    },
+    {
+      "id": "cut-1236-4578-right-4578",
+      "title": "Projected 4-qubit doily 4578 (from 1236|4578)",
+      "cut_id": "1236|4578",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        4,
+        5,
+        7,
+        8
+      ],
+      "generators": [
+        "IXIX",
+        "XXXZ",
+        "IXIZ",
+        "ZYIY"
+      ],
+      "words": [
+        "IXIX",
+        "XXXZ",
+        "XIXY",
+        "IXIZ",
+        "IIIY",
+        "XIXI",
+        "XXXX",
+        "ZYIY",
+        "ZZIZ",
+        "YZXX",
+        "YYXI",
+        "ZZIX",
+        "ZYII",
+        "YYXY",
+        "YZXZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 6,
+          "c": 7,
+          "words": [
+            "IXIX",
+            "XIXI",
+            "XXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "IXIX",
+            "ZYIY",
+            "ZZIZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "IXIX",
+            "YYXY",
+            "YZXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "XXXZ",
+            "IXIZ",
+            "XIXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 9,
+          "c": 11,
+          "words": [
+            "XXXZ",
+            "ZZIZ",
+            "YYXI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 13,
+          "c": 15,
+          "words": [
+            "XXXZ",
+            "ZYII",
+            "YZXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "c": 6,
+          "words": [
+            "XIXY",
+            "IIIY",
+            "XIXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "XIXY",
+            "ZZIZ",
+            "YZXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "XIXY",
+            "ZZIX",
+            "YZXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 8,
+          "c": 12,
+          "words": [
+            "IXIZ",
+            "ZYIY",
+            "ZZIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 10,
+          "c": 14,
+          "words": [
+            "IXIZ",
+            "YZXX",
+            "YYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 8,
+          "c": 13,
+          "words": [
+            "IIIY",
+            "ZYIY",
+            "ZYII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "IIIY",
+            "YYXI",
+            "YYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "XXXX",
+            "YZXX",
+            "ZYII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 11,
+          "c": 12,
+          "words": [
+            "XXXX",
+            "YYXI",
+            "ZZIX"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 39,
+      "first_gauge_fixed_witness_k": 17,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1245-3678-left-1245",
+      "title": "Projected 4-qubit doily 1245 (from 1245|3678)",
+      "cut_id": "1245|3678",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "generators": [
+        "ZZIX",
+        "IXXX",
+        "IXIX",
+        "XZZY"
+      ],
+      "words": [
+        "ZZIX",
+        "IXXX",
+        "ZYXI",
+        "IXIX",
+        "ZYII",
+        "IIXI",
+        "ZZXX",
+        "XZZY",
+        "YIZZ",
+        "XYYZ",
+        "YXYY",
+        "XYZZ",
+        "YXZY",
+        "XZYY",
+        "YIYZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 6,
+          "c": 7,
+          "words": [
+            "ZZIX",
+            "IIXI",
+            "ZZXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZZIX",
+            "XZZY",
+            "YIZZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "ZZIX",
+            "XZYY",
+            "YIYZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IXXX",
+            "IXIX",
+            "IIXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 9,
+          "c": 11,
+          "words": [
+            "IXXX",
+            "YIZZ",
+            "YXYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 13,
+          "c": 15,
+          "words": [
+            "IXXX",
+            "YXZY",
+            "YIYZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "c": 6,
+          "words": [
+            "ZYXI",
+            "ZYII",
+            "IIXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "ZYXI",
+            "YIZZ",
+            "XYYZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "ZYXI",
+            "XYZZ",
+            "YIYZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 8,
+          "c": 12,
+          "words": [
+            "IXIX",
+            "XZZY",
+            "XYZZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 10,
+          "c": 14,
+          "words": [
+            "IXIX",
+            "XYYZ",
+            "XZYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 8,
+          "c": 13,
+          "words": [
+            "ZYII",
+            "XZZY",
+            "YXZY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "ZYII",
+            "YXYY",
+            "XZYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZZXX",
+            "XYYZ",
+            "YXZY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 11,
+          "c": 12,
+          "words": [
+            "ZZXX",
+            "YXYY",
+            "XYZZ"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 51,
+      "first_gauge_fixed_witness_k": 18,
+      "negative_line_count": 7,
+      "positive_line_count": 8
+    },
+    {
+      "id": "cut-1245-3678-right-3678",
+      "title": "Projected 4-qubit doily 3678 (from 1245|3678)",
+      "cut_id": "1245|3678",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        3,
+        6,
+        7,
+        8
+      ],
+      "generators": [
+        "ZZIX",
+        "IIXZ",
+        "YYIZ",
+        "XIIY"
+      ],
+      "words": [
+        "ZZIX",
+        "IIXZ",
+        "ZZXY",
+        "YYIZ",
+        "XXIY",
+        "YYXI",
+        "XXXX",
+        "XIIY",
+        "YZIZ",
+        "XIXX",
+        "YZXI",
+        "ZYIX",
+        "IXII",
+        "ZYXY",
+        "IXXZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 6,
+          "c": 7,
+          "words": [
+            "ZZIX",
+            "YYXI",
+            "XXXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZZIX",
+            "XIIY",
+            "YZIZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "ZZIX",
+            "ZYXY",
+            "IXXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IIXZ",
+            "YYIZ",
+            "YYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 9,
+          "c": 11,
+          "words": [
+            "IIXZ",
+            "YZIZ",
+            "YZXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 13,
+          "c": 15,
+          "words": [
+            "IIXZ",
+            "IXII",
+            "IXXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "c": 6,
+          "words": [
+            "ZZXY",
+            "XXIY",
+            "YYXI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "ZZXY",
+            "YZIZ",
+            "XIXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "ZZXY",
+            "ZYIX",
+            "IXXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 8,
+          "c": 12,
+          "words": [
+            "YYIZ",
+            "XIIY",
+            "ZYIX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 10,
+          "c": 14,
+          "words": [
+            "YYIZ",
+            "XIXX",
+            "ZYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 8,
+          "c": 13,
+          "words": [
+            "XXIY",
+            "XIIY",
+            "IXII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "XXIY",
+            "YZXI",
+            "ZYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "XXXX",
+            "XIXX",
+            "IXII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 11,
+          "c": 12,
+          "words": [
+            "XXXX",
+            "YZXI",
+            "ZYIX"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 5,
+      "first_gauge_fixed_witness_k": 17,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1246-3578-left-1246",
+      "title": "Projected 4-qubit doily 1246 (from 1246|3578)",
+      "cut_id": "1246|3578",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "generators": [
+        "ZZIZ",
+        "IXXI",
+        "IXIY",
+        "XZZI"
+      ],
+      "words": [
+        "ZZIZ",
+        "IXXI",
+        "ZYXZ",
+        "IXIY",
+        "ZYIX",
+        "IIXY",
+        "ZZXX",
+        "XZZI",
+        "YIZZ",
+        "XYYI",
+        "YXYZ",
+        "XYZY",
+        "YXZX",
+        "XZYY",
+        "YIYX"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 4,
+          "c": 5,
+          "words": [
+            "ZZIZ",
+            "IXIY",
+            "ZYIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZZIZ",
+            "XYYI",
+            "YXYZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "ZZIZ",
+            "XZYY",
+            "YIYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IXXI",
+            "IXIY",
+            "IIXY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 8,
+          "c": 10,
+          "words": [
+            "IXXI",
+            "XZZI",
+            "XYYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 12,
+          "c": 14,
+          "words": [
+            "IXXI",
+            "XYZY",
+            "XZYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "c": 7,
+          "words": [
+            "ZYXZ",
+            "IXIY",
+            "ZZXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "ZYXZ",
+            "YIZZ",
+            "XYYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "ZYXZ",
+            "YXZX",
+            "XZYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 8,
+          "c": 13,
+          "words": [
+            "ZYIX",
+            "XZZI",
+            "YXZX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "ZYIX",
+            "YIZZ",
+            "XYZY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 9,
+          "c": 15,
+          "words": [
+            "IIXY",
+            "YIZZ",
+            "YIYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "c": 13,
+          "words": [
+            "IIXY",
+            "YXYZ",
+            "YXZX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZZXX",
+            "XZZI",
+            "YIYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 11,
+          "c": 12,
+          "words": [
+            "ZZXX",
+            "YXYZ",
+            "XYZY"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 20,
+      "first_gauge_fixed_witness_k": 3,
+      "negative_line_count": 7,
+      "positive_line_count": 8
+    },
+    {
+      "id": "cut-1246-3578-right-3578",
+      "title": "Projected 4-qubit doily 3578 (from 1246|3578)",
+      "cut_id": "1246|3578",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        3,
+        5,
+        7,
+        8
+      ],
+      "generators": [
+        "ZXIX",
+        "IXXZ",
+        "YXIZ",
+        "XYIY"
+      ],
+      "words": [
+        "ZXIX",
+        "IXXZ",
+        "ZIXY",
+        "YXIZ",
+        "XIIY",
+        "YIXI",
+        "XXXX",
+        "XYIY",
+        "YZIZ",
+        "XZXX",
+        "YYXI",
+        "ZZIX",
+        "IYII",
+        "ZYXY",
+        "IZXZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 4,
+          "c": 5,
+          "words": [
+            "ZXIX",
+            "YXIZ",
+            "XIIY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZXIX",
+            "XZXX",
+            "YYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "ZXIX",
+            "ZYXY",
+            "IZXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IXXZ",
+            "YXIZ",
+            "YIXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 8,
+          "c": 10,
+          "words": [
+            "IXXZ",
+            "XYIY",
+            "XZXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 12,
+          "c": 14,
+          "words": [
+            "IXXZ",
+            "ZZIX",
+            "ZYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "c": 7,
+          "words": [
+            "ZIXY",
+            "YXIZ",
+            "XXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "ZIXY",
+            "YZIZ",
+            "XZXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "ZIXY",
+            "IYII",
+            "ZYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 8,
+          "c": 13,
+          "words": [
+            "XIIY",
+            "XYIY",
+            "IYII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "XIIY",
+            "YZIZ",
+            "ZZIX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 9,
+          "c": 15,
+          "words": [
+            "YIXI",
+            "YZIZ",
+            "IZXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "c": 13,
+          "words": [
+            "YIXI",
+            "YYXI",
+            "IYII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "XXXX",
+            "XYIY",
+            "IZXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 11,
+          "c": 12,
+          "words": [
+            "XXXX",
+            "YYXI",
+            "ZZIX"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 65,
+      "first_gauge_fixed_witness_k": 10,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1247-3568-left-1247",
+      "title": "Projected 4-qubit doily 1247 (from 1247|3568)",
+      "cut_id": "1247|3568",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "generators": [
+        "ZZII",
+        "IXXX",
+        "IXII",
+        "XZZI"
+      ],
+      "words": [
+        "ZZII",
+        "IXXX",
+        "ZYXX",
+        "IXII",
+        "ZYII",
+        "IIXX",
+        "ZZXX",
+        "XZZI",
+        "YIZI",
+        "XYYX",
+        "YXYX",
+        "XYZI",
+        "YXZI",
+        "XZYX",
+        "YIYX"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 6,
+          "c": 7,
+          "words": [
+            "ZZII",
+            "IIXX",
+            "ZZXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZZII",
+            "XYYX",
+            "YXYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZZII",
+            "XYZI",
+            "YXZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IXXX",
+            "IXII",
+            "IIXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 8,
+          "c": 10,
+          "words": [
+            "IXXX",
+            "XZZI",
+            "XYYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 12,
+          "c": 14,
+          "words": [
+            "IXXX",
+            "XYZI",
+            "XZYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "c": 6,
+          "words": [
+            "ZYXX",
+            "ZYII",
+            "IIXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "ZYXX",
+            "YIZI",
+            "XYYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "ZYXX",
+            "XYZI",
+            "YIYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 9,
+          "c": 13,
+          "words": [
+            "IXII",
+            "YIZI",
+            "YXZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 11,
+          "c": 15,
+          "words": [
+            "IXII",
+            "YXYX",
+            "YIYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 8,
+          "c": 13,
+          "words": [
+            "ZYII",
+            "XZZI",
+            "YXZI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "ZYII",
+            "YXYX",
+            "XZYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZZXX",
+            "XZZI",
+            "YIYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 9,
+          "c": 14,
+          "words": [
+            "ZZXX",
+            "YIZI",
+            "XZYX"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 20,
+      "first_gauge_fixed_witness_k": 3,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1247-3568-right-3568",
+      "title": "Projected 4-qubit doily 3568 (from 1247|3568)",
+      "cut_id": "1247|3568",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        3,
+        5,
+        6,
+        8
+      ],
+      "generators": [
+        "ZXZX",
+        "IXIZ",
+        "YXYZ",
+        "XYIY"
+      ],
+      "words": [
+        "ZXZX",
+        "IXIZ",
+        "ZIZY",
+        "YXYZ",
+        "XIXY",
+        "YIYI",
+        "XXXX",
+        "XYIY",
+        "YZZZ",
+        "XZIX",
+        "YYZI",
+        "ZZYX",
+        "IYXI",
+        "ZYYY",
+        "IZXZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 6,
+          "c": 7,
+          "words": [
+            "ZXZX",
+            "YIYI",
+            "XXXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZXZX",
+            "XZIX",
+            "YYZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZXZX",
+            "ZZYX",
+            "IYXI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IXIZ",
+            "YXYZ",
+            "YIYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 8,
+          "c": 10,
+          "words": [
+            "IXIZ",
+            "XYIY",
+            "XZIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 12,
+          "c": 14,
+          "words": [
+            "IXIZ",
+            "ZZYX",
+            "ZYYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "c": 6,
+          "words": [
+            "ZIZY",
+            "XIXY",
+            "YIYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "ZIZY",
+            "YZZZ",
+            "XZIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "ZIZY",
+            "ZZYX",
+            "IZXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 9,
+          "c": 13,
+          "words": [
+            "YXYZ",
+            "YZZZ",
+            "IYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 11,
+          "c": 15,
+          "words": [
+            "YXYZ",
+            "YYZI",
+            "IZXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 8,
+          "c": 13,
+          "words": [
+            "XIXY",
+            "XYIY",
+            "IYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "XIXY",
+            "YYZI",
+            "ZYYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "XXXX",
+            "XYIY",
+            "IZXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 9,
+          "c": 14,
+          "words": [
+            "XXXX",
+            "YZZZ",
+            "ZYYY"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 68,
+      "first_gauge_fixed_witness_k": 9,
+      "negative_line_count": 7,
+      "positive_line_count": 8
+    },
+    {
+      "id": "cut-1267-3458-left-1267",
+      "title": "Projected 4-qubit doily 1267 (from 1267|3458)",
+      "cut_id": "1267|3458",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "generators": [
+        "ZZZI",
+        "IXIX",
+        "IXYI",
+        "XZII"
+      ],
+      "words": [
+        "ZZZI",
+        "IXIX",
+        "ZYZX",
+        "IXYI",
+        "ZYXI",
+        "IIYX",
+        "ZZXX",
+        "XZII",
+        "YIZI",
+        "XYIX",
+        "YXZX",
+        "XYYI",
+        "YXXI",
+        "XZYX",
+        "YIXX"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 4,
+          "c": 5,
+          "words": [
+            "ZZZI",
+            "IXYI",
+            "ZYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZZZI",
+            "XYIX",
+            "YXZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "ZZZI",
+            "XZYX",
+            "YIXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IXIX",
+            "IXYI",
+            "IIYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 9,
+          "c": 11,
+          "words": [
+            "IXIX",
+            "YIZI",
+            "YXZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 13,
+          "c": 15,
+          "words": [
+            "IXIX",
+            "YXXI",
+            "YIXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "c": 7,
+          "words": [
+            "ZYZX",
+            "IXYI",
+            "ZZXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "ZYZX",
+            "XZII",
+            "YXZX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "ZYZX",
+            "XYYI",
+            "YIXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 8,
+          "c": 13,
+          "words": [
+            "ZYXI",
+            "XZII",
+            "YXXI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "ZYXI",
+            "YIZI",
+            "XYYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 8,
+          "c": 14,
+          "words": [
+            "IIYX",
+            "XZII",
+            "XZYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 10,
+          "c": 12,
+          "words": [
+            "IIYX",
+            "XYIX",
+            "XYYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 9,
+          "c": 14,
+          "words": [
+            "ZZXX",
+            "YIZI",
+            "XZYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZZXX",
+            "XYIX",
+            "YXXI"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 20,
+      "first_gauge_fixed_witness_k": 3,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1267-3458-right-3458",
+      "title": "Projected 4-qubit doily 3458 (from 1267|3458)",
+      "cut_id": "1267|3458",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        3,
+        4,
+        5,
+        8
+      ],
+      "generators": [
+        "ZIXX",
+        "IXXZ",
+        "YIXZ",
+        "XZYY"
+      ],
+      "words": [
+        "ZIXX",
+        "IXXZ",
+        "ZXIY",
+        "YIXZ",
+        "XIIY",
+        "YXII",
+        "XXXX",
+        "XZYY",
+        "YZZZ",
+        "XYZX",
+        "YYYI",
+        "ZZZX",
+        "IZYI",
+        "ZYYY",
+        "IYZZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 4,
+          "c": 5,
+          "words": [
+            "ZIXX",
+            "YIXZ",
+            "XIIY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZIXX",
+            "XYZX",
+            "YYYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "ZIXX",
+            "ZYYY",
+            "IYZZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IXXZ",
+            "YIXZ",
+            "YXII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 9,
+          "c": 11,
+          "words": [
+            "IXXZ",
+            "YZZZ",
+            "YYYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 13,
+          "c": 15,
+          "words": [
+            "IXXZ",
+            "IZYI",
+            "IYZZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "c": 7,
+          "words": [
+            "ZXIY",
+            "YIXZ",
+            "XXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "ZXIY",
+            "XZYY",
+            "YYYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "ZXIY",
+            "ZZZX",
+            "IYZZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 8,
+          "c": 13,
+          "words": [
+            "XIIY",
+            "XZYY",
+            "IZYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "XIIY",
+            "YZZZ",
+            "ZZZX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 8,
+          "c": 14,
+          "words": [
+            "YXII",
+            "XZYY",
+            "ZYYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 10,
+          "c": 12,
+          "words": [
+            "YXII",
+            "XYZX",
+            "ZZZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 9,
+          "c": 14,
+          "words": [
+            "XXXX",
+            "YZZZ",
+            "ZYYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "XXXX",
+            "XYZX",
+            "IZYI"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 159,
+      "first_gauge_fixed_witness_k": 111,
+      "negative_line_count": 7,
+      "positive_line_count": 8
+    },
+    {
+      "id": "cut-1347-2568-left-1347",
+      "title": "Projected 4-qubit doily 1347 (from 1347|2568)",
+      "cut_id": "1347|2568",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        3,
+        4,
+        7
+      ],
+      "generators": [
+        "ZZII",
+        "IIXX",
+        "IYII",
+        "XXZI"
+      ],
+      "words": [
+        "ZZII",
+        "IIXX",
+        "ZZXX",
+        "IYII",
+        "ZXII",
+        "IYXX",
+        "ZXXX",
+        "XXZI",
+        "YYZI",
+        "XXYX",
+        "YYYX",
+        "XZZI",
+        "YIZI",
+        "XZYX",
+        "YIYX"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 3,
+          "words": [
+            "ZZII",
+            "IIXX",
+            "ZZXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZZII",
+            "XXZI",
+            "YYZI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZZII",
+            "XXYX",
+            "YYYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IIXX",
+            "IYII",
+            "IYXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 5,
+          "c": 7,
+          "words": [
+            "IIXX",
+            "ZXII",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "ZZXX",
+            "XZZI",
+            "YIYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "ZZXX",
+            "YIZI",
+            "XZYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 9,
+          "c": 13,
+          "words": [
+            "IYII",
+            "YYZI",
+            "YIZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 11,
+          "c": 15,
+          "words": [
+            "IYII",
+            "YYYX",
+            "YIYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "ZXII",
+            "YYZI",
+            "XZZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "ZXII",
+            "YYYX",
+            "XZYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 8,
+          "c": 14,
+          "words": [
+            "IYXX",
+            "XXZI",
+            "XZYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 10,
+          "c": 12,
+          "words": [
+            "IYXX",
+            "XXYX",
+            "XZZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZXXX",
+            "XXZI",
+            "YIYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZXXX",
+            "XXYX",
+            "YIZI"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 5,
+      "first_gauge_fixed_witness_k": 36,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1347-2568-right-2568",
+      "title": "Projected 4-qubit doily 2568 (from 1347|2568)",
+      "cut_id": "1347|2568",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        2,
+        5,
+        6,
+        8
+      ],
+      "generators": [
+        "ZXZX",
+        "XXIZ",
+        "XXYZ",
+        "ZYIY"
+      ],
+      "words": [
+        "ZXZX",
+        "XXIZ",
+        "YIZY",
+        "XXYZ",
+        "YIXY",
+        "IIYI",
+        "ZXXX",
+        "ZYIY",
+        "IZZZ",
+        "YZIX",
+        "XYZI",
+        "YZYX",
+        "XYXI",
+        "ZYYY",
+        "IZXZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 3,
+          "words": [
+            "ZXZX",
+            "XXIZ",
+            "YIZY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZXZX",
+            "ZYIY",
+            "IZZZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZXZX",
+            "YZIX",
+            "XYZI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "XXIZ",
+            "XXYZ",
+            "IIYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 5,
+          "c": 7,
+          "words": [
+            "XXIZ",
+            "YIXY",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "YIZY",
+            "YZYX",
+            "IZXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "YIZY",
+            "XYXI",
+            "ZYYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 9,
+          "c": 13,
+          "words": [
+            "XXYZ",
+            "IZZZ",
+            "XYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 11,
+          "c": 15,
+          "words": [
+            "XXYZ",
+            "XYZI",
+            "IZXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "YIXY",
+            "IZZZ",
+            "YZYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "YIXY",
+            "XYZI",
+            "ZYYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 8,
+          "c": 14,
+          "words": [
+            "IIYI",
+            "ZYIY",
+            "ZYYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 10,
+          "c": 12,
+          "words": [
+            "IIYI",
+            "YZIX",
+            "YZYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZXXX",
+            "ZYIY",
+            "IZXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZXXX",
+            "YZIX",
+            "XYXI"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 75,
+      "first_gauge_fixed_witness_k": 72,
+      "negative_line_count": 7,
+      "positive_line_count": 8
+    },
+    {
+      "id": "cut-1357-2468-left-1357",
+      "title": "Projected 4-qubit doily 1357 (from 1357|2468)",
+      "cut_id": "1357|2468",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "generators": [
+        "ZZXI",
+        "IIXX",
+        "IYXI",
+        "XXYI"
+      ],
+      "words": [
+        "ZZXI",
+        "IIXX",
+        "ZZIX",
+        "IYXI",
+        "ZXII",
+        "IYIX",
+        "ZXXX",
+        "XXYI",
+        "YYZI",
+        "XXZX",
+        "YYYX",
+        "XZZI",
+        "YIYI",
+        "XZYX",
+        "YIZX"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 3,
+          "words": [
+            "ZZXI",
+            "IIXX",
+            "ZZIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZZXI",
+            "XZZI",
+            "YIYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "ZZXI",
+            "XZYX",
+            "YIZX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IIXX",
+            "IYXI",
+            "IYIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 5,
+          "c": 7,
+          "words": [
+            "IIXX",
+            "ZXII",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "ZZIX",
+            "XXYI",
+            "YYYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "ZZIX",
+            "YYZI",
+            "XXZX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 8,
+          "c": 12,
+          "words": [
+            "IYXI",
+            "XXYI",
+            "XZZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 10,
+          "c": 14,
+          "words": [
+            "IYXI",
+            "XXZX",
+            "XZYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "ZXII",
+            "YYZI",
+            "XZZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "ZXII",
+            "YYYX",
+            "XZYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 9,
+          "c": 15,
+          "words": [
+            "IYIX",
+            "YYZI",
+            "YIZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "c": 13,
+          "words": [
+            "IYIX",
+            "YYYX",
+            "YIYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZXXX",
+            "XXYI",
+            "YIZX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZXXX",
+            "XXZX",
+            "YIYI"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 5,
+      "first_gauge_fixed_witness_k": 40,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1357-2468-right-2468",
+      "title": "Projected 4-qubit doily 2468 (from 1357|2468)",
+      "cut_id": "1357|2468",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "generators": [
+        "ZIZX",
+        "XXIZ",
+        "XIYZ",
+        "ZZIY"
+      ],
+      "words": [
+        "ZIZX",
+        "XXIZ",
+        "YXZY",
+        "XIYZ",
+        "YIXY",
+        "IXYI",
+        "ZXXX",
+        "ZZIY",
+        "IZZZ",
+        "YYIX",
+        "XYZI",
+        "YZYX",
+        "XZXI",
+        "ZYYY",
+        "IYXZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 3,
+          "words": [
+            "ZIZX",
+            "XXIZ",
+            "YXZY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZIZX",
+            "YZYX",
+            "XZXI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "ZIZX",
+            "ZYYY",
+            "IYXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "XXIZ",
+            "XIYZ",
+            "IXYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 5,
+          "c": 7,
+          "words": [
+            "XXIZ",
+            "YIXY",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "YXZY",
+            "ZZIY",
+            "XYZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "YXZY",
+            "IZZZ",
+            "YYIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 8,
+          "c": 12,
+          "words": [
+            "XIYZ",
+            "ZZIY",
+            "YZYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 10,
+          "c": 14,
+          "words": [
+            "XIYZ",
+            "YYIX",
+            "ZYYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "YIXY",
+            "IZZZ",
+            "YZYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "YIXY",
+            "XYZI",
+            "ZYYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 9,
+          "c": 15,
+          "words": [
+            "IXYI",
+            "IZZZ",
+            "IYXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "c": 13,
+          "words": [
+            "IXYI",
+            "XYZI",
+            "XZXI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZXXX",
+            "ZZIY",
+            "IYXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZXXX",
+            "YYIX",
+            "XZXI"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 27,
+      "first_gauge_fixed_witness_k": 130,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1358-2467-left-1358",
+      "title": "Projected 4-qubit doily 1358 (from 1358|2467)",
+      "cut_id": "1358|2467",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        3,
+        5,
+        8
+      ],
+      "generators": [
+        "ZZXX",
+        "IIXZ",
+        "IYXZ",
+        "XXYY"
+      ],
+      "words": [
+        "ZZXX",
+        "IIXZ",
+        "ZZIY",
+        "IYXZ",
+        "ZXIY",
+        "IYII",
+        "ZXXX",
+        "XXYY",
+        "YYZZ",
+        "XXZX",
+        "YYYI",
+        "XZZX",
+        "YIYI",
+        "XZYY",
+        "YIZZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 4,
+          "c": 5,
+          "words": [
+            "ZZXX",
+            "IYXZ",
+            "ZXIY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZZXX",
+            "XXYY",
+            "YYZZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZZXX",
+            "XZZX",
+            "YIYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IIXZ",
+            "IYXZ",
+            "IYII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 8,
+          "c": 10,
+          "words": [
+            "IIXZ",
+            "XXYY",
+            "XXZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 12,
+          "c": 14,
+          "words": [
+            "IIXZ",
+            "XZZX",
+            "XZYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "c": 7,
+          "words": [
+            "ZZIY",
+            "IYXZ",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "ZZIY",
+            "XXYY",
+            "YYYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "ZZIY",
+            "XZZX",
+            "YIZZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 10,
+          "c": 15,
+          "words": [
+            "ZXIY",
+            "XXZX",
+            "YIZZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "ZXIY",
+            "YYYI",
+            "XZYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 9,
+          "c": 15,
+          "words": [
+            "IYII",
+            "YYZZ",
+            "YIZZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "c": 13,
+          "words": [
+            "IYII",
+            "YYYI",
+            "YIYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 9,
+          "c": 14,
+          "words": [
+            "ZXXX",
+            "YYZZ",
+            "XZYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZXXX",
+            "XXZX",
+            "YIYI"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 0,
+      "first_gauge_fixed_witness_k": 0,
+      "negative_line_count": 3,
+      "positive_line_count": 12
+    },
+    {
+      "id": "cut-1358-2467-right-2467",
+      "title": "Projected 4-qubit doily 2467 (from 1358|2467)",
+      "cut_id": "1358|2467",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "generators": [
+        "ZIZI",
+        "XXIX",
+        "XIYI",
+        "ZZII"
+      ],
+      "words": [
+        "ZIZI",
+        "XXIX",
+        "YXZX",
+        "XIYI",
+        "YIXI",
+        "IXYX",
+        "ZXXX",
+        "ZZII",
+        "IZZI",
+        "YYIX",
+        "XYZX",
+        "YZYI",
+        "XZXI",
+        "ZYYX",
+        "IYXX"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 4,
+          "c": 5,
+          "words": [
+            "ZIZI",
+            "XIYI",
+            "YIXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZIZI",
+            "ZZII",
+            "IZZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZIZI",
+            "YZYI",
+            "XZXI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "XXIX",
+            "XIYI",
+            "IXYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 8,
+          "c": 10,
+          "words": [
+            "XXIX",
+            "ZZII",
+            "YYIX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 12,
+          "c": 14,
+          "words": [
+            "XXIX",
+            "YZYI",
+            "ZYYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "c": 7,
+          "words": [
+            "YXZX",
+            "XIYI",
+            "ZXXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "YXZX",
+            "ZZII",
+            "XYZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "YXZX",
+            "YZYI",
+            "IYXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 10,
+          "c": 15,
+          "words": [
+            "YIXI",
+            "YYIX",
+            "IYXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "YIXI",
+            "XYZX",
+            "ZYYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 9,
+          "c": 15,
+          "words": [
+            "IXYX",
+            "IZZI",
+            "IYXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "c": 13,
+          "words": [
+            "IXYX",
+            "XYZX",
+            "XZXI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 9,
+          "c": 14,
+          "words": [
+            "ZXXX",
+            "IZZI",
+            "ZYYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZXXX",
+            "YYIX",
+            "XZXI"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 149,
+      "first_gauge_fixed_witness_k": 65,
+      "negative_line_count": 7,
+      "positive_line_count": 8
+    },
+    {
+      "id": "cut-1368-2457-left-1368",
+      "title": "Projected 4-qubit doily 1368 (from 1368|2457)",
+      "cut_id": "1368|2457",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        3,
+        6,
+        8
+      ],
+      "generators": [
+        "ZZZX",
+        "IIIZ",
+        "IYYZ",
+        "XXIY"
+      ],
+      "words": [
+        "ZZZX",
+        "IIIZ",
+        "ZZZY",
+        "IYYZ",
+        "ZXXY",
+        "IYYI",
+        "ZXXX",
+        "XXIY",
+        "YYZZ",
+        "XXIX",
+        "YYZI",
+        "XZYX",
+        "YIXI",
+        "XZYY",
+        "YIXZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 6,
+          "c": 7,
+          "words": [
+            "ZZZX",
+            "IYYI",
+            "ZXXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZZZX",
+            "XXIX",
+            "YYZI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZZZX",
+            "XZYX",
+            "YIXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IIIZ",
+            "IYYZ",
+            "IYYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 9,
+          "c": 11,
+          "words": [
+            "IIIZ",
+            "YYZZ",
+            "YYZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 13,
+          "c": 15,
+          "words": [
+            "IIIZ",
+            "YIXI",
+            "YIXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "c": 6,
+          "words": [
+            "ZZZY",
+            "ZXXY",
+            "IYYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "ZZZY",
+            "XXIY",
+            "YYZI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "ZZZY",
+            "YIXI",
+            "XZYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 8,
+          "c": 12,
+          "words": [
+            "IYYZ",
+            "XXIY",
+            "XZYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 10,
+          "c": 14,
+          "words": [
+            "IYYZ",
+            "XXIX",
+            "XZYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "ZXXY",
+            "YYZZ",
+            "XZYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 10,
+          "c": 15,
+          "words": [
+            "ZXXY",
+            "XXIX",
+            "YIXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZXXX",
+            "XXIY",
+            "YIXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 9,
+          "c": 14,
+          "words": [
+            "ZXXX",
+            "YYZZ",
+            "XZYY"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 68,
+      "first_gauge_fixed_witness_k": 9,
+      "negative_line_count": 7,
+      "positive_line_count": 8
+    },
+    {
+      "id": "cut-1368-2457-right-2457",
+      "title": "Projected 4-qubit doily 2457 (from 1368|2457)",
+      "cut_id": "1368|2457",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        2,
+        4,
+        5,
+        7
+      ],
+      "generators": [
+        "ZIXI",
+        "XXXX",
+        "XIXI",
+        "ZZYI"
+      ],
+      "words": [
+        "ZIXI",
+        "XXXX",
+        "YXIX",
+        "XIXI",
+        "YIII",
+        "IXIX",
+        "ZXXX",
+        "ZZYI",
+        "IZZI",
+        "YYZX",
+        "XYYX",
+        "YZZI",
+        "XZYI",
+        "ZYYX",
+        "IYZX"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 6,
+          "c": 7,
+          "words": [
+            "ZIXI",
+            "IXIX",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZIXI",
+            "YYZX",
+            "XYYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZIXI",
+            "YZZI",
+            "XZYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "XXXX",
+            "XIXI",
+            "IXIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 9,
+          "c": 11,
+          "words": [
+            "XXXX",
+            "IZZI",
+            "XYYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 13,
+          "c": 15,
+          "words": [
+            "XXXX",
+            "XZYI",
+            "IYZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "c": 6,
+          "words": [
+            "YXIX",
+            "YIII",
+            "IXIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "YXIX",
+            "ZZYI",
+            "XYYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "YXIX",
+            "XZYI",
+            "ZYYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 8,
+          "c": 12,
+          "words": [
+            "XIXI",
+            "ZZYI",
+            "YZZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 10,
+          "c": 14,
+          "words": [
+            "XIXI",
+            "YYZX",
+            "ZYYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "YIII",
+            "IZZI",
+            "YZZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 10,
+          "c": 15,
+          "words": [
+            "YIII",
+            "YYZX",
+            "IYZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZXXX",
+            "ZZYI",
+            "IYZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 9,
+          "c": 14,
+          "words": [
+            "ZXXX",
+            "IZZI",
+            "ZYYX"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 39,
+      "first_gauge_fixed_witness_k": 51,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1458-2367-left-1458",
+      "title": "Projected 4-qubit doily 1458 (from 1458|2367)",
+      "cut_id": "1458|2367",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "generators": [
+        "ZIXX",
+        "IXXZ",
+        "IIXZ",
+        "XZYY"
+      ],
+      "words": [
+        "ZIXX",
+        "IXXZ",
+        "ZXIY",
+        "IIXZ",
+        "ZIIY",
+        "IXII",
+        "ZXXX",
+        "XZYY",
+        "YZZZ",
+        "XYZX",
+        "YYYI",
+        "XZZX",
+        "YZYI",
+        "XYYY",
+        "YYZZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 6,
+          "c": 7,
+          "words": [
+            "ZIXX",
+            "IXII",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZIXX",
+            "XYZX",
+            "YYYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZIXX",
+            "XZZX",
+            "YZYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IXXZ",
+            "IIXZ",
+            "IXII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 9,
+          "c": 11,
+          "words": [
+            "IXXZ",
+            "YZZZ",
+            "YYYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 13,
+          "c": 15,
+          "words": [
+            "IXXZ",
+            "YZYI",
+            "YYZZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "c": 6,
+          "words": [
+            "ZXIY",
+            "ZIIY",
+            "IXII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "ZXIY",
+            "XZYY",
+            "YYYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "ZXIY",
+            "YZYI",
+            "XYYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 8,
+          "c": 12,
+          "words": [
+            "IIXZ",
+            "XZYY",
+            "XZZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 10,
+          "c": 14,
+          "words": [
+            "IIXZ",
+            "XYZX",
+            "XYYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "ZIIY",
+            "YZZZ",
+            "XZZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 10,
+          "c": 15,
+          "words": [
+            "ZIIY",
+            "XYZX",
+            "YYZZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZXXX",
+            "XZYY",
+            "YYZZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 9,
+          "c": 14,
+          "words": [
+            "ZXXX",
+            "YZZZ",
+            "XYYY"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 0,
+      "first_gauge_fixed_witness_k": 0,
+      "negative_line_count": 3,
+      "positive_line_count": 12
+    },
+    {
+      "id": "cut-1458-2367-right-2367",
+      "title": "Projected 4-qubit doily 2367 (from 1458|2367)",
+      "cut_id": "1458|2367",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "generators": [
+        "ZZZI",
+        "XIIX",
+        "XYYI",
+        "ZXII"
+      ],
+      "words": [
+        "ZZZI",
+        "XIIX",
+        "YZZX",
+        "XYYI",
+        "YXXI",
+        "IYYX",
+        "ZXXX",
+        "ZXII",
+        "IYZI",
+        "YXIX",
+        "XYZX",
+        "YZYI",
+        "XIXI",
+        "ZZYX",
+        "IIXX"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 6,
+          "c": 7,
+          "words": [
+            "ZZZI",
+            "IYYX",
+            "ZXXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZZZI",
+            "YXIX",
+            "XYZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZZZI",
+            "YZYI",
+            "XIXI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "XIIX",
+            "XYYI",
+            "IYYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 9,
+          "c": 11,
+          "words": [
+            "XIIX",
+            "IYZI",
+            "XYZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 13,
+          "c": 15,
+          "words": [
+            "XIIX",
+            "XIXI",
+            "IIXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "c": 6,
+          "words": [
+            "YZZX",
+            "YXXI",
+            "IYYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "YZZX",
+            "ZXII",
+            "XYZX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "YZZX",
+            "XIXI",
+            "ZZYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 8,
+          "c": 12,
+          "words": [
+            "XYYI",
+            "ZXII",
+            "YZYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 10,
+          "c": 14,
+          "words": [
+            "XYYI",
+            "YXIX",
+            "ZZYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "YXXI",
+            "IYZI",
+            "YZYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 10,
+          "c": 15,
+          "words": [
+            "YXXI",
+            "YXIX",
+            "IIXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZXXX",
+            "ZXII",
+            "IIXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 9,
+          "c": 14,
+          "words": [
+            "ZXXX",
+            "IYZI",
+            "ZZYX"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 5,
+      "first_gauge_fixed_witness_k": 129,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1467-2358-left-1467",
+      "title": "Projected 4-qubit doily 1467 (from 1467|2358)",
+      "cut_id": "1467|2358",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "generators": [
+        "ZIZI",
+        "IXIX",
+        "IIYI",
+        "XZII"
+      ],
+      "words": [
+        "ZIZI",
+        "IXIX",
+        "ZXZX",
+        "IIYI",
+        "ZIXI",
+        "IXYX",
+        "ZXXX",
+        "XZII",
+        "YZZI",
+        "XYIX",
+        "YYZX",
+        "XZYI",
+        "YZXI",
+        "XYYX",
+        "YYXX"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 3,
+          "words": [
+            "ZIZI",
+            "IXIX",
+            "ZXZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZIZI",
+            "XZYI",
+            "YZXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "ZIZI",
+            "XYYX",
+            "YYXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IXIX",
+            "IIYI",
+            "IXYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 5,
+          "c": 7,
+          "words": [
+            "IXIX",
+            "ZIXI",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "ZXZX",
+            "XZII",
+            "YYZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "ZXZX",
+            "YZZI",
+            "XYIX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 8,
+          "c": 12,
+          "words": [
+            "IIYI",
+            "XZII",
+            "XZYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 10,
+          "c": 14,
+          "words": [
+            "IIYI",
+            "XYIX",
+            "XYYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "ZIXI",
+            "YZZI",
+            "XZYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "ZIXI",
+            "YYZX",
+            "XYYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 9,
+          "c": 15,
+          "words": [
+            "IXYX",
+            "YZZI",
+            "YYXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "c": 13,
+          "words": [
+            "IXYX",
+            "YYZX",
+            "YZXI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZXXX",
+            "XZII",
+            "YYXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZXXX",
+            "XYIX",
+            "YZXI"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 54,
+      "first_gauge_fixed_witness_k": 10,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1467-2358-right-2358",
+      "title": "Projected 4-qubit doily 2358 (from 1467|2358)",
+      "cut_id": "1467|2358",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "generators": [
+        "ZZXX",
+        "XIXZ",
+        "XYXZ",
+        "ZXYY"
+      ],
+      "words": [
+        "ZZXX",
+        "XIXZ",
+        "YZIY",
+        "XYXZ",
+        "YXIY",
+        "IYII",
+        "ZXXX",
+        "ZXYY",
+        "IYZZ",
+        "YXZX",
+        "XYYI",
+        "YZZX",
+        "XIYI",
+        "ZZYY",
+        "IIZZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 3,
+          "words": [
+            "ZZXX",
+            "XIXZ",
+            "YZIY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZZXX",
+            "YZZX",
+            "XIYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "ZZXX",
+            "ZZYY",
+            "IIZZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "XIXZ",
+            "XYXZ",
+            "IYII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 5,
+          "c": 7,
+          "words": [
+            "XIXZ",
+            "YXIY",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "YZIY",
+            "ZXYY",
+            "XYYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "YZIY",
+            "IYZZ",
+            "YXZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 8,
+          "c": 12,
+          "words": [
+            "XYXZ",
+            "ZXYY",
+            "YZZX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 10,
+          "c": 14,
+          "words": [
+            "XYXZ",
+            "YXZX",
+            "ZZYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "YXIY",
+            "IYZZ",
+            "YZZX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "YXIY",
+            "XYYI",
+            "ZZYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 9,
+          "c": 15,
+          "words": [
+            "IYII",
+            "IYZZ",
+            "IIZZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "c": 13,
+          "words": [
+            "IYII",
+            "XYYI",
+            "XIYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZXXX",
+            "ZXYY",
+            "IIZZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZXXX",
+            "YXZX",
+            "XIYI"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 75,
+      "first_gauge_fixed_witness_k": 136,
+      "negative_line_count": 7,
+      "positive_line_count": 8
+    },
+    {
+      "id": "cut-1468-2357-left-1468",
+      "title": "Projected 4-qubit doily 1468 (from 1468|2357)",
+      "cut_id": "1468|2357",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        4,
+        6,
+        8
+      ],
+      "generators": [
+        "ZIZX",
+        "IXIZ",
+        "IIYZ",
+        "XZIY"
+      ],
+      "words": [
+        "ZIZX",
+        "IXIZ",
+        "ZXZY",
+        "IIYZ",
+        "ZIXY",
+        "IXYI",
+        "ZXXX",
+        "XZIY",
+        "YZZZ",
+        "XYIX",
+        "YYZI",
+        "XZYX",
+        "YZXI",
+        "XYYY",
+        "YYXZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 4,
+          "c": 5,
+          "words": [
+            "ZIZX",
+            "IIYZ",
+            "ZIXY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZIZX",
+            "XZIY",
+            "YZZZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZIZX",
+            "XZYX",
+            "YZXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IXIZ",
+            "IIYZ",
+            "IXYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 8,
+          "c": 10,
+          "words": [
+            "IXIZ",
+            "XZIY",
+            "XYIX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 12,
+          "c": 14,
+          "words": [
+            "IXIZ",
+            "XZYX",
+            "XYYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "c": 7,
+          "words": [
+            "ZXZY",
+            "IIYZ",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "ZXZY",
+            "XZIY",
+            "YYZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "ZXZY",
+            "XZYX",
+            "YYXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 10,
+          "c": 15,
+          "words": [
+            "ZIXY",
+            "XYIX",
+            "YYXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "ZIXY",
+            "YYZI",
+            "XYYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 9,
+          "c": 15,
+          "words": [
+            "IXYI",
+            "YZZZ",
+            "YYXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "c": 13,
+          "words": [
+            "IXYI",
+            "YYZI",
+            "YZXI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 9,
+          "c": 14,
+          "words": [
+            "ZXXX",
+            "YZZZ",
+            "XYYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZXXX",
+            "XYIX",
+            "YZXI"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 172,
+      "first_gauge_fixed_witness_k": 34,
+      "negative_line_count": 7,
+      "positive_line_count": 8
+    },
+    {
+      "id": "cut-1468-2357-right-2357",
+      "title": "Projected 4-qubit doily 2357 (from 1468|2357)",
+      "cut_id": "1468|2357",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "generators": [
+        "ZZXI",
+        "XIXX",
+        "XYXI",
+        "ZXYI"
+      ],
+      "words": [
+        "ZZXI",
+        "XIXX",
+        "YZIX",
+        "XYXI",
+        "YXII",
+        "IYIX",
+        "ZXXX",
+        "ZXYI",
+        "IYZI",
+        "YXZX",
+        "XYYX",
+        "YZZI",
+        "XIYI",
+        "ZZYX",
+        "IIZX"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 4,
+          "c": 5,
+          "words": [
+            "ZZXI",
+            "XYXI",
+            "YXII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZZXI",
+            "ZXYI",
+            "IYZI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZZXI",
+            "YZZI",
+            "XIYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "XIXX",
+            "XYXI",
+            "IYIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 8,
+          "c": 10,
+          "words": [
+            "XIXX",
+            "ZXYI",
+            "YXZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 12,
+          "c": 14,
+          "words": [
+            "XIXX",
+            "YZZI",
+            "ZZYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "c": 7,
+          "words": [
+            "YZIX",
+            "XYXI",
+            "ZXXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "YZIX",
+            "ZXYI",
+            "XYYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "YZIX",
+            "YZZI",
+            "IIZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 10,
+          "c": 15,
+          "words": [
+            "YXII",
+            "YXZX",
+            "IIZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "YXII",
+            "XYYX",
+            "ZZYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 9,
+          "c": 15,
+          "words": [
+            "IYIX",
+            "IYZI",
+            "IIZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "c": 13,
+          "words": [
+            "IYIX",
+            "XYYX",
+            "XIYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 9,
+          "c": 14,
+          "words": [
+            "ZXXX",
+            "IYZI",
+            "ZZYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZXXX",
+            "YXZX",
+            "XIYI"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 5,
+      "first_gauge_fixed_witness_k": 24,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1478-2356-left-1478",
+      "title": "Projected 4-qubit doily 1478 (from 1478|2356)",
+      "cut_id": "1478|2356",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        4,
+        7,
+        8
+      ],
+      "generators": [
+        "ZIIX",
+        "IXXZ",
+        "IIIZ",
+        "XZIY"
+      ],
+      "words": [
+        "ZIIX",
+        "IXXZ",
+        "ZXXY",
+        "IIIZ",
+        "ZIIY",
+        "IXXI",
+        "ZXXX",
+        "XZIY",
+        "YZIZ",
+        "XYXX",
+        "YYXI",
+        "XZIX",
+        "YZII",
+        "XYXY",
+        "YYXZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 6,
+          "c": 7,
+          "words": [
+            "ZIIX",
+            "IXXI",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZIIX",
+            "XZIY",
+            "YZIZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "ZIIX",
+            "XYXY",
+            "YYXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IXXZ",
+            "IIIZ",
+            "IXXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 8,
+          "c": 10,
+          "words": [
+            "IXXZ",
+            "XZIY",
+            "XYXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 12,
+          "c": 14,
+          "words": [
+            "IXXZ",
+            "XZIX",
+            "XYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "c": 6,
+          "words": [
+            "ZXXY",
+            "ZIIY",
+            "IXXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "ZXXY",
+            "XZIY",
+            "YYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "ZXXY",
+            "YZII",
+            "XYXY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 9,
+          "c": 13,
+          "words": [
+            "IIIZ",
+            "YZIZ",
+            "YZII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 11,
+          "c": 15,
+          "words": [
+            "IIIZ",
+            "YYXI",
+            "YYXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "ZIIY",
+            "YZIZ",
+            "XZIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 10,
+          "c": 15,
+          "words": [
+            "ZIIY",
+            "XYXX",
+            "YYXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZXXX",
+            "XYXX",
+            "YZII"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 11,
+          "c": 12,
+          "words": [
+            "ZXXX",
+            "YYXI",
+            "XZIX"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 39,
+      "first_gauge_fixed_witness_k": 51,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1478-2356-right-2356",
+      "title": "Projected 4-qubit doily 2356 (from 1478|2356)",
+      "cut_id": "1478|2356",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "generators": [
+        "ZZXZ",
+        "XIXI",
+        "XYXY",
+        "ZXYI"
+      ],
+      "words": [
+        "ZZXZ",
+        "XIXI",
+        "YZIZ",
+        "XYXY",
+        "YXIX",
+        "IYIY",
+        "ZXXX",
+        "ZXYI",
+        "IYZZ",
+        "YXZI",
+        "XYYZ",
+        "YZZY",
+        "XIYX",
+        "ZZYY",
+        "IIZX"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 6,
+          "c": 7,
+          "words": [
+            "ZZXZ",
+            "IYIY",
+            "ZXXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZZXZ",
+            "ZXYI",
+            "IYZZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 14,
+          "c": 15,
+          "words": [
+            "ZZXZ",
+            "ZZYY",
+            "IIZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "XIXI",
+            "XYXY",
+            "IYIY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 8,
+          "c": 10,
+          "words": [
+            "XIXI",
+            "ZXYI",
+            "YXZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 12,
+          "c": 14,
+          "words": [
+            "XIXI",
+            "YZZY",
+            "ZZYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "c": 6,
+          "words": [
+            "YZIZ",
+            "YXIX",
+            "IYIY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "c": 11,
+          "words": [
+            "YZIZ",
+            "ZXYI",
+            "XYYZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "YZIZ",
+            "XIYX",
+            "ZZYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 9,
+          "c": 13,
+          "words": [
+            "XYXY",
+            "IYZZ",
+            "XIYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 11,
+          "c": 15,
+          "words": [
+            "XYXY",
+            "XYYZ",
+            "IIZX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "YXIX",
+            "IYZZ",
+            "YZZY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 10,
+          "c": 15,
+          "words": [
+            "YXIX",
+            "YXZI",
+            "IIZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZXXX",
+            "YXZI",
+            "XIYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 11,
+          "c": 12,
+          "words": [
+            "ZXXX",
+            "XYYZ",
+            "YZZY"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 68,
+      "first_gauge_fixed_witness_k": 9,
+      "negative_line_count": 7,
+      "positive_line_count": 8
+    },
+    {
+      "id": "cut-1567-2348-left-1567",
+      "title": "Projected 4-qubit doily 1567 (from 1567|2348)",
+      "cut_id": "1567|2348",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "generators": [
+        "ZXZI",
+        "IXIX",
+        "IXYI",
+        "XYII"
+      ],
+      "words": [
+        "ZXZI",
+        "IXIX",
+        "ZIZX",
+        "IXYI",
+        "ZIXI",
+        "IIYX",
+        "ZXXX",
+        "XYII",
+        "YZZI",
+        "XZIX",
+        "YYZX",
+        "XZYI",
+        "YYXI",
+        "XYYX",
+        "YZXX"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 3,
+          "words": [
+            "ZXZI",
+            "IXIX",
+            "ZIZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZXZI",
+            "XYII",
+            "YZZI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZXZI",
+            "XZIX",
+            "YYZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IXIX",
+            "IXYI",
+            "IIYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 5,
+          "c": 7,
+          "words": [
+            "IXIX",
+            "ZIXI",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "ZIZX",
+            "XZYI",
+            "YZXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "ZIZX",
+            "YYXI",
+            "XYYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 9,
+          "c": 13,
+          "words": [
+            "IXYI",
+            "YZZI",
+            "YYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 11,
+          "c": 15,
+          "words": [
+            "IXYI",
+            "YYZX",
+            "YZXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "ZIXI",
+            "YZZI",
+            "XZYI"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "ZIXI",
+            "YYZX",
+            "XYYX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 8,
+          "c": 14,
+          "words": [
+            "IIYX",
+            "XYII",
+            "XYYX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 10,
+          "c": 12,
+          "words": [
+            "IIYX",
+            "XZIX",
+            "XZYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZXXX",
+            "XYII",
+            "YZXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZXXX",
+            "XZIX",
+            "YYXI"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 27,
+      "first_gauge_fixed_witness_k": 10,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1567-2348-right-2348",
+      "title": "Projected 4-qubit doily 2348 (from 1567|2348)",
+      "cut_id": "1567|2348",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        2,
+        3,
+        4,
+        8
+      ],
+      "generators": [
+        "ZZIX",
+        "XIXZ",
+        "XYIZ",
+        "ZXZY"
+      ],
+      "words": [
+        "ZZIX",
+        "XIXZ",
+        "YZXY",
+        "XYIZ",
+        "YXIY",
+        "IYXI",
+        "ZXXX",
+        "ZXZY",
+        "IYZZ",
+        "YXYX",
+        "XYYI",
+        "YZZX",
+        "XIZI",
+        "ZZYY",
+        "IIYZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 3,
+          "words": [
+            "ZZIX",
+            "XIXZ",
+            "YZXY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZZIX",
+            "ZXZY",
+            "IYZZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "c": 11,
+          "words": [
+            "ZZIX",
+            "YXYX",
+            "XYYI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "XIXZ",
+            "XYIZ",
+            "IYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 5,
+          "c": 7,
+          "words": [
+            "XIXZ",
+            "YXIY",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "c": 15,
+          "words": [
+            "YZXY",
+            "YZZX",
+            "IIYZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "YZXY",
+            "XIZI",
+            "ZZYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 4,
+          "b": 9,
+          "c": 13,
+          "words": [
+            "XYIZ",
+            "IYZZ",
+            "XIZI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 4,
+          "b": 11,
+          "c": 15,
+          "words": [
+            "XYIZ",
+            "XYYI",
+            "IIYZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "c": 12,
+          "words": [
+            "YXIY",
+            "IYZZ",
+            "YZZX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "YXIY",
+            "XYYI",
+            "ZZYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 8,
+          "c": 14,
+          "words": [
+            "IYXI",
+            "ZXZY",
+            "ZZYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 10,
+          "c": 12,
+          "words": [
+            "IYXI",
+            "YXYX",
+            "YZZX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZXXX",
+            "ZXZY",
+            "IIYZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "c": 13,
+          "words": [
+            "ZXXX",
+            "YXYX",
+            "XIZI"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 5,
+      "first_gauge_fixed_witness_k": 17,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1678-2345-left-1678",
+      "title": "Projected 4-qubit doily 1678 (from 1678|2345)",
+      "cut_id": "1678|2345",
+      "side": "left",
+      "qubits": 4,
+      "slots": [
+        1,
+        6,
+        7,
+        8
+      ],
+      "generators": [
+        "ZZIX",
+        "IIXZ",
+        "IYIZ",
+        "XIIY"
+      ],
+      "words": [
+        "ZZIX",
+        "IIXZ",
+        "ZZXY",
+        "IYIZ",
+        "ZXIY",
+        "IYXI",
+        "ZXXX",
+        "XIIY",
+        "YZIZ",
+        "XIXX",
+        "YZXI",
+        "XYIX",
+        "YXII",
+        "XYXY",
+        "YXXZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 4,
+          "c": 5,
+          "words": [
+            "ZZIX",
+            "IYIZ",
+            "ZXIY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZZIX",
+            "XIIY",
+            "YZIZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZZIX",
+            "XYIX",
+            "YXII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "IIXZ",
+            "IYIZ",
+            "IYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 9,
+          "c": 11,
+          "words": [
+            "IIXZ",
+            "YZIZ",
+            "YZXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 13,
+          "c": 15,
+          "words": [
+            "IIXZ",
+            "YXII",
+            "YXXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "c": 7,
+          "words": [
+            "ZZXY",
+            "IYIZ",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "ZZXY",
+            "YZIZ",
+            "XIXX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "ZZXY",
+            "YXII",
+            "XYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 10,
+          "c": 15,
+          "words": [
+            "ZXIY",
+            "XIXX",
+            "YXXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "ZXIY",
+            "YZXI",
+            "XYXY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 8,
+          "c": 14,
+          "words": [
+            "IYXI",
+            "XIIY",
+            "XYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 10,
+          "c": 12,
+          "words": [
+            "IYXI",
+            "XIXX",
+            "XYIX"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZXXX",
+            "XIIY",
+            "YXXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 7,
+          "b": 11,
+          "c": 12,
+          "words": [
+            "ZXXX",
+            "YZXI",
+            "XYIX"
+          ],
+          "sign": -1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 65,
+      "first_gauge_fixed_witness_k": 10,
+      "negative_line_count": 5,
+      "positive_line_count": 10
+    },
+    {
+      "id": "cut-1678-2345-right-2345",
+      "title": "Projected 4-qubit doily 2345 (from 1678|2345)",
+      "cut_id": "1678|2345",
+      "side": "right",
+      "qubits": 4,
+      "slots": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "generators": [
+        "ZZIX",
+        "XIXX",
+        "XYIX",
+        "ZXZY"
+      ],
+      "words": [
+        "ZZIX",
+        "XIXX",
+        "YZXI",
+        "XYIX",
+        "YXII",
+        "IYXI",
+        "ZXXX",
+        "ZXZY",
+        "IYZZ",
+        "YXYZ",
+        "XYYY",
+        "YZZZ",
+        "XIZY",
+        "ZZYY",
+        "IIYZ"
+      ],
+      "lines": [
+        {
+          "a": 1,
+          "b": 4,
+          "c": 5,
+          "words": [
+            "ZZIX",
+            "XYIX",
+            "YXII"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "words": [
+            "ZZIX",
+            "ZXZY",
+            "IYZZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "c": 13,
+          "words": [
+            "ZZIX",
+            "YZZZ",
+            "XIZY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "words": [
+            "XIXX",
+            "XYIX",
+            "IYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 2,
+          "b": 9,
+          "c": 11,
+          "words": [
+            "XIXX",
+            "IYZZ",
+            "XYYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 2,
+          "b": 13,
+          "c": 15,
+          "words": [
+            "XIXX",
+            "XIZY",
+            "IIYZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "c": 7,
+          "words": [
+            "YZXI",
+            "XYIX",
+            "ZXXX"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "c": 10,
+          "words": [
+            "YZXI",
+            "IYZZ",
+            "YXYZ"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 3,
+          "b": 13,
+          "c": 14,
+          "words": [
+            "YZXI",
+            "XIZY",
+            "ZZYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 5,
+          "b": 10,
+          "c": 15,
+          "words": [
+            "YXII",
+            "YXYZ",
+            "IIYZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "c": 14,
+          "words": [
+            "YXII",
+            "XYYY",
+            "ZZYY"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 6,
+          "b": 8,
+          "c": 14,
+          "words": [
+            "IYXI",
+            "ZXZY",
+            "ZZYY"
+          ],
+          "sign": -1
+        },
+        {
+          "a": 6,
+          "b": 10,
+          "c": 12,
+          "words": [
+            "IYXI",
+            "YXYZ",
+            "YZZZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "c": 15,
+          "words": [
+            "ZXXX",
+            "ZXZY",
+            "IIYZ"
+          ],
+          "sign": 1
+        },
+        {
+          "a": 7,
+          "b": 11,
+          "c": 12,
+          "words": [
+            "ZXXX",
+            "XYYY",
+            "YZZZ"
+          ],
+          "sign": 1
+        }
+      ],
+      "contextuality_degree": 3,
+      "optimal_sheet_count": 640,
+      "first_optimal_mask": 5,
+      "first_gauge_fixed_witness_k": 17,
+      "negative_line_count": 7,
+      "positive_line_count": 8
+    }
+  ]
+}

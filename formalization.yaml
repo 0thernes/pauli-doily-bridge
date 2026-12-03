@@ -1,0 +1,22 @@
+schema_version: 1
+name: pauli-doily-bridge
+version: 1.0.0
+lean_toolchain: leanprover/lean4:v4.35.0
+mathlib: false
+permitted_axioms:
+  - propext
+  - Quot.sound
+forbidden_axioms:
+  - sorryAx
+  - Classical.choice
+  - Lean.ofReduceBool
+  - Lean.trustCompiler
+palomar_config: lean/comparator.json
+verify_axioms_script: lean/VerifyAxioms.lean
+audited_declarations: 31
+challenges_closed:
+  - QCB-001
+  - QCB-002
+  - QCB-003
+  - QCB-004
+canonical_fnv1a_64: 2d6e76ef4b00f0e0

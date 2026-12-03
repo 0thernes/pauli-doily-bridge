@@ -1,0 +1,1656 @@
+{
+  "snapshotUtc": "2026-12-01T17:14:16.334757+00:00",
+  "counts": {
+    "personal": 17,
+    "organization": 10,
+    "thirdPartyCollaborations": 3,
+    "ownedRepositories": 27,
+    "ownedNonfork": 24,
+    "distinctRepositoryIds": 30,
+    "distinctRootTrees": 30,
+    "forks": 3,
+    "apiMirrors": 0,
+    "selectedBlobs": 85
+  },
+  "verification": {
+    "gitBlobFormula": "SHA-1 of the Git blob header and original bytes, compared with the pinned tree. Independent SHA-256 recorded for every selected file.",
+    "treeCheck": "Local git rev-parse COMMIT^{tree} compared with GitHub. git ls-tree -rlz COMMIT traversed the complete tree of each captured revision.",
+    "upstreamCodeExecuted": false,
+    "endOfInspectionNewDefaultTips": {},
+    "sourceScope": "Public default branches. Fork comparisons use parent and fork default tips. Commit attribution uses the GitHub author filter on the named third-party revision."
+  },
+  "sources": {
+    "personal": "repos?type=owner&per_page=100",
+    "corporation": "repos?per_page=100",
+    "membership": "orgs",
+    "collaborators": "repos?type=member&per_page=100",
+    "affiliation": "enums#repositoryaffiliation",
+    "gitlab": "projects?visibility=public&per_page=100",
+    "platform": ""
+  },
+  "historicalNameReconciliation": [
+    {
+      "sources": [
+        "corpus_census_2026-11-26.csv"
+      ],
+      "entries": 27,
+      "presentToday": [
+        "Tsotchke-Corporation/.github",
+        "Tsotchke-Corporation/GeoRefine",
+        "Tsotchke-Corporation/OBLITERATUS",
+        "Tsotchke-Corporation/Quantum-RNG-API",
+        "Tsotchke-Corporation/SolanaQuantumFlux",
+        "Tsotchke-Corporation/bonsai-fidelity-study",
+        "Tsotchke-Corporation/logo-lab",
+        "Tsotchke-Corporation/pq-consensus-bandwidth",
+        "Tsotchke-Corporation/quantum-quake",
+        "Tsotchke-Corporation/ulg",
+        "tsotchke/PIMC",
+        "tsotchke/PINN",
+        "tsotchke/asteroids",
+        "tsotchke/classical_rng",
+        "tsotchke/eshkol",
+        "tsotchke/gpt2-basic",
+        "tsotchke/homebrew-eshkol",
+        "tsotchke/homebrew-moonlab",
+        "tsotchke/libirrep",
+        "tsotchke/llm-arbitrator",
+        "tsotchke/moonlab",
+        "tsotchke/quantum_geometric_tensor",
+        "tsotchke/quantum_rng",
+        "tsotchke/rosette-wire",
+        "tsotchke/simple_mnist",
+        "tsotchke/spin_based_neural_network",
+        "tsotchke/tensorcore"
+      ],
+      "missingToday": [],
+      "absentFromHistoricalTable": []
+    },
+    {
+      "sources": [
+        "CORPUS_DEEP_DIVE_REPORT.json"
+      ],
+      "entries": 27,
+      "presentToday": [
+        "Tsotchke-Corporation/.github",
+        "Tsotchke-Corporation/GeoRefine",
+        "Tsotchke-Corporation/OBLITERATUS",
+        "Tsotchke-Corporation/Quantum-RNG-API",
+        "Tsotchke-Corporation/SolanaQuantumFlux",
+        "Tsotchke-Corporation/bonsai-fidelity-study",
+        "Tsotchke-Corporation/logo-lab",
+        "Tsotchke-Corporation/pq-consensus-bandwidth",
+        "Tsotchke-Corporation/quantum-quake",
+        "Tsotchke-Corporation/ulg",
+        "tsotchke/PIMC",
+        "tsotchke/PINN",
+        "tsotchke/asteroids",
+        "tsotchke/classical_rng",
+        "tsotchke/eshkol",
+        "tsotchke/gpt2-basic",
+        "tsotchke/homebrew-eshkol",
+        "tsotchke/homebrew-moonlab",
+        "tsotchke/libirrep",
+        "tsotchke/llm-arbitrator",
+        "tsotchke/moonlab",
+        "tsotchke/quantum_geometric_tensor",
+        "tsotchke/quantum_rng",
+        "tsotchke/rosette-wire",
+        "tsotchke/simple_mnist",
+        "tsotchke/spin_based_neural_network",
+        "tsotchke/tensorcore"
+      ],
+      "missingToday": [],
+      "absentFromHistoricalTable": []
+    },
+    {
+      "sources": [
+        "tsotchke_repos.txt",
+        "tsotchke_corp_repos.txt"
+      ],
+      "entries": 27,
+      "presentToday": [
+        "Tsotchke-Corporation/.github",
+        "Tsotchke-Corporation/GeoRefine",
+        "Tsotchke-Corporation/OBLITERATUS",
+        "Tsotchke-Corporation/Quantum-RNG-API",
+        "Tsotchke-Corporation/SolanaQuantumFlux",
+        "Tsotchke-Corporation/bonsai-fidelity-study",
+        "Tsotchke-Corporation/logo-lab",
+        "Tsotchke-Corporation/pq-consensus-bandwidth",
+        "Tsotchke-Corporation/quantum-quake",
+        "Tsotchke-Corporation/ulg",
+        "tsotchke/PIMC",
+        "tsotchke/PINN",
+        "tsotchke/asteroids",
+        "tsotchke/classical_rng",
+        "tsotchke/eshkol",
+        "tsotchke/gpt2-basic",
+        "tsotchke/homebrew-eshkol",
+        "tsotchke/homebrew-moonlab",
+        "tsotchke/libirrep",
+        "tsotchke/llm-arbitrator",
+        "tsotchke/moonlab",
+        "tsotchke/quantum_geometric_tensor",
+        "tsotchke/quantum_rng",
+        "tsotchke/rosette-wire",
+        "tsotchke/simple_mnist",
+        "tsotchke/spin_based_neural_network",
+        "tsotchke/tensorcore"
+      ],
+      "missingToday": [],
+      "absentFromHistoricalTable": []
+    },
+    {
+      "sources": [
+        "pinned-repositories.json",
+        "public-member-three.json"
+      ],
+      "entries": 30,
+      "presentToday": [
+        "Tsotchke-Corporation/.github",
+        "Tsotchke-Corporation/GeoRefine",
+        "Tsotchke-Corporation/OBLITERATUS",
+        "Tsotchke-Corporation/Quantum-RNG-API",
+        "Tsotchke-Corporation/SolanaQuantumFlux",
+        "Tsotchke-Corporation/bonsai-fidelity-study",
+        "Tsotchke-Corporation/logo-lab",
+        "Tsotchke-Corporation/pq-consensus-bandwidth",
+        "Tsotchke-Corporation/quantum-quake",
+        "Tsotchke-Corporation/ulg",
+        "mattneel/tuizr",
+        "tsotchke/PIMC",
+        "tsotchke/PINN",
+        "tsotchke/asteroids",
+        "tsotchke/classical_rng",
+        "tsotchke/eshkol",
+        "tsotchke/gpt2-basic",
+        "tsotchke/homebrew-eshkol",
+        "tsotchke/homebrew-moonlab",
+        "tsotchke/libirrep",
+        "tsotchke/llm-arbitrator",
+        "tsotchke/moonlab",
+        "tsotchke/quantum_geometric_tensor",
+        "tsotchke/quantum_rng",
+        "tsotchke/rosette-wire",
+        "tsotchke/simple_mnist",
+        "tsotchke/spin_based_neural_network",
+        "tsotchke/tensorcore",
+        "ubernaut/obliterate",
+        "what-social-construct/homotopical-encrypt"
+      ],
+      "missingToday": [],
+      "absentFromHistoricalTable": []
+    }
+  ],
+  "repositories": [
+    {
+      "repository": "mattneel/tuizr",
+      "id": 1201056857,
+      "affiliation": "third-party collaborator",
+      "category": "Terminal rendering \u00b7 third-party collaboration",
+      "branch": "master",
+      "commit": "dbb01592b64b85cd94de6bb2ac59893c691aaf3b",
+      "committedAt": "2026-07-13T17:51:00Z",
+      "rootTree": "0a1f4f947ce47bc820cada1d1fd4134426e6e043",
+      "blobPaths": 39,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": null,
+      "sourceTreeUrl": "dbb01592b64b85cd94de6bb2ac59893c691aaf3b",
+      "ownerDescription": "High performance TUI renderer",
+      "observed": "Zig code allocates frame and triple buffers, with inline tests for layout. A separate benchmark exercises differences between frames.",
+      "teachingUseAndLimits": "Potential terminal interface for a teaching tool. The default-branch author filter returned zero commits attributed to tsotchke.",
+      "selectedFiles": [
+        {
+          "path": "src/frame.zig",
+          "url": "frame.zig",
+          "git_blob": "f047720d9930ee835f3108dd89a1de96a88be687",
+          "sha256": "35f9a62e1b1ae422dc30136dea9ef602faf945200a798b7527247873548733f0",
+          "bytes": 7078,
+          "lines": 227
+        },
+        {
+          "path": "tests/bench_diff.zig",
+          "url": "bench_diff.zig",
+          "git_blob": "25482a44082c665284a46956bfec16a44635ba52",
+          "sha256": "4ccb6cab3853e0f3c728ce5f59bf8a644459bf57bd8d0fe3cd0e020efa2058c3",
+          "bytes": 1294,
+          "lines": 34
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "9701571828ee0c9e5e2474ed17af5364d114a1d8",
+          "sha256": "4494d1faf38056370d17a25bb87e135dfc0d5abffde3d133dba493cf8fe881c8",
+          "bytes": 8216,
+          "lines": 157
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": null,
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": []
+    },
+    {
+      "repository": "Tsotchke-Corporation/.github",
+      "id": 908731074,
+      "affiliation": "corporation owner",
+      "category": "Organization profile",
+      "branch": "main",
+      "commit": "ea3554d93f970e6aaf1e19eaf1c3f7bb82b4b4a9",
+      "committedAt": "2026-07-14T17:36:44Z",
+      "rootTree": "4afd7be60a15ee48d1d2c9dbb30c34e0def6e4e3",
+      "blobPaths": 1,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": null,
+      "sourceTreeUrl": "ea3554d93f970e6aaf1e19eaf1c3f7bb82b4b4a9",
+      "ownerDescription": "Organization profile for Tsotchke Corporation.",
+      "observed": "Its only blob is a profile README linking project capabilities and authorship. The revision contains documentation only.",
+      "teachingUseAndLimits": "Use it for the owner\u2019s account of relationships and then consult each linked repository for implementation evidence.",
+      "selectedFiles": [
+        {
+          "path": "profile/README.md",
+          "url": "README.md",
+          "git_blob": "d61dd594e2e15a16c409e66a7db08c1d25019839",
+          "sha256": "2e631b3e2ec39ec7d6926cb3d8e4809cb9b942137a01d4ac95db96242214dfc4",
+          "bytes": 13559,
+          "lines": 220
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "ea3554d93f970e6aaf1e19eaf1c3f7bb82b4b4a9",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "Tsotchke-Corporation/bonsai-fidelity-study",
+      "id": 1393853022,
+      "affiliation": "corporation owner",
+      "category": "Model evaluation data and statistics",
+      "branch": "main",
+      "commit": "09f59af208498e912c1999080feebab72191d59d",
+      "committedAt": "2026-09-28T22:05:14Z",
+      "rootTree": "68e9ddd23e847a9d6c935ce15031564985a65e3f",
+      "blobPaths": 25,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "Apache-2.0",
+      "sourceTreeUrl": "09f59af208498e912c1999080feebab72191d59d",
+      "ownerDescription": "Independent GeoRefine analysis of Prism ML Bonsai 27B: efficiency, paired capability, internal fidelity, and low-bit repair research.",
+      "observed": "The Python analysis recomputes paired intervals. The test checks whether the published per-item table reproduces all nine intervals; the methods describe percentile bootstrap sampling.",
+      "teachingUseAndLimits": "A worked example of a reproducible statistical comparison. The stored data support re-analysis of these tasks, with task selection limiting generalization.",
+      "selectedFiles": [
+        {
+          "path": "scripts/recompute_ci.py",
+          "url": "recompute_ci.py",
+          "git_blob": "873092d9b64702032dd8a44d83d7ee893c4feebb",
+          "sha256": "ab783c34ea8cea415b04ed6b404336df598997834d0e86407a3729a57c2693c5",
+          "bytes": 2257,
+          "lines": 57
+        },
+        {
+          "path": "tests/test_public_data.py",
+          "url": "test_public_data.py",
+          "git_blob": "db2515a68e5cb4b19a4c105b6ad786f117049a7a",
+          "sha256": "b5147ff3e27d66cd6c709e613a13a8d8033a2951954359822b8a426337a4f4d5",
+          "bytes": 4400,
+          "lines": 88
+        },
+        {
+          "path": "METHODS.md",
+          "url": "METHODS.md",
+          "git_blob": "12047f26070ded53c504fb232a2fe36caf245cc4",
+          "sha256": "ab9df61e9f5c0212f68b93b6d4022f49e0e9cf0d6f5ae9a6ed2fcc42b9bbfa39",
+          "bytes": 9531,
+          "lines": 55
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "d427acb559d22d3f8b1eca32c4235f30ea6e6c8e",
+          "sha256": "5b07a3de4cb12eb82ae6d528b32df34e874c6c309cb37b3b31e1e987a7accdb8",
+          "bytes": 4326,
+          "lines": 29
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "09f59af208498e912c1999080feebab72191d59d",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "Tsotchke-Corporation/GeoRefine",
+      "id": 1392717667,
+      "affiliation": "corporation owner",
+      "category": "Model codec",
+      "branch": "release/v1.1.1",
+      "commit": "a7f1f701e4a24916aa5e15e21739562ed0835b0d",
+      "committedAt": "2026-11-01T15:57:36Z",
+      "rootTree": "37a699a76c130a3eaa8859d3b62e4587ff225d7f",
+      "blobPaths": 392,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "Apache-2.0",
+      "sourceTreeUrl": "a7f1f701e4a24916aa5e15e21739562ed0835b0d",
+      "ownerDescription": "Bit-exact model codec, portable loader, fast inference backends, and independent verification",
+      "observed": "The context runtime wraps codec operations. Predictive-codec tests specify exact BF16 word round-tripping, wire headers, nonfinite inputs and hashes.",
+      "teachingUseAndLimits": "A useful example of verifying a round-trip invariant at the byte boundary. This inspection does not benchmark accelerators or prove a compression ratio on new models.",
+      "selectedFiles": [
+        {
+          "path": "context-runtime/georefine_context_runtime/bitexact_context_codec.py",
+          "url": "bitexact_context_codec.py",
+          "git_blob": "9c9a5fb5fcab629e6471da1d9b3fd6b6f2a383a1",
+          "sha256": "43391d513fa96532121294fa96525f7180b78a122f97ea779ca07ce5e5646855",
+          "bytes": 15585,
+          "lines": 430
+        },
+        {
+          "path": "tests/test_bitexact_predictive_codec.py",
+          "url": "test_bitexact_predictive_codec.py",
+          "git_blob": "5ce869f0d07f880321c7461baf830751ca104bf7",
+          "sha256": "68389dd5875fc797a04751374c2e0dcee9bfbab2fa6ef2e1127f829bebbfe568",
+          "bytes": 9855,
+          "lines": 203
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "1a06016b28242f0012004282d5ac2dfc79f0b9f1",
+          "sha256": "e2054640109e81b3a31f57588abe41d81eb7e779ab89e6950c8f5f7cbd342e8b",
+          "bytes": 6610,
+          "lines": 123
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "a7f1f701e4a24916aa5e15e21739562ed0835b0d",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "Tsotchke-Corporation/logo-lab",
+      "id": 1258554697,
+      "affiliation": "corporation owner",
+      "category": "Rendering and interaction",
+      "branch": "main",
+      "commit": "19ff17fa68aa9347bc6faff0e75baa887df70e44",
+      "committedAt": "2026-06-03T18:00:16Z",
+      "rootTree": "c6adbef14e11c29f5fba6c4db1ae1014e865f4e8",
+      "blobPaths": 1816,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": null,
+      "sourceTreeUrl": "19ff17fa68aa9347bc6faff0e75baa887df70e44",
+      "ownerDescription": "Browser-based M\u00f6bius material, rendering, and visual-identity laboratory.",
+      "observed": "The ASCII renderer defines edges, fill glyphs and rendering presets. Tests compare glyph sets and rendering options.",
+      "teachingUseAndLimits": "A visualization implementation reference. M\u00f6bius-inspired material rendering is separate from a mathematical construction of Pauli contexts.",
+      "selectedFiles": [
+        {
+          "path": "src/asciiRenderer.js",
+          "url": "asciiRenderer.js",
+          "git_blob": "cb85afb009dcf51d6dcc3d8c3bad50c275212309",
+          "sha256": "756db48231e9db0461f21b999cc36ef9e1a73a630f4eab89e089c9b9bc0d8be8",
+          "bytes": 15406,
+          "lines": 489
+        },
+        {
+          "path": "tests/ascii-renderer.test.mjs",
+          "url": "ascii-renderer.test.mjs",
+          "git_blob": "d62006a9db6019320eb823c7547b9af6281d278e",
+          "sha256": "482eac29d0069c0827249c1def0d1095a13031558086d1f49aaaf25268dc2e74",
+          "bytes": 2646,
+          "lines": 63
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "44ce87150e8acec5237bb31787027df3cb951f47",
+          "sha256": "64245696f0f3ae39862666f753b33fa361d1b62e77938e0a94ee49caad3f0f8d",
+          "bytes": 4472,
+          "lines": 42
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "19ff17fa68aa9347bc6faff0e75baa887df70e44",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "Tsotchke-Corporation/OBLITERATUS",
+      "id": 1285667481,
+      "affiliation": "corporation owner",
+      "category": "Model behavior research \u00b7 fork",
+      "branch": "main",
+      "commit": "a5a1ffa5849b442cf188b3c03fd4de71ddf5bdcc",
+      "committedAt": "2026-06-17T16:35:43Z",
+      "rootTree": "88a22b1b909de83e0caa6659bfb70ff6a275ba93",
+      "blobPaths": 165,
+      "fork": true,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "AGPL-3.0",
+      "sourceTreeUrl": "a5a1ffa5849b442cf188b3c03fd4de71ddf5bdcc",
+      "ownerDescription": "Fork of OBLITERATUS for reproducible refusal-geometry and mechanistic-interpretability research.",
+      "observed": "The sampled reporting module records ablation results. Tests exercise tabulation and report output. GitHub\u2019s default-branch comparison places this fork entirely behind its parent.",
+      "teachingUseAndLimits": "Reporting provenance is relevant to experiment design. This census attributes the sampled implementation to the upstream project lineage.",
+      "selectedFiles": [
+        {
+          "path": "obliteratus/reporting/report.py",
+          "url": "report.py",
+          "git_blob": "81048cdbf964acfa2d6538462baeccb9b83a238c",
+          "sha256": "84b8862e08864ab48e069d3eed7be1fa0e8301552d71c41db78c68f61e824d87",
+          "bytes": 7168,
+          "lines": 204
+        },
+        {
+          "path": "tests/test_report.py",
+          "url": "test_report.py",
+          "git_blob": "beff3e621adbc2582e450b27d7c6af30d52d35f3",
+          "sha256": "457f951551e4bb0e6a4887dab7f83974e703d47c93c321a33bb5c4d781d4ed31",
+          "bytes": 2213,
+          "lines": 70
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "8df2a114d56dcb2050bb1054815b1c405525f944",
+          "sha256": "0f3bc08d30b30545758bc463f04b40379ac9a2803a2326841a7821bbd1ebdf0b",
+          "bytes": 46069,
+          "lines": 807
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "a5a1ffa5849b442cf188b3c03fd4de71ddf5bdcc",
+      "parentComparison": {
+        "parent": "elder-plinius/OBLITERATUS",
+        "parentHead": "2445515c1e4dcfd9c26455793e085a4830c3bae1",
+        "parentTree": "fdb85faea332e1fc0b885a5f8638a230a0614d64",
+        "sameRootTree": false,
+        "compare": {
+          "status": "behind",
+          "ahead_by": 0,
+          "behind_by": 1576,
+          "html_url": "2445515c1e4dcfd9c26455793e085a4830c3bae1...a5a1ffa5849b442cf188b3c03fd4de71ddf5bdcc",
+          "mergeBase": "a5a1ffa5849b442cf188b3c03fd4de71ddf5bdcc"
+        }
+      },
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "Tsotchke-Corporation/pq-consensus-bandwidth",
+      "id": 1357441956,
+      "affiliation": "corporation owner",
+      "category": "Protocol measurement",
+      "branch": "main",
+      "commit": "245c3be58edfe600ccfe799619a7939039039617",
+      "committedAt": "2026-10-04T04:11:15Z",
+      "rootTree": "c05b3774a34427c79c70020b8b6c32a7aa41a99e",
+      "blobPaths": 23,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "Apache-2.0",
+      "sourceTreeUrl": "245c3be58edfe600ccfe799619a7939039039617",
+      "ownerDescription": "Post-quantum consensus keys do not make your CometBFT peer connections post-quantum. Measured sizes for the vote path, the commit, and the handshake.",
+      "observed": "Go code estimates round-trip consensus-message sizes. Tests compare an example with a published measurement and check growth with validator count or signature size.",
+      "teachingUseAndLimits": "A good example of isolating a measurable engineering claim. Communication overhead does not establish deployment security or a quantum speedup.",
+      "selectedFiles": [
+        {
+          "path": "measure.go",
+          "url": "measure.go",
+          "git_blob": "d25f3a0a1d6458dff355019badb7fe16490eb6fb",
+          "sha256": "b4065406c44dea2d53f2a5141aa2eb950ec2a071e8d3eebc87f02d77083fd664",
+          "bytes": 5011,
+          "lines": 148
+        },
+        {
+          "path": "measure_test.go",
+          "url": "measure_test.go",
+          "git_blob": "479d7e2d0b6d7eca6f4b2314d13c51ceab6abb12",
+          "sha256": "87e5dfc8577dd89d5319bb4f442bb7af17f7f63eff2379bdfcdad2e212e5d5bc",
+          "bytes": 18191,
+          "lines": 506
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "c30147d87e455b25a57b7e8f4046354eb8da0602",
+          "sha256": "cbc7941354d24ed7239d428cb2f03824301b6ce856974ed22adbb6334ce2f3cd",
+          "bytes": 12712,
+          "lines": 100
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "245c3be58edfe600ccfe799619a7939039039617",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "Tsotchke-Corporation/quantum-quake",
+      "id": 1172848924,
+      "affiliation": "corporation owner",
+      "category": "Game engine research \u00b7 fork",
+      "branch": "master",
+      "commit": "904094a9c37727e8b29d167c5a1c5bdcf292a872",
+      "committedAt": "2026-10-04T04:12:23Z",
+      "rootTree": "e361c1e0841a6da703f3a7ff9bf269760821f717",
+      "blobPaths": 833,
+      "fork": true,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": null,
+      "sourceTreeUrl": "904094a9c37727e8b29d167c5a1c5bdcf292a872",
+      "ownerDescription": "Auditable research engine for quantum and quantum-inspired computation in a QuakeSpasm runtime.",
+      "observed": "The integration holds a quantum-RNG context and an initialization state. A C test suite checks engine-side behaviors. Its default branch diverges from the upstream game project.",
+      "teachingUseAndLimits": "Useful for seeing a simulator integrated into an interactive application. A game-engine outcome does not establish execution on a quantum processor.",
+      "selectedFiles": [
+        {
+          "path": "qge/qge_rng.c",
+          "url": "qge_rng.c",
+          "git_blob": "8fd6ecfa4d622efabfbf6212a6916cc4e3493a0f",
+          "sha256": "3b7eda7d077ef327af5e875ad7e31ebb0be6520e6f707fdf03ffff2f71d39e6b",
+          "bytes": 11007,
+          "lines": 343
+        },
+        {
+          "path": "tests/test_qge.c",
+          "url": "test_qge.c",
+          "git_blob": "d80198d959d4e9431e4f9e3af5736cfad13519ba",
+          "sha256": "15e7e4df8efb852c350090d6cbe4595cc1a5aaa721a0b12cf3d7621f2d2ece92",
+          "bytes": 155589,
+          "lines": 4251
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "b2aa1c8d1e5688c9773e95c8d82c78fb6a8a57d6",
+          "sha256": "3480805ae0fe87c7a593f1db2332076f6124b339e3860b90d03129b766583c3e",
+          "bytes": 22096,
+          "lines": 129
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "904094a9c37727e8b29d167c5a1c5bdcf292a872",
+      "parentComparison": {
+        "parent": "mrdoob/three-quake",
+        "parentHead": "6d6177b11f81f390d8e527dd5dd738d981eb13fa",
+        "parentTree": "239c8e821ecf58c7424664caba0322cf348a5ce9",
+        "sameRootTree": false,
+        "compare": {
+          "status": "diverged",
+          "ahead_by": 454,
+          "behind_by": 41,
+          "html_url": "6d6177b11f81f390d8e527dd5dd738d981eb13fa...904094a9c37727e8b29d167c5a1c5bdcf292a872",
+          "mergeBase": "dab7c3ea95ea963bb4d5da4c28e2ad3307c0c2e8"
+        }
+      },
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "Tsotchke-Corporation/Quantum-RNG-API",
+      "id": 908728333,
+      "affiliation": "corporation owner",
+      "category": "Service and native bindings",
+      "branch": "master",
+      "commit": "b02c7039ca40f5975cafb0c147beb4bdbc9202bc",
+      "committedAt": "2026-07-14T14:20:18Z",
+      "rootTree": "c0490b36a6e13108b2c0cb492aeb4fc039875858",
+      "blobPaths": 59,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "MIT",
+      "sourceTreeUrl": "b02c7039ca40f5975cafb0c147beb4bdbc9202bc",
+      "ownerDescription": "REST API for quantum_rng v3's Bell-verified state-vector simulation, driven by health-tested system entropy.",
+      "observed": "A C bridge initializes and releases the upstream RNG context. A Node test checks the reported version and upstream source revision.",
+      "teachingUseAndLimits": "Useful for teaching provenance across API layers. The service describes simulated qubit measurements and external entropy sources; it does not certify physical contextuality.",
+      "selectedFiles": [
+        {
+          "path": "src/qrng_v3_bridge.c",
+          "url": "qrng_v3_bridge.c",
+          "git_blob": "5fdcc442145931e504e99f00341d3b02fc4a9035",
+          "sha256": "ee2ee99ece4a5f60d139602b3bdd25336d85a219a9529831cb1da3ef9b3d39f6",
+          "bytes": 5505,
+          "lines": 163
+        },
+        {
+          "path": "test/native.test.js",
+          "url": "native.test.js",
+          "git_blob": "bd8ff9781779ad027e24abfce09bc14a2743c78f",
+          "sha256": "fd6a69d3d8778b9a43e19a0b17de794012cf435c1e9130d702061add018fa4df",
+          "bytes": 2832,
+          "lines": 77
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "b133fb326d952f89a9f95e889cac133aefea7f45",
+          "sha256": "d1c922351af31f99c8e669dcd2743a016a67b5672b236dec3dca3e9689bacf35",
+          "bytes": 7260,
+          "lines": 194
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "b02c7039ca40f5975cafb0c147beb4bdbc9202bc",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "Tsotchke-Corporation/SolanaQuantumFlux",
+      "id": 992954793,
+      "affiliation": "corporation owner",
+      "category": "Blockchain client SDK",
+      "branch": "master",
+      "commit": "7c951ef06640ec1a6b8da1247d25381846eed8c9",
+      "committedAt": "2025-06-09T18:14:09Z",
+      "rootTree": "e7f56cb6b01d51edd1d2527682a52d7d822de961",
+      "blobPaths": 49,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "NOASSERTION",
+      "sourceTreeUrl": "7c951ef06640ec1a6b8da1247d25381846eed8c9",
+      "ownerDescription": "TypeScript SDK, documentation, and integration examples for Tsotchke's Solana randomness service.",
+      "observed": "The TypeScript SDK provides a QrngClient and a method requesting an unsigned 64-bit result through a signer. The example calls the client.",
+      "teachingUseAndLimits": "Evidence for client-side API shape. A client example cannot establish running service availability, on-chain enforcement or the physical origin of randomness.",
+      "selectedFiles": [
+        {
+          "path": "sdk/src/client.ts",
+          "url": "client.ts",
+          "git_blob": "9406c27004082f18b2083e528aeba3ade14ce26f",
+          "sha256": "bbeeab171e6731527980ffcff29e85fb6eb3ada89ea8c9fa07b25a417f87ce65",
+          "bytes": 8172,
+          "lines": 254
+        },
+        {
+          "path": "sdk/examples/basic-usage.ts",
+          "url": "basic-usage.ts",
+          "git_blob": "9d79a6d5aff93ae02abf0da3ef1b693c4bf027f7",
+          "sha256": "42a5fed9cc6de02d27917440e402bbfd459a3ee60efaa7f510775a72ace21cea",
+          "bytes": 2573,
+          "lines": 67
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "bc42bcfdf816b03a44613e45791286565e92ab5d",
+          "sha256": "00b8ae02aa9c80478e1271595e277526594907b954d61c9efc2acf5259f27726",
+          "bytes": 9996,
+          "lines": 225
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "7c951ef06640ec1a6b8da1247d25381846eed8c9",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "Tsotchke-Corporation/ulg",
+      "id": 1260717684,
+      "affiliation": "corporation owner",
+      "category": "Browser scientific runtime",
+      "branch": "main",
+      "commit": "3b9a790f9b95d706d64bdc3cfe2f9bca0ec0c6a7",
+      "committedAt": "2026-12-01T11:35:51Z",
+      "rootTree": "e193335f3788322b44ac115e6f1fba100e54cded",
+      "blobPaths": 2364,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": null,
+      "sourceTreeUrl": "3b9a790f9b95d706d64bdc3cfe2f9bca0ec0c6a7",
+      "ownerDescription": "Browser-native scientific-computing runtime for supervised WebGPU and CPU simulation workflows.",
+      "observed": "A browser worker probes the Moonlab runtime and checks a parity handoff summary. A worker-lane test uses a fake device; a separate JSON artifact specifies complex64 WebGPU comparison scope.",
+      "teachingUseAndLimits": "Useful architecture for responsive lessons with explicit backend status. Treat device mocks, stored parity receipts and fresh GPU execution as different evidence.",
+      "selectedFiles": [
+        {
+          "path": "public/workers/moonlab-core-probe.worker.js",
+          "url": "moonlab-core-probe.worker.js",
+          "git_blob": "d8068b587a4fd48aca19f13d5870e9bf975dc8b7",
+          "sha256": "d722b71c7bdb8fd798fee9077e64b65e837db96c34ba92c3031aafe63f76ecf8",
+          "bytes": 44911,
+          "lines": 1236
+        },
+        {
+          "path": "tests/regionalClosureWorkerLane.test.mjs",
+          "url": "regionalClosureWorkerLane.test.mjs",
+          "git_blob": "bf1c8468ef6109339d975e8d698ca296d42bc87f",
+          "sha256": "0f225e27c08055007fe95efe13218a5115407b9e36fa0c3d72508aeeb69bec20",
+          "bytes": 5979,
+          "lines": 149
+        },
+        {
+          "path": "docs/service-assets/moonlab/webgpu-complex64-parity-scope.json",
+          "url": "webgpu-complex64-parity-scope.json",
+          "git_blob": "9c197e3a033a69f1d166bee39595bba7306f4942",
+          "sha256": "199abd4b8ca598cfa1c62fdc2813dbf5829b1f879767be18a8ac4073cb0aa4c4",
+          "bytes": 12724,
+          "lines": 1
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "e587e6fce6b7a78dfe3d66b239bdabff46dca6c1",
+          "sha256": "e431ca1f73511f619bc011e07f8d002f68eeeee29a8b408a379d470a79ea4113",
+          "bytes": 32206,
+          "lines": 224
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "68093b696a1258f600ed296d4be87ea7e48b0eac",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/asteroids",
+      "id": 869843152,
+      "affiliation": "personal owner",
+      "category": "Game",
+      "branch": "main",
+      "commit": "a84fa1602f905914f03351c032b99c1f19b337aa",
+      "committedAt": "2024-12-26T03:30:46Z",
+      "rootTree": "14082a36252fb991602832397dda1b6c0531960e",
+      "blobPaths": 4,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "MIT",
+      "sourceTreeUrl": "a84fa1602f905914f03351c032b99c1f19b337aa",
+      "ownerDescription": "A simple implementation of the classic Asteroids game written in C",
+      "observed": "One C source file implements a playable Asteroids loop and keeps score, projectiles and game-over state. The four-file tree contains no test harness.",
+      "teachingUseAndLimits": "Peripheral. A compact example of event-driven state, with no quantum model in the sampled program.",
+      "selectedFiles": [
+        {
+          "path": "asteroids.c",
+          "url": "asteroids.c",
+          "git_blob": "3c2e2a60ec534875aa46b8caf6abb99abdc8e073",
+          "sha256": "647f76323ea7e1a232d9373fa3f5c48aff74131b48934683f555041ccca800ce",
+          "bytes": 10376,
+          "lines": 345
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "70a7ea122c000181d325cac597a73fdeabdb62d9",
+          "sha256": "67362c4f1c1abc5165f38da4beb5a3ba6dcca39c2291ccd91878615abdb1fd9f",
+          "bytes": 2792,
+          "lines": 62
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "a84fa1602f905914f03351c032b99c1f19b337aa",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/classical_rng",
+      "id": 904104921,
+      "affiliation": "personal owner",
+      "category": "Classical randomness",
+      "branch": "main",
+      "commit": "b9c2a109401bb58b1658035e51475062c65ecc1e",
+      "committedAt": "2026-07-14T15:11:25Z",
+      "rootTree": "2e93a905f40343c48db9535939eb1581143c166d",
+      "blobPaths": 66,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "MIT",
+      "sourceTreeUrl": "b9c2a109401bb58b1658035e51475062c65ecc1e",
+      "ownerDescription": "Classical RNG utility written in C for computing fast and efficient non-deterministic random numbers for games and security applications with examples",
+      "observed": "The game generator implements deterministic state updates and decimal-constant handling. A C test checks sequence reproducibility.",
+      "teachingUseAndLimits": "Use a seeded classical baseline when comparing simulated measurement frequencies. Distinct seeds and repeated runs are experimental controls.",
+      "selectedFiles": [
+        {
+          "path": "src/game_rng/game_rng.c",
+          "url": "game_rng.c",
+          "git_blob": "3c47807a0072793477d61086b930b2e372ae0862",
+          "sha256": "a8c9fb7ec5f0f5528c5d26a0988589b1a2b8ad60b6568d6130e851fe894355d7",
+          "bytes": 8548,
+          "lines": 300
+        },
+        {
+          "path": "tests/test_classical_rng.c",
+          "url": "test_classical_rng.c",
+          "git_blob": "5a18eeaf6827394e9558bf694d9a267c030bc97a",
+          "sha256": "9b83ca544cd66a9e5919f854e006d45242073674f259268c2de257858b346096",
+          "bytes": 8762,
+          "lines": 226
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "940c5db49099aedf14ca851cda3e9ad12c54e9dc",
+          "sha256": "5af6caf236dc62cb2b1de5fe5c35f80c6fd26e0d5f2c09232bf7e7bd46acc732",
+          "bytes": 7978,
+          "lines": 208
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "b9c2a109401bb58b1658035e51475062c65ecc1e",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/eshkol",
+      "id": 953932803,
+      "affiliation": "personal owner",
+      "category": "Scientific language and compiler",
+      "branch": "master",
+      "commit": "690b8453253b030e7abb307d2d93c65e0664e486",
+      "committedAt": "2026-11-26T19:06:46Z",
+      "rootTree": "fc2805b29f3eec01b7473bc9d025f79e82fcb08c",
+      "blobPaths": 6807,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "MIT",
+      "sourceTreeUrl": "690b8453253b030e7abb307d2d93c65e0664e486",
+      "ownerDescription": "High-Performance LISP-like language for Scientific Computing and AI written in C++",
+      "observed": "The LLVM backend contains automatic-differentiation code generation. A Scheme-family regression file checks one-pass gradients against expected results.",
+      "teachingUseAndLimits": "A candidate language for an independent executable lesson. The inspected test supports differentiation and says nothing about contextuality theorems.",
+      "selectedFiles": [
+        {
+          "path": "lib/backend/autodiff_codegen.cpp",
+          "url": "autodiff_codegen.cpp",
+          "git_blob": "d418117e3cccdc230e1a8ed1aecad0e6c0bb3bc9",
+          "sha256": "023b8e471245cfedcc9fad4c2c9e76162912164706479c8026decc28d1c2afa3",
+          "bytes": 902048,
+          "lines": 16013
+        },
+        {
+          "path": "tests/ad/one_pass_gradient_test.esk",
+          "url": "one_pass_gradient_test.esk",
+          "git_blob": "d3ff5cfe9bd4714a5d1559fc3344ad735750af8f",
+          "sha256": "f572046cf58be2596dca03afe32fb24df667fd5a21f9c065f5268201194e7992",
+          "bytes": 6556,
+          "lines": 142
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "5b6266d870035361309050cd1a7dd3aa317408eb",
+          "sha256": "4bf6d414d969c192d494990c88563a5c00310aa1606baa47f9376e8e253996a9",
+          "bytes": 67368,
+          "lines": 1266
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "690b8453253b030e7abb307d2d93c65e0664e486",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/gpt2-basic",
+      "id": 985599012,
+      "affiliation": "personal owner",
+      "category": "Fixed-point inference",
+      "branch": "main",
+      "commit": "f1d51a48c37309714bf63f3ebae524814fa5c40b",
+      "committedAt": "2026-05-21T21:56:18Z",
+      "rootTree": "85f0db6b79917f58831a99e9c6150d8e728b0686",
+      "blobPaths": 1282,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "MIT",
+      "sourceTreeUrl": "f1d51a48c37309714bf63f3ebae524814fa5c40b",
+      "ownerDescription": "Portable machine intelligence in BASIC: a QEMU-verified DOS/486 transformer and assistant runtime with fixed-point inference, hot-swappable local model packs, sharded recall indexes, and release bundles for legacy and constrained systems.",
+      "observed": "The BASIC softmax implements fixed-point exponentiation. Host-side tests check that five shipped assistant packs meet a shared data contract. The revision also contains QEMU artifacts.",
+      "teachingUseAndLimits": "A portability case study. These files exercise different layers, so the pack test cannot establish numerical softmax accuracy or measured 486 speed.",
+      "selectedFiles": [
+        {
+          "path": "src/softmax_fixed.bas",
+          "url": "softmax_fixed.bas",
+          "git_blob": "33bb38f7832355d9182b431899903295102f29dd",
+          "sha256": "0740229f0d57a94365e7f34160afd9cbd9775354102ba7646ce78cc5966db993",
+          "bytes": 17558,
+          "lines": 572
+        },
+        {
+          "path": "tests/test_assistant_pack_contract.py",
+          "url": "test_assistant_pack_contract.py",
+          "git_blob": "5e5ee200977977109c2b20f0c4d7127fd5ba441e",
+          "sha256": "7f149c73f5bfc2150725da352bf28bc91ae8c9d9d3a1563f97f48e1fa9d13274",
+          "bytes": 4083,
+          "lines": 94
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "9060114cef4504953ab0e2a0c7fb640c6179d239",
+          "sha256": "8c1d2001a41f036bb53be9362568cab3746fcffcb70d79ef94260a8977fa0092",
+          "bytes": 67075,
+          "lines": 1287
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "f1d51a48c37309714bf63f3ebae524814fa5c40b",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/homebrew-eshkol",
+      "id": 1114850981,
+      "affiliation": "personal owner",
+      "category": "Distribution",
+      "branch": "main",
+      "commit": "7cc5d130f296fc98065f1cde172707a5fa8f56f7",
+      "committedAt": "2026-10-19T11:53:42Z",
+      "rootTree": "32edf2b83a73e33bdaa86c9a21e2eaa82469e4be",
+      "blobPaths": 2,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": null,
+      "sourceTreeUrl": "7cc5d130f296fc98065f1cde172707a5fa8f56f7",
+      "ownerDescription": "homebrew tap for the most current version of the Eshkol programming language",
+      "observed": "The Ruby formula pins the Eshkol source archive at v1.3.6-evolve and supplies its SHA-256. The tree contains the formula and one directory placeholder.",
+      "teachingUseAndLimits": "Packaging for Eshkol. Count the tap once as a repository and count its compiler upstream when comparing algorithms.",
+      "selectedFiles": [
+        {
+          "path": "Formula/eshkol.rb",
+          "url": "eshkol.rb",
+          "git_blob": "94d29b048a6d7f818cb771435efc2b174a281a96",
+          "sha256": "41022a58cb04ff407bf40d7ecec7afc93290a56736231cee8a14362623af495c",
+          "bytes": 12582,
+          "lines": 268
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "7cc5d130f296fc98065f1cde172707a5fa8f56f7",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/homebrew-moonlab",
+      "id": 1299701867,
+      "affiliation": "personal owner",
+      "category": "Distribution",
+      "branch": "main",
+      "commit": "96506422cb423d98b8ca9c67ad58fb5af9ca3b83",
+      "committedAt": "2026-09-11T04:47:56Z",
+      "rootTree": "617fe0cece95fa8370226ff63329b894e4700b16",
+      "blobPaths": 2,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": null,
+      "sourceTreeUrl": "96506422cb423d98b8ca9c67ad58fb5af9ca3b83",
+      "ownerDescription": "homebrew tap for the most current version of Moonlab",
+      "observed": "The Homebrew formula points to Moonlab v1.2.1 and specifies the archive checksum. A short README accompanies it.",
+      "teachingUseAndLimits": "Packaging for Moonlab. An installation recipe supplies no independent evidence for the simulator\u2019s accuracy.",
+      "selectedFiles": [
+        {
+          "path": "Formula/moonlab.rb",
+          "url": "moonlab.rb",
+          "git_blob": "2b065163805f4a370d47c812c5afcc44bc1b3cf4",
+          "sha256": "7835688ac146f242083ec6d7930cab9f5d39e51cd7c821909422a9328c42ac3f",
+          "bytes": 4120,
+          "lines": 120
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "91f55057f9513e7ef341e089c9bb5dc2656a2611",
+          "sha256": "1642e2a83759ffd510aae513a7e5306c1c8f9768885a9ef2c3665961c86cba07",
+          "bytes": 240,
+          "lines": 12
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "96506422cb423d98b8ca9c67ad58fb5af9ca3b83",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/libirrep",
+      "id": 1217193892,
+      "affiliation": "personal owner",
+      "category": "Symmetry and angular momentum",
+      "branch": "master",
+      "commit": "6c6acab7960bd747d32bc841c9d1f61a0051f1b7",
+      "committedAt": "2026-05-19T20:38:18Z",
+      "rootTree": "e726e129dadbf70360482527b712591b6ca8610a",
+      "blobPaths": 408,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "MIT",
+      "sourceTreeUrl": "6c6acab7960bd747d32bc841c9d1f61a0051f1b7",
+      "ownerDescription": "High-performance SO(3) / SU(2) / O(3) / SE(3) representation-theory library written in C for equivariant neural networks and exact-diagonalisation spin-system physics with examples",
+      "observed": "C code evaluates Clebsch\u2013Gordan coefficients. The test sums coefficient products and checks angular-momentum orthogonality.",
+      "teachingUseAndLimits": "Useful for a spin-coupling exercise with a small exact reference. Connecting continuous rotation representations to binary Pauli geometry requires a separate derivation.",
+      "selectedFiles": [
+        {
+          "path": "src/clebsch_gordan.c",
+          "url": "clebsch_gordan.c",
+          "git_blob": "b66a42ea45172ac455f5c423471b383a8d8e42dc",
+          "sha256": "c5d83388e3934aa2483280818bf37ccf582ff59823cabf95a38ab2dda5ec6b14",
+          "bytes": 24052,
+          "lines": 561
+        },
+        {
+          "path": "tests/test_clebsch_gordan.c",
+          "url": "test_clebsch_gordan.c",
+          "git_blob": "79c0d83f0db8fbaff1005f52e3b4f42e0ef08f50",
+          "sha256": "b6b3f0db3a87bd1665d5a5817184a421ec9d7fcdfa500ddc6fca8d3d860d1e36",
+          "bytes": 11255,
+          "lines": 252
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "6a380e4e87184c15b51e94c434f029ed7453e5b5",
+          "sha256": "3974cf7bdda087450ed269866d56965e4638eb54036753fd4a69b02b7e59d294",
+          "bytes": 24248,
+          "lines": 520
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "6c6acab7960bd747d32bc841c9d1f61a0051f1b7",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/llm-arbitrator",
+      "id": 971781028,
+      "affiliation": "personal owner",
+      "category": "Model orchestration",
+      "branch": "master",
+      "commit": "5672fbdae8deee7f26efd27b49f95fe6e4d90f2d",
+      "committedAt": "2025-04-24T05:54:56Z",
+      "rootTree": "182d1e698b3dda12973f515cd1a6ee2a30f93dc0",
+      "blobPaths": 56,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "MIT",
+      "sourceTreeUrl": "5672fbdae8deee7f26efd27b49f95fe6e4d90f2d",
+      "ownerDescription": "MCP framework for the orchestration of multiple language models to work together intelligently, written in Typescript.",
+      "observed": "The provider factory selects LM Studio or Ollama. A JavaScript harness sends MCP requests to exercise prompt and documentation operations.",
+      "teachingUseAndLimits": "Possible tutoring interface infrastructure. Those requests do not verify student answers or scientific claims.",
+      "selectedFiles": [
+        {
+          "path": "src/providers/ProviderFactory.ts",
+          "url": "ProviderFactory.ts",
+          "git_blob": "67e57c218aa10576c180695b441f196798df3246",
+          "sha256": "521139b7c7f99ef57c952110ec0eb51650a8bdf6087830bcfedc6a66cd297f63",
+          "bytes": 5219,
+          "lines": 185
+        },
+        {
+          "path": "mcp-test.js",
+          "url": "mcp-test.js",
+          "git_blob": "571bf213df2aabb44ff66c54777a86afdd3a86b0",
+          "sha256": "2c7d9c68190b67cfd5883557378c65fc0c23fee09a5f2632df6a430b62db3a85",
+          "bytes": 3992,
+          "lines": 143
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "c30e7bdb889d6550b023c1948e292d012cdfda91",
+          "sha256": "d264c29b575718887e73e889711d2598f6d0a1f97a64c53916125a86f9fe4f69",
+          "bytes": 21867,
+          "lines": 618
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "5672fbdae8deee7f26efd27b49f95fe6e4d90f2d",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/moonlab",
+      "id": 1127529153,
+      "affiliation": "personal owner",
+      "category": "Pauli and Clifford simulation",
+      "branch": "master",
+      "commit": "cd3b2347e3739327548708073d7e4ac710cc6a6c",
+      "committedAt": "2026-09-11T05:59:15Z",
+      "rootTree": "68fc230cb901a47c50764ca1b690d5ecc88f3a5b",
+      "blobPaths": 1421,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "MIT",
+      "sourceTreeUrl": "cd3b2347e3739327548708073d7e4ac710cc6a6c",
+      "ownerDescription": "High performance quantum computing simulator written in C with bindings for Python, Rust, and Typescript",
+      "observed": "The C backend stores and updates Pauli frames. The accompanying low-qubit Clifford API test explicitly exercises I/X/Y/Z strings and phases.",
+      "teachingUseAndLimits": "The closest computational match. Compare a two-qubit signed product against small explicit matrices before building a larger lesson on the backend.",
+      "selectedFiles": [
+        {
+          "path": "src/backends/clifford/pauli_frame.c",
+          "url": "pauli_frame.c",
+          "git_blob": "5ed8ed70896146f393b4e4c8723ea4a60107ebfe",
+          "sha256": "2498fcb996634a74575cd7014fc67737a2e5f5357c1ebd5057a71ed62fb16e07",
+          "bytes": 48437,
+          "lines": 1137
+        },
+        {
+          "path": "tests/unit/test_clifford_pauli_api.c",
+          "url": "test_clifford_pauli_api.c",
+          "git_blob": "b3c5ca2f50195d42fd6c5a0a374bddd91b25c2b2",
+          "sha256": "d0c110cbdd6dac5d8ce8590121e090afc14edbaf7307d4a055758ac7eea06226",
+          "bytes": 10454,
+          "lines": 236
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "3896a4b697dd418474016c04a6979f92c1e5bdbe",
+          "sha256": "0c7fc1b90a3fbedc5294b773b0723d1ed015a6297d740cd252d75e8400dcd7bf",
+          "bytes": 66339,
+          "lines": 1463
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "cd3b2347e3739327548708073d7e4ac710cc6a6c",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/PIMC",
+      "id": 870230633,
+      "affiliation": "personal owner",
+      "category": "Numerical physics",
+      "branch": "main",
+      "commit": "39222e8695a0cc42fedc538fd233838b34526da8",
+      "committedAt": "2024-10-09T17:12:25Z",
+      "rootTree": "e37fa3c7880216091ac15879e0d6925088900c00",
+      "blobPaths": 5,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": null,
+      "sourceTreeUrl": "39222e8695a0cc42fedc538fd233838b34526da8",
+      "ownerDescription": "Path Integral Monte Carlo Simulation written in Java",
+      "observed": "One Java class stores imaginary-time path segments and evaluates trial configurations under several potentials. A second supplies the interactive simulation controls.",
+      "teachingUseAndLimits": "Useful for teaching sampling error, potentials and discretization. A path-integral Monte Carlo sample addresses a different question from a Kochen\u2013Specker assignment.",
+      "selectedFiles": [
+        {
+          "path": "PIMC.java",
+          "url": "PIMC.java",
+          "git_blob": "22cc01ce7c22936ea1f8696b1f66477c2d3660e4",
+          "sha256": "b2f72ca0929d42a72b14dc3317e11f7d0c17a8bfc150ab6f6952d3a26a4c3f9a",
+          "bytes": 7091,
+          "lines": 241
+        },
+        {
+          "path": "PIMCApp.java",
+          "url": "PIMCApp.java",
+          "git_blob": "dfd8b8b7d8d737f7c1f257e63b496aa2bb05e526",
+          "sha256": "68bc3ded4bb1d69b9bd236975919bf96ae33adfd292c1998c09fa319c588790c",
+          "bytes": 3540,
+          "lines": 119
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "7bd2952574c05853bd14a5a4fd771e05aede40c4",
+          "sha256": "67cc3d5e73b7347d47dc8a81453a75e84fb5131fd0c004854a9357e130b43239",
+          "bytes": 3529,
+          "lines": 56
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "39222e8695a0cc42fedc538fd233838b34526da8",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/PINN",
+      "id": 869802566,
+      "affiliation": "personal owner",
+      "category": "Physics-inspired losses",
+      "branch": "main",
+      "commit": "8ec293633e4716f7c93d04a34b573afb4032e9d4",
+      "committedAt": "2024-10-16T04:13:15Z",
+      "rootTree": "8eb5a07b08f66c30ea24b53f3721ddc165d43928",
+      "blobPaths": 13,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": null,
+      "sourceTreeUrl": "8ec293633e4716f7c93d04a34b573afb4032e9d4",
+      "ownerDescription": "Physics-Informed Neural Network written in C",
+      "observed": "C functions calculate example Schr\u00f6dinger, Maxwell and other scalar losses. The sampled loss driver prints the results for fixed arguments.",
+      "teachingUseAndLimits": "An exercise could add analytic expected values and residual checks. Printed sample losses alone do not demonstrate a converged PDE solution.",
+      "selectedFiles": [
+        {
+          "path": "src/loss_functions.c",
+          "url": "loss_functions.c",
+          "git_blob": "4afa5e8e2a2dc4bfe3ac27cd8f8e54cffd878593",
+          "sha256": "c4a03729ed440920ac771fbe49cfa885c24528c1dfb982f7f2f2325c7303f83c",
+          "bytes": 4380,
+          "lines": 108
+        },
+        {
+          "path": "tests/test_loss_functions.c",
+          "url": "test_loss_functions.c",
+          "git_blob": "b72945fe01ead45c22fb474d1b0b9a89fa2e70a0",
+          "sha256": "889fc9b0b85127c7326d99c10c8661f186c3855eea4cf0374d3da5f18a45b596",
+          "bytes": 973,
+          "lines": 36
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "6996c2c1ca4c07d477c2a07a23befb193d223892",
+          "sha256": "f130bf8a8009d3925bc2c9947958e8de4b819439a4383dfdf660cd63caa2590c",
+          "bytes": 6714,
+          "lines": 152
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "8ec293633e4716f7c93d04a34b573afb4032e9d4",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/quantum_geometric_tensor",
+      "id": 925453330,
+      "affiliation": "personal owner",
+      "category": "Quantum geometric tensor computation",
+      "branch": "master",
+      "commit": "770994aa8ddd858e6bb16eebb25250a7b9f67c96",
+      "committedAt": "2026-01-09T05:49:12Z",
+      "rootTree": "8b85462dd6c01ac9d9484b32438955f49a0e2416",
+      "blobPaths": 770,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "MIT",
+      "sourceTreeUrl": "770994aa8ddd858e6bb16eebb25250a7b9f67c96",
+      "ownerDescription": "High performance hybrid classical-quantum computing learning framework written in C",
+      "observed": "The C implementation checks complex tensor properties including Hermiticity and unitarity. The CPU tests exercise tensor creation, the metric and connection.",
+      "teachingUseAndLimits": "Useful for contrasting differential state-space geometry with finite point-line incidence. Matching names or dimensions do not identify those geometries.",
+      "selectedFiles": [
+        {
+          "path": "src/quantum_geometric/core/quantum_geometric_tensor.c",
+          "url": "quantum_geometric_tensor.c",
+          "git_blob": "68d88ed0482dd410a4e7ab03707204dd8ec0db90",
+          "sha256": "499d4b115b8393f8234d716d810f0ace187fb5d6abbc1a6ef44d91fdd49324db",
+          "bytes": 57686,
+          "lines": 1488
+        },
+        {
+          "path": "tests/test_quantum_geometric_tensor_cpu.c",
+          "url": "test_quantum_geometric_tensor_cpu.c",
+          "git_blob": "edca17ff897e4087001c79b205cbfd4e7fc46471",
+          "sha256": "087e10ca81458abe8167450ac8bae3e557da1680dd7aa397fd0539487456935b",
+          "bytes": 11210,
+          "lines": 279
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "cec71aa31c3beac204e436ee3d68bba2d4323ace",
+          "sha256": "d3f58cc33da924f87959646c95c2c46f42f2300691de57beb2ab90f642ee9043",
+          "bytes": 13192,
+          "lines": 348
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "770994aa8ddd858e6bb16eebb25250a7b9f67c96",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/quantum_rng",
+      "id": 905947905,
+      "affiliation": "personal owner",
+      "category": "Simulated measurement and entropy",
+      "branch": "master",
+      "commit": "1a77e77f803c63883349b658361c06401cd8ceb7",
+      "committedAt": "2026-07-11T04:08:12Z",
+      "rootTree": "39ab50fa061593ce5d1ed286bd5c57ded81fcb3d",
+      "blobPaths": 174,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "MIT",
+      "sourceTreeUrl": "1a77e77f803c63883349b658361c06401cd8ceb7",
+      "ownerDescription": "Semi-Classical Quantum Random Number Generator library written in C for cryptographic, simulation and generative AI applications with examples",
+      "observed": "A C Bell-test module computes correlations for qubits at selected analyzer angles. A separate diagnostic program exercises the calculation. The package also includes entropy-handling code.",
+      "teachingUseAndLimits": "A candidate for a CHSH teaching comparison after checking analytic correlations. Software sampling cannot certify a physical Bell experiment or its entropy.",
+      "selectedFiles": [
+        {
+          "path": "src/quantum_rng/bell_test.c",
+          "url": "bell_test.c",
+          "git_blob": "fbf02de163c030a001f0a1e7a0bfa23211039ef4",
+          "sha256": "52fb7a071b3b305e637ad5e1a40a8f56bdb41725f305128a53e7254f0d7c87e9",
+          "bytes": 21301,
+          "lines": 514
+        },
+        {
+          "path": "tests/bell_debug.c",
+          "url": "bell_debug.c",
+          "git_blob": "3d53de6276d91886c0fbdc24c08da43b2517540c",
+          "sha256": "d761037feba75bfdabbe08ab036b895058123858375b9a49054bce78c6d231fc",
+          "bytes": 1490,
+          "lines": 48
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "3383a594317355e0fe71a5a8e9f1626087c89ef3",
+          "sha256": "30a965675f846f942c5405f3abd973b30ecc24d53be1a4b131ba2ffd5db4a7bb",
+          "bytes": 10800,
+          "lines": 135
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "1a77e77f803c63883349b658361c06401cd8ceb7",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/rosette-wire",
+      "id": 1359353675,
+      "affiliation": "personal owner",
+      "category": "Scientific workflow representation \u00b7 fork",
+      "branch": "main",
+      "commit": "bb34bbe7536f2ea9829dc302c6a578e9fdd877a0",
+      "committedAt": "2026-09-05T20:56:43Z",
+      "rootTree": "56b7c4ca3e244d59e9feb92b638d2c0010264a7d",
+      "blobPaths": 737,
+      "fork": true,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "Apache-2.0",
+      "sourceTreeUrl": "bb34bbe7536f2ea9829dc302c6a578e9fdd877a0",
+      "ownerDescription": "Composable scientific computation with verifiable execution and replay across Eshkol and Moonlab.",
+      "observed": "Common Lisp code projects a composition into a namespace and validates fields and path segments. Its test package includes explicit assertions.",
+      "teachingUseAndLimits": "A possible interchange format for exercise inputs and receipts. Credit the parent lineage for the sampled default branch.",
+      "selectedFiles": [
+        {
+          "path": "src/compiler/wire/composition-namespace/src/composition-namespace.lisp",
+          "url": "composition-namespace.lisp",
+          "git_blob": "3a5ecd8ec66b366846884526d6d57cf3bb4ea0ee",
+          "sha256": "92165d9aa809edd196a4e7d398e41a125d9b9ae4d51a2e10470eebac121825b2",
+          "bytes": 19268,
+          "lines": 393
+        },
+        {
+          "path": "src/compiler/wire/composition-namespace/tests/tests.lisp",
+          "url": "tests.lisp",
+          "git_blob": "ac956827526317afaa582f44f91bf402b9742e25",
+          "sha256": "437918560e3ddac9a64cc89df6e47f8970bdbc3ad4bbd68aac9959461c441e24",
+          "bytes": 6643,
+          "lines": 148
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "dcf3dc24bd87de0611c75f59850e187519ebb772",
+          "sha256": "f8a2925ed03ef29c58cd53a28eec2b56dbc7f5257c2f20f123a21c027d697be5",
+          "bytes": 3994,
+          "lines": 88
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "bb34bbe7536f2ea9829dc302c6a578e9fdd877a0",
+      "parentComparison": {
+        "parent": "RichardHoekstra/rosette-wire",
+        "parentHead": "b7f09b2b42b3850ffe9d68dd3dec28b141901929",
+        "parentTree": "fef6654aa43669aaa0bb59c6b3cc808f68438f2b",
+        "sameRootTree": false,
+        "compare": {
+          "status": "behind",
+          "ahead_by": 0,
+          "behind_by": 9,
+          "html_url": "b7f09b2b42b3850ffe9d68dd3dec28b141901929...bb34bbe7536f2ea9829dc302c6a578e9fdd877a0",
+          "mergeBase": "bb34bbe7536f2ea9829dc302c6a578e9fdd877a0"
+        }
+      },
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/simple_mnist",
+      "id": 951533105,
+      "affiliation": "personal owner",
+      "category": "Introductory neural networks",
+      "branch": "master",
+      "commit": "19824248ae9a9815b279e70a0a4850cb39643703",
+      "committedAt": "2025-03-20T19:34:12Z",
+      "rootTree": "064f638f613b7577b1d8dc96ae1f9558aa7f4fa4",
+      "blobPaths": 10,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "MIT",
+      "sourceTreeUrl": "19824248ae9a9815b279e70a0a4850cb39643703",
+      "ownerDescription": "Minimalist MNIST implementation with two hidden layers written in C",
+      "observed": "The C program defines two hidden layers of 512 and 256 units, forward and backward passes, and an MNIST loader. The ten-file tree has no separate test suite.",
+      "teachingUseAndLimits": "Useful for a classical learning baseline. Learned classification is a different task from exact verification of a proof certificate.",
+      "selectedFiles": [
+        {
+          "path": "src/simple_mnist.c",
+          "url": "simple_mnist.c",
+          "git_blob": "5d37554d662ae115bd4ea2c2019f466094fbaf3c",
+          "sha256": "9f24d341c334a7b28b6980afc4323d1617f584ea895057a6a6539c26336f4e20",
+          "bytes": 18327,
+          "lines": 515
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "6288191fa75cf31a5243eef2756fa1755cdd8fa6",
+          "sha256": "915dcf34fba0dad47710de90f0b42d5195b1e7215ec54cd070b3a6bb1f2689c7",
+          "bytes": 10842,
+          "lines": 275
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "19824248ae9a9815b279e70a0a4850cb39643703",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/spin_based_neural_network",
+      "id": 873274367,
+      "affiliation": "personal owner",
+      "category": "Quantum many-body models",
+      "branch": "main",
+      "commit": "9e8f2d0cd5ee6eab5e297ad626e1f60aed6b0fef",
+      "committedAt": "2026-05-01T21:41:09Z",
+      "rootTree": "d87e85239c87bcdc9e7fa5b8a5bdbc5efb75322a",
+      "blobPaths": 349,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "MIT",
+      "sourceTreeUrl": "9e8f2d0cd5ee6eab5e297ad626e1f60aed6b0fef",
+      "ownerDescription": "Spin-Based Neural Computation Framework for simulating quantum mechanical systems written in C",
+      "observed": "The toric-code implementation indexes links on a periodic lattice. A unit test checks that a single X error flags two plaquettes.",
+      "teachingUseAndLimits": "A useful bridge from Pauli commutation to syndrome changes. Toric-code stabilizers have a distinct incidence structure from the 15-point doily.",
+      "selectedFiles": [
+        {
+          "path": "src/toric_code.c",
+          "url": "toric_code.c",
+          "git_blob": "1894c048421df3d8e2a220ec685ff17f44bee733",
+          "sha256": "aaafc4fc9e09c8ec55a42af71e08fd99faf25bc5f3c5dd0194c5f05ce2a590ca",
+          "bytes": 24014,
+          "lines": 581
+        },
+        {
+          "path": "tests/test_toric_code.c",
+          "url": "test_toric_code.c",
+          "git_blob": "65e250576993c115887df65ad741a6f672ad0b37",
+          "sha256": "6aa34ec78b59358fdcb08941adf8045a652b7085f5a5408a47c687fe16d54d43",
+          "bytes": 9939,
+          "lines": 229
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "8acb8eef7a97fc54a9f93ce277272b8a2980b18f",
+          "sha256": "d0cf945f1032a3542c72e935ab638ae9b29798b08e5ab13344468bac8db185de",
+          "bytes": 34877,
+          "lines": 630
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "9e8f2d0cd5ee6eab5e297ad626e1f60aed6b0fef",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "tsotchke/tensorcore",
+      "id": 1245286710,
+      "affiliation": "personal owner",
+      "category": "Numerical acceleration",
+      "branch": "master",
+      "commit": "553823c7c56807f70ef3f628e491ba307df43b7d",
+      "committedAt": "2026-08-30T19:42:20Z",
+      "rootTree": "5024c1d606b9c0fbfe65b177f8e7369f9455169b",
+      "blobPaths": 575,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "MIT",
+      "sourceTreeUrl": "553823c7c56807f70ef3f628e491ba307df43b7d",
+      "ownerDescription": "CUDA-equivalent tensor-core acceleration for Apple Silicon. C-ABI kernel library wrapping simdgroup_matrix (M1+) and mpp::tensor_ops (M5+): GEMM, FlashAttention, Conv2D, Q4_0/Q8_0 quantized inference, GGUF reader, full transformer training kernels. One binary, M1 \u2192 M5.",
+      "observed": "The Metal kernel tiles matrix products across SIMD groups. A C correctness program compares floating-point GEMM with a reference and computes absolute error.",
+      "teachingUseAndLimits": "A potential backend for dense numerical illustrations. Floating-point agreement has different semantics from an exact signed-Pauli certificate.",
+      "selectedFiles": [
+        {
+          "path": "kernels/metal/gemm_simdgroup.metal",
+          "url": "gemm_simdgroup.metal",
+          "git_blob": "6d41d7412e14e76e861e5763aefea8709793d119",
+          "sha256": "cec3578b4798a6658301d363046a4c5a128306ccfcaa15653c30d6be955b0a0a",
+          "bytes": 21231,
+          "lines": 395
+        },
+        {
+          "path": "tests/test_gemm_f32.c",
+          "url": "test_gemm_f32.c",
+          "git_blob": "d10c1c24542fa87646fc2ddf2cd3cfa5b43ac720",
+          "sha256": "1c7af1d4907c7ee77d79d2e928f541fd1bf2f2e8fa8a84c35bba06a98c8ba758",
+          "bytes": 18996,
+          "lines": 546
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "f29c90e69832d083c2224aeb2bb16f83c2f631d7",
+          "sha256": "3130070e74b524681e5bea98c5be9813a8d36c21edc21a0b344834ead856f44f",
+          "bytes": 18405,
+          "lines": 346
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": "553823c7c56807f70ef3f628e491ba307df43b7d",
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": null
+    },
+    {
+      "repository": "ubernaut/obliterate",
+      "id": 1075628459,
+      "affiliation": "third-party collaborator",
+      "category": "Browser game \u00b7 third-party collaboration",
+      "branch": "main",
+      "commit": "8e6565d6a9d824f32881c2a5772d2b5714f4dbd1",
+      "committedAt": "2025-10-15T03:08:03Z",
+      "rootTree": "b75a6ce5f31013766fea80d379b9bda847bafd9b",
+      "blobPaths": 57,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": null,
+      "sourceTreeUrl": "8e6565d6a9d824f32881c2a5772d2b5714f4dbd1",
+      "ownerDescription": "The default-branch README presents a React/Vite project.",
+      "observed": "A React application manages a game, and unit tests check score and state changes. GitHub attributes one default-branch commit to tsotchke.",
+      "teachingUseAndLimits": "A user-interface example. This repository is a distinct project and owner from the similarly named OBLITERATUS.",
+      "selectedFiles": [
+        {
+          "path": "src/App.jsx",
+          "url": "App.jsx",
+          "git_blob": "c7d529d2a00521bf53a19b6feb5bb76adca7936a",
+          "sha256": "3ab4e27e6a71606e673635ccb9a87770e8cbed9ab417aa8490d10780cb29ff04",
+          "bytes": 49101,
+          "lines": 1354
+        },
+        {
+          "path": "tests/unit/stores/gameStore.test.js",
+          "url": "gameStore.test.js",
+          "git_blob": "8f47134ccb75a240a7a7a3e23e31ac59c5b7cf0e",
+          "sha256": "586e19efe2ef2223284d37417105574cecba1adab944bd7ce6af7c22cf1df47b",
+          "bytes": 6072,
+          "lines": 221
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "623b2f9ad7d5831283f75798ad5efba05b894d0f",
+          "sha256": "ef617a591e89d39c002d5e506185bdf9682a8c0884aebee5cbb7967bc69cef8d",
+          "bytes": 214,
+          "lines": 17
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": null,
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": [
+        "8e6565d6a9d824f32881c2a5772d2b5714f4dbd1"
+      ]
+    },
+    {
+      "repository": "what-social-construct/homotopical-encrypt",
+      "id": 1142064574,
+      "affiliation": "third-party collaborator",
+      "category": "Formal cryptographic models \u00b7 third-party collaboration",
+      "branch": "main",
+      "commit": "eac922d4b54a6375f53bac0bb1522dec5c4dbd09",
+      "committedAt": "2026-11-30T04:57:18Z",
+      "rootTree": "946bea0f6e543e46a182ebd3dcd0077074b2da79",
+      "blobPaths": 809,
+      "fork": false,
+      "mirror": false,
+      "archived": false,
+      "githubDetectedLicense": "MIT",
+      "sourceTreeUrl": "eac922d4b54a6375f53bac0bb1522dec5c4dbd09",
+      "ownerDescription": "The README describes a homotopical encryption construction.",
+      "observed": "The Lean source packages commitment-security assumptions in structures and derives statements from them. A bridge module imports the concrete cochain development.",
+      "teachingUseAndLimits": "A case study in reading theorem hypotheses. A dependent theorem alone cannot certify implementation security. The public default-branch author filter returned zero commits attributed to tsotchke.",
+      "selectedFiles": [
+        {
+          "path": "lean/Axioms/CochainCommitment/Security.lean",
+          "url": "Security.lean",
+          "git_blob": "0f5dc44de52adce7584a07e44461fc22c321e56c",
+          "sha256": "a2f14040b979a0b2143e0ebd01964f75d38360c250f8dd04995237a16e5e0406",
+          "bytes": 7616,
+          "lines": 206
+        },
+        {
+          "path": "lean/Proximity/CochainBridge.lean",
+          "url": "CochainBridge.lean",
+          "git_blob": "098a311288bddfc32c24843148b3780c7321289e",
+          "sha256": "d3ec5e7b51991b1005aa4d0163a5f4cc04e93ef2fdfde7e71effb7a7fda93080",
+          "bytes": 149,
+          "lines": 6
+        },
+        {
+          "path": "README.md",
+          "url": "README.md",
+          "git_blob": "06c0f0cc2aa3e772b59aba903364113e5500dcee",
+          "sha256": "5200f83b1e75b5654d090f66d0de1ecfc98b8526e5b99fcc1ff1a7ddb5c488e5",
+          "bytes": 14655,
+          "lines": 182
+        }
+      ],
+      "sourceInspection": "local pinned Git objects",
+      "previousOwnedCatalogHead": null,
+      "parentComparison": null,
+      "tsotchkeAttributedDefaultBranchCommits": []
+    }
+  ]
+}

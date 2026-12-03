@@ -1,0 +1,1033 @@
+{
+  "operator_order": "leftmost character is slot 0; computational index bit 0",
+  "basis_eight_qubit": [
+    "ZZZIXZIX",
+    "IXIXXIXZ",
+    "IXYIXYIZ",
+    "XZXZYIIY"
+  ],
+  "even_Y_by_half": {
+    "1236": 9,
+    "4578": 9,
+    "1678": 5,
+    "2345": 5
+  },
+  "backends": {
+    "dense_projectors": "2.5.5",
+    "moonlab": "1.2.1",
+    "stim": "1.16.0"
+  },
+  "context_state_count": 1170,
+  "probability_count_per_backend": 9360,
+  "max_abs_error": {
+    "moonlab": 4.440892098500626e-16,
+    "stim": 2.220446049250313e-16
+  },
+  "scenarios": [
+    {
+      "name": "two-qubit-doily",
+      "logical_qubits": 2,
+      "contexts": [
+        {
+          "generator_masks": [
+            1,
+            4,
+            5
+          ],
+          "operators": [
+            "XI",
+            "IX",
+            "XX"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            1,
+            8,
+            9
+          ],
+          "operators": [
+            "XI",
+            "IZ",
+            "XZ"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            1,
+            12,
+            13
+          ],
+          "operators": [
+            "XI",
+            "IY",
+            "XY"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            2,
+            4,
+            6
+          ],
+          "operators": [
+            "ZI",
+            "IX",
+            "ZX"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            2,
+            8,
+            10
+          ],
+          "operators": [
+            "ZI",
+            "IZ",
+            "ZZ"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            2,
+            12,
+            14
+          ],
+          "operators": [
+            "ZI",
+            "IY",
+            "ZY"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            3,
+            4,
+            7
+          ],
+          "operators": [
+            "YI",
+            "IX",
+            "YX"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            3,
+            8,
+            11
+          ],
+          "operators": [
+            "YI",
+            "IZ",
+            "YZ"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            3,
+            12,
+            15
+          ],
+          "operators": [
+            "YI",
+            "IY",
+            "YY"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            5,
+            10,
+            15
+          ],
+          "operators": [
+            "XX",
+            "ZZ",
+            "YY"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            5,
+            11,
+            14
+          ],
+          "operators": [
+            "XX",
+            "YZ",
+            "ZY"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            6,
+            9,
+            15
+          ],
+          "operators": [
+            "ZX",
+            "XZ",
+            "YY"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            6,
+            11,
+            13
+          ],
+          "operators": [
+            "ZX",
+            "YZ",
+            "XY"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            7,
+            9,
+            14
+          ],
+          "operators": [
+            "YX",
+            "XZ",
+            "ZY"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            7,
+            10,
+            13
+          ],
+          "operators": [
+            "YX",
+            "ZZ",
+            "XY"
+          ],
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "1236|4578/1236",
+      "logical_qubits": 4,
+      "contexts": [
+        {
+          "generator_masks": [
+            1,
+            6,
+            7
+          ],
+          "operators": [
+            "ZZZZ",
+            "IIYY",
+            "ZZXX"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            1,
+            8,
+            9
+          ],
+          "operators": [
+            "ZZZZ",
+            "XZXI",
+            "YIYZ"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            1,
+            14,
+            15
+          ],
+          "operators": [
+            "ZZZZ",
+            "XZZY",
+            "YIIX"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            2,
+            4,
+            6
+          ],
+          "operators": [
+            "IXII",
+            "IXYY",
+            "IIYY"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            2,
+            9,
+            11
+          ],
+          "operators": [
+            "IXII",
+            "YIYZ",
+            "YXYZ"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            2,
+            13,
+            15
+          ],
+          "operators": [
+            "IXII",
+            "YXIX",
+            "YIIX"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            3,
+            5,
+            6
+          ],
+          "operators": [
+            "ZYZZ",
+            "ZYXX",
+            "IIYY"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            3,
+            9,
+            10
+          ],
+          "operators": [
+            "ZYZZ",
+            "YIYZ",
+            "XYXI"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            3,
+            12,
+            15
+          ],
+          "operators": [
+            "ZYZZ",
+            "XYZY",
+            "YIIX"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            4,
+            8,
+            12
+          ],
+          "operators": [
+            "IXYY",
+            "XZXI",
+            "XYZY"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            4,
+            10,
+            14
+          ],
+          "operators": [
+            "IXYY",
+            "XYXI",
+            "XZZY"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            5,
+            8,
+            13
+          ],
+          "operators": [
+            "ZYXX",
+            "XZXI",
+            "YXIX"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            5,
+            11,
+            14
+          ],
+          "operators": [
+            "ZYXX",
+            "YXYZ",
+            "XZZY"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            7,
+            10,
+            13
+          ],
+          "operators": [
+            "ZZXX",
+            "XYXI",
+            "YXIX"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            7,
+            11,
+            12
+          ],
+          "operators": [
+            "ZZXX",
+            "YXYZ",
+            "XYZY"
+          ],
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "1236|4578/4578",
+      "logical_qubits": 4,
+      "contexts": [
+        {
+          "generator_masks": [
+            1,
+            6,
+            7
+          ],
+          "operators": [
+            "IXIX",
+            "XIXI",
+            "XXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            1,
+            8,
+            9
+          ],
+          "operators": [
+            "IXIX",
+            "ZYIY",
+            "ZZIZ"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            1,
+            14,
+            15
+          ],
+          "operators": [
+            "IXIX",
+            "YYXY",
+            "YZXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            2,
+            4,
+            6
+          ],
+          "operators": [
+            "XXXZ",
+            "IXIZ",
+            "XIXI"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            2,
+            9,
+            11
+          ],
+          "operators": [
+            "XXXZ",
+            "ZZIZ",
+            "YYXI"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            2,
+            13,
+            15
+          ],
+          "operators": [
+            "XXXZ",
+            "ZYII",
+            "YZXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            3,
+            5,
+            6
+          ],
+          "operators": [
+            "XIXY",
+            "IIIY",
+            "XIXI"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            3,
+            9,
+            10
+          ],
+          "operators": [
+            "XIXY",
+            "ZZIZ",
+            "YZXX"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            3,
+            12,
+            15
+          ],
+          "operators": [
+            "XIXY",
+            "ZZIX",
+            "YZXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            4,
+            8,
+            12
+          ],
+          "operators": [
+            "IXIZ",
+            "ZYIY",
+            "ZZIX"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            4,
+            10,
+            14
+          ],
+          "operators": [
+            "IXIZ",
+            "YZXX",
+            "YYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            5,
+            8,
+            13
+          ],
+          "operators": [
+            "IIIY",
+            "ZYIY",
+            "ZYII"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            5,
+            11,
+            14
+          ],
+          "operators": [
+            "IIIY",
+            "YYXI",
+            "YYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            7,
+            10,
+            13
+          ],
+          "operators": [
+            "XXXX",
+            "YZXX",
+            "ZYII"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            7,
+            11,
+            12
+          ],
+          "operators": [
+            "XXXX",
+            "YYXI",
+            "ZZIX"
+          ],
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "name": "1678|2345/1678",
+      "logical_qubits": 4,
+      "contexts": [
+        {
+          "generator_masks": [
+            1,
+            4,
+            5
+          ],
+          "operators": [
+            "ZZIX",
+            "IYIZ",
+            "ZXIY"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            1,
+            8,
+            9
+          ],
+          "operators": [
+            "ZZIX",
+            "XIIY",
+            "YZIZ"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            1,
+            12,
+            13
+          ],
+          "operators": [
+            "ZZIX",
+            "XYIX",
+            "YXII"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            2,
+            4,
+            6
+          ],
+          "operators": [
+            "IIXZ",
+            "IYIZ",
+            "IYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            2,
+            9,
+            11
+          ],
+          "operators": [
+            "IIXZ",
+            "YZIZ",
+            "YZXI"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            2,
+            13,
+            15
+          ],
+          "operators": [
+            "IIXZ",
+            "YXII",
+            "YXXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            3,
+            4,
+            7
+          ],
+          "operators": [
+            "ZZXY",
+            "IYIZ",
+            "ZXXX"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            3,
+            9,
+            10
+          ],
+          "operators": [
+            "ZZXY",
+            "YZIZ",
+            "XIXX"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            3,
+            13,
+            14
+          ],
+          "operators": [
+            "ZZXY",
+            "YXII",
+            "XYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            5,
+            10,
+            15
+          ],
+          "operators": [
+            "ZXIY",
+            "XIXX",
+            "YXXZ"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            5,
+            11,
+            14
+          ],
+          "operators": [
+            "ZXIY",
+            "YZXI",
+            "XYXY"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            6,
+            8,
+            14
+          ],
+          "operators": [
+            "IYXI",
+            "XIIY",
+            "XYXY"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            6,
+            10,
+            12
+          ],
+          "operators": [
+            "IYXI",
+            "XIXX",
+            "XYIX"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            7,
+            8,
+            15
+          ],
+          "operators": [
+            "ZXXX",
+            "XIIY",
+            "YXXZ"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            7,
+            11,
+            12
+          ],
+          "operators": [
+            "ZXXX",
+            "YZXI",
+            "XYIX"
+          ],
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "name": "1678|2345/2345",
+      "logical_qubits": 4,
+      "contexts": [
+        {
+          "generator_masks": [
+            1,
+            4,
+            5
+          ],
+          "operators": [
+            "ZZIX",
+            "XYIX",
+            "YXII"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            1,
+            8,
+            9
+          ],
+          "operators": [
+            "ZZIX",
+            "ZXZY",
+            "IYZZ"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            1,
+            12,
+            13
+          ],
+          "operators": [
+            "ZZIX",
+            "YZZZ",
+            "XIZY"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            2,
+            4,
+            6
+          ],
+          "operators": [
+            "XIXX",
+            "XYIX",
+            "IYXI"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            2,
+            9,
+            11
+          ],
+          "operators": [
+            "XIXX",
+            "IYZZ",
+            "XYYY"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            2,
+            13,
+            15
+          ],
+          "operators": [
+            "XIXX",
+            "XIZY",
+            "IIYZ"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            3,
+            4,
+            7
+          ],
+          "operators": [
+            "YZXI",
+            "XYIX",
+            "ZXXX"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            3,
+            9,
+            10
+          ],
+          "operators": [
+            "YZXI",
+            "IYZZ",
+            "YXYZ"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            3,
+            13,
+            14
+          ],
+          "operators": [
+            "YZXI",
+            "XIZY",
+            "ZZYY"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            5,
+            10,
+            15
+          ],
+          "operators": [
+            "YXII",
+            "YXYZ",
+            "IIYZ"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            5,
+            11,
+            14
+          ],
+          "operators": [
+            "YXII",
+            "XYYY",
+            "ZZYY"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            6,
+            8,
+            14
+          ],
+          "operators": [
+            "IYXI",
+            "ZXZY",
+            "ZZYY"
+          ],
+          "sign": -1
+        },
+        {
+          "generator_masks": [
+            6,
+            10,
+            12
+          ],
+          "operators": [
+            "IYXI",
+            "YXYZ",
+            "YZZZ"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            7,
+            8,
+            15
+          ],
+          "operators": [
+            "ZXXX",
+            "ZXZY",
+            "IIYZ"
+          ],
+          "sign": 1
+        },
+        {
+          "generator_masks": [
+            7,
+            11,
+            12
+          ],
+          "operators": [
+            "ZXXX",
+            "XYYY",
+            "YZZZ"
+          ],
+          "sign": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "engine": "python-numpy-dense-projectors",
+  "canonical_fnv1a_64": "2d6e76ef4b00f0e0",
+  "total_balanced_cuts": 35,
+  "rank_histogram": {
+    "0": 1,
+    "2": 18,
+    "4": 16
+  },
+  "total_doilies": 33,
+  "total_signed_doily_contexts": 495,
+  "projected_negative_line_histogram": {
+    "3": 3,
+    "5": 16,
+    "7": 13
+  },
+  "dense_replay_context_state_cases": 3960,
+  "dense_replay_joint_probabilities": 31680,
+  "max_wrong_parity_mass": 0.0,
+  "max_normalization_error": 4.440892098500626e-16,
+  "witness_k_by_half": [
+    {
+      "doily_id": "cut-1235-4678-left-1235",
+      "slots": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "neg": 7,
+      "k": 9
+    },
+    {
+      "doily_id": "cut-1235-4678-right-4678",
+      "slots": [
+        4,
+        6,
+        7,
+        8
+      ],
+      "neg": 3,
+      "k": 0
+    },
+    {
+      "doily_id": "cut-1236-4578-left-1236",
+      "slots": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "neg": 7,
+      "k": 18
+    },
+    {
+      "doily_id": "cut-1236-4578-right-4578",
+      "slots": [
+        4,
+        5,
+        7,
+        8
+      ],
+      "neg": 5,
+      "k": 17
+    },
+    {
+      "doily_id": "cut-1245-3678-left-1245",
+      "slots": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "neg": 7,
+      "k": 18
+    },
+    {
+      "doily_id": "cut-1245-3678-right-3678",
+      "slots": [
+        3,
+        6,
+        7,
+        8
+      ],
+      "neg": 5,
+      "k": 17
+    },
+    {
+      "doily_id": "cut-1246-3578-left-1246",
+      "slots": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "neg": 7,
+      "k": 3
+    },
+    {
+      "doily_id": "cut-1246-3578-right-3578",
+      "slots": [
+        3,
+        5,
+        7,
+        8
+      ],
+      "neg": 5,
+      "k": 10
+    },
+    {
+      "doily_id": "cut-1247-3568-left-1247",
+      "slots": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "neg": 5,
+      "k": 3
+    },
+    {
+      "doily_id": "cut-1247-3568-right-3568",
+      "slots": [
+        3,
+        5,
+        6,
+        8
+      ],
+      "neg": 7,
+      "k": 9
+    },
+    {
+      "doily_id": "cut-1267-3458-left-1267",
+      "slots": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "neg": 5,
+      "k": 3
+    },
+    {
+      "doily_id": "cut-1267-3458-right-3458",
+      "slots": [
+        3,
+        4,
+        5,
+        8
+      ],
+      "neg": 7,
+      "k": 111
+    },
+    {
+      "doily_id": "cut-1347-2568-left-1347",
+      "slots": [
+        1,
+        3,
+        4,
+        7
+      ],
+      "neg": 5,
+      "k": 36
+    },
+    {
+      "doily_id": "cut-1347-2568-right-2568",
+      "slots": [
+        2,
+        5,
+        6,
+        8
+      ],
+      "neg": 7,
+      "k": 72
+    },
+    {
+      "doily_id": "cut-1357-2468-left-1357",
+      "slots": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "neg": 5,
+      "k": 40
+    },
+    {
+      "doily_id": "cut-1357-2468-right-2468",
+      "slots": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "neg": 5,
+      "k": 130
+    },
+    {
+      "doily_id": "cut-1358-2467-left-1358",
+      "slots": [
+        1,
+        3,
+        5,
+        8
+      ],
+      "neg": 3,
+      "k": 0
+    },
+    {
+      "doily_id": "cut-1358-2467-right-2467",
+      "slots": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "neg": 7,
+      "k": 65
+    },
+    {
+      "doily_id": "cut-1368-2457-left-1368",
+      "slots": [
+        1,
+        3,
+        6,
+        8
+      ],
+      "neg": 7,
+      "k": 9
+    },
+    {
+      "doily_id": "cut-1368-2457-right-2457",
+      "slots": [
+        2,
+        4,
+        5,
+        7
+      ],
+      "neg": 5,
+      "k": 51
+    },
+    {
+      "doily_id": "cut-1458-2367-left-1458",
+      "slots": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "neg": 3,
+      "k": 0
+    },
+    {
+      "doily_id": "cut-1458-2367-right-2367",
+      "slots": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "neg": 5,
+      "k": 129
+    },
+    {
+      "doily_id": "cut-1467-2358-left-1467",
+      "slots": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "neg": 5,
+      "k": 10
+    },
+    {
+      "doily_id": "cut-1467-2358-right-2358",
+      "slots": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "neg": 7,
+      "k": 136
+    },
+    {
+      "doily_id": "cut-1468-2357-left-1468",
+      "slots": [
+        1,
+        4,
+        6,
+        8
+      ],
+      "neg": 7,
+      "k": 34
+    },
+    {
+      "doily_id": "cut-1468-2357-right-2357",
+      "slots": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "neg": 5,
+      "k": 24
+    },
+    {
+      "doily_id": "cut-1478-2356-left-1478",
+      "slots": [
+        1,
+        4,
+        7,
+        8
+      ],
+      "neg": 5,
+      "k": 51
+    },
+    {
+      "doily_id": "cut-1478-2356-right-2356",
+      "slots": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "neg": 7,
+      "k": 9
+    },
+    {
+      "doily_id": "cut-1567-2348-left-1567",
+      "slots": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "neg": 5,
+      "k": 10
+    },
+    {
+      "doily_id": "cut-1567-2348-right-2348",
+      "slots": [
+        2,
+        3,
+        4,
+        8
+      ],
+      "neg": 5,
+      "k": 17
+    },
+    {
+      "doily_id": "cut-1678-2345-left-1678",
+      "slots": [
+        1,
+        6,
+        7,
+        8
+      ],
+      "neg": 5,
+      "k": 10
+    },
+    {
+      "doily_id": "cut-1678-2345-right-2345",
+      "slots": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "neg": 7,
+      "k": 17
+    }
+  ]
+}

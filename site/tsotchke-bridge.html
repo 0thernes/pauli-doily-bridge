@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 3: Tsotchke 30-Repo Bridge, Grouping Pilot &amp; QGT Spectroscopy | Pauli–Doily–Moonlab Observatory</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span>Pauli–Doily–Moonlab Observatory</span>
+        <span class="brand-badge">Lab 3</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./doily-bridge.html">Doily &amp; Peres–Mermin</a>
+        <a href="./splits-and-replay.html">35 Cuts &amp; Live Moonlab WASM</a>
+        <a href="./tsotchke-bridge.html" aria-current="page">Tsotchke Bridge &amp; Spectroscopy</a>
+        <a href="./blueprint/index.html">Lean 4 Blueprint</a>
+        <a href="./Donahue_2026_pauli_doily_bridge.pdf">White Paper (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="kicker">Lab 3 · Ecosystem Audit + Commuting Measurement Grouping + Quantum Geometric Tensor Spectroscopy</div>
+      <h1>Tsotchke Classical-Quantum Ecosystem Bridge &amp; QGT Spin Spectroscopy</h1>
+      <p class="lead">
+        Connects our finite-geometry Pauli contextuality proofs to the 30-repository public Tsotchke classical-quantum
+        ecosystem: (1) audited verification gaps closed by Lean 4.35.0 theorems <code>T4a&ndash;T4d</code>, (2) verified
+        Moonlab Bell-context Hamiltonian measurement grouping (XXZ spin dimer &amp; H<sub>2</sub>), and (3) exact quantum
+        geometric tensor Cauchy–Schwarz susceptibility bounds checked against published
+        Cu(NO<sub>3</sub>)<sub>2</sub>&middot;2.5D<sub>2</sub>O inelastic neutron-scattering data.
+      </p>
+    </section>
+
+    <section class="section-card">
+      <h2>1. Moonlab Commuting-Context Hamiltonian Grouping Pilot</h2>
+      <p style="color:var(--ink-muted);margin-top:0">
+        Uses the non-local Bell doily context <code>{XX, YY, ZZ}</code> (where <code>XX&middot;YY&middot;ZZ = &minus;II</code>)
+        to co-measure all three Pauli terms of the Heisenberg XXZ dimer in <strong>1 entangled basis</strong> instead of
+        3 local bases, verified to <code>&lt; 2.22&times;10<sup>&minus;15</sup></code> against dense 4&times;4 matrices and
+        executed through pinned Moonlab WASM across 36 model configurations.
+      </p>
+      <div class="controls">
+        <div class="control-group">
+          <label for="pilotKind">Hamiltonian Model</label>
+          <select id="pilotKind">
+            <option value="all">All 36 Verified Configurations (Spin XXZ + H2)</option>
+            <option value="spin">Heisenberg XXZ Spin Dimer (&Delta; &isin; {0, 0.5, 1, 1.5, 2})</option>
+            <option value="h2">Minimal-Basis H2 Qubit Hamiltonian</option>
+          </select>
+        </div>
+      </div>
+      <div id="pilotSummary" class="callout"></div>
+      <div class="table-wrap" style="max-height:310px;overflow-y:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>&Delta;</th>
+              <th>State</th>
+              <th>Exact Energy</th>
+              <th>Local-QWC Variance (120 shots)</th>
+              <th>Full-Context Variance (120 shots)</th>
+              <th>Variance Ratio (Full/Local)</th>
+            </tr>
+          </thead>
+          <tbody id="pilotTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>2. Quantum Geometric Tensor (QGT) &amp; Spin-Dimer Spectroscopy Bridge</h2>
+      <p style="color:var(--ink-muted);margin-top:0">
+        Lean theorem <code>t4c_spectroscopy_cauchy_schwarz</code> formally proves the discrete spectral Cauchy–Schwarz
+        inequality <code>M<sub>&minus;1</sub><sup>2</sup> &le; M<sub>0</sub> &middot; g</code> linking static susceptibility
+        <code>M<sub>&minus;1</sub> = &Sigma; w<sub>n</sub>/&Delta;<sub>n</sub></code>, observable variance
+        <code>M<sub>0</sub> = &Sigma; w<sub>n</sub></code>, and the Fubini–Study / quantum geometric metric
+        <code>g = &Sigma; w<sub>n</sub>/&Delta;<sub>n</sub><sup>2</sup></code> (tight on single-gap two-spin dimers,
+        strict on multi-peak four-spin alternating chains; max error vs native QGTL C kernel =
+        <code>3.02&times;10<sup>&minus;10</sup></code>).
+      </p>
+      <div class="grid-2">
+        <div>
+          <div class="controls">
+            <div class="control-group">
+              <label for="specSpins">Spin System</label>
+              <select id="specSpins">
+                <option value="2">2-Spin Heisenberg Dimer (Single Allowed Gap — Tight Equality)</option>
+                <option value="4">4-Spin Alternating Chain (Multi-Peak — Strict Inequality)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="specDrive">Drive Operator</label>
+              <select id="specDrive">
+                <option value="staggered pair">Staggered Pair Drive (Nonzero Response)</option>
+                <option value="uniform">Uniform Z Drive (Exact Zero Control)</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>h / J</th>
+                  <th>M<sub>0</sub> (Var)</th>
+                  <th>Lower M<sub>&minus;1</sub><sup>2</sup>/M<sub>0</sub></th>
+                  <th>Exact QGT g</th>
+                  <th>Upper M<sub>0</sub>/&Delta;<sub>min</sub><sup>2</sup></th>
+                  <th>Peaks</th>
+                </tr>
+              </thead>
+              <tbody id="specTbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3>Published Neutron Scattering Control: Cu(NO<sub>3</sub>)<sub>2</sub>&middot;2.5D<sub>2</sub>O</h3>
+          <img src="./copper-nitrate.png" alt="Copper nitrate inelastic neutron scattering structure factor with error bars" style="width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#fff">
+          <div id="copperBox" class="callout" style="margin-top:0.65rem"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>3. Audited Tsotchke 30-Repository Public Portfolio Map</h2>
+      <p style="color:var(--ink-muted);margin-top:0">
+        Searchable snapshot of all 30 distinct public GitHub repositories in the Tsotchke classical-quantum ecosystem
+        (17 personal, 10 organization, 3 collaborations), mapped to their observed roles and verification boundaries.
+      </p>
+      <div class="controls">
+        <div class="control-group">
+          <label for="repoFilter">Filter Category</label>
+          <select id="repoFilter">
+            <option value="all">All 30 Repositories</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="repoSearch">Search Repository / Role</label>
+          <input id="repoSearch" type="search" placeholder="e.g. moonlab, eshkol, qgt, rng">
+        </div>
+      </div>
+      <div class="table-wrap" style="max-height:420px;overflow-y:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Repository</th>
+              <th>Category</th>
+              <th>Affiliation</th>
+              <th>License</th>
+              <th>Observed Role &amp; Verification Boundary</th>
+            </tr>
+          </thead>
+          <tbody id="repoTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Lab 3 &middot; All numbers loaded verbatim from verified JSON receipts in <code>site/data/</code></span>
+      <span><a href="./blueprint/index.html">Next: Interactive Lean 4.35.0 Dependency Blueprint &rarr;</a></span>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    let pilotData = null, specData = null, portfolioData = null;
+
+    function renderPilot() {
+      const kind = document.getElementById("pilotKind").value;
+      const rows = pilotData.modelChecks.filter(r => kind === "all" || r.kind === kind);
+      const errs = pilotData.maxAbsoluteErrors;
+      document.getElementById("pilotSummary").innerHTML =
+        `<strong>Verified across ${pilotData.configurations} configurations</strong> (Moonlab WASM <code>${pilotData.engineRevision.slice(0,8)}</code>, ` +
+        `<code>${pilotData.execution.singleQubitProjectiveMeasurements.toLocaleString()}</code> native projective measurements): ` +
+        `max energy error vs dense = <code>${errs.energyVsDense.toExponential(2)}</code>, ` +
+        `max native estimator variance diff = <code>${errs.nativeEstimatorVarianceVsPauli.toExponential(2)}</code>. ` +
+        `Negative controls: local rejects {XX,YY} (<strong>${pilotData.negativeControls.localRejectsXXandYY}</strong>), ` +
+        `wrong Bell YY sign fails on all <strong>${pilotData.negativeControls.invalidBellYYSignRejectedOnAllOutcomes}/4</strong> outcomes.`;
+      document.getElementById("pilotTbody").innerHTML = rows.map(r => {
+        const ratio = r.localVariance > 1e-12 ? (r.fullVariance / r.localVariance).toFixed(3) : (r.fullVariance < 1e-12 ? "exact 0" : "—");
+        return `<tr>` +
+          `<td class="mono">${r.kind}</td>` +
+          `<td class="mono">${r.delta}</td>` +
+          `<td class="mono">${r.state}</td>` +
+          `<td class="mono">${r.energy.toFixed(6)}</td>` +
+          `<td class="mono">${r.localVariance.toFixed(6)}</td>` +
+          `<td class="mono">${r.fullVariance.toFixed(6)}</td>` +
+          `<td class="mono">${ratio}</td></tr>`;
+      }).join("");
+    }
+
+    function renderSpec() {
+      const spins = Number(document.getElementById("specSpins").value);
+      const drive = document.getElementById("specDrive").value;
+      const rows = specData.model.rows.filter(r => r.spins === spins && r.drive === drive);
+      document.getElementById("specTbody").innerHTML = rows.map(r =>
+        `<tr>` +
+        `<td class="mono">${r.h_over_J.toFixed(2)}</td>` +
+        `<td class="mono">${r.variance.toFixed(6)}</td>` +
+        `<td class="mono">${r.metric_lower_bound_from_variance_and_response.toFixed(6)}</td>` +
+        `<td class="mono"><strong>${r.metric_spectral.toFixed(6)}</strong></td>` +
+        `<td class="mono">${r.variance_over_global_gap_squared.toFixed(6)}</td>` +
+        `<td class="mono">${r.allowed_peaks.length}</td></tr>`
+      ).join("");
+      const cn = specData.copper_nitrate;
+      document.getElementById("copperBox").innerHTML =
+        `<strong>Published Cu(NO<sub>3</sub>)<sub>2</sub>&middot;2.5D<sub>2</sub>O replay</strong> (Scheie et al., T = ${cn.temperature_K} K, ${cn.bins} bins, SHA-256 <code>${cn.sha256.slice(0,12)}…</code>):<br>` +
+        `Normalized Quantum Fisher Information <strong>nQFI = ${cn.nQFI.toFixed(3)} &plusmn; ${cn.combined_sigma.toFixed(3)}</strong> ` +
+        `(rounds to published <code>2.3 &plusmn; 0.5</code>; statistical &sigma; = ${cn.statistical_sigma.toFixed(3)}, 20% normalization systematic).`;
+    }
+
+    function renderRepos() {
+      const cat = document.getElementById("repoFilter").value;
+      const q = document.getElementById("repoSearch").value.trim().toLowerCase();
+      const rows = portfolioData.repositories.filter(r => {
+        if (cat !== "all" && r.category !== cat) return false;
+        if (q) {
+          const hay = `${r.repository} ${r.category} ${r.ownerDescription || ""} ${r.observed || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById("repoTbody").innerHTML = rows.map(r => {
+        const obs = typeof r.observed === "string" ? r.observed : (r.ownerDescription || "");
+        const lim = typeof r.teachingUseAndLimits === "string" ? r.teachingUseAndLimits : "";
+        return `<tr>` +
+          `<td class="mono"><a href="${r.sourceTreeUrl}" target="_blank" rel="noopener">${r.repository}</a></td>` +
+          `<td><span class="pill info">${r.category}</span></td>` +
+          `<td class="mono" style="font-size:0.8rem">${r.affiliation}</td>` +
+          `<td class="mono" style="font-size:0.8rem">${r.githubDetectedLicense || "unspecified"}</td>` +
+          `<td style="font-size:0.86rem">${obs}${lim ? `<br><span style="color:var(--ink-muted)">${lim}</span>` : ""}</td></tr>`;
+      }).join("");
+    }
+
+    async function init() {
+      const [pRes, sRes, rRes] = await Promise.all([
+        fetch("./data/moonlab_pilot_receipt.json"),
+        fetch("./data/spectroscopy_receipt.json"),
+        fetch("./data/tsotchke-30-repo-portfolio.json"),
+      ]);
+      pilotData = await pRes.json();
+      specData = await sRes.json();
+      portfolioData = await rRes.json();
+
+      const cats = [...new Set(portfolioData.repositories.map(r => r.category))].sort();
+      const rf = document.getElementById("repoFilter");
+      for (const c of cats) {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        rf.appendChild(opt);
+      }
+
+      renderPilot();
+      renderSpec();
+      renderRepos();
+
+      document.getElementById("pilotKind").addEventListener("change", renderPilot);
+      document.getElementById("specSpins").addEventListener("change", renderSpec);
+      document.getElementById("specDrive").addEventListener("change", renderSpec);
+      document.getElementById("repoFilter").addEventListener("change", renderRepos);
+      document.getElementById("repoSearch").addEventListener("input", renderRepos);
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>
