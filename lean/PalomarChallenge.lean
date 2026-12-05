@@ -34,6 +34,10 @@ public theorem prove_t4a : T4aStmt := by sorry
 public theorem prove_t4b : T4bStmt := by sorry
 public theorem prove_t4c : T4cStmt := by sorry
 public theorem prove_t4d : T4dStmt := by sorry
+public theorem prove_t5a : T5aStmt := by sorry
+public theorem prove_t5b : T5bStmt := by sorry
+public theorem prove_t5c : T5cStmt := by sorry
+public theorem prove_t5d : T5dStmt := by sorry
 public theorem prove_all_bridge_theorems : AllBridgeTheoremsStmt := by sorry
 
 end PauliDoilyBridge.Palomar

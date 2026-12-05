@@ -6,5 +6,6 @@ public import PauliDoilyBridge.PauliAlgebra
 public import PauliDoilyBridge.DoilyContextuality
 public import PauliDoilyBridge.EightQubitSplits
 public import PauliDoilyBridge.BridgeContracts
+public import PauliDoilyBridge.SanigaGeometries
 public import PauliDoilyBridge.NonVacuity
 public import PauliDoilyBridge.AdversarialTests

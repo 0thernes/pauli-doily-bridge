@@ -32,12 +32,18 @@ zero `_native`, zero custom axioms.
 #print axioms PauliDoilyBridge.Palomar.prove_t4b
 #print axioms PauliDoilyBridge.Palomar.prove_t4c
 #print axioms PauliDoilyBridge.Palomar.prove_t4d
+#print axioms PauliDoilyBridge.Palomar.prove_t5a
+#print axioms PauliDoilyBridge.Palomar.prove_t5b
+#print axioms PauliDoilyBridge.Palomar.prove_t5c
+#print axioms PauliDoilyBridge.Palomar.prove_t5d
 #print axioms PauliDoilyBridge.Palomar.prove_all_bridge_theorems
 
+#print axioms PauliDoilyBridge.SanigaGeometries.encode4_bridge_sound
 #print axioms PauliDoilyBridge.NonVacuity.nv1_pauli_triple_witness
 #print axioms PauliDoilyBridge.NonVacuity.nv2_doily_optimal_witness
 #print axioms PauliDoilyBridge.NonVacuity.nv3_metod_two_splits_witness
 #print axioms PauliDoilyBridge.NonVacuity.nv4_bridge_contracts_witness
+#print axioms PauliDoilyBridge.NonVacuity.nv5_saniga_three_plates_witness
 
 #print axioms PauliDoilyBridge.AdversarialTests.adv1_doily_not_ge_4
 #print axioms PauliDoilyBridge.AdversarialTests.adv2_pm_square_not_ge_2
@@ -46,3 +52,4 @@ zero `_native`, zero custom axioms.
 #print axioms PauliDoilyBridge.AdversarialTests.adv5_rank2_cut_not_doily
 #print axioms PauliDoilyBridge.AdversarialTests.adv6_dimacs_rejects_wrong_parity
 #print axioms PauliDoilyBridge.AdversarialTests.adv7_cauchy_schwarz_tight_single_gap
+#print axioms PauliDoilyBridge.AdversarialTests.adv8_saniga_noncommuting_offset_and_no_cone_cut

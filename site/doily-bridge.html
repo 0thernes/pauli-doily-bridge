@@ -38,7 +38,8 @@
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="./index.html">Overview</a>
         <a href="./doily-bridge.html" aria-current="page">Doily &amp; Peres–Mermin</a>
-        <a href="./splits-and-replay.html">35 Cuts &amp; Live Moonlab WASM</a>
+        <a href="./splits-and-replay.html">35 Cuts &amp; Moonlab WASM</a>
+        <a href="./saniga-geometries.html">Saniga 4Q Plates &amp; WASM</a>
         <a href="./tsotchke-bridge.html">Tsotchke Bridge &amp; Spectroscopy</a>
         <a href="./blueprint/index.html">Lean 4 Blueprint</a>
         <a href="./Donahue_2026_pauli_doily_bridge.pdf">White Paper (PDF)</a>
@@ -66,10 +67,14 @@
 
     <div class="grid-2">
       <section class="section-card">
-        <h2>1. Classical Pre-Assignment Sheet (15 Observables)</h2>
+        <h2>1. Interactive 5-Fold Cremona–Richmond Doily &amp; Classical Sheet</h2>
         <p style="color:var(--ink-muted);margin-top:0">
-          Click any observable tile to toggle <code>+1</code> / <code>&minus;1</code>.
+          Click any vertex directly on the 5-fold symmetric doily (10 straight lines + 5 smooth symmetric arcs;
+          coral = missed context, teal/green = satisfied) or toggle any observable button below.
         </p>
+        <div style="background:#fcfbf7;border:1px solid var(--border);border-radius:10px;padding:0.5rem;text-align:center;margin-bottom:0.75rem">
+          <canvas id="doilyCanvas" width="420" height="420" style="width:100%;max-width:410px;height:auto;display:block;margin:0 auto;cursor:pointer" aria-label="Interactive 5-fold two-qubit doily W(3,2)"></canvas>
+        </div>
         <div class="obs-grid" id="obsGrid" role="group" aria-label="15 two-qubit Pauli observables"></div>
         <div id="liveSummary" class="callout"></div>
         <div id="sweepOutput" style="margin-top:0.75rem"></div>
@@ -115,8 +120,12 @@
     </div>
   </footer>
 
+  <script src="./assets/saniga-layouts.js"></script>
   <script>
   (() => {
+    const S = window.SANIGA_BRIDGE;
+    const doilyCanvas = document.getElementById("doilyCanvas");
+    const doilyLayout = S.buildDoily5FoldLayout(420, 420);
     // Canonical 2-qubit doily lines matching Lean DoilyContextuality.lean & fixtures/pauli-doily-bridge-v2.json
     const WORDS = [
       null,
@@ -207,19 +216,74 @@
         btn.innerHTML = `<span class="w">${WORDS[m]}</span><span class="v">m=${m} · ${vals[m] > 0 ? "+1" : "−1"}</span>`;
         btn.addEventListener("click", () => {
           vals[m] = -vals[m];
+          doilyCanvas.addEventListener("click", (ev) => {
+      const rect = doilyCanvas.getBoundingClientRect();
+      const x = (ev.clientX - rect.left) * (420 / rect.width);
+      const y = (ev.clientY - rect.top) * (420 / rect.height);
+      for (const [m, pt] of doilyLayout.byMask.entries()) {
+        if (Math.hypot(pt.x - x, pt.y - y) <= 18) {
+          vals[m] = -vals[m];
           render();
+          break;
+        }
+      }
+    });
+
+    render();
         });
         obsGrid.appendChild(btn);
       }
 
       // 2. Evaluate all 15 lines
       let misses = 0;
+      const lineStatusByKey = new Map();
       const lineMissFlags = lines.map(([a, b, c, s]) => {
         const prod = vals[a] * vals[b] * vals[c];
         const miss = prod !== s;
         if (miss) misses++;
+        lineStatusByKey.set([a, b, c].sort((x, y) => x - y).join(","), { miss, sign: s });
         return miss;
       });
+
+      // 2b. Render 5-fold geometric doily canvas synchronized with classical sheet
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      doilyCanvas.width = Math.round(420 * dpr);
+      doilyCanvas.height = Math.round(420 * dpr);
+      const dctx = doilyCanvas.getContext("2d");
+      dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dctx.fillStyle = "#fcfbf7";
+      dctx.fillRect(0, 0, 420, 420);
+      for (const gl of doilyLayout.geomLines) {
+        const st = lineStatusByKey.get(gl.setKey) || { miss: false, sign: 1 };
+        const [p0, pm, p2] = gl.ordered.map(m => doilyLayout.byMask.get(m));
+        dctx.save();
+        dctx.strokeStyle = st.miss ? "#a62b2b" : (st.sign < 0 ? "#0f5c64" : "rgba(27, 107, 58, 0.48)");
+        dctx.lineWidth = st.miss ? 2.8 : (st.sign < 0 ? 2.0 : 1.45);
+        if (st.sign < 0 && !st.miss) dctx.setLineDash([5, 3]);
+        dctx.beginPath();
+        dctx.moveTo(p0.x, p0.y);
+        if (gl.kind === "arc") dctx.quadraticCurveTo(gl.ctrl.x, gl.ctrl.y, p2.x, p2.y);
+        else dctx.lineTo(p2.x, p2.y);
+        dctx.stroke();
+        dctx.restore();
+      }
+      for (const [m, pt] of doilyLayout.byMask.entries()) {
+        const plus = vals[m] > 0;
+        dctx.beginPath();
+        dctx.arc(pt.x, pt.y, 15.5, 0, Math.PI * 2);
+        dctx.fillStyle = plus ? "#e6f5ec" : "#fceaea";
+        dctx.fill();
+        dctx.lineWidth = 2.0;
+        dctx.strokeStyle = plus ? "#1b6b3a" : "#a62b2b";
+        dctx.stroke();
+        dctx.fillStyle = plus ? "#114b27" : "#871c1c";
+        dctx.font = "700 10.5px ui-monospace, Consolas, monospace";
+        dctx.textAlign = "center";
+        dctx.textBaseline = "middle";
+        dctx.fillText(pt.word, pt.x, pt.y - 3.5);
+        dctx.font = "600 8.5px ui-monospace, Consolas, monospace";
+        dctx.fillText(plus ? "+1" : "−1", pt.x, pt.y + 7.5);
+      }
 
       const live = document.getElementById("liveSummary");
       live.className = "callout" + (mutatedSign ? " bad" : (misses === 3 ? "" : " warn"));
@@ -305,18 +369,57 @@
       mutatedSign = false;
       document.getElementById("btnMutateFlip").textContent = "Negative Control: Flip (XX,ZZ,YY) Sign";
       vals.fill(1);
-      render();
+      doilyCanvas.addEventListener("click", (ev) => {
+      const rect = doilyCanvas.getBoundingClientRect();
+      const x = (ev.clientX - rect.left) * (420 / rect.width);
+      const y = (ev.clientY - rect.top) * (420 / rect.height);
+      for (const [m, pt] of doilyLayout.byMask.entries()) {
+        if (Math.hypot(pt.x - x, pt.y - y) <= 18) {
+          vals[m] = -vals[m];
+          render();
+          break;
+        }
+      }
+    });
+
+    render();
     });
     document.getElementById("btnRandom").addEventListener("click", () => {
       for (let m = 1; m <= 15; m++) vals[m] = Math.random() < 0.5 ? 1 : -1;
-      render();
+      doilyCanvas.addEventListener("click", (ev) => {
+      const rect = doilyCanvas.getBoundingClientRect();
+      const x = (ev.clientX - rect.left) * (420 / rect.width);
+      const y = (ev.clientY - rect.top) * (420 / rect.height);
+      for (const [m, pt] of doilyLayout.byMask.entries()) {
+        if (Math.hypot(pt.x - x, pt.y - y) <= 18) {
+          vals[m] = -vals[m];
+          render();
+          break;
+        }
+      }
+    });
+
+    render();
     });
     document.getElementById("btnMutateFlip").addEventListener("click", () => {
       mutatedSign = !mutatedSign;
       document.getElementById("btnMutateFlip").textContent = mutatedSign
         ? "Restore True Sign (XX,ZZ,YY = −II)"
         : "Negative Control: Flip (XX,ZZ,YY) Sign";
-      render();
+      doilyCanvas.addEventListener("click", (ev) => {
+      const rect = doilyCanvas.getBoundingClientRect();
+      const x = (ev.clientX - rect.left) * (420 / rect.width);
+      const y = (ev.clientY - rect.top) * (420 / rect.height);
+      for (const [m, pt] of doilyLayout.byMask.entries()) {
+        if (Math.hypot(pt.x - x, pt.y - y) <= 18) {
+          vals[m] = -vals[m];
+          render();
+          break;
+        }
+      }
+    });
+
+    render();
     });
     document.getElementById("btnSweep").addEventListener("click", () => {
       const t0 = performance.now();
@@ -341,6 +444,19 @@
         `<strong>Exhaustive 2<sup>15</sup> = 32,768 sheet sweep completed in ${dt} ms:</strong><br>` +
         `Minimum misses <strong><code>d = ${best}</code></strong> attained on <strong><code>${cnt}</code></strong> sheets.<br>` +
         `<span class="mono" style="font-size:0.8rem">${nonZero}</span></div>`;
+    });
+
+    doilyCanvas.addEventListener("click", (ev) => {
+      const rect = doilyCanvas.getBoundingClientRect();
+      const x = (ev.clientX - rect.left) * (420 / rect.width);
+      const y = (ev.clientY - rect.top) * (420 / rect.height);
+      for (const [m, pt] of doilyLayout.byMask.entries()) {
+        if (Math.hypot(pt.x - x, pt.y - y) <= 18) {
+          vals[m] = -vals[m];
+          render();
+          break;
+        }
+      }
     });
 
     render();

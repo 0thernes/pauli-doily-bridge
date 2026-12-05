@@ -36,7 +36,8 @@
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="./index.html">Overview</a>
         <a href="./doily-bridge.html">Doily &amp; Peres–Mermin</a>
-        <a href="./splits-and-replay.html" aria-current="page">35 Cuts &amp; Live Moonlab WASM</a>
+        <a href="./splits-and-replay.html" aria-current="page">35 Cuts &amp; Moonlab WASM</a>
+        <a href="./saniga-geometries.html">Saniga 4Q Plates &amp; WASM</a>
         <a href="./tsotchke-bridge.html">Tsotchke Bridge &amp; Spectroscopy</a>
         <a href="./blueprint/index.html">Lean 4 Blueprint</a>
         <a href="./Donahue_2026_pauli_doily_bridge.pdf">White Paper (PDF)</a>
@@ -104,8 +105,19 @@
         </div>
 
         <div>
-          <h3>Projected Four-Qubit Halves</h3>
+          <h3>Projected Four-Qubit Halves &amp; Plate 1 PPIG <em>Q<sup>+</sup>(7,2)</em> Section (Theorem T5a)</h3>
           <div id="halvesBox"></div>
+          <div id="ppigSectionWrap" style="margin-top:0.85rem;background:#fcfbf7;border:1px solid var(--border);border-radius:10px;padding:0.65rem">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.45rem">
+              <strong style="font-size:0.84rem">Real Section inside Saniga&rsquo;s Plate 1 PPIG (<em>Q<sup>+</sup>(7,2)</em>)</strong>
+              <div class="btn-row" style="gap:0.35rem">
+                <button type="button" class="btn secondary" id="btnPpigLeft" style="padding:0.2rem 0.55rem;font-size:0.78rem">Left Half</button>
+                <button type="button" class="btn secondary" id="btnPpigRight" style="padding:0.2rem 0.55rem;font-size:0.78rem">Right Half</button>
+              </div>
+            </div>
+            <canvas id="cutPpigCanvas" width="380" height="380" style="width:100%;max-width:360px;height:auto;display:block;margin:0 auto" aria-label="Saniga Plate 1 PPIG Q+(7,2) section of selected rank-4 cut"></canvas>
+            <div id="ppigSectionCaption" style="font-size:0.8rem;color:var(--ink-muted);margin-top:0.4rem"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -171,13 +183,18 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <span>Lab 2 &middot; Pinned Moonlab WASM 1.2.1 (<code>cd3b2347</code>) &middot; Canonical Digest <code>2d6e76ef4b00f0e0</code></span>
-      <span><a href="./tsotchke-bridge.html">Next: Tsotchke 30-Repo Bridge &amp; Spectroscopy &rarr;</a></span>
+      <span><a href="./saniga-geometries.html">Next: Metod Saniga&rsquo;s 3 Four-Qubit Plates &amp; Live Moonlab WASM &rarr;</a></span>
     </div>
   </footer>
 
+  <script src="./assets/saniga-layouts.js"></script>
   <script src="./vendor/moonlab/moonlab.js"></script>
   <script>
   (() => {
+    const S = window.SANIGA_BRIDGE;
+    const ppigCutCanvas = document.getElementById("cutPpigCanvas");
+    const ppigCutLayout = S.buildPpig4HLayout(380, 380);
+    let ppigHalfSide = "left";
     const P_CODE = { I: 0, X: 1, Y: 2, Z: 3 };
     let dataset = null;
     let selectedCutId = "1236|4578";
@@ -355,9 +372,30 @@
       drawParityGraph(cut);
 
       const hb = document.getElementById("halvesBox");
+      const ppigCap = document.getElementById("ppigSectionCaption");
       if (cut.produces_doily_pair) {
         const ld = dataset.doilies.find(d => d.id === cut.left_doily.doily_id);
         const rd = dataset.doilies.find(d => d.id === cut.right_doily.doily_id);
+        const activeDoily = ppigHalfSide === "left" ? ld : rd;
+        const allWords = new Set();
+        for (const ll of activeDoily.lines) ll.words.forEach(w => allWords.add(w));
+        const realCodes = [...allWords].map(w => S.p2c(w)).filter(c => S.qform4(c) === 0);
+        const realSet = new Set(realCodes);
+        const realLines = S.compileLines4(realCodes);
+        const isHyperbolic = realCodes.length === 9 && realLines.length === 6;
+        const quadricBadge = isHyperbolic
+          ? `<span class="pill ok">HYPERBOLIC GRID Q<sup>+</sup>(3,2) · 9 real pts, 6 real lines</span>`
+          : `<span class="pill warn">ELLIPTIC OVOID Q<sup>&minus;</sup>(3,2) · 5 real pts, 0 real lines</span>`;
+        S.drawPpigCanvas(ppigCutCanvas, ppigCutLayout, {
+          width: 380, height: 380, activeSet: realSet, highlightLines: realLines,
+          activeColor: isHyperbolic ? "#0f5c64" : "#9a6b16", showLabels: true,
+        });
+        ppigCap.innerHTML =
+          `${quadricBadge}<br>` +
+          `Showing <strong>${ppigHalfSide === "left" ? "Left" : "Right"} 4Q Doily <code>${activeDoily.slots.join("")}</code></strong> inside Saniga&rsquo;s Plate 1 PPIG. ` +
+          `By Lean theorem <code>t5a_rank4_quadric_isometry</code>, <code>q<sub>4</sub>(u<sub>L</sub>) = q<sub>4</sub>(u<sub>R</sub>)</code> point-by-point (12 grid cuts vs. 4 ovoid cuts, 0 cones).`;
+        document.getElementById("btnPpigLeft").style.fontWeight = ppigHalfSide === "left" ? "700" : "500";
+        document.getElementById("btnPpigRight").style.fontWeight = ppigHalfSide === "right" ? "700" : "500";
         hb.innerHTML =
           `<div class="callout">` +
           `<strong>Left 4Q Doily ${ld.slots.join("")}:</strong> <code>15</code> lines, <strong>${ld.negative_line_count} negative</strong>, <code>d = ${ld.contextuality_degree}</code>, <code>${ld.optimal_sheet_count}</code> optimal sheets.<br>` +
@@ -381,6 +419,8 @@
           document.getElementById("btnRunWasm").click();
         });
       } else {
+        S.drawPpigCanvas(ppigCutCanvas, ppigCutLayout, { width: 380, height: 380, activeSet: new Set(), showLabels: false });
+        ppigCap.innerHTML = `Degenerate rank-${cut.alternating_rank} cut does not produce a linear 15-line doily; select any of the 16 rank-4 cuts (e.g. <code>1236|4578</code> or <code>1678|2345</code>) to see its exact <em>Q<sup>+</sup>(3,2)</em> grid or <em>Q<sup>&minus;</sup>(3,2)</em> ovoid section inside Plate 1 PPIG.`;
         hb.innerHTML =
           `<div class="callout warn">` +
           `<strong>Not a linear doily:</strong> Projected half <code>${cut.left_label}</code> has alternating rank ` +
@@ -494,6 +534,8 @@
         });
       });
       document.getElementById("btnRunWasm").addEventListener("click", runWasmReplay);
+      document.getElementById("btnPpigLeft").addEventListener("click", () => { ppigHalfSide = "left"; renderCutDetail(); });
+      document.getElementById("btnPpigRight").addEventListener("click", () => { ppigHalfSide = "right"; renderCutDetail(); });
     }
 
     init();

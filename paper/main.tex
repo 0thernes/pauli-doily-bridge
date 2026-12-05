@@ -62,16 +62,16 @@
 \newcommand{\CC}{\mathcal{C}}
 \newcommand{\code}[1]{\textup{\texttt{#1}}}
 
-\title[Pauli--Doily Contextuality and Multi-Engine Verification (v1.1.0)]{%
+\title[Pauli--Doily Contextuality and Multi-Engine Verification (v1.2.0)]{%
   Machine-Checked Pauli--Doily Contextuality, Eight-Qubit Solid Factorizations,%
-  \\and Multi-Engine Quantum-Simulator Verification}
+  \\Saniga Four-Qubit Plates, and Multi-Engine Quantum-Simulator Verification}
 
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, WA, USA}
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 3, 2026 (Version 1.1.0; release tag \code{v1.1.0})}
+\date{December 4, 2026 (Version 1.2.0; release tag \code{v1.2.0})}
 
 \subjclass[2020]{Primary 81P13, 51E12; Secondary 68V20, 81P68, 81V73}
 \keywords{Pauli contextuality, generalized quadrangle $\GQ(2,2)$, symplectic polar spaces,
@@ -87,10 +87,10 @@ commuting Hamiltonian measurement grouping, and spin-response spectroscopy. Ever
 combinatorial theorem is mechanized in zero-Mathlib Lean~4.35.0 via constructive proofs lying
 strictly within \code{[propext, Quot.sound]}---with zero \code{Classical.choice}, zero
 \code{sorry}, and zero compiler-trusted decision tactics (\code{bv\_decide}/\code{native\_decide})---closing
-four formal verification challenges (\code{QCB-001}--\code{QCB-004}) across $31$ audited
-declarations replayed independently through six Lean proof checkers (\code{lean},
-\code{leanchecker-paranoid}, \code{lean4lean}, \code{nanoda}, \code{con-leche}, and
-\code{con-ron}). Specifically:
+five formal verification challenges (\code{QCB-001}--\code{QCB-005}) across $38$ audited
+declarations ($24$ Palomar Comparator targets) replayed independently through six Lean proof
+checkers (\code{lean}, \code{leanchecker-paranoid}, \code{lean4lean}, \code{nanoda},
+\code{con-leche}, and \code{con-ron}). Specifically:
 (i)~we derive exact single-qubit and arbitrary-width $n$-qubit Pauli multiplication,
 commutation, even phase-sum parity, and triple-sign symmetry directly from $2\times 2$
 matrices over the Gaussian integers $\Z[\iu]$;
@@ -103,18 +103,26 @@ isotropic real $\PG(3,2)$ solid inside $\QQ^+(15,2)$, proving complementary pair
 $\Omega_L=\Omega_R$, the exact alternating-rank census $\{0:1,\;2:18,\;4:16\}$, an $8$-edge
 slot-pair parity characterization of rank~$4$, and complete certification of all $32$ projected
 four-qubit linear doilies ($d=3$, $640$ optimal sheets each, negative-line histogram
-$\{3:3,\;5:16,\;7:13\}$); and
+$\{3:3,\;5:16,\;7:13\}$);
 (iv)~we prove exact DIMACS CNF parity equivalence, identically vanishing wrong-parity Born
 probability mass, the discrete spectral Cauchy--Schwarz bound $M_{-1}^2 \le M_0 g$ for the
-quantum geometric metric, and algebraic bounds for audited Bell-test defects.
-All $33$ certified doilies ($495$ signed contexts) are cross-verified to the bit-identical
-$64$-bit FNV-1a digest \code{2d6e76ef4b00f0e0} across Safe Rust, strict ISO~C11 (ASan/UBSan
-plus $100{,}000$ fuzz iterations), Python/NumPy dense $2^n\times 2^n$ projectors, an
-independent naive brute-force reference oracle, and live Clifford-diagonalized execution in
-pinned Tsotchke Moonlab WebAssembly~1.2.1 ($3{,}960$ circuits, $31{,}888$ gates, $31{,}680$
-joint Born probabilities, maximum absolute discrepancy $1.11\times 10^{-15}$, exact zero
-wrong-parity mass).
-\emph{Notice: this manuscript (v1.1.0) is an independent research preprint developed with
+quantum geometric metric, and algebraic bounds for audited Bell-test defects; and
+(v)~we prove the pointwise quadric-isometry dichotomy $q_4(u_L)=q_4(u_R)$ across all $16$
+rank-$4$ cuts---splitting them into $12$ hyperbolic Peres--Mermin grid sections $\QQ^+(3,2)$
+(including \code{1236|4578}) and $4$ elliptic ovoid sections $\QQ^-(3,2)$ (including
+\code{1678|2345} and \code{1235|4678}), with zero degenerate cones---together with exact
+kernel formalizations of Metod Saniga's three four-qubit geometric plates (the $15$-fold
+Singer-cycle PPIG of $\QQ^+(7,2)$, the $4$-qubit Conwell heptad $\WW(5,2)$ and its embedded
+$35$-point Klein quadric $\QQ^+(5,2)$, and the $9$-PPIG octad of $8$ troilies around
+\code{YZYZ} with line multiplicity histogram $\{0:35,\;1:840,\;2:420,\;3:280\}$).
+All $33$ certified doilies ($495$ contexts) and all three four-qubit Saniga plates ($1{,}890$
+distinct contexts) are cross-verified across Safe Rust, strict ISO~C11 (ASan/UBSan plus
+$100{,}000$ fuzz iterations), Python/NumPy dense projectors, an independent naive reference
+oracle, and live Clifford-diagonalized execution in pinned Tsotchke Moonlab WebAssembly~1.2.1
+($7{,}740$ total circuits, $60{,}280$ Clifford gates, $61{,}920$ joint Born probabilities,
+maximum absolute discrepancy $1.11\times 10^{-15}$ on doilies and $9.99\times 10^{-16}$ on
+Saniga's three plates, exact zero wrong-parity mass).
+\emph{Notice: this manuscript (v1.2.0) is an independent research preprint developed with
 disclosed AI assistance and has not undergone external peer review.}
 \end{abstract}
 
@@ -145,14 +153,15 @@ defects in Bell-test utilities.
 
 \subsection{Contributions and Scope}
 
-This paper (synchronized with repository release \code{v1.1.0}) closes the gap between
-finite-geometry contextuality and executable simulator verification through four verified
+This paper (synchronized with repository release \code{v1.2.0}) closes the gap between
+finite-geometry contextuality and executable simulator verification through five verified
 contributions:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
   \item \textbf{Zero-Mathlib, Zero-\code{Classical.choice}, Six-Kernel Lean~4.35.0 Formalization
-        (\code{QCB-001}--\code{QCB-004}).} We formalize $19$ core theorems, one Palomar
-        Comparator umbrella contract, $4$ constructive non-vacuity witnesses, and $7$ adversarial
-        sharpness/mutation refutations ($31$ audited declarations) without Mathlib~\cite{mathlib2020lean},
+        (\code{QCB-001}--\code{QCB-005}).} We formalize $23$ core theorems, one Palomar
+        Comparator umbrella contract ($24$ Comparator targets), one $4$-qubit encoding bridge,
+        $5$ constructive non-vacuity witnesses, and $8$ adversarial sharpness/mutation
+        refutations ($38$ audited declarations) without Mathlib~\cite{mathlib2020lean},
         without \code{Classical.choice}, and without external SAT/bitvector reflection
         (\code{bv\_decide}/\code{native\_decide}). Every Palomar target is re-verified in CI
         through six independent checkers, including \code{lean4lean}~\cite{carneiro2024lean4lean},
@@ -183,6 +192,15 @@ contributions:
         and published $\mathrm{Cu(NO_3)_2\cdot 2.5D_2O}$ neutron-scattering
         data~\cite{scheie2021witnessing,scheie2024tutorial}, and deploy an interactive zero-CDN
         browser observatory at \url{https://0thernes.github.io/pauli-doily-bridge/}.
+  \item \textbf{Quadric-Isometry Dichotomy and Live Moonlab Replay of Saniga's Three Four-Qubit
+        Plates (\code{QCB-005}).} We prove pointwise quadric isometry $q_4(u_L)=q_4(u_R)$ across
+        all $16$ rank-$4$ cuts ($12$ hyperbolic $\QQ^+(3,2)$ grid cuts vs.\ $4$ elliptic
+        $\QQ^-(3,2)$ ovoid cuts, $0$ cones), formally certify all three of Metod Saniga's
+        four-qubit plates (PPIG of $\QQ^+(7,2)$, Conwell heptad $\WW(5,2)$ with embedded
+        $35$-point Klein quadric $\QQ^+(5,2)$, and the $9$-PPIG octad of $8$ troilies around
+        \code{YZYZ}), and execute all $1{,}890$ distinct four-qubit contexts live inside
+        Moonlab WebAssembly~1.2.1 ($3{,}780$ circuits, $30{,}240$ joint Born probabilities,
+        max error $9.99\times 10^{-16}$, zero wrong-parity mass).
 \end{enumerate}
 
 \section{Preliminaries, Notation, and Multi-Qubit Pauli Algebra}\label{sec:pauli}
@@ -720,6 +738,95 @@ $T=0.3\,\mathrm{K}$~\cite{scheie2021witnessing,scheie2024tutorial}).
 
 \FloatBarrier
 
+\section{Quadric-Isometry Dichotomy and Saniga's Four-Qubit Plates}\label{sec:saniga}
+
+Because the eight-qubit solid~\eqref{eq:solid-basis} lies entirely on the real hyperbolic
+quadric $\QQ^+(15,2)$, every $8$-qubit word $u=u_L\otimes u_R$ in the solid has even total
+$Y$-weight: $w_Y(u_L)+w_Y(u_R)\equiv 0\pmod 2$, whence $q_4(u_L) = q_4(u_R)$ point-by-point
+across all $15$ nonzero elements of every balanced $4+4$ cut. On each of the $16$ rank-$4$ cuts,
+the ambient four-qubit quadratic form $q_4(v)=w_Y(v)\bmod 2$ restricts to a quadratic form
+polarizing to the non-degenerate symplectic form of the projected doily $\WW(3,2)$. In
+$\PG(3,2)$, any quadratic form polarizing to a non-degenerate alternating form is necessarily
+non-singular, hence defines either a hyperbolic grid $\QQ^+(3,2)$ ($9$ points, $6$ lines) or an
+elliptic ovoid $\QQ^-(3,2)$ ($5$ points, $0$ lines); degenerate quadratic cones ($7$ points,
+$3$ concurrent lines) cannot arise. Challenge~\code{QCB-005} (\code{SanigaGeometries.lean})
+mechanizes this dichotomy together with Metod Saniga's three canonical four-qubit figure plates.
+
+\begin{theorem}[Quadric-Isometry Dichotomy and Saniga Plates, \code{QCB-005}, Lean \code{T5a}--\code{T5d}]\label{thm:saniga}
+With the $8$-bit symplectic encoding verified sound against \code{PauliAlgebra}
+via \nolinkurl{encode4_bridge_sound}:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Rank-$4$ quadric-isometry dichotomy (\code{t5a}):} Across all $16$ rank-$4$
+        balanced cuts of~\eqref{eq:solid-basis}, $q_4(u_L)=q_4(u_R)$ holds identically on all
+        $15$ projected observables, partitioning the $16$ cuts into exactly $12$ hyperbolic-grid
+        cuts ($9$ real points, $6$ real lines forming a Peres--Mermin grid $\QQ^+(3,2)$ inside
+        $\QQ^+(7,2)$, including \code{1236|4578}) and $4$ elliptic-ovoid cuts ($5$ real points,
+        $0$ real lines forming $\QQ^-(3,2)$, including \code{1678|2345} and \code{1235|4678}),
+        with zero degenerate cones.
+  \item \textbf{Plate~2 Conwell heptad and Klein quadric (\code{t5b}):} The $7$ pairwise
+        anticommuting skew-symmetric four-qubit observables
+        \code{YZIX}, \code{YXII}, \code{IZYZ}, \code{XIYX}, \code{YYYI}, \code{ZXZY}, \code{IYXX}
+        generate a linear troily $\WW(5,2)$ of $63$ observables and $315$ contexts ($118$
+        negative, $197$ positive), orthogonal to the $3$-point line
+        $\{\code{IXXZ},\code{ZYXI},\code{ZZIZ}\}$. All $7$ heptad points and $21$ pairwise
+        products have $q_4=1$, whereas all $35$ triple products have $q_4=0$ and form an exact
+        Klein quadric $\QQ^+(5,2)=\WW(5,2)\cap\QQ^+(7,2)$ ($35$ points, $105$ lines: $37$
+        negative, $68$ positive); all five canonical colored triangle products
+        (\code{IIXI}, \code{YZIY}, \code{IIIZ}, \code{XXII}, \code{XXXI}) hold identically.
+  \item \textbf{Plate~1 Singer-cycle PPIG bijection (\code{t5c}):} The $15$ pure-$Z$ and $15$
+        pure-$X$ observables in Saniga's $15$-fold Singer-cycle order commute at exactly the
+        seven cyclic offsets $d\in\{0,2,3,6,8,13,14\}$, and the resulting $30+15\times 7=135$
+        observables bijectively cover $\QQ^+(7,2)$.
+  \item \textbf{Plate~3 nine-PPIG octad of troilies (\code{t5d}):} The $8$ off-quadric poles
+        \code{IIIY}, \code{ZZYZ}, \code{XZYZ}, \code{IYZX}, \code{IYXX}, \code{IXYZ}, \code{IYIZ}, \code{IIYX}
+        multiply to \code{YZYZ} (which commutes with $71$ points of $\QQ^+(7,2)$). Each pole
+        induces a $63$-point quadratic $\WW(5,2)$ troily excluding \code{YZYZ}, and the $1{,}575$
+        lines of $\QQ^+(7,2)$ partition by troily multiplicity into exactly
+        $\{0:35,\;1:840,\;2:420,\;3:280\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because every generator in~\eqref{eq:solid-basis} has even $Y$-weight and $w_Y(a\oplus b)
+\equiv w_Y(a)+w_Y(b)\pmod 2$ for commuting Pauli words, $w_Y(u_L)+w_Y(u_R)\equiv 0\pmod 2$
+forces $q_4(u_L)=q_4(u_R)$ on every cut; polarization against the non-degenerate rank-$4$
+alternating form excludes cones. Exact finite verification of parts~(a)--(d) over all $16$
+rank-$4$ cuts, $63$ heptad products, $135$ PPIG points, and $1{,}575$ lines of $\QQ^+(7,2)$ is
+kernel-checked in \code{SanigaGeometries.lean} (\code{t5a}--\code{t5d}) strictly within
+\code{[propext, Quot.sound]}.
+\end{proof}
+
+Applying Algorithm~\ref{alg:clifford} in pinned Tsotchke Moonlab WebAssembly~1.2.1
+(\nolinkurl{scripts/replay_saniga_plates_wasm.mjs}) across all $1{,}575$ contexts of Plate~1
+($\QQ^+(7,2)$, whose lines partition exactly into Plate~3's $1{,}540$ octad-union contexts and
+$35$ omitted \code{YZYZ} contexts) and all $315$ contexts of Plate~2 (including all $105$ Klein
+quadric contexts) on the entangled four-qubit states \nolinkurl{non_clifford_tilted} and
+$\mathrm{GHZ}_\iu$ executes $3{,}780$ additional Clifford circuits ($28{,}392$ gates; $30{,}240$
+joint Born probabilities) with maximum discrepancy $9.99\times 10^{-16}$ against exact
+$16\times 16$ projectors and identically zero wrong-parity mass (Table~\ref{tab:saniga-wasm}).
+Sign-flip controls yield $L_1=2.0$ on both Plate~1 and Plate~2, endianness reversal is detected
+on $273/315$ Plate~2 contexts ($\max|\Delta P|=0.5152$), and non-commuting heptad and PPIG
+pairs are rejected.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Live Moonlab WebAssembly~1.2.1 replay across all three four-qubit Saniga plates
+    (\nolinkurl{results/saniga_plates_moonlab_replay.json}, pinned commit \code{cd3b2347}).}
+  \label{tab:saniga-wasm}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}lrrr>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Saniga Plate & Contexts & WASM Runs / Probs & Max Err & Lean \code{QCB-005} \& Negative Controls \\
+    \midrule
+    Plate~1: PPIG $\QQ^+(7,2)$ & $1{,}575$ & $3{,}150$ / $25{,}200$ & $9.99\times 10^{-16}$ & \code{t5c}; sign-flip $L_1=2.0$; $d=1$ rejected \\
+    Plate~2: Heptad $\WW(5,2)$ & $315$ & $630$ / $5{,}040$ & $9.99\times 10^{-16}$ & \code{t5b} (Klein $35/105$); swap $273/315$ caught \\
+    Plate~3: $9$-PPIG Octad & $1{,}540+35$ & Partition of Plate~1 & $9.99\times 10^{-16}$ & \code{t5d}; mult $\{0:35,1:840,2:420,3:280\}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\FloatBarrier
+
 \section{Multi-Kernel Audit, Claims Ledger, and Verification Boundaries}\label{sec:audit}
 
 Figure~\ref{fig:stack} summarizes the six-layer verification and provenance architecture,
@@ -750,8 +857,9 @@ digest \code{2d6e76ef4b00f0e0}.
     C2 & \code{kernel-checked} & $\WW(3,2)\cong\GQ(2,2)$: $d=3$ via $10$-grid cover; $16\times 40=640$ optima & \code{DoilyContextuality.lean} (\code{T2a}--\code{T2d}) \\
     C3 & \code{kernel-checked} & $35$-cut census $\{0:1,2:18,4:16\}$, $E_4$ parity, $32$ doilies $\{3:3,5:16,7:13\}$ & \code{EightQubitSplits.lean} (\code{T3a}--\code{T3e}) \\
     C4 & \code{kernel-checked} & DIMACS parity, Born wrong-parity $=0$, $M_{-1}^2\le M_0 g$, CHSH bounds & \code{BridgeContracts.lean} (\code{T4a}--\code{T4d}) \\
-    C5 & \code{executable-exact} & $3{,}960$ Moonlab WASM circuits ($31{,}680$ probs) vs.\ NumPy ($\le 1.11\times 10^{-15}$) & \code{replay\_moonlab\_wasm.mjs} \\
-    C6 & \code{numerical\_approx} & $36$ XXZ/$\mathrm{H}_2$ grouping configs; $28$ QGTL checks; $\mathrm{Cu(NO_3)_2}$ $\nQFI=2.3\pm 0.5$ & \code{results/*\_receipt.json} \\
+    C5 & \code{kernel-checked} & $12$-grid/$4$-ovoid isometry; Saniga Plates~1--3 (PPIG, Klein $\QQ^+(5,2)$, octad) & \code{SanigaGeometries.lean} (\code{T5a}--\code{T5d}) \\
+    C6 & \code{executable-exact} & $7{,}740$ Moonlab WASM circuits ($61{,}920$ probs: $33$ doilies + $3$ Saniga plates) & \code{replay\_*\_wasm.mjs} \\
+    C7 & \code{numerical\_approx} & $36$ XXZ/$\mathrm{H}_2$ grouping configs; $28$ QGTL checks; $\mathrm{Cu(NO_3)_2}$ $\nQFI=2.3\pm 0.5$ & \code{results/*\_receipt.json} \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -765,11 +873,11 @@ digest \code{2d6e76ef4b00f0e0}.
     \toprule
     Engine & Scope Certified & Primary Assurance Metric & Digest / Audit \\
     \midrule
-    Lean~4.35.0 & \code{QCB-001}--\code{004} ($31$ decls) & Strictly \code{[propext, Quot.sound]} & $6$ independent kernels \\
+    Lean~4.35.0 & \code{QCB-001}--\code{005} ($38$ decls) & Strictly \code{[propext, Quot.sound]} & $6$ independent kernels \\
     Safe Rust & $33$ doilies, $35$ cuts, controls & \code{forbid(unsafe\_code)}, $0$ deps, $3$-OS & \code{2d6e76ef4b00f0e0} \\
     ISO~C11 & $33$ doilies, $35$ cuts, $10^5$ fuzz & \code{-Werror -Wpedantic}, ASan/UBSan & \code{2d6e76ef4b00f0e0} \\
-    Python/NumPy & $31{,}680$ dense probs & Norm err $4.44\times 10^{-16}$; Hypothesis; $6/6$ mut & \code{2d6e76ef4b00f0e0} \\
-    Moonlab WASM & $3{,}960$ Clifford circuits & Diff $1.11\times 10^{-15}$; wrong-par $=0$ & \code{2d6e76ef4b00f0e0} \\
+    Python/NumPy & $31{,}680$ dense probs + \code{QCB-005} & Norm err $4.44\times 10^{-16}$; Hypothesis; $6/6$ mut & \code{2d6e76ef4b00f0e0} \\
+    Moonlab WASM & $7{,}740$ Clifford circuits ($61{,}920$ probs) & Diff $\le 1.11\times 10^{-15}$; wrong-par $=0$ & \code{2d6e76ef4b00f0e0} \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -787,8 +895,8 @@ digest \code{2d6e76ef4b00f0e0}.
         Classification of arbitrary non-isomorphic solids in $\WW(15,2)$ is outside this release.
   \item \textbf{Statement-fidelity risk:} Mechanical kernel replay guarantees proof soundness
         relative to the formalized definitions rather than external informal usage. We mitigate
-        this by isolating challenge statements in \code{lean/Challenge.lean}, proving four
-        non-vacuity witnesses and seven adversarial refutations, and recording a line-by-line
+        this by isolating challenge statements in \code{lean/Challenge.lean}, proving five
+        non-vacuity witnesses and eight adversarial refutations, and recording a line-by-line
         mapping in \nolinkurl{lean/STATEMENT_FIDELITY.md}.
   \item \textbf{External processed data:} The copper-nitrate $\nQFI=2.299\pm 0.491$ replay uses
         the SHA-256-pinned processed spectrum of Scheie et~al.~\cite{scheie2024tutorial} rather
@@ -821,7 +929,7 @@ full responsibility for all content.
 \medskip
 \noindent\textbf{Conflict of Interest, Peer-Review Status, and Licensing.}
 The author declares no competing financial interests, no external funding, and no institutional
-affiliation. This preprint (version~1.1.0) has \textbf{not undergone external peer review}.
+affiliation. This preprint (version~1.2.0) has \textbf{not undergone external peer review}.
 Source code is licensed under Apache-2.0 (\code{LICENSE}); manuscript prose and documentation
 are licensed under CC-BY-4.0 (\code{LICENSE-DOCS}); vendored \nolinkurl{tsotchke/moonlab}
 artifacts retain their upstream MIT license (\code{THIRD\_PARTY\_NOTICES.md}).
@@ -831,13 +939,14 @@ artifacts retain their upstream MIT license (\code{THIRD\_PARTY\_NOTICES.md}).
 All Lean~4.35.0 proofs, Safe Rust and ISO~C11 verifiers, Python/NumPy oracle, naive reference
 oracle, mutation suite, Moonlab WebAssembly replay scripts, SHA-256/RFC~3161/OTS provenance
 manifests, and the zero-CDN interactive browser observatory are publicly archived at
-\url{https://github.com/0thernes/pauli-doily-bridge} (release \code{v1.1.0}) and deployed live
+\url{https://github.com/0thernes/pauli-doily-bridge} (release \code{v1.2.0}) and deployed live
 at \url{https://0thernes.github.io/pauli-doily-bridge/}.
 
 \section*{Acknowledgments}
 
 The author thanks Metod Saniga for introducing the balanced $4+4$ eight-qubit totally isotropic
-solid factorizations and stimulating discussions on multi-qubit linear doilies, and acknowledges
+solid factorizations, sharing his four-qubit PPIG, Conwell heptad, and octad-of-troilies figure
+plates, and stimulating discussions on multi-qubit linear doilies, and acknowledges
 the open-source authors of \nolinkurl{tsotchke/moonlab},
 \nolinkurl{tsotchke/quantum_geometric_tensor},
 and the Scheie et~al.\ neutron-spectroscopy tutorial dataset.

@@ -234,6 +234,7 @@ def test_observatory_html_wcag_and_zero_cdn_csp() -> None:
         ROOT / "site" / "index.html",
         ROOT / "site" / "doily-bridge.html",
         ROOT / "site" / "splits-and-replay.html",
+        ROOT / "site" / "saniga-geometries.html",
         ROOT / "site" / "tsotchke-bridge.html",
         ROOT / "site" / "blueprint" / "index.html",
     ]
@@ -248,6 +249,82 @@ def test_observatory_html_wcag_and_zero_cdn_csp() -> None:
         assert "cdn.jsdelivr" not in txt and "unpkg.com" not in txt and "fonts.googleapis" not in txt
 
 
+def test_saniga_three_plates_qcb005_and_moonlab_receipt() -> None:
+    """Independent Python/NumPy cross-check of QCB-005 (T5a-T5d) and Moonlab WASM 3-plate receipt."""
+    # T5a: All 16 rank-4 cuts have pointwise q4(u_L) == q4(u_R), 12 grids Q+(3,2) vs 4 ovoids Q-(3,2), 0 cones
+    grid_cuts = 0
+    ovoid_cuts = 0
+    for left, right in all_35_cuts():
+        if gf2_rank4(pairing_matrix(left)) != 4:
+            continue
+        wl = generate_words(["".join(g[s] for s in left) for g in BASIS_8Q])[1:]
+        wr = generate_words(["".join(g[s] for s in right) for g in BASIS_8Q])[1:]
+        assert [w.count("Y") % 2 for w in wl] == [w.count("Y") % 2 for w in wr]
+        real_l = [w for w in wl if w.count("Y") % 2 == 0]
+        if len(real_l) == 9:
+            grid_cuts += 1
+        elif len(real_l) == 5:
+            ovoid_cuts += 1
+        else:
+            raise AssertionError(f"Unexpected real point count {len(real_l)} on cut {left}|{right}")
+    assert (grid_cuts, ovoid_cuts) == (12, 4)
+
+    # T5b: Plate 2 4Q Conwell heptad W(5,2) + 35-pt/105-line Klein quadric Q+(5,2) + dense matrix check
+    heptad = ["YZIX", "YXII", "IZYZ", "XIYX", "YYYI", "ZXZY", "IYXX"]
+    for i in range(7):
+        assert heptad[i].count("Y") % 2 == 1
+        for j in range(i + 1, 7):
+            assert not words_commute(heptad[i], heptad[j])
+    span = []
+    for mask in range(1, 64):
+        acc = "IIII"
+        for b in range(6):
+            if (mask >> b) & 1:
+                acc = xor_words(acc, heptad[b])
+        span.append(acc)
+    assert len(set(span)) == 63
+    klein = [w for w in span if w.count("Y") % 2 == 0]
+    assert len(klein) == 35
+    # Verify all 5 canonical Plate 2 dotted-triangle products
+    expected_dots = [
+        ((6, 0, 1), "IIXI"),
+        ((3, 5, 6), "YZIY"),
+        ((1, 2, 4), "IIIZ"),
+        ((0, 3, 4), "XXII"),
+        ((0, 2, 5), "XXXI"),
+    ]
+    for (a, b, c), target in expected_dots:
+        assert xor_words(xor_words(heptad[a], heptad[b]), heptad[c]) == target
+    # Verify orthogonal complement {IXXZ, ZYXI, ZZIZ}
+    for orth in ("IXXZ", "ZYXI", "ZZIZ"):
+        assert all(words_commute(orth, h) for h in heptad)
+
+    # Cross-check a Plate 2 Klein quadric negative context against dense 16x16 projectors
+    m1 = pauli_word_matrix_endian("IIXI", little_endian=True)
+    m2 = pauli_word_matrix_endian("IIIZ", little_endian=True)
+    assert np.allclose(m1 @ m2, m2 @ m1, atol=1e-14)
+
+    # Verify frozen Moonlab WASM 3-plate receipt (30,240 joint Born probs)
+    rec_path = ROOT / "results" / "saniga_plates_moonlab_replay.json"
+    site_rec_path = ROOT / "site" / "data" / "saniga_plates_moonlab_replay.json"
+    assert rec_path.exists() and site_rec_path.exists()
+    assert rec_path.read_bytes() == site_rec_path.read_bytes()
+    rec = json.loads(rec_path.read_text(encoding="utf-8"))
+    assert rec["totals"]["distinct_4q_contexts_replayed"] == 1890
+    assert rec["totals"]["total_circuit_executions"] == 3780
+    assert rec["totals"]["total_joint_probabilities_verified"] == 30240
+    assert rec["totals"]["max_wrong_parity_mass"] == 0
+    assert rec["totals"]["max_abs_error"] < 1e-13
+    assert rec["plate3_octad_of_eight_troilies"]["multiplicity_histogram"] == {
+        "0": 35, "1": 840, "2": 420, "3": 280
+    }
+    assert rec["negative_controls"]["plate1_sign_flip_l1_error"] == pytest.approx(2.0, abs=1e-12)
+    assert rec["negative_controls"]["plate2_sign_flip_l1_error"] == pytest.approx(2.0, abs=1e-12)
+    assert rec["negative_controls"]["plate2_wire_swap_max_diff"] > 0.2
+    assert rec["negative_controls"]["non_commuting_heptad_pair_rejected"] is True
+    assert rec["negative_controls"]["non_commuting_ppig_offset_rejected"] is True
+
+
 def test_lean_axioms_receipt_zero_classical_choice() -> None:
     """Verify Lean axioms receipt has zero sorryAx, zero _native, zero Classical.choice."""
     ax_path = ROOT / "results" / "lean_axioms.txt"
@@ -257,3 +334,5 @@ def test_lean_axioms_receipt_zero_classical_choice() -> None:
     assert "_native" not in txt
     assert "Classical.choice" not in txt
     assert "PauliDoilyBridge.Palomar.prove_all_bridge_theorems" in txt
+    assert "PauliDoilyBridge.Palomar.prove_t5a" in txt
+    assert "PauliDoilyBridge.Palomar.prove_t5d" in txt

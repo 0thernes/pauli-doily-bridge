@@ -1,0 +1,66 @@
+{
+  "engine": "tsotchke-moonlab-wasm-1.2.1",
+  "upstream_repo": "https://github.com/tsotchke/moonlab",
+  "pinned_commit": "cd3b2347e3739327548708073d7e4ac710cc6a6c",
+  "pinned_sha256": {
+    "moonlab.js": "40d9ba95c0de395c43dbeaf4ee88e44f48abd4020d0cbe0bbd42aff9074e528a",
+    "moonlab.wasm": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950"
+  },
+  "states_replayed": [
+    "non_clifford_tilted",
+    "ghz_phase_i"
+  ],
+  "plate1_ppig_qplus72": {
+    "observables": 135,
+    "contexts": 1575,
+    "states": 2,
+    "executions": 3150,
+    "joint_probabilities_verified": 25200,
+    "total_clifford_gates": 23102,
+    "max_abs_error_vs_exact_projectors": 9.992007221626409e-16,
+    "max_wrong_parity_mass": 0,
+    "max_normalization_error": 1.7763568394002505e-15
+  },
+  "plate2_conwell_heptad_linear_troily": {
+    "observables": 63,
+    "klein_quadric_qplus52_observables": 35,
+    "klein_quadric_qplus52_contexts": 105,
+    "contexts": 315,
+    "states": 2,
+    "executions": 630,
+    "joint_probabilities_verified": 5040,
+    "total_clifford_gates": 5290,
+    "max_abs_error_vs_exact_projectors": 9.992007221626409e-16,
+    "max_wrong_parity_mass": 0,
+    "max_normalization_error": 1.3322676295501878e-15
+  },
+  "plate3_octad_of_eight_troilies": {
+    "observables_union": 134,
+    "omitted_pole": "YZYZ",
+    "omitted_lines": 35,
+    "union_contexts": 1540,
+    "multiplicity_histogram": {
+      "0": 35,
+      "1": 840,
+      "2": 420,
+      "3": 280
+    },
+    "note": "All 1,540 octad-union contexts and 35 omitted YZYZ contexts are exact subsets of the 1,575 verified Plate 1 Q+(7,2) Moonlab WASM executions above."
+  },
+  "totals": {
+    "distinct_4q_contexts_replayed": 1890,
+    "total_circuit_executions": 3780,
+    "total_joint_probabilities_verified": 30240,
+    "total_clifford_gates": 28392,
+    "max_abs_error": 9.992007221626409e-16,
+    "max_wrong_parity_mass": 0
+  },
+  "negative_controls": {
+    "plate1_sign_flip_l1_error": 2.000000000000001,
+    "plate2_sign_flip_l1_error": 2.0000000000000004,
+    "plate2_wire_swap_max_diff": 0.5151650429449552,
+    "plate2_wire_swap_detected_contexts": 273,
+    "non_commuting_heptad_pair_rejected": true,
+    "non_commuting_ppig_offset_rejected": true
+  }
+}

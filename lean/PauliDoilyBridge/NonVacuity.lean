@@ -6,6 +6,7 @@ public import PauliDoilyBridge.PauliAlgebra
 public import PauliDoilyBridge.DoilyContextuality
 public import PauliDoilyBridge.EightQubitSplits
 public import PauliDoilyBridge.BridgeContracts
+public import PauliDoilyBridge.SanigaGeometries
 
 /-!
 # Non-Vacuity Witnesses (`PauliDoilyBridge.NonVacuity`)
@@ -17,7 +18,7 @@ non-vacuously inhabited. Strictly zero `Classical.choice`.
 
 namespace PauliDoilyBridge.NonVacuity
 
-open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts
+open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts SanigaGeometries
 
 /-- Explicit non-commuting pair (`X, Y`) and commuting real triple (`XX, YY, ZZ` with sign `-I`). -/
 public theorem nv1_pauli_triple_witness :
@@ -55,6 +56,15 @@ public theorem nv4_bridge_contracts_witness :
     scaledJointProb 0 0 0 0 0 0 (-1) (-1) 1 1 = 2 ∧
     sumWR [(2, 3), (5, 1)] * sumWR [(2, 3), (5, 1)] ≤
       sumW [(2, 3), (5, 1)] * sumWR2 [(2, 3), (5, 1)] := by
+  decide
+
+/-- Explicit Plate 1/2/3 non-vacuity witness: `YYYY = ZZZZ·XXXX`, `IIXI = IYXX·YZIX·YXII`,
+    and `YZYZ = ZZZZ·XIXI` with `IIIY` anticommuting with `YZYZ`. -/
+public theorem nv5_saniga_three_plates_witness :
+    Nat.xor (ppigZ15Codes.getD 0 0) (ppigX15Codes.getD 0 0) = encode4 [.Y, .Y, .Y, .Y] ∧
+    Nat.xor (ppigZ15Codes.getD 0 0) (ppigX15Codes.getD 6 0) = octadCenterCode ∧
+    comm4 (octadPoleCodes.getD 0 0) octadCenterCode = false ∧
+    isReal4 (encode4 [.I, .I, .X, .I]) = true := by
   decide
 
 end PauliDoilyBridge.NonVacuity

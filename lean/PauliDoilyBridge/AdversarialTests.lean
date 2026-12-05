@@ -6,6 +6,7 @@ public import PauliDoilyBridge.PauliAlgebra
 public import PauliDoilyBridge.DoilyContextuality
 public import PauliDoilyBridge.EightQubitSplits
 public import PauliDoilyBridge.BridgeContracts
+public import PauliDoilyBridge.SanigaGeometries
 
 /-!
 # Adversarial Refutations & Sharpness Bounds (`PauliDoilyBridge.AdversarialTests`)
@@ -16,7 +17,7 @@ sign/wire/cut mutations are rejected. Strictly zero `Classical.choice`.
 
 namespace PauliDoilyBridge.AdversarialTests
 
-open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts
+open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts SanigaGeometries
 
 /-- Sharpness: demanding `doilyMisses f ≥ 4` for all assignments is FALSE. -/
 public theorem adv1_doily_not_ge_4 :
@@ -63,6 +64,15 @@ public theorem adv6_dimacs_rejects_wrong_parity :
 public theorem adv7_cauchy_schwarz_tight_single_gap :
     let xs : List (Int × Int) := [(3, 5), (7, 5)]
     sumWR xs * sumWR xs = sumW xs * sumWR2 xs := by
+  decide
+
+/-- Negative control for `QCB-005`: non-commuting PPIG offset `d = 1` fails commutation,
+    and no rank-4 balanced cut has a degenerate 7-point cone intersection with `Q⁺(7,2)`. -/
+public theorem adv8_saniga_noncommuting_offset_and_no_cone_cut :
+    comm4 (ppigZ15Codes.getD 0 0) (ppigX15Codes.getD 1 0) = false ∧
+    ((all35Cuts.filter fun (l, _) =>
+      gf2Rank4 (pairingMatrix l) == 4 && projectedRealCount l == 7).length = 0) ∧
+    (octadPoleCodes.all fun p => !comm4 p octadCenterCode) = true := by
   decide
 
 end PauliDoilyBridge.AdversarialTests

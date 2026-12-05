@@ -37,10 +37,11 @@ rust:
 c11:
   cd c && make clean && make test && make sanitize && ./build/doily_bridge --json > ../results/c11_verify.json
 
-# Replay all 3,960 Clifford circuits in pinned Moonlab WebAssembly 1.2.1
+# Replay all 3,960 doily circuits + 3,780 Saniga 3-plate 4Q circuits in pinned Moonlab WASM 1.2.1
 wasm:
   python scripts/generate_fixture_v2.py
   node scripts/replay_moonlab_wasm.mjs
+  node scripts/replay_saniga_plates_wasm.mjs
 
 # Run 6 isolated source-code mutants on src/pauli_doily_bridge/oracle.py (assert 6/6 killed)
 mutate:
@@ -70,7 +71,7 @@ deploy: test timestamps
   git push origin main
 
 # Roll back GitHub Pages deployment to a known-good release tag (A36)
-rollback tag="v1.1.0":
+rollback tag="v1.2.0":
   @echo "Rolling back site/ and main to verified tag {{tag}} (creates a clean revert commit, never force-pushes)..."
   git checkout "{{tag}}" -- site/
   git commit -m "revert(site): rollback GitHub Pages observatory to {{tag}}"

@@ -22,8 +22,8 @@ def main() -> int:
 
     raw = axioms_file.read_text(encoding="utf-8-sig").strip()
     lines = [ln.strip() for ln in raw.splitlines() if ln.strip().startswith("'") or "depends on axioms:" in ln or "does not depend on any axioms" in ln]
-    if len(lines) < 31:
-        print(f"ERROR: expected >= 31 audited Lean declarations, found {len(lines)}", file=sys.stderr)
+    if len(lines) < 38:
+        print(f"ERROR: expected >= 38 audited Lean declarations, found {len(lines)}", file=sys.stderr)
         return 1
 
     forbidden = ("sorryAx", "Classical.choice", "_native", "Lean.ofReduceBool", "Lean.trustCompiler")

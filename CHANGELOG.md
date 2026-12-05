@@ -3,6 +3,24 @@
 All notable changes to `pauli-doily-bridge` are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] — 2026-12-04
+
+### Added
+- **Lean 4.35.0 Challenge `QCB-005` (`lean/PauliDoilyBridge/SanigaGeometries.lean`, `T5a`–`T5d`):** Zero-Mathlib, zero-`Classical.choice` pure-kernel formalization (`38/38` audited declarations strictly within `[propext, Quot.sound]`, `24` Palomar Comparator targets):
+  - **`t5a_rank4_quadric_isometry`:** Proves exact pointwise `q_4(u_L) = q_4(u_R)` isometry across all 16 rank-4 balanced cuts of the eight-qubit real `PG(3,2)` solid, partitioning them into **12 hyperbolic Peres–Mermin grid cuts `Q⁺(3,2)`** (`9` real pts, `6` real lines, including `1236|4578`) and **4 elliptic ovoid cuts `Q⁻(3,2)`** (`5` real pts, `0` real lines, including `1678|2345` and `1235|4678`), with `0` degenerate cones.
+  - **`t5b_saniga_heptad_linear_troily_and_klein_quadric`:** Formalizes Metod Saniga's Plate 2 four-qubit Conwell heptad `{YZIX, YXII, IZYZ, XIYX, YYYI, ZXZY, IYXX}` spanning `W(5,2)` (`63` pts, `315` lines: `118` neg, `197` pos), all 5 canonical dotted-triangle products (`IIXI, YZIY, IIIZ, XXII, XXXI`), orthogonal line `{IXXZ, ZYXI, ZZIZ}`, and embedded 35-pt / 105-line Klein quadric `Q⁺(5,2) = W(5,2) ∩ Q⁺(7,2)` (`37` neg, `68` pos).
+  - **`t5c_saniga_ppig_exact_bijection`:** Formalizes Metod Saniga's Plate 1 15-fold Singer-cycle `PPIG` (`ppig_bw.pdf`), proving exact commutation at the 7 offsets `[0, 2, 3, 6, 8, 13, 14]` and exact multiplicity-1 bijection onto all `135` points of `Q⁺(7,2)`.
+  - **`t5d_saniga_octad_nine_ppig_structure`:** Formalizes Metod Saniga's Plate 3 9-PPIG octad of 8 troilies (`octad-of-troilies2.pdf`), proving all 8 off-quadric poles sum to `YZYZ` (`71` collinear pts), each induces a 63-pt troily excluding `YZYZ`, and the `1,575` lines of `Q⁺(7,2)` partition by troily multiplicity into `{0: 35, 1: 840, 2: 420, 3: 280}`.
+  - Added `nv5_saniga_three_plates_witness` (`NonVacuity.lean`) and `adv8_saniga_noncommuting_offset_and_no_cone_cut` (`AdversarialTests.lean`).
+- **Live Tsotchke Moonlab WASM Replay Across All 3 Saniga Plates (`scripts/replay_saniga_plates_wasm.mjs`):** Executes all `1,890` distinct 4-qubit contexts (`1,575` Plate 1 `Q⁺(7,2)` + `315` Plate 2 `W(5,2)`) across 2 entangled states (`3,780` circuits, `28,392` Clifford gates, `30,240` joint Born probabilities, max abs error `9.99e-16`, wrong-parity mass `0`, plus sign-flip `L1 = 2.0`, wire-swap `273/315` contexts, and non-commuting negative controls).
+- **Upgraded Interactive Browser Observatory (`site/`):**
+  - **New Lab 4 (`site/saniga-geometries.html`):** Mounts all three exact Saniga four-qubit plates wired live to pinned in-browser `vendor/moonlab/moonlab.wasm` with single-context and full-plate WASM sweeps.
+  - **Upgraded Lab 1 (`site/doily-bridge.html`):** Added interactive 5-fold Cremona–Richmond/Saniga doily canvas (`10` exact straight lines + `5` smooth symmetric arcs) synchronized with the 15 observable buttons and Peres–Mermin grid.
+  - **Upgraded Lab 2 (`site/splits-and-replay.html`):** Added Plate 1 PPIG `Q⁺(7,2)` section viewer highlighting each rank-4 cut's exact `Q⁺(3,2)` grid or `Q⁻(3,2)` ovoid (`T5a`).
+
+### Changed
+- Expanded AMS-LaTeX white paper (`paper/main.tex`) with Section 6 (`Quadric-Isometry Dichotomy and Saniga's Four-Qubit Plates`, Theorem 6.1, Table 3) and updated Claims Ledger (`C1`–`C7`), Blueprint (`site/blueprint/index.html`), SHA-256 manifests, and RFC 3161 / OpenTimestamps proofs.
+
 ## [1.1.0] — 2026-12-03
 
 ### Added

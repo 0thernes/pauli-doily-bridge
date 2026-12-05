@@ -13,12 +13,13 @@
     <div class="topbar-inner">
       <a class="brand" href="./index.html">
         <span>Pauli–Doily–Moonlab Observatory</span>
-        <span class="brand-badge">v1.1.0</span>
+        <span class="brand-badge">v1.2.0</span>
       </a>
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="./index.html" aria-current="page">Overview</a>
         <a href="./doily-bridge.html">Doily &amp; Peres–Mermin</a>
-        <a href="./splits-and-replay.html">35 Cuts &amp; Live Moonlab WASM</a>
+        <a href="./splits-and-replay.html">35 Cuts &amp; Moonlab WASM</a>
+        <a href="./saniga-geometries.html">Saniga 4Q Plates &amp; WASM</a>
         <a href="./tsotchke-bridge.html">Tsotchke Bridge &amp; Spectroscopy</a>
         <a href="./blueprint/index.html">Lean 4 Blueprint</a>
         <a href="./Donahue_2026_pauli_doily_bridge.pdf">White Paper (PDF)</a>
@@ -32,18 +33,21 @@
       <h1>Finite-Geometry Pauli Contextuality &amp; Classical Quantum-Simulation Verification Bridge</h1>
       <p class="lead">
         Machine-checked Lean 4.35.0 proofs (zero <code>Classical.choice</code>, zero <code>sorry</code>, zero Mathlib)
-        and live in-browser Tsotchke Moonlab WebAssembly execution bridging the two-qubit doily
+        and live in-browser Tsotchke Moonlab WebAssembly execution bridging the 5-fold two-qubit doily
         <em>W(3,2) &cong; GQ(2,2)</em>, all 35 balanced <code>4+4</code> factorizations of the eight-qubit totally isotropic
-        real <em>PG(3,2)</em> solid on <em>Q<sup>+</sup>(15,2)</em>, Hamiltonian commuting measurement grouping, and
-        quantum geometric tensor spin spectroscopy.
+        real <em>PG(3,2)</em> solid on <em>Q<sup>+</sup>(15,2)</em> (with exact 12-grid / 4-ovoid quadric-isometry
+        dichotomy), all three of Metod Saniga&rsquo;s four-qubit geometric plates (PPIG <em>Q<sup>+</sup>(7,2)</em>,
+        Conwell heptad <em>W(5,2)</em> / Klein quadric <em>Q<sup>+</sup>(5,2)</em>, and 9-PPIG octad of 8 troilies),
+        Hamiltonian commuting measurement grouping, and quantum geometric tensor spin spectroscopy.
       </p>
       <div class="btn-row">
-        <a class="btn" href="./splits-and-replay.html">Launch 35-Cut &amp; Live Moonlab WASM Lab</a>
-        <a class="btn secondary" href="./doily-bridge.html">Explore 2-Qubit Doily &amp; Peres–Mermin</a>
-        <a class="btn secondary" href="./tsotchke-bridge.html">Tsotchke 30-Repo &amp; Spectroscopy Bridge</a>
-        <a class="btn secondary" href="./blueprint/index.html">Lean 4 Dependency Blueprint</a>
-        <a class="btn secondary" href="./Donahue_2026_pauli_doily_bridge.pdf">Read White Paper PDF</a>
-        <a class="btn secondary" href="https://github.com/0thernes/pauli-doily-bridge" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="btn" href="./saniga-geometries.html">Launch Saniga 3-Plate &amp; Moonlab WASM Lab</a>
+        <a class="btn secondary" href="./splits-and-replay.html">35-Cut &amp; PPIG Section Lab</a>
+        <a class="btn secondary" href="./doily-bridge.html">5-Fold Doily &amp; Peres–Mermin</a>
+        <a class="btn secondary" href="./tsotchke-bridge.html">Tsotchke 30-Repo &amp; Spectroscopy</a>
+        <a class="btn secondary" href="./blueprint/index.html">Lean 4 Blueprint</a>
+        <a class="btn secondary" href="./Donahue_2026_pauli_doily_bridge.pdf">White Paper PDF</a>
+        <a class="btn secondary" href="https://github.com/0thernes/pauli-doily-bridge" target="_blank" rel="noopener">GitHub Repo</a>
       </div>
 
       <div class="metrics-grid" aria-label="Verified quantitative summary">
@@ -52,19 +56,19 @@
           <div class="lbl">Certified linear doilies (1 two-qubit + 32 four-qubit) &amp; signed contexts</div>
         </div>
         <div class="metric">
-          <div class="val">1 : 18 : 16</div>
-          <div class="lbl">Exact alternating-rank census across all 35 eight-qubit 4+4 cuts</div>
+          <div class="val">12 : 4</div>
+          <div class="lbl">Rank-4 <em>Q<sup>+</sup>(7,2)</em> section split: 12 <em>Q<sup>+</sup>(3,2)</em> grids vs. 4 <em>Q<sup>&minus;</sup>(3,2)</em> ovoids</div>
         </div>
         <div class="metric">
-          <div class="val">d = 3 / 640</div>
-          <div class="lbl">Exact contextuality degree &amp; optimal fixed-sheet count on all 33 doilies</div>
+          <div class="val">1,890</div>
+          <div class="lbl">Four-qubit contexts across Saniga&rsquo;s 3 plates replayed in Moonlab WASM</div>
         </div>
         <div class="metric">
-          <div class="val">31,680</div>
-          <div class="lbl">Live Moonlab WASM joint Born probabilities (max err 1.11&times;10<sup>&minus;15</sup>)</div>
+          <div class="val">61,920</div>
+          <div class="lbl">Total verified Moonlab WASM joint Born probabilities (31,680 + 30,240)</div>
         </div>
         <div class="metric">
-          <div class="val">31 / 31</div>
+          <div class="val">38 / 38</div>
           <div class="lbl">Lean 4.35.0 audited theorems strictly in <code>[propext, Quot.sound]</code></div>
         </div>
         <div class="metric">
@@ -103,6 +107,20 @@
       </article>
 
       <article class="card">
+        <span class="pill ok">Lab 4 · New in v1.2.0 · Saniga Plates &times; Moonlab WASM</span>
+        <h2>Metod Saniga&rsquo;s Three Four-Qubit Plates &amp; Live WASM</h2>
+        <p>
+          Explore all three four-qubit plates &mdash; Plate 1 PPIG of <em>Q<sup>+</sup>(7,2)</em> (135 pts, 1,575 contexts),
+          Plate 2 Conwell heptad <em>W(5,2)</em> &amp; 35-pt Klein quadric <em>Q<sup>+</sup>(5,2)</em> (315 contexts), and
+          Plate 3 9-PPIG Octad of 8 troilies around <code>YZYZ</code> &mdash; wired live to Tsotchke&rsquo;s
+          <code>moonlab.wasm</code> (30,240 verified joint Born probabilities, max err <code>9.99&times;10<sup>&minus;16</sup></code>).
+        </p>
+        <div class="btn-row" style="margin-top:auto">
+          <a class="btn" href="./saniga-geometries.html">Open Lab 4 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
         <span class="pill warn">Lab 3 · Ecosystem &amp; Physics</span>
         <h2>Tsotchke 30-Repo Bridge, Grouping Pilot &amp; QGT Spectroscopy</h2>
         <p>
@@ -136,8 +154,8 @@
           <tbody>
             <tr>
               <td><strong>Lean 4.35.0</strong> (pure kernel, 0 Mathlib)</td>
-              <td>Challenges <code>QCB-001</code>&ndash;<code>QCB-004</code> (19 theorems + umbrella + 4 non-vacuity + 7 adversarial)</td>
-              <td>31/31 audited strictly in <code>[propext, Quot.sound]</code>; zero <code>Classical.choice</code>, zero <code>sorry</code>, zero <code>_native</code></td>
+              <td>Challenges <code>QCB-001</code>&ndash;<code>QCB-005</code> (24 theorems + umbrella + 5 non-vacuity + 8 adversarial)</td>
+              <td>38/38 audited strictly in <code>[propext, Quot.sound]</code>; zero <code>Classical.choice</code>, zero <code>sorry</code>, zero <code>_native</code></td>
               <td><span class="pill ok">VERIFIED</span></td>
             </tr>
             <tr>
@@ -160,8 +178,8 @@
             </tr>
             <tr>
               <td><strong>Tsotchke Moonlab WASM 1.2.1</strong> (pinned <code>cd3b234</code>)</td>
-              <td>Live Clifford diagonalization circuits (31,888 gates) across all 3,960 context/state pairs + mutation controls</td>
-              <td>Max diff vs NumPy = <code>1.11&times;10<sup>&minus;15</sup></code>; wrong-parity = <code>0</code>; sign-flip L1 = <code>2.0</code>; wire-swap caught on 346/480 4Q contexts</td>
+              <td>Live Clifford circuits: 3,960 doily runs (31,680 probs) + 3,780 Saniga 3-plate 4Q runs (30,240 probs; 60,280 total gates)</td>
+              <td>Max diff = <code>1.11&times;10<sup>&minus;15</sup></code> (doilies) / <code>9.99&times;10<sup>&minus;16</sup></code> (Saniga plates); wrong-parity = <code>0</code>; all sign-flip &amp; wire-swap controls caught</td>
               <td><span class="pill ok">VERIFIED</span></td>
             </tr>
           </tbody>

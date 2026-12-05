@@ -6,6 +6,7 @@ public import PauliDoilyBridge.PauliAlgebra
 public import PauliDoilyBridge.DoilyContextuality
 public import PauliDoilyBridge.EightQubitSplits
 public import PauliDoilyBridge.BridgeContracts
+public import PauliDoilyBridge.SanigaGeometries
 
 /-!
 # Formal Challenge Statements (`Challenge.lean`)
@@ -21,6 +22,7 @@ open PauliDoilyBridge.PauliAlgebra
 open PauliDoilyBridge.DoilyContextuality
 open PauliDoilyBridge.EightQubitSplits
 open PauliDoilyBridge.BridgeContracts
+open PauliDoilyBridge.SanigaGeometries
 
 public abbrev T1aStmt : Prop :=
   ∀ p q : Pauli1, p.mat * q.mat = Mat2.smul (GInt.iPow (Pauli1.phase p q)) (Pauli1.xor p q).mat
@@ -120,10 +122,62 @@ public abbrev T4dStmt : Prop :=
     -1 ≤ e3 → e3 ≤ 1 → -1 ≤ e4 → e4 ≤ 1 →
     (1 - e1 * e1) + (1 - e2 * e2) + (1 - e3 * e3) + (1 - e4 * e4) ≤ 4)
 
+public abbrev T5aStmt : Prop :=
+  let r4 := all35Cuts.filter fun (l, _) => gf2Rank4 (pairingMatrix l) == 4
+  let pts := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  (r4.all fun (l, r) =>
+    pts.all fun m =>
+      (yCount (projectedWord l m) % 2 == 0) == (yCount (projectedWord r m) % 2 == 0)) = true ∧
+  (r4.filter fun (l, _) => projectedRealCount l == 9 && projectedRealLineCount l == 6).length = 12 ∧
+  (r4.filter fun (l, _) => projectedRealCount l == 5 && projectedRealLineCount l == 0).length = 4 ∧
+  projectedRealCount [0, 1, 2, 5] = 9 ∧ projectedRealLineCount [0, 1, 2, 5] = 6 ∧
+  projectedRealCount [0, 5, 6, 7] = 5 ∧ projectedRealLineCount [0, 5, 6, 7] = 0 ∧
+  projectedRealCount [0, 1, 2, 4] = 5 ∧ projectedRealLineCount [0, 1, 2, 4] = 0
+
+public abbrev T5bStmt : Prop :=
+  let hs := sanigaHeptad4Codes
+  (hs.all fun h => !isReal4 h) = true ∧
+  ((List.range 7).all fun i => (List.range 7).all fun j =>
+    if i == j then true else !comm4 (hs.getD i 0) (hs.getD j 0)) = true ∧
+  hs.foldl Nat.xor 0 = 0 ∧
+  count255 inLinearTroily4 = 63 ∧
+  count63 (fun m => inLinearTroily4 (linearTroilyAt m)) = 63 ∧
+  linearTroilyTripleCodes.length = 35 ∧
+  (linearTroilyTripleCodes.all fun u => inLinearTroily4 u && isReal4 u) = true ∧
+  count255 (fun u => inLinearTroily4 u && isReal4 u) = 35 ∧
+  Nat.xor (Nat.xor (hs.getD 6 0) (hs.getD 0 0)) (hs.getD 1 0) = encode4 [.I, .I, .X, .I] ∧
+  Nat.xor (Nat.xor (hs.getD 3 0) (hs.getD 5 0)) (hs.getD 6 0) = encode4 [.Y, .Z, .I, .Y] ∧
+  Nat.xor (Nat.xor (hs.getD 1 0) (hs.getD 2 0)) (hs.getD 4 0) = encode4 [.I, .I, .I, .Z] ∧
+  Nat.xor (Nat.xor (hs.getD 0 0) (hs.getD 3 0)) (hs.getD 4 0) = encode4 [.X, .X, .I, .I] ∧
+  Nat.xor (Nat.xor (hs.getD 0 0) (hs.getD 2 0)) (hs.getD 5 0) = encode4 [.X, .X, .X, .I] ∧
+  linearTroilyLineStats false = (315, 118) ∧
+  linearTroilyLineStats true = (105, 37) ∧
+  collect255 (fun u => hs.all fun h => comm4 u h) =
+    [encode4 [.I, .X, .X, .Z], encode4 [.Z, .Y, .X, .I], encode4 [.Z, .Z, .I, .Z]]
+
+public abbrev T5cStmt : Prop :=
+  ppigZ15Codes.length = 15 ∧
+  ppigX15Codes.length = 15 ∧
+  ppigCommutingOffsets = [0, 2, 3, 6, 8, 13, 14] ∧
+  count255 isReal4 = 135 ∧
+  all256 (fun u => ppigHitCount u == (if u != 0 && isReal4 u then 1 else 0)) = true
+
+public abbrev T5dStmt : Prop :=
+  (octadPoleCodes.all fun p => !isReal4 p) = true ∧
+  ((List.range 8).all fun i => (List.range 8).all fun j =>
+    if i == j then true else !comm4 (octadPoleCodes.getD i 0) (octadPoleCodes.getD j 0)) = true ∧
+  octadPoleCodes.foldl Nat.xor 0 = octadCenterCode ∧
+  isReal4 octadCenterCode = true ∧
+  (octadPoleCodes.all fun p =>
+    count255 (fun u => isReal4 u && comm4 p u) == 63 && !comm4 p octadCenterCode) = true ∧
+  count255 (fun u => isReal4 u && comm4 octadCenterCode u) = 71 ∧
+  octadMultiplicityStats = (1575, 35, 840, 420, 280)
+
 public abbrev AllBridgeTheoremsStmt : Prop :=
   T1aStmt ∧ T1bStmt ∧ T1cStmt ∧ T1dStmt ∧ T1eStmt ∧ T1fStmt ∧
   T2aStmt ∧ T2bStmt ∧ T2cStmt ∧ T2dStmt ∧
   T3aStmt ∧ T3bStmt ∧ T3cStmt ∧ T3dStmt ∧ T3eStmt ∧
-  T4aStmt ∧ T4bStmt ∧ T4cStmt ∧ T4dStmt
+  T4aStmt ∧ T4bStmt ∧ T4cStmt ∧ T4dStmt ∧
+  T5aStmt ∧ T5bStmt ∧ T5cStmt ∧ T5dStmt
 
 end Challenge

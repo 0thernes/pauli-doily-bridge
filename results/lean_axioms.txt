@@ -17,11 +17,17 @@
 'PauliDoilyBridge.Palomar.prove_t4b' depends on axioms: [propext, Quot.sound]
 'PauliDoilyBridge.Palomar.prove_t4c' depends on axioms: [propext, Quot.sound]
 'PauliDoilyBridge.Palomar.prove_t4d' depends on axioms: [propext, Quot.sound]
+'PauliDoilyBridge.Palomar.prove_t5a' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t5b' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t5c' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t5d' depends on axioms: [propext, Quot.sound]
 'PauliDoilyBridge.Palomar.prove_all_bridge_theorems' depends on axioms: [propext, Quot.sound]
+'PauliDoilyBridge.SanigaGeometries.encode4_bridge_sound' depends on axioms: [propext]
 'PauliDoilyBridge.NonVacuity.nv1_pauli_triple_witness' depends on axioms: [propext]
 'PauliDoilyBridge.NonVacuity.nv2_doily_optimal_witness' depends on axioms: [propext]
 'PauliDoilyBridge.NonVacuity.nv3_metod_two_splits_witness' depends on axioms: [propext]
 'PauliDoilyBridge.NonVacuity.nv4_bridge_contracts_witness' does not depend on any axioms
+'PauliDoilyBridge.NonVacuity.nv5_saniga_three_plates_witness' depends on axioms: [propext]
 'PauliDoilyBridge.AdversarialTests.adv1_doily_not_ge_4' depends on axioms: [propext, Quot.sound]
 'PauliDoilyBridge.AdversarialTests.adv2_pm_square_not_ge_2' depends on axioms: [propext, Quot.sound]
 'PauliDoilyBridge.AdversarialTests.adv3_wrong_sign_mutation_rejected' depends on axioms: [propext]
@@ -29,3 +35,4 @@
 'PauliDoilyBridge.AdversarialTests.adv5_rank2_cut_not_doily' depends on axioms: [propext]
 'PauliDoilyBridge.AdversarialTests.adv6_dimacs_rejects_wrong_parity' does not depend on any axioms
 'PauliDoilyBridge.AdversarialTests.adv7_cauchy_schwarz_tight_single_gap' does not depend on any axioms
+'PauliDoilyBridge.AdversarialTests.adv8_saniga_noncommuting_offset_and_no_cone_cut' depends on axioms: [propext]

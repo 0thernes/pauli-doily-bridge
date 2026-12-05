@@ -21,6 +21,10 @@
     "PauliDoilyBridge.Palomar.prove_t4b",
     "PauliDoilyBridge.Palomar.prove_t4c",
     "PauliDoilyBridge.Palomar.prove_t4d",
+    "PauliDoilyBridge.Palomar.prove_t5a",
+    "PauliDoilyBridge.Palomar.prove_t5b",
+    "PauliDoilyBridge.Palomar.prove_t5c",
+    "PauliDoilyBridge.Palomar.prove_t5d",
     "PauliDoilyBridge.Palomar.prove_all_bridge_theorems"
   ],
   "definition_names": [],

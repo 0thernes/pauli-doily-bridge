@@ -18,6 +18,7 @@ open PauliDoilyBridge.PauliAlgebra
 open PauliDoilyBridge.DoilyContextuality
 open PauliDoilyBridge.EightQubitSplits
 open PauliDoilyBridge.BridgeContracts
+open PauliDoilyBridge.SanigaGeometries
 
 public theorem prove_t1a : T1aStmt := Pauli1.t1a_pauli1_mul_law
 public theorem prove_t1b : T1bStmt := Pauli1.t1b_pauli1_involution
@@ -38,11 +39,16 @@ public theorem prove_t4a : T4aStmt := t4a_dimacs_parity_equivalence
 public theorem prove_t4b : T4bStmt := t4b_wrong_parity_probability_zero
 public theorem prove_t4c : T4cStmt := t4c_spectroscopy_cauchy_schwarz
 public theorem prove_t4d : T4dStmt := t4d_tsotchke_bell_angle_and_se_audit
+public theorem prove_t5a : T5aStmt := t5a_rank4_quadric_isometry
+public theorem prove_t5b : T5bStmt := t5b_saniga_heptad_linear_troily_and_klein_quadric
+public theorem prove_t5c : T5cStmt := t5c_saniga_ppig_exact_bijection
+public theorem prove_t5d : T5dStmt := t5d_saniga_octad_nine_ppig_structure
 
 public theorem prove_all_bridge_theorems : AllBridgeTheoremsStmt :=
   ⟨prove_t1a, prove_t1b, prove_t1c, prove_t1d, prove_t1e, prove_t1f,
    prove_t2a, prove_t2b, prove_t2c, prove_t2d,
    prove_t3a, prove_t3b, prove_t3c, prove_t3d, prove_t3e,
-   prove_t4a, prove_t4b, prove_t4c, prove_t4d⟩
+   prove_t4a, prove_t4b, prove_t4c, prove_t4d,
+   prove_t5a, prove_t5b, prove_t5c, prove_t5d⟩
 
 end Solution
