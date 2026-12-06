@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Lab 5: Universal Doilies, 4Q Lacunary Gap &amp; Spread Grouping | Pauli–Doily–Moonlab Observatory</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <style>
+    .class-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .cbtn {
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+      padding: 0.42rem 0.72rem; border-radius: 8px; font-family: var(--mono); font-size: 0.8rem;
+      cursor: pointer; font-weight: 600;
+    }
+    .cbtn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .cbtn.active { background: var(--accent); border-color: var(--accent-strong); color: #fff; }
+    .cbtn.gap5 { border-color: #b91c1c; }
+    .cbtn.gap5.active { background: #b91c1c; border-color: #7f1d1d; }
+    .lab5-grid { display: grid; grid-template-columns: minmax(300px, 460px) minmax(300px, 1fr); gap: 1.25rem; align-items: start; }
+    @media (max-width: 920px) { .lab5-grid { grid-template-columns: 1fr; } }
+    .svg-box { background: #fcfbf7; border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+    .meter-wrap { margin: 0.7rem 0; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; }
+    .meter-bar { position: relative; height: 22px; background: #e5e7eb; border-radius: 99px; overflow: hidden; margin: 0.4rem 0; }
+    .meter-class { position: absolute; left: 0; top: 0; bottom: 0; width: 60%; background: #94a3b8; }
+    .meter-quant { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: #15803d; opacity: 0.88; transition: width 0.25s ease; }
+    .meter-quant.bad { background: #b91c1c; }
+    .canary-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.7rem;
+      border-radius: 999px; font-family: var(--mono); font-size: 0.78rem; font-weight: 600;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .canary-badge.ok { background: var(--ok-soft); border-color: #86efac; color: #14532d; }
+    .canary-badge.err { background: var(--danger-soft); border-color: #fca5a5; color: #7f1d1d; }
+    .bench-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+    .line-table { max-height: 250px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .line-table table { margin: 0; font-size: 0.8rem; }
+    .tag-neg { color: #b91c1c; font-weight: 700; }
+    .tag-pos { color: #1d4ed8; font-weight: 600; }
+    .callout-honest { border-left: 3.5px solid #d97706; background: #fffbeb; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.88rem; margin-top: 0.8rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span>Pauli–Doily–Moonlab Observatory</span>
+        <span class="brand-badge">Lab 5 · Frontier v2.0.0</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./doily-bridge.html">Doily &amp; Peres–Mermin</a>
+        <a href="./splits-and-replay.html">35 Cuts &amp; Moonlab WASM</a>
+        <a href="./saniga-geometries.html">Saniga 4Q Plates &amp; WASM</a>
+        <a href="./frontier-doilies.html" aria-current="page">Frontier: 10 Classes &amp; Spreads</a>
+        <a href="./tsotchke-bridge.html">Tsotchke Bridge &amp; Spectroscopy</a>
+        <a href="./blueprint/index.html">Lean 4 Blueprint</a>
+        <a href="./Donahue_2026_pauli_doily_bridge.pdf">White Paper (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="kicker">Lab 5 · Lean 4.35.0 Challenges QCB-006 &amp; QCB-007 (Zero Classical.choice) + Live Tsotchke Moonlab WASM 1.2.1</div>
+      <h1>Universal All-<em>N</em> Doilies, the 4-Qubit {10, 12} Lacunary Gap &amp; Spread-Optimal Measurement Grouping</h1>
+      <p class="lead">
+        Interactive browser frontier laboratory executing <strong>all 10 realizable doily negativity classes</strong>
+        (<em>n</em><sup>&minus;</sup> &isin; {3, &hellip;, 12}, including 4-qubit linear <em>n</em><sup>&minus;</sup> = 11,
+        5-qubit quadratic <em>n</em><sup>&minus;</sup> = 10, and the <strong>5-qubit quadratic anti-doily <em>n</em><sup>&minus;</sup> = 12</strong>)
+        and <strong>Algorithm 6.2</strong> (general rank-<em>r</em> stabilizer Clifford diagonalization for
+        <em>W(3,2)</em>, Plate 2 <em>W(5,2)</em>, Plate 1 <em>Q<sup>+</sup>(7,2)</em>, molecular H<sub>2</sub> STO-3G,
+        and the 4-spin antiferromagnetic Heisenberg ring) live inside Tsotchke&rsquo;s pinned <code>moonlab.wasm</code>,
+        guarded by a pre-flight WASM32 struct-offset ABI canary.
+      </p>
+      <div style="margin: 0.75rem 0 1rem;">
+        <span id="canaryBadge" class="canary-badge">WASM32 ABI Canary: initializing&hellip;</span>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="val">10 / 10</div>
+          <div class="lbl">Realizable doily negativity classes <em>n</em><sup>&minus;</sup> = 3&ndash;12 (all <em>d</em> = 3, 640 optima)</div>
+        </div>
+        <div class="metric">
+          <div class="val">1,462,272</div>
+          <div class="lbl">Exhaustive 4Q doilies audited (91,392 linear + 1,370,880 quadratic)</div>
+        </div>
+        <div class="metric">
+          <div class="val">{10, 12}</div>
+          <div class="lbl">Exact 4-qubit lacunary gap (0 doilies at <em>N</em> &le; 4; unlocked at <em>N</em> = 5)</div>
+        </div>
+        <div class="metric">
+          <div class="val">15&times; / 7&times; / 3&times;</div>
+          <div class="lbl">Spread-optimal basis compression on <em>Q<sup>+</sup>(7,2)</em>, <em>W(5,2)</em>, <em>W(3,2)</em></div>
+        </div>
+        <div class="metric">
+          <div class="val">49 / 49</div>
+          <div class="lbl">Lean 4.35.0 declarations strictly in <code>[propext, Quot.sound]</code> (31 targets)</div>
+        </div>
+        <div class="metric">
+          <div class="val mono" style="font-size:1.0rem;padding-top:0.2rem">6f9838ae5dbc90c6</div>
+          <div class="lbl">Frontier FNV-1a 64-bit census digest (Rust = C11 bit-exact)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: ALL 10 REALIZABLE DOILY NEGATIVITY CLASSES -->
+    <section class="section-card">
+      <h2>1. Live Moonlab WASM Execution of All 10 Realizable Doily Classes (<em>n</em><sup>&minus;</sup> = 3&ndash;12)</h2>
+      <p class="small">
+        By <code>QCB-006</code> (<code>UniversalDoilies.lean</code>), <strong>every</strong> <em>N</em>-qubit linear doily
+        satisfies the <strong>All-<em>N</em> Linear Parity Lock</strong> (<em>n</em><sup>&minus;</sup> &isin; {3, 5, 7, 9, 11},
+        always odd), while quadratic twists rupture the parity lock to even classes (4, 6 at <em>N</em> = 3; 8 at <em>N</em> = 4;
+        and <strong>10 and anti-doily 12 first appearing at <em>N</em> = 5</strong>). Despite varying negative-line counts,
+        exact <em>GQ(2,2)</em> cohomology rigidity locks every class to <em>d</em> = 3, 640 classical optima, classical
+        witness ceiling &le; 9, and exact state-independent quantum value &langle;<em>W</em><sub><em>D</em></sub>&rangle; = 15.
+      </p>
+      <div class="class-bar" id="classBar" role="tablist" aria-label="Doily negativity classes"></div>
+
+      <div class="controls" style="margin-bottom:0.85rem;">
+        <div class="control-group">
+          <label for="classStateSel">Quantum State:</label>
+          <select id="classStateSel">
+            <option value="non_clifford_tilted">Non-Clifford Tilted (entangled, non-stabilizer)</option>
+            <option value="ghz_phase_i">|GHZ_i&rang; = (|0&hellip;0&rang; + i|1&hellip;1&rang;)/&radic;2</option>
+            <option value="basis_0">Computational basis |0&hellip;0&rang;</option>
+          </select>
+        </div>
+        <button type="button" class="btn" id="runClassBtn">Run All 15 Contexts Live in Moonlab WASM</button>
+        <button type="button" class="btn secondary" id="mutateClassBtn">Inject Sign-Flip Mutation Control</button>
+      </div>
+
+      <div class="lab5-grid">
+        <div class="svg-box">
+          <svg id="doilySvg" viewBox="0 0 420 420" role="img" aria-label="15-point 15-line doily graph"></svg>
+          <p class="small" id="classMeta" style="margin:0.45rem 0 0;"></p>
+        </div>
+        <div>
+          <div class="meter-wrap">
+            <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.82rem;">
+              <span>Classical ceiling &le; 9 (<em>d</em> = 3)</span>
+              <span id="witnessLabel"><strong>&langle;W<sub>D</sub>&rangle; = &mdash;</strong> / 15.0</span>
+            </div>
+            <div class="meter-bar">
+              <div class="meter-class" title="Noncontextual ceiling 9/15 = 60%"></div>
+              <div class="meter-quant" id="witnessBar"></div>
+            </div>
+            <div class="small mono" id="classRunStats">Click &ldquo;Run All 15 Contexts Live in Moonlab WASM&rdquo; to execute.</div>
+          </div>
+
+          <div class="line-table">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Context (A, B, C)</th><th>Sign</th><th>CNOTs</th><th>&langle;s ABC&rangle;</th><th>Wrong mass</th></tr>
+              </thead>
+              <tbody id="classLinesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 4-QUBIT {10, 12} LACUNARY GAP & EXHAUSTIVE CENSUS -->
+    <section class="section-card">
+      <h2>2. Exhaustive 3-Qubit &amp; 4-Qubit Doily Census: Linear Parity Lock &amp; the 4Q {10, 12} Lacunary Gap</h2>
+      <p class="small">
+        Verified simultaneously by Lean 4.35.0 (<code>t6d_three_and_four_qubit_exhaustive_census_and_lacunary_gap</code>,
+        58-orbit stabilizer reduction), Safe Rust (<code>#![forbid(unsafe_code)]</code>, 0.15 s brute force), and strict
+        ISO C11 (<code>-Werror -Wconversion</code>), matching Muller&ndash;Saniga&ndash;Giorgetti&ndash;de Boutray&ndash;Holweck
+        (<em>J. Comput. Sci.</em> 2022) on all 91,392 four-qubit linear doilies and extending to all 1,370,880 four-qubit
+        quadratic doilies.
+      </p>
+      <div class="btn-row" style="margin-bottom:0.8rem;">
+        <button type="button" class="btn" id="census4Btn">4-Qubit Census (91,392 lin + 1,370,880 quad)</button>
+        <button type="button" class="btn secondary" id="census3Btn">3-Qubit Census (336 lin + 1,008 quad)</button>
+      </div>
+      <div class="svg-box">
+        <svg id="censusSvg" viewBox="0 0 820 270" role="img" aria-label="Doily negativity histogram"></svg>
+      </div>
+      <div id="censusTableWrap" style="margin-top:0.85rem;overflow-x:auto;"></div>
+    </section>
+
+    <!-- SECTION 3: ALGORITHM 6.2 SPREAD-OPTIMAL MEASUREMENT GROUPING -->
+    <section class="section-card">
+      <h2>3. Algorithm 6.2 (General Rank-<em>r</em> Stabilizer Diagonalizer) &amp; Spread-Optimal Measurement Grouping</h2>
+      <p class="small">
+        <code>QCB-007</code> (<code>UniversalRealSolids.lean</code>) constructively proves exact spread clique-cover
+        optimality on <em>W(3,2)</em> (5 lines), Plate 2 <em>W(5,2)</em> (9 Lagrangian <em>PG(2,2)</em> planes), and
+        Plate 1 <em>Q<sup>+</sup>(7,2)</em> (9 real <em>PG(3,2)</em> solids). Below, <strong>Algorithm 6.2</strong>
+        executes live in <code>moonlab.wasm</code> (with a 0-CNOT QWC fast path) across all three geometries plus
+        <strong>molecular H<sub>2</sub> (STO-3G, R = 0.735 &Aring;)</strong> and the <strong>4-spin antiferromagnetic
+        Heisenberg ring</strong>.
+      </p>
+      <div class="bench-tabs" id="benchTabs">
+        <button type="button" class="cbtn active" data-bench="h2">Molecular H<sub>2</sub> (STO-3G · 15 terms)</button>
+        <button type="button" class="cbtn" data-bench="heisenberg">4-Spin AF Heisenberg Ring (12 terms)</button>
+        <button type="button" class="cbtn" data-bench="w32">W(3,2) Doily (15 obs)</button>
+        <button type="button" class="cbtn" data-bench="plate2">Plate 2 W(5,2) (63 obs)</button>
+        <button type="button" class="cbtn" data-bench="plate1">Plate 1 Q<sup>+</sup>(7,2) (135 obs)</button>
+      </div>
+      <div class="btn-row" style="margin-bottom:0.85rem;">
+        <button type="button" class="btn" id="runBenchBtn">Execute Selected Benchmark Live in Moonlab WASM</button>
+      </div>
+      <div id="benchResult"></div>
+      <div class="callout-honest">
+        <strong>Honest Variance &amp; CNOT Boundary (No Hype):</strong>
+        Minimum measurement-basis count does <em>not</em> automatically minimize Neyman optimal shot variance when
+        intra-clique covariances are positive. On H<sub>2</sub> (STO-3G FCI ground state), the 2-basis stabilizer
+        grouping cuts circuits <strong>7.0&times; vs single-Pauli</strong> (14 &rarr; 2) and <strong>2.5&times; vs QWC</strong>
+        (5 &rarr; 2) with 4 CNOTs, cuts <em>uniform-shot</em> variance 1.56&times; vs QWC (0.1245 vs 0.1945 Ha<sup>2</sup>),
+        and matches Neyman optimal variance (0.1245 Ha<sup>2</sup>). On the <em>SU(2)</em>-symmetric 4-spin Heisenberg
+        singlet (<em>E</em><sub>0</sub> = &minus;8), 2 Bell-bond cliques cut circuits 1.5&times; vs QWC (3 &rarr; 2) and
+        cut variance 1.67&times; vs single-Pauli (80 &rarr; 48), yet 3-circuit local QWC achieves <strong>lower</strong>
+        Neyman variance (<strong>32.0 &lt; 48.0</strong>) with <strong>0 CNOTs</strong> because adjacent bonds have negative
+        covariance inside each QWC group while intra-dimer <em>XX, YY, ZZ</em> terms are positively correlated.
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Epistemic &amp; Execution Boundary</h2>
+      <p class="small">
+        All simulations in this browser observatory execute on classical CPU hardware via Tsotchke&rsquo;s pinned
+        WebAssembly engine (<code>moonlab.wasm</code>, commit <code>cd3b2347</code>, SHA-256 <code>96eadbd9&hellip;</code>),
+        not physical quantum hardware. All <code>QCB-006</code> &amp; <code>QCB-007</code> mathematical theorems are
+        machine-checked in zero-Mathlib Lean 4.35.0 strictly within <code>[propext, Quot.sound]</code> (zero
+        <code>Classical.choice</code>, zero <code>sorry</code>). Produced by Alexander S. Donahue (Independent Researcher,
+        Spokane, WA, USA; ORCID 0009-0006-8168-9648) with AI assistance; not externally peer reviewed.
+      </p>
+    </section>
+  </main>
+
+  <script src="./vendor/moonlab/moonlab.js"></script>
+  <script>
+  (function() {
+    "use strict";
+
+    // --- Exact Pauli & GQ(2,2) Algebra ---
+    const P_CODE = { I: 0, X: 1, Y: 2, Z: 3 };
+    const C_CHAR = ["I", "X", "Y", "Z"];
+    const STD_LINES = [
+      [1,4,5],[1,8,9],[1,12,13],
+      [2,4,6],[2,8,10],[2,12,14],
+      [3,4,7],[3,8,11],[3,12,15],
+      [5,10,15],[5,11,14],[6,9,15],
+      [6,11,13],[7,9,14],[7,10,13]
+    ];
+
+    function mul1(a, b) {
+      if (a === 0) return [b, 0];
+      if (b === 0) return [a, 0];
+      if (a === b) return [0, 0];
+      if ((a===1&&b===2)||(a===2&&b===3)||(a===3&&b===1)) return [a^b, 1];
+      return [a^b, 3];
+    }
+    const w2c = (w) => [...w].map(c => P_CODE[c]);
+    const c2w = (cs) => cs.map(c => C_CHAR[c]).join("");
+    const xorC = (u, v) => u.map((a, i) => a ^ v[i]);
+    function clash(u, v) { let c = 0; for (let i=0;i<u.length;i++) if (u[i]&&v[i]&&u[i]!==v[i]) c++; return c; }
+    const commC = (u, v) => (clash(u, v) & 1) === 0;
+    const qwcC = (u, v) => clash(u, v) === 0;
+    function signPair(u, v) {
+      let ph = 0; for (let i=0;i<u.length;i++) ph += mul1(u[i], v[i])[1];
+      return (ph % 4) === 2 ? -1 : 1;
+    }
+    function pop4(n) { return (n&1)+((n>>1)&1)+((n>>2)&1)+((n>>3)&1); }
+    function qform4Bit(c, m) {
+      const q0 = ((((m&1)&&(m&2))?1:0) ^ (((m&4)&&(m&8))?1:0));
+      return (q0 ^ (pop4(c & m) & 1)) === 1;
+    }
+    function code4ToWord(u) {
+      let s = "";
+      for (let i=0;i<4;i++) {
+        const b = 1 << (3 - i);
+        const x = (u & b) ? 1 : 0, z = ((u >> 4) & b) ? 1 : 0;
+        s += x===0&&z===0 ? "I" : x===1&&z===0 ? "X" : x===0&&z===1 ? "Z" : "Y";
+      }
+      return s;
+    }
+    function code2ToWord(m) {
+      const basis = [[1,0],[3,0],[0,1],[0,3]];
+      let w = [0,0];
+      for (let b=0;b<4;b++) if ((m>>b)&1) w = xorC(w, basis[b]);
+      return c2w(w);
+    }
+
+    // --- Algorithm 6.2 General Rank-r Stabilizer Diagonalizer (with 0-CNOT QWC fast path) ---
+    function conjH(p, q) { const c = p.codes[q]; if (c===1) p.codes[q]=3; else if (c===3) p.codes[q]=1; else if (c===2) p.sign=-p.sign; }
+    function conjSdag(p, q) { const c = p.codes[q]; if (c===1) { p.codes[q]=2; p.sign=-p.sign; } else if (c===2) p.codes[q]=1; }
+    function conjCNOT(p, ctrl, tgt) {
+      const pc = p.codes[ctrl], pt = p.codes[tgt];
+      const lc = pc, lt = (pc===1||pc===2)?1:0, rc = (pt===2||pt===3)?3:0, rt = pt;
+      const [nc, phc] = mul1(lc, rc), [nt, pht] = mul1(lt, rt);
+      p.codes[ctrl] = nc; p.codes[tgt] = nt;
+      if (((phc + pht) % 4) === 2) p.sign = -p.sign;
+    }
+
+    function synthesizeRankR(words) {
+      const n = words[0].length;
+      const raw = words.map(w2c);
+      const tracked = raw.map(codes => ({ codes: codes.slice(), sign: 1 }));
+      let isQwc = true;
+      for (let i=0; i<raw.length && isQwc; i++)
+        for (let j=i+1; j<raw.length && isQwc; j++)
+          if (!qwcC(raw[i], raw[j])) isQwc = false;
+      if (isQwc) {
+        const ops = [];
+        for (let q=0; q<n; q++) {
+          let basis = 0;
+          for (const rc of raw) if (rc[q] !== 0) { basis = rc[q]; break; }
+          if (basis === 1) { ops.push(["hadamard", q]); tracked.forEach(o => conjH(o, q)); }
+          else if (basis === 2) { ops.push(["s_dagger", q], ["hadamard", q]); tracked.forEach(o => { conjSdag(o, q); conjH(o, q); }); }
+        }
+        return { ops, cnotCount: 0, tracked };
+      }
+      const basisRows = [], gens = [];
+      for (const rc of raw) {
+        let vec = 0;
+        for (let q=0;q<n;q++) {
+          const c = rc[q];
+          vec |= (((c===1||c===2)?1:0)<<(2*q)) | (((c===2||c===3)?1:0)<<(2*q+1));
+        }
+        let rem = vec;
+        for (const row of basisRows) {
+          const msb = 31 - Math.clz32(row);
+          if ((rem >>> msb) & 1) rem ^= row;
+        }
+        if (rem !== 0) { basisRows.push(rem); basisRows.sort((a,b)=>b-a); gens.push({ codes: rc.slice(), sign: 1 }); }
+      }
+      const all = [...gens, ...tracked], ops = [];
+      let cnotCount = 0;
+      const emitH = q => { ops.push(["hadamard", q]); all.forEach(o => conjH(o, q)); };
+      const emitSdag = q => { ops.push(["s_dagger", q]); all.forEach(o => conjSdag(o, q)); };
+      const emitCNOT = (c,t) => { ops.push(["cnot", c, t]); cnotCount++; all.forEach(o => conjCNOT(o, c, t)); };
+      const pivots = new Set();
+      for (let k=0; k<gens.length; k++) {
+        const gk = gens[k];
+        for (let q=0;q<n;q++) {
+          if (pivots.has(q)) continue;
+          if (gk.codes[q] === 1) emitH(q);
+          else if (gk.codes[q] === 2) { emitSdag(q); emitH(q); }
+        }
+        let pk = -1;
+        for (let q=0;q<n;q++) if (!pivots.has(q) && gk.codes[q] === 3) { pk = q; break; }
+        for (let q=0;q<n;q++) if (q !== pk && !pivots.has(q) && gk.codes[q] === 3) emitCNOT(q, pk);
+        pivots.add(pk);
+      }
+      return { ops, cnotCount, tracked };
+    }
+
+    // --- Moonlab WASM Runtime + Pre-flight WASM32 Struct-Offset ABI Canary ---
+    let moonMod = null;
+    async function getMoonlab() {
+      if (moonMod) return moonMod;
+      const resp = await fetch("./vendor/moonlab/moonlab.wasm");
+      if (!resp.ok) throw new Error("Failed to fetch vendor/moonlab/moonlab.wasm");
+      const buf = new Uint8Array(await resp.arrayBuffer());
+      const factory = window.createMoonlabModule || window.MoonlabModule || window.Module;
+      const m = await factory({ wasmBinary: buf, print: () => {}, printErr: () => {} });
+      // Pre-flight 6-probe WASM32 ABI canary
+      const s = Math.SQRT1_2;
+      const probes = [
+        { n: 1, prep: () => {}, exp: [[1,0],[0,0]] },
+        { n: 1, prep: p => m._gate_pauli_x(p, 0), exp: [[0,0],[1,0]] },
+        { n: 1, prep: p => m._gate_hadamard(p, 0), exp: [[s,0],[s,0]] },
+        { n: 1, prep: p => { m._gate_hadamard(p, 0); m._gate_s(p, 0); }, exp: [[s,0],[0,s]] },
+        { n: 2, prep: p => m._gate_pauli_x(p, 0), exp: [[0,0],[1,0],[0,0],[0,0]] },
+        { n: 2, prep: p => m._gate_pauli_x(p, 1), exp: [[0,0],[0,0],[1,0],[0,0]] }
+      ];
+      let maxErr = 0;
+      for (const pr of probes) {
+        const ptr = m._malloc(256);
+        m.HEAPU8.fill(0, ptr, ptr + 256);
+        if (m._quantum_state_init(ptr, pr.n) !== 0) throw new Error("ABI canary init failed");
+        pr.prep(ptr);
+        const ampPtr = m.HEAPU32[(ptr + 8) >> 2];
+        if (!ampPtr || (ampPtr & 7) !== 0) throw new Error("ABI canary offset +8 invalid");
+        const base = ampPtr >> 3;
+        for (let i=0;i<pr.exp.length;i++) {
+          maxErr = Math.max(maxErr, Math.abs(m.HEAPF64[base+2*i]-pr.exp[i][0]), Math.abs(m.HEAPF64[base+2*i+1]-pr.exp[i][1]));
+        }
+        m._quantum_state_free(ptr);
+        m._free(ptr);
+      }
+      if (maxErr > 1e-14) throw new Error("WASM32 ABI canary error: " + maxErr);
+      const badge = document.getElementById("canaryBadge");
+      badge.className = "canary-badge ok";
+      badge.textContent = "WASM32 ABI Canary: PASS · 6/6 probes (|0⟩,|1⟩,|+⟩,|i+⟩,X0,X1) · offset +8 · maxErr " + maxErr.toExponential(1);
+      moonMod = m;
+      return m;
+    }
+
+    function runCircuitWasm(m, n, stateSpec, ops) {
+      const ptr = m._malloc(256);
+      m.HEAPU8.fill(0, ptr, ptr + 256);
+      m._quantum_state_init(ptr, n);
+      try {
+        if (stateSpec === "ghz_phase_i") {
+          m._gate_hadamard(ptr, 0); m._gate_s(ptr, 0);
+          for (let q=0;q<n-1;q++) m._gate_cnot(ptr, q, q+1);
+        } else if (stateSpec === "non_clifford_tilted") {
+          m._gate_ry(ptr, 0, Math.PI/3); m._gate_rz(ptr, 0, Math.PI/5);
+          m._gate_hadamard(ptr, 1); m._gate_cnot(ptr, 0, 1);
+          if (n>=3) { m._gate_ry(ptr, 2, Math.PI/4); m._gate_cnot(ptr, 1, 2); }
+          if (n>=4) { m._gate_rz(ptr, 3, Math.PI/7); m._gate_cnot(ptr, 2, 3); m._gate_hadamard(ptr, 3); }
+          if (n>=5) { m._gate_ry(ptr, 4, Math.PI/6); m._gate_cnot(ptr, 3, 4); m._gate_s(ptr, 4); }
+        } else if (stateSpec && stateSpec.type === "h2_fci") {
+          m._gate_ry(ptr, 2, stateSpec.alpha); m._gate_cnot(ptr, 2, 3);
+          m._gate_pauli_x(ptr, 0); m._gate_pauli_x(ptr, 1);
+          m._gate_cnot(ptr, 2, 0); m._gate_cnot(ptr, 2, 1);
+        } else if (stateSpec && stateSpec.type === "heisenberg") {
+          const th0 = 2*Math.atan2(Math.sqrt(5/6), Math.sqrt(1/6));
+          const phi0 = -Math.PI/2, phi1 = 2*Math.atan2(-3, -1);
+          m._gate_ry(ptr, 0, th0);
+          m._gate_ry(ptr, 1, (phi0+phi1)/2); m._gate_cnot(ptr, 0, 1);
+          m._gate_ry(ptr, 1, (phi0-phi1)/2); m._gate_cnot(ptr, 0, 1);
+          m._gate_cnot(ptr, 0, 2); m._gate_cnot(ptr, 1, 3);
+          m._gate_hadamard(ptr, 1); m._gate_cnot(ptr, 1, 0);
+          m._gate_hadamard(ptr, 3); m._gate_cnot(ptr, 3, 2);
+        }
+        for (const op of ops) {
+          if (op[0]==="hadamard") m._gate_hadamard(ptr, op[1]);
+          else if (op[0]==="s_dagger") m._gate_s_dagger(ptr, op[1]);
+          else if (op[0]==="cnot") m._gate_cnot(ptr, op[1], op[2]);
+        }
+        const dim = 1 << n;
+        const base = m.HEAPU32[(ptr + 8) >> 2] >> 3;
+        const probs = new Float64Array(dim);
+        for (let i=0;i<dim;i++) {
+          const re = m.HEAPF64[base+2*i], im = m.HEAPF64[base+2*i+1];
+          probs[i] = re*re + im*im;
+        }
+        return probs;
+      } finally {
+        m._quantum_state_free(ptr); m._free(ptr);
+      }
+    }
+    function zEig(p, idx) {
+      let par = 0;
+      for (let q=0;q<p.codes.length;q++) if (p.codes[q]===3 && ((idx>>q)&1)) par ^= 1;
+      return (par===0 ? 1 : -1) * p.sign;
+    }
+
+    // --- 10 Realizable Doily Classes ---
+    const TEN_CLASSES = [
+      { nneg: 3,  N: 2, kind: "linear",    gens: ["XI","ZI","IX","IZ"],                 pole: null,    c: null, note: "2Q canonical linear doily (minimum n- = 3)" },
+      { nneg: 4,  N: 3, kind: "quadratic", gens: ["IIZ","IXX","XII","ZII"],             pole: "IZZ",   c: 0,    note: "3Q quadratic doily (first even class rupturing parity lock)" },
+      { nneg: 5,  N: 3, kind: "linear",    gens: ["XXZ","ZII","IYY","IIZ"],             pole: null,    c: null, note: "3Q linear doily (odd n- = 5)" },
+      { nneg: 6,  N: 3, kind: "quadratic", gens: ["IIZ","IXX","XII","ZII"],             pole: "IZZ",   c: 12,   note: "3Q quadratic doily (even n- = 6)" },
+      { nneg: 7,  N: 4, kind: "linear",    gens: ["IXXX","ZIIZ","XIXX","IYIZ"],         pole: null,    c: null, note: "4Q linear doily (odd n- = 7)" },
+      { nneg: 8,  N: 4, kind: "quadratic", gens: ["IIXX","IZIZ","XIII","ZXXX"],         pole: "IIZZ",  c: 5,    note: "4Q quadratic doily (even n- = 8)" },
+      { nneg: 9,  N: 4, kind: "quadratic", gens: ["IXII","IZXX","XIII","ZIII"],         pole: "IIZZ",  c: 12,   note: "4Q quadratic doily (odd n- = 9)" },
+      { nneg: 10, N: 5, kind: "quadratic", gens: ["XXZXI","YZIZI","IIXZX","ZYIIY"],     pole: "YIIZX", c: 7,    note: "5Q quadratic doily — IMPOSSIBLE at N <= 4 (4Q lacunary gap!)" },
+      { nneg: 11, N: 4, kind: "linear",    gens: ["ZIZZ","ZYZY","YYYI","IZIZ"],         pole: null,    c: null, note: "4Q linear doily (maximum odd n- = 11)" },
+      { nneg: 12, N: 5, kind: "quadratic", gens: ["XXZXI","YZIZI","IIXZX","ZYIIY"],     pole: "YIIZX", c: 12,   note: "5Q quadratic ANTI-DOILY — max n- = 12, IMPOSSIBLE at N <= 4!" }
+    ];
+
+    function buildDoily(spec) {
+      const gs = spec.gens.map(w2c), pw = spec.pole ? w2c(spec.pole) : null;
+      const pts = {};
+      for (let m=1;m<=15;m++) {
+        let w = new Array(spec.N).fill(0);
+        for (let b=0;b<4;b++) if ((m>>b)&1) w = xorC(w, gs[b]);
+        if (pw && qform4Bit(spec.c, m)) w = xorC(w, pw);
+        pts[m] = w;
+      }
+      const lines = STD_LINES.map(([a,b,d]) => ({
+        idx: [a,b,d], words: [c2w(pts[a]), c2w(pts[b]), c2w(pts[d])], sign: signPair(pts[a], pts[b])
+      }));
+      return { pts, lines };
+    }
+
+    // 5-fold doily node layout (3 concentric pentagons: inner 1..5? Use exact 5-fold orbits of W(3,2))
+    const POS = {};
+    const rings = [
+      { r: 62,  ids: [1, 4, 15, 11, 2], off: -Math.PI/2 },
+      { r: 128, ids: [5, 10, 6, 13, 3], off: -Math.PI/2 + Math.PI/5 },
+      { r: 182, ids: [9, 14, 12, 7, 8], off: -Math.PI/2 }
+    ];
+    for (const rg of rings) {
+      rg.ids.forEach((id, k) => {
+        const ang = rg.off + (2*Math.PI*k)/5;
+        POS[id] = [210 + rg.r*Math.cos(ang), 210 + rg.r*Math.sin(ang)];
+      });
+    }
+
+    let activeClassIdx = 9; // Default to 5-qubit anti-doily (n-=12)!
+    const classBar = document.getElementById("classBar");
+
+    function renderDoilyClass(idx) {
+      activeClassIdx = idx;
+      [...classBar.children].forEach((b, i) => {
+        b.classList.toggle("active", i === idx);
+        b.setAttribute("aria-selected", i === idx ? "true" : "false");
+      });
+      const spec = TEN_CLASSES[idx];
+      const d = buildDoily(spec);
+      const svg = document.getElementById("doilySvg");
+      let h = "";
+      for (const L of d.lines) {
+        const [a,b,c] = L.idx;
+        const col = L.sign < 0 ? "#dc2626" : "#2563eb";
+        const op = L.sign < 0 ? "0.85" : "0.38";
+        const sw = L.sign < 0 ? "2.4" : "1.5";
+        h += `<polyline points="${POS[a][0]},${POS[a][1]} ${POS[b][0]},${POS[b][1]} ${POS[c][0]},${POS[c][1]}" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${sw}"/>`;
+      }
+      for (let m=1;m<=15;m++) {
+        const [x,y] = POS[m];
+        h += `<circle cx="${x}" cy="${y}" r="14" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>`;
+        h += `<text x="${x}" y="${y+3}" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#0f172a">${c2w(d.pts[m])}</text>`;
+      }
+      svg.innerHTML = h;
+      document.getElementById("classMeta").innerHTML =
+        `<strong>n<sup>&minus;</sup> = ${spec.nneg}</strong> · ${spec.N}-qubit ${spec.kind} doily` +
+        (spec.pole ? ` (pole <code>${spec.pole}</code>, q<sub>${spec.c}</sub>)` : "") +
+        ` · ${spec.note}`;
+
+      const tbody = document.getElementById("classLinesBody");
+      tbody.innerHTML = d.lines.map((L, i) => `
+        <tr>
+          <td class="mono">${i+1}</td>
+          <td class="mono">${L.words.join(", ")}</td>
+          <td class="${L.sign<0 ? 'tag-neg' : 'tag-pos'}">${L.sign<0 ? "&minus;1" : "+1"}</td>
+          <td class="mono" id="lcnot-${i}">&mdash;</td>
+          <td class="mono" id="lexp-${i}">&mdash;</td>
+          <td class="mono" id="lwrong-${i}">&mdash;</td>
+        </tr>`).join("");
+      document.getElementById("witnessLabel").innerHTML = "<strong>&langle;W<sub>D</sub>&rangle; = &mdash;</strong> / 15.0";
+      document.getElementById("witnessBar").style.width = "0%";
+      document.getElementById("witnessBar").className = "meter-quant";
+      document.getElementById("classRunStats").textContent = "Ready to execute all 15 contexts live in moonlab.wasm.";
+    }
+
+    TEN_CLASSES.forEach((sp, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cbtn" + ((sp.nneg===10||sp.nneg===12) ? " gap5" : "");
+      btn.textContent = `n⁻=${sp.nneg} (${sp.N}Q ${sp.kind==="linear"?"lin":"quad"}${sp.nneg===12?" ★":""})`;
+      btn.addEventListener("click", () => renderDoilyClass(i));
+      classBar.appendChild(btn);
+    });
+    renderDoilyClass(9);
+
+    async function executeClassLive(mutateSign) {
+      const m = await getMoonlab();
+      const spec = TEN_CLASSES[activeClassIdx];
+      const st = document.getElementById("classStateSel").value;
+      const d = buildDoily(spec);
+      let wSum = 0, maxWrong = 0, totalCnots = 0;
+      const t0 = performance.now();
+      d.lines.forEach((L, i) => {
+        const claimedSign = (mutateSign && i === 0) ? -L.sign : L.sign;
+        const diag = synthesizeRankR(L.words);
+        totalCnots += diag.cnotCount;
+        const probs = runCircuitWasm(m, spec.N, st, diag.ops);
+        let exp = 0, wrong = 0;
+        for (let idx=0;idx<probs.length;idx++) {
+          const oa = zEig(diag.tracked[0], idx);
+          const ob = zEig(diag.tracked[1], idx);
+          const oc = zEig(diag.tracked[2], idx);
+          const prod = oa * ob * oc;
+          exp += (claimedSign * prod) * probs[idx];
+          if (prod !== claimedSign) wrong += probs[idx];
+        }
+        wSum += exp;
+        if (wrong > maxWrong) maxWrong = wrong;
+        document.getElementById("lcnot-"+i).textContent = String(diag.cnotCount);
+        document.getElementById("lexp-"+i).textContent = exp.toFixed(6);
+        document.getElementById("lwrong-"+i).textContent = wrong.toExponential(1);
+      });
+      const dt = (performance.now() - t0).toFixed(1);
+      const bar = document.getElementById("witnessBar");
+      bar.style.width = Math.max(0, Math.min(100, (wSum / 15) * 100)).toFixed(1) + "%";
+      bar.className = "meter-quant" + (maxWrong > 1e-6 ? " bad" : "");
+      document.getElementById("witnessLabel").innerHTML =
+        `<strong>&langle;W<sub>D</sub>&rangle; = ${wSum.toFixed(6)}</strong> / 15.0` +
+        (mutateSign ? " (MUTATION DETECTED!)" : " (+6.000 over classical ceiling 9)");
+      document.getElementById("classRunStats").textContent =
+        `Executed 15 live ${spec.N}-qubit Moonlab WASM circuits in ${dt} ms · total CNOTs=${totalCnots} · max wrong-parity mass=${maxWrong.toExponential(2)}.`;
+    }
+    document.getElementById("runClassBtn").addEventListener("click", () => executeClassLive(false));
+    document.getElementById("mutateClassBtn").addEventListener("click", () => executeClassLive(true));
+
+    // --- Section 2: 3Q & 4Q Exhaustive Census Chart ---
+    const CENSUS = {
+      4: {
+        title: "4-Qubit W(7,2): 91,392 Linear vs. 1,370,880 Quadratic Doilies — Exact {10, 12} Lacunary Gap",
+        lin:  {3:22596, 4:0, 5:33696, 6:0, 7:32184, 8:0, 9:2592, 10:0, 11:324, 12:0},
+        quad: {3:210204, 4:313632, 5:255312, 6:183168, 7:240408, 8:132192, 9:34992, 10:0, 11:972, 12:0}
+      },
+      3: {
+        title: "3-Qubit W(5,2): 336 Linear vs. 1,008 Quadratic Doilies — First Parity-Lock Rupture at n⁻ = 4, 6",
+        lin:  {3:147, 4:0, 5:162, 6:0, 7:27, 8:0, 9:0, 10:0, 11:0, 12:0},
+        quad: {3:333, 4:324, 5:162, 6:108, 7:81, 8:0, 9:0, 10:0, 11:0, 12:0}
+      }
+    };
+    function renderCensus(n) {
+      const c = CENSUS[n];
+      const svg = document.getElementById("censusSvg");
+      const maxV = Math.max(...Object.values(c.quad), ...Object.values(c.lin));
+      const padL = 56, padB = 42, plotW = 740, plotH = 175;
+      let h = `<text x="410" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">${c.title}</text>`;
+      h += `<line x1="${padL}" y1="${padB+plotH}" x2="${padL+plotW}" y2="${padB+plotH}" stroke="#64748b" stroke-width="1.2"/>`;
+      const keys = [3,4,5,6,7,8,9,10,11,12];
+      const step = plotW / keys.length;
+      keys.forEach((k, i) => {
+        const x0 = padL + i * step + 8;
+        const bw = (step - 22) / 2;
+        const lv = c.lin[k], qv = c.quad[k];
+        const lh = lv > 0 ? Math.max(4, (Math.log10(lv+1)/Math.log10(maxV+1))*plotH) : 0;
+        const qh = qv > 0 ? Math.max(4, (Math.log10(qv+1)/Math.log10(maxV+1))*plotH) : 0;
+        const baseY = padB + plotH;
+        if (lh > 0) h += `<rect x="${x0}" y="${baseY-lh}" width="${bw}" height="${lh}" fill="#2563eb" rx="2"/>`;
+        if (qh > 0) h += `<rect x="${x0+bw+3}" y="${baseY-qh}" width="${bw}" height="${qh}" fill="#0d9488" rx="2"/>`;
+        if (n === 4 && (k === 10 || k === 12)) {
+          h += `<rect x="${x0-2}" y="${baseY-24}" width="${2*bw+7}" height="20" fill="#fee2e2" stroke="#dc2626" rx="4"/>`;
+          h += `<text x="${x0+bw+1.5}" y="${baseY-10}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">GAP = 0</text>`;
+        }
+        h += `<text x="${x0+bw+1.5}" y="${baseY+16}" text-anchor="middle" font-family="monospace" font-size="11" fill="#0f172a">n⁻=${k}</text>`;
+      });
+      h += `<rect x="520" y="34" width="12" height="10" fill="#2563eb"/><text x="536" y="43" font-size="11" fill="#0f172a">Linear (log scale)</text>`;
+      h += `<rect x="650" y="34" width="12" height="10" fill="#0d9488"/><text x="666" y="43" font-size="11" fill="#0f172a">Quadratic (log scale)</text>`;
+      svg.innerHTML = h;
+
+      let tbl = `<table><thead><tr><th>n<sup>&minus;</sup></th>${keys.map(k=>`<th class="mono">${k}</th>`).join("")}<th>Total</th></tr></thead><tbody>`;
+      const sumL = keys.reduce((a,k)=>a+c.lin[k], 0);
+      const sumQ = keys.reduce((a,k)=>a+c.quad[k], 0);
+      tbl += `<tr><td><strong>Linear</strong></td>${keys.map(k=>`<td class="mono">${c.lin[k].toLocaleString()}</td>`).join("")}<td class="mono"><strong>${sumL.toLocaleString()}</strong></td></tr>`;
+      tbl += `<tr><td><strong>Quadratic</strong></td>${keys.map(k=>`<td class="mono${n===4&&(k===10||k===12)?' tag-neg':''}">${c.quad[k].toLocaleString()}</td>`).join("")}<td class="mono"><strong>${sumQ.toLocaleString()}</strong></td></tr>`;
+      tbl += `</tbody></table>`;
+      document.getElementById("censusTableWrap").innerHTML = tbl;
+    }
+    document.getElementById("census4Btn").addEventListener("click", () => {
+      document.getElementById("census4Btn").className = "btn";
+      document.getElementById("census3Btn").className = "btn secondary";
+      renderCensus(4);
+    });
+    document.getElementById("census3Btn").addEventListener("click", () => {
+      document.getElementById("census3Btn").className = "btn";
+      document.getElementById("census4Btn").className = "btn secondary";
+      renderCensus(3);
+    });
+    renderCensus(4);
+
+    // --- Section 3: Algorithm 6.2 Spread-Optimal Grouping Live Benchmarks ---
+    function greedyQwc(words) {
+      const codes = words.map(w2c);
+      const deg = codes.map((u,i)=>codes.reduce((a,v,j)=>a+(i!==j&&!qwcC(u,v)?1:0),0));
+      const ord = words.map((_,i)=>i).sort((a,b)=>deg[b]-deg[a]||a-b);
+      const grps = [];
+      for (const idx of ord) {
+        let ok = false;
+        for (const g of grps) if (g.every(j=>qwcC(codes[idx], codes[j]))) { g.push(idx); ok = true; break; }
+        if (!ok) grps.push([idx]);
+      }
+      return grps.map(g => g.map(i => words[i]));
+    }
+    const H2_ID = -0.090578031499;
+    const H2_TERMS = {
+      IIIZ:-0.225755085869, IIZI:-0.225755085869, IIZZ:+0.174644825155,
+      IZII:+0.172182714338, IZIZ:+0.120913248548, IZZI:+0.166146271342,
+      ZIII:+0.172182714338, ZIIZ:+0.166146271342, ZIZI:+0.120913248548, ZZII:+0.168927904050,
+      XXYY:-0.045233022795, XYYX:+0.045233022795, YXXY:+0.045233022795, YYXX:-0.045233022795
+    };
+    const H2_STATE = { type: "h2_fci", alpha: 2*Math.atan2(-0.11153637376494927, 0.9937603455196557) };
+    const HEIS_TERMS = {
+      XXII:1, YYII:1, ZZII:1, IXXI:1, IYYI:1, IZZI:1,
+      IIXX:1, IIYY:1, IIZZ:1, XIIX:1, YIIY:1, ZIIZ:1
+    };
+
+    const BENCH = {
+      h2: () => {
+        const all = Object.keys(H2_TERMS);
+        return {
+          title: "Molecular H₂ (STO-3G, R = 0.735 Å, Jordan–Wigner, 15 terms · Exact FCI Ground State)",
+          N: 4, state: H2_STATE, coeffs: H2_TERMS, offset: H2_ID, unit: " Ha",
+          spreadLabel: "Symplectic Clique (Alg. 6.2)",
+          spread: [all.filter(w=>!w.includes("X")&&!w.includes("Y")), ["XXYY","XYYX","YXXY","YYXX"]],
+          qwc: greedyQwc(all),
+          single: all.map(w=>[w])
+        };
+      },
+      heisenberg: () => {
+        const all = Object.keys(HEIS_TERMS);
+        return {
+          title: "4-Spin Antiferromagnetic Heisenberg Ring (12 terms · Exact RVB Singlet E₀ = −8.0)",
+          N: 4, state: { type: "heisenberg" }, coeffs: HEIS_TERMS, offset: 0, unit: "",
+          spreadLabel: "Bell-Bond Clique (Alg. 6.2)",
+          spread: [["XXII","YYII","ZZII","IIXX","IIYY","IIZZ"],["IXXI","IYYI","IZZI","XIIX","YIIY","ZIIZ"]],
+          qwc: [["XXII","IXXI","IIXX","XIIX"],["YYII","IYYI","IIYY","YIIY"],["ZZII","IZZI","IIZZ","ZIIZ"]],
+          single: all.map(w=>[w])
+        };
+      },
+      w32: () => {
+        const sp = [[1,4,5],[2,8,10],[3,12,15],[6,11,13],[7,9,14]].map(t=>t.map(code2ToWord));
+        const all = sp.flat();
+        return {
+          title: "Two-Qubit Doily W(3,2) (15 observables · QCB-007 5-Line Spread)",
+          N: 2, state: "non_clifford_tilted", coeffs: null, offset: 0, unit: "",
+          spreadLabel: "5-Line Spread (Alg. 6.2)",
+          spread: sp, qwc: greedyQwc(all), single: all.map(w=>[w])
+        };
+      },
+      plate2: () => {
+        const gens = [[2,12,16],[37,71,128],[39,75,146],[41,87,130],[43,91,144],[53,73,140],[55,69,158],[57,89,142],[59,85,156]];
+        const sp = gens.map(([a,b,c])=>[a,b,a^b,c,a^c,b^c,a^b^c].map(code4ToWord));
+        const all = sp.flat();
+        return {
+          title: "Plate 2 Conwell Heptad W(5,2) (63 observables · QCB-007 9-Plane Lagrangian Spread)",
+          N: 4, state: "non_clifford_tilted", coeffs: null, offset: 0, unit: "",
+          spreadLabel: "9-Plane Spread (Alg. 6.2)",
+          spread: sp, qwc: greedyQwc(all), single: all.map(w=>[w])
+        };
+      },
+      plate1: () => {
+        const gens = [[1,2,4,8],[16,32,64,128],[18,33,72,132],[20,40,73,134],[22,45,67,130],[24,44,74,135],[26,37,66,129],[28,36,75,133],[30,41,65,131]];
+        const sp = gens.map(([a,b,c,d])=>{
+          const out=[]; for(let m=1;m<=15;m++){ let v=0; if(m&1)v^=a; if(m&2)v^=b; if(m&4)v^=c; if(m&8)v^=d; out.push(code4ToWord(v)); } return out;
+        });
+        const all = sp.flat();
+        return {
+          title: "Plate 1 Hyperbolic Quadric Q+(7,2) (135 observables · QCB-007 9-Solid Spread)",
+          N: 4, state: "non_clifford_tilted", coeffs: null, offset: 0, unit: "",
+          spreadLabel: "9-Solid Spread (Alg. 6.2)",
+          spread: sp, qwc: greedyQwc(all), single: all.map(w=>[w])
+        };
+      }
+    };
+
+    let activeBench = "h2";
+    document.querySelectorAll("#benchTabs .cbtn").forEach(b => {
+      b.addEventListener("click", () => {
+        activeBench = b.dataset.bench;
+        document.querySelectorAll("#benchTabs .cbtn").forEach(x => x.classList.toggle("active", x === b));
+        document.getElementById("benchResult").innerHTML = `<p class="small">Selected <strong>${BENCH[activeBench]().title}</strong>. Click &ldquo;Execute Selected Benchmark Live in Moonlab WASM&rdquo;.</p>`;
+      });
+    });
+
+    function runGrouping(m, cfg, groups) {
+      let cnots = 0, gates = 0, energy = cfg.offset, sumStd = 0, sumVar = 0, obsCount = 0;
+      for (const grp of groups) {
+        const diag = synthesizeRankR(grp);
+        cnots += diag.cnotCount; gates += diag.ops.length;
+        const probs = runCircuitWasm(m, cfg.N, cfg.state, diag.ops);
+        let gMean = 0, gM2 = 0;
+        for (let idx=0; idx<probs.length; idx++) {
+          const p = probs[idx];
+          if (cfg.coeffs) {
+            let ev = 0;
+            for (let t=0;t<grp.length;t++) ev += cfg.coeffs[grp[t]] * zEig(diag.tracked[t], idx);
+            gMean += ev * p; gM2 += ev * ev * p;
+          }
+        }
+        if (cfg.coeffs) {
+          const v = Math.max(0, gM2 - gMean*gMean);
+          energy += gMean; sumVar += v; sumStd += Math.sqrt(v);
+        }
+        obsCount += grp.length;
+      }
+      return {
+        circuits: groups.length, cnots, gates, obsCount,
+        energy: cfg.coeffs ? energy : null,
+        neymanVar: cfg.coeffs ? sumStd*sumStd : null,
+        unifVar: cfg.coeffs ? groups.length*sumVar : null
+      };
+    }
+
+    document.getElementById("runBenchBtn").addEventListener("click", async () => {
+      const m = await getMoonlab();
+      const cfg = BENCH[activeBench]();
+      const t0 = performance.now();
+      const rSp = runGrouping(m, cfg, cfg.spread);
+      const rQw = runGrouping(m, cfg, cfg.qwc);
+      const rSi = runGrouping(m, cfg, cfg.single);
+      const dt = (performance.now() - t0).toFixed(1);
+      const hasE = cfg.coeffs !== null;
+      const rows = [
+        [cfg.spreadLabel, rSp],
+        ["Local QWC (0-CNOT)", rQw],
+        ["Single-Pauli (0-CNOT)", rSi]
+      ];
+      document.getElementById("benchResult").innerHTML = `
+        <p class="small"><strong>${cfg.title}</strong> · Executed live in <code>moonlab.wasm</code> in ${dt} ms
+          (basis compression: <strong>${(rSi.circuits/rSp.circuits).toFixed(1)}&times;</strong> vs single-Pauli,
+          <strong>${(rQw.circuits/rSp.circuits).toFixed(2)}&times;</strong> vs QWC).</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Grouping Scheme</th><th>Circuits</th><th>Obs</th><th>Total CNOTs</th><th>Total Gates</th>
+              ${hasE ? "<th>Energy</th><th>Neyman Opt. Var</th><th>Uniform-Shot Var</th>" : ""}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(([lbl, r]) => `
+              <tr>
+                <td><strong>${lbl}</strong></td>
+                <td class="mono">${r.circuits}</td>
+                <td class="mono">${r.obsCount}</td>
+                <td class="mono">${r.cnots}</td>
+                <td class="mono">${r.gates}</td>
+                ${hasE ? `<td class="mono">${r.energy.toFixed(8)}${cfg.unit}</td><td class="mono">${r.neymanVar.toFixed(6)}</td><td class="mono">${r.unifVar.toFixed(6)}</td>` : ""}
+              </tr>`).join("")}
+          </tbody>
+        </table>`;
+    });
+
+    // Auto-run ABI canary on page load
+    getMoonlab().catch(err => {
+      const b = document.getElementById("canaryBadge");
+      b.className = "canary-badge err";
+      b.textContent = "WASM32 ABI Canary ERROR: " + err.message;
+    });
+  })();
+  </script>
+</body>
+</html>

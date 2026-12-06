@@ -7,6 +7,8 @@ public import PauliDoilyBridge.DoilyContextuality
 public import PauliDoilyBridge.EightQubitSplits
 public import PauliDoilyBridge.BridgeContracts
 public import PauliDoilyBridge.SanigaGeometries
+public import PauliDoilyBridge.UniversalDoilies
+public import PauliDoilyBridge.UniversalRealSolids
 
 /-!
 # Adversarial Refutations & Sharpness Bounds (`PauliDoilyBridge.AdversarialTests`)
@@ -18,6 +20,7 @@ sign/wire/cut mutations are rejected. Strictly zero `Classical.choice`.
 namespace PauliDoilyBridge.AdversarialTests
 
 open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts SanigaGeometries
+open UniversalDoilies UniversalRealSolids
 
 /-- Sharpness: demanding `doilyMisses f ≥ 4` for all assignments is FALSE. -/
 public theorem adv1_doily_not_ge_4 :
@@ -74,5 +77,42 @@ public theorem adv8_saniga_noncommuting_offset_and_no_cone_cut :
       gf2Rank4 (pairingMatrix l) == 4 && projectedRealCount l == 7).length = 0) ∧
     (octadPoleCodes.all fun p => !comm4 p octadCenterCode) = true := by
   decide
+
+/-- Adversarial refutation for `QCB-006`: no linear doily at ANY qubit count `N` can have an even
+    number of negative lines (`4, 6, 8, 10, 12`), and NO 4-qubit quadratic doily attains `10` or `12`. -/
+public theorem adv9_linear_parity_lock_even_impossible_and_4q_gap_10_12 :
+    (∀ g0 g1 g2 g3 : PauliWord, SympBasis g0 g1 g2 g3 →
+      negCountOfSign (linearDoilySign g0 g1 g2 g3) ≠ 4 ∧
+      negCountOfSign (linearDoilySign g0 g1 g2 g3) ≠ 6 ∧
+      negCountOfSign (linearDoilySign g0 g1 g2 g3) ≠ 8 ∧
+      negCountOfSign (linearDoilySign g0 g1 g2 g3) ≠ 10 ∧
+      negCountOfSign (linearDoilySign g0 g1 g2 g3) ≠ 12) ∧
+    census4QQuadratic.getD 7 999 = 0 ∧
+    census4QQuadratic.getD 9 999 = 0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro g0 g1 g2 g3 hb
+    have hodd := (t6b_all_n_linear_doily_rigidity_and_parity_lock g0 g1 g2 g3 hb).2.2.2.1
+    exact ⟨(fun h => by rw [h] at hodd; cases hodd),
+           (fun h => by rw [h] at hodd; cases hodd),
+           (fun h => by rw [h] at hodd; cases hodd),
+           (fun h => by rw [h] at hodd; cases hodd),
+           (fun h => by rw [h] at hodd; cases hodd)⟩
+  · rw [t6d_three_and_four_qubit_exhaustive_census_and_lacunary_gap.2.2.2.2.2.2.2.2.2.2.2.1]; rfl
+  · rw [t6d_three_and_four_qubit_exhaustive_census_and_lacunary_gap.2.2.2.2.2.2.2.2.2.2.2.1]; rfl
+
+/-- Adversarial refutation for `QCB-007`: no rank-4 linear doily at ANY qubit count `N` can have
+    a degenerate cone real section (`7` or `11` real points), and clique covers below `(5, 9, 9)` fail. -/
+public theorem adv10_all_n_no_degenerate_cone_and_spread_sharp :
+    (∀ g0 g1 g2 g3 : PauliWord, SympBasis g0 g1 g2 g3 →
+      realPointCountOfBasis g0 g1 g2 g3 ≠ 7 ∧
+      realPointCountOfBasis g0 g1 g2 g3 ≠ 11) ∧
+    ¬ (15 ≤ 4 * 3) ∧
+    ¬ (63 ≤ 8 * 7) ∧
+    ¬ (135 ≤ 8 * 15) := by
+  refine ⟨?_, by decide, by decide, by decide⟩
+  intro g0 g1 g2 g3 hb
+  rcases sympBasis_zero_cones hb with ⟨h9, _⟩ | ⟨h5, _⟩
+  · exact ⟨(fun h => by rw [h9] at h; cases h), (fun h => by rw [h9] at h; cases h)⟩
+  · exact ⟨(fun h => by rw [h5] at h; cases h), (fun h => by rw [h5] at h; cases h)⟩
 
 end PauliDoilyBridge.AdversarialTests

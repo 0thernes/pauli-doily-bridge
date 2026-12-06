@@ -62,16 +62,16 @@
 \newcommand{\CC}{\mathcal{C}}
 \newcommand{\code}[1]{\textup{\texttt{#1}}}
 
-\title[Pauli--Doily Contextuality and Multi-Engine Verification (v1.2.0)]{%
-  Machine-Checked Pauli--Doily Contextuality, Eight-Qubit Solid Factorizations,%
-  \\Saniga Four-Qubit Plates, and Multi-Engine Quantum-Simulator Verification}
+\title[Pauli--Doily Contextuality and Multi-Engine Verification (v2.0.0)]{%
+  Machine-Checked All-$N$ Pauli--Doily Cohomology, Real-Solid Zero-Cone Theorems,%
+  \\Saniga Four-Qubit Plates, and Spread-Optimal Moonlab WASM Verification}
 
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, WA, USA}
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 4, 2026 (Version 1.2.0; release tag \code{v1.2.0})}
+\date{December 6, 2026 (Version 2.0.0; release tag \code{v2.0.0})}
 
 \subjclass[2020]{Primary 81P13, 51E12; Secondary 68V20, 81P68, 81V73}
 \keywords{Pauli contextuality, generalized quadrangle $\GQ(2,2)$, symplectic polar spaces,
@@ -84,46 +84,36 @@
 We formulate, prove, and cross-verify an end-to-end algebraic, geometric, and software bridge
 linking finite-geometry Pauli contextuality with classical quantum-circuit simulation,
 commuting Hamiltonian measurement grouping, and spin-response spectroscopy. Every algebraic and
-combinatorial theorem is mechanized in zero-Mathlib Lean~4.35.0 via constructive proofs lying
-strictly within \code{[propext, Quot.sound]}---with zero \code{Classical.choice}, zero
-\code{sorry}, and zero compiler-trusted decision tactics (\code{bv\_decide}/\code{native\_decide})---closing
-five formal verification challenges (\code{QCB-001}--\code{QCB-005}) across $38$ audited
-declarations ($24$ Palomar Comparator targets) replayed independently through six Lean proof
-checkers (\code{lean}, \code{leanchecker-paranoid}, \code{lean4lean}, \code{nanoda},
-\code{con-leche}, and \code{con-ron}). Specifically:
-(i)~we derive exact single-qubit and arbitrary-width $n$-qubit Pauli multiplication,
-commutation, even phase-sum parity, and triple-sign symmetry directly from $2\times 2$
-matrices over the Gaussian integers $\Z[\iu]$;
-(ii)~we establish purely in-kernel that the two-qubit doily $\WW(3,2)\cong\GQ(2,2)$ has exact
-contextuality degree $d=3$ by $4$-uniform double counting over its $10$ embedded Peres--Mermin
-grids and attains $d=3$ on exactly $16\times 40 = 640$ of the $2^{15}=32{,}768$ deterministic
-valuation sheets via its $4$-bit linear gauge quotient;
-(iii)~we classify all $35$ balanced $4+4$ qubit factorizations of the eight-qubit totally
-isotropic real $\PG(3,2)$ solid inside $\QQ^+(15,2)$, proving complementary pairing symmetry
-$\Omega_L=\Omega_R$, the exact alternating-rank census $\{0:1,\;2:18,\;4:16\}$, an $8$-edge
-slot-pair parity characterization of rank~$4$, and complete certification of all $32$ projected
-four-qubit linear doilies ($d=3$, $640$ optimal sheets each, negative-line histogram
-$\{3:3,\;5:16,\;7:13\}$);
-(iv)~we prove exact DIMACS CNF parity equivalence, identically vanishing wrong-parity Born
-probability mass, the discrete spectral Cauchy--Schwarz bound $M_{-1}^2 \le M_0 g$ for the
-quantum geometric metric, and algebraic bounds for audited Bell-test defects; and
-(v)~we prove the pointwise quadric-isometry dichotomy $q_4(u_L)=q_4(u_R)$ across all $16$
-rank-$4$ cuts---splitting them into $12$ hyperbolic Peres--Mermin grid sections $\QQ^+(3,2)$
-(including \code{1236|4578}) and $4$ elliptic ovoid sections $\QQ^-(3,2)$ (including
-\code{1678|2345} and \code{1235|4678}), with zero degenerate cones---together with exact
-kernel formalizations of Metod Saniga's three four-qubit geometric plates (the $15$-fold
-Singer-cycle PPIG of $\QQ^+(7,2)$, the $4$-qubit Conwell heptad $\WW(5,2)$ and its embedded
-$35$-point Klein quadric $\QQ^+(5,2)$, and the $9$-PPIG octad of $8$ troilies around
-\code{YZYZ} with line multiplicity histogram $\{0:35,\;1:840,\;2:420,\;3:280\}$).
-All $33$ certified doilies ($495$ contexts) and all three four-qubit Saniga plates ($1{,}890$
-distinct contexts) are cross-verified across Safe Rust, strict ISO~C11 (ASan/UBSan plus
-$100{,}000$ fuzz iterations), Python/NumPy dense projectors, an independent naive reference
-oracle, and live Clifford-diagonalized execution in pinned Tsotchke Moonlab WebAssembly~1.2.1
-($7{,}740$ total circuits, $60{,}280$ Clifford gates, $61{,}920$ joint Born probabilities,
-maximum absolute discrepancy $1.11\times 10^{-15}$ on doilies and $9.99\times 10^{-16}$ on
-Saniga's three plates, exact zero wrong-parity mass).
-\emph{Notice: this manuscript (v1.2.0) is an independent research preprint developed with
-disclosed AI assistance and has not undergone external peer review.}
+combinatorial theorem is mechanized in zero-Mathlib Lean~4.35.0 strictly within
+\code{[propext, Quot.sound]}---zero \code{Classical.choice}, zero \code{sorry}, and zero
+compiler-trusted tactics (\code{bv\_decide}/\code{native\_decide})---closing seven challenges
+(\code{QCB-001}--\code{QCB-007}) across $49$ audited declarations ($31$ Palomar targets)
+replayed through six independent Lean kernels. We prove:
+(i)~exact single- and $n$-qubit Pauli algebra from $2\times 2$ matrices over $\Z[\iu]$;
+(ii)~exact degree $d=3$ and $640$ optimal sheets on $\WW(3,2)\cong\GQ(2,2)$;
+(iii)~complete classification of all $35$ balanced $4+4$ cuts of the eight-qubit real
+$\PG(3,2)$ solid in $\QQ^+(15,2)$ ($\Omega_L=\Omega_R$, rank census $\{0:1,2:18,4:16\}$,
+$8$-edge parity law, $32$ projected doilies with $d=3$, $640$ optima, and $12$-grid/$4$-ovoid
+quadric isometry) plus Metod Saniga's three four-qubit plates (PPIG $\QQ^+(7,2)$, Conwell
+heptad $\WW(5,2)$/Klein $\QQ^+(5,2)$, and $9$-PPIG octad of $8$ troilies);
+(iv)~DIMACS parity, identically zero wrong-parity Born mass, and the spectral Cauchy--Schwarz
+bound $M_{-1}^2\le M_0 g$;
+(v)~\textbf{All-$N$ Universal Doily Cohomology Rigidity} (\code{QCB-006}): exact $10$-line
+coboundary inversion ($d=3$, $640$ optima, $3\le n^-\le 12$), the \textbf{All-$N$ Linear Parity
+Lock} ($n^-\in\{3,5,7,9,11\}$), quadratic-twist parity rupture ($N=3$: $4,6$; $N=4$: $11$;
+$N=5$: $10$ and anti-doily $12$), and exhaustive $3$-qubit ($336$/$1{,}008$) and $4$-qubit
+($91{,}392$/$1{,}370{,}880$) censuses proving the exact \textbf{$4$-qubit $\{10,12\}$ lacunary
+gap}; and
+(vi)~\textbf{All-$n$ Universal Real-Solid Factorization and Zero-Cone Theorems} plus
+spread-optimal clique covers (\code{QCB-007}: $5$, $9$, $9$ bases on $\WW(3,2)$, $\WW(5,2)$,
+$\QQ^+(7,2)$). Five independent engines (Lean, Safe Rust, ISO~C11 with ASan/UBSan and $100\mathrm{k}$
+fuzz, Python/NumPy, and pinned Tsotchke Moonlab WASM~1.2.1 guarded by a $6$-probe WASM32 ABI
+canary) cross-verify all $33$ baseline doilies, Saniga's three plates, all $1{,}462{,}272$
+four-qubit doilies, all $10$ realizable doily classes ($n^-=3,\dots,12$), and rank-$r$
+stabilizer groupings on $\mathrm{H}_2$ (STO-3G) and the $4$-spin Heisenberg ring ($8{,}190$
+circuits, $65{,}520$ Born probabilities, max error $1.11\times 10^{-15}$, zero wrong-parity
+mass).
+\emph{Notice: this preprint (v2.0.0) is AI-assisted and has not undergone external peer review.}
 \end{abstract}
 
 \maketitle
@@ -827,12 +817,279 @@ pairs are rejected.
 
 \FloatBarrier
 
+\section{All-$N$ Universal Doily Cohomology and the 4-Qubit $\{10,12\}$ Lacunary Gap}\label{sec:universal-doilies}
+
+Muller, Saniga, Giorgetti, de~Boutray, and Holweck~\cite{muller2022multiqubit,muller2024bounds}
+enumerated all linear multi-qubit doilies by rank and observed that every linear doily up to five
+qubits exhibits an odd number of negative lines. Challenge~\code{QCB-006}
+(\code{UniversalDoilies.lean}, \code{UniversalDoiliesData.lean}) establishes the complete
+all-$N$ cohomology rigidity, linear parity lock, quadratic-twist coboundary law, and exhaustive
+$3$- and $4$-qubit censuses purely inside the Lean~4.35.0 kernel without \code{Classical.choice}.
+
+Let $\mathcal{L}_{\GQ}=\{(a_i,b_i,c_i)\}_{i=0}^{14}$ denote the canonical $15$ lines of
+$\GQ(2,2)$ on point indices $m\in\{1,\dots,15\}$ and let
+$\delta\colon\F_2^{15}\to\F_2^{15}$, $(\delta s)_i = s_{a_i}\oplus s_{b_i}\oplus s_{c_i}$, be
+the incidence coboundary operator. For any $N\ge 2$, a tuple $(g_0,g_1,g_2,g_3)$ of length-$N$
+Pauli words is a \emph{symplectic $4$-basis} (\code{SympBasis}) if $\comm(g_0,g_1)=\mathrm{false}$,
+$\comm(g_2,g_3)=\mathrm{false}$, and $\comm(g_i,g_j)=\mathrm{true}$ for $i\in\{0,1\}$,
+$j\in\{2,3\}$; its $15$ nonzero $\F_2$-combinations $w(m)=\bigoplus_{b=0}^3 m_b g_b$ form an
+$N$-qubit \emph{linear doily} with sign vector $\nu_L(i)=\negp(w(a_i),w(b_i))$. Given any pole
+$p\in\WW(2N-1,2)$ commuting with $g_0,\dots,g_3$ and any of the $16$ non-degenerate quadratic
+forms $q_c(m) = (m_0 m_1 \oplus m_2 m_3) \oplus \langle c, m\rangle$ ($c\in\{0,\dots,15\}$)
+polarizing to the canonical $\WW(3,2)$ alternating form, the \emph{quadratic-twisted doily}
+$\tilde{w}_c(m) = w(m)\oplus q_c(m)p$ satisfies $\tilde{w}_c(a_i)\oplus\tilde{w}_c(b_i)=\tilde{w}_c(c_i)$
+on every line $(a_i,b_i,c_i)\in\mathcal{L}_{\GQ}$ because $q_c$ is linear on totally isotropic
+lines~\cite{payne2009finite}.
+
+\begin{theorem}[Universal All-$N$ Doily Cohomology, Parity Lock, and 4Q Lacunary Gap, \code{QCB-006}, Lean \code{T6a}--\code{T6d}]\label{thm:universal-doilies}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{$\GQ(2,2)$ cohomology exactness (\code{t6a}):} For \emph{every} sign vector
+        $\nu\in\F_2^{15}$ whose $10$ embedded Peres--Mermin grids all have odd parity, the
+        closed-form $10$-line coboundary inverse $s = \mathrm{pointSwitchOfSign}(\nu)$ satisfies
+        $\nu = \nu_{\mathrm{std}}\oplus\delta s$ identically on all $15$ lines. Consequently every
+        such $\nu$ has exact contextuality degree $d(\nu)=3$, exact optimal-sheet count
+        $|\{f\in\F_2^{15}:\miss_\nu(f)=3\}|=640$ (via the involution $f\mapsto f\oplus s$), and
+        tight negativity bounds $3\le n^-(\nu)\le 12$.
+  \item \textbf{All-$N$ linear doily rigidity and parity lock (\code{t6b}):} For \emph{every}
+        $N\in\N$ and \emph{every} symplectic $4$-basis $(g_0,g_1,g_2,g_3)$ of length~$N$, all
+        $10$ grid parities of $\nu_L$ are odd (whence $d(\nu_L)=3$, $640$ optima, and
+        $3\le n^-(\nu_L)\le 12$), and moreover the \textbf{All-$N$ Linear Parity Lock} holds:
+        \[
+          n^-(\nu_L) \equiv 1 \pmod{2}, \qquad\text{so}\qquad n^-(\nu_L)\in\{3,5,7,9,11\}.
+        \]
+  \item \textbf{All-$N$ quadratic-twist coboundary law and parity-lock rupture (\code{t6c}):}
+        For \emph{every} $N\in\N$, symplectic $4$-basis $(g_0,g_1,g_2,g_3)$, commuting pole $p$
+        of length~$N$, and $c\in\{0,\dots,15\}$, the quadratic doily sign vector satisfies the
+        exact coboundary shift $\nu_Q = \nu_L \oplus \delta(s_{q_c,p})$ where
+        $s_{q_c,p}(m) = q_c(m)\wedge \negp(w(m),p)$. Hence every $N$-qubit quadratic doily retains
+        all $10$ odd grid parities, $d=3$, $640$ optima, and $3\le n^-\le 12$, while explicit
+        witnesses rupture the linear parity lock at $N=3$ ($n^-=4,6$), realize $n^-=11$ linearly
+        at $N=4$, and unlock $n^-=10$ and the maximal \textbf{anti-doily} $n^-=12$ at $N=5$.
+  \item \textbf{Exhaustive $3$- and $4$-qubit censuses and the 4Q $\{10,12\}$ lacunary gap (\code{t6d}):}
+        In $\WW(5,2)$ ($N=3$), the exact negative-line histograms over all $336$ linear and
+        $1{,}008$ quadratic doilies are $\{3:147,\;5:162,\;7:27\}$ and
+        $\{3:333,\;4:324,\;5:162,\;6:108,\;7:81\}$. In $\WW(7,2)$ ($N=4$), the exact censuses over
+        all $91{,}392$ linear and $1{,}370{,}880$ quadratic doilies (Table~\ref{tab:4q-census})
+        confirm zero even linear doilies, match~\cite{muller2022multiqubit} on all $91{,}392$
+        linear doilies, and prove the exact \textbf{$4$-qubit $\{10,12\}$ lacunary gap}: zero
+        four-qubit quadratic (or linear) doilies realize $n^-=10$ or $n^-=12$, even though
+        $n^-=11$ occurs $324$ times linearly and $972$ times quadratically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), fixing a spanning forest of $5$ points $\{1,2,3,4,8\}$ to $0$ determines $s(m)$ uniquely
+on the remaining $10$ points from lines $0$--$9$; the $5$ remaining lines $10$--$14$ follow by
+XOR-cancellation from the $5$ independent Peres--Mermin grid parities $g_0,g_3,g_4,g_5,g_8$.
+Because $\miss_{\nu_{\mathrm{std}}\oplus\delta s}(f) = \miss_{\nu_{\mathrm{std}}}(f\oplus s)$,
+$f\mapsto f\oplus s$ bijects optimal sheets with the $640$ optimal sheets of $\nu_{\mathrm{std}}$,
+and $3\le n^-(\nu) = \miss_\nu(0) \le 15 - \miss_\nu(\text{all-flip}) \le 12$.
+For~(b), single-qubit case analysis over $\PP_1^4$ ($256$ tuples) establishes two additive slot
+identities modulo~$4$: for each grid $k\in\{0,\dots,9\}$, the sum of the $6$ line phases modulo~$4$
+equals $2\sum_{(r,s)\in M_k}\clash(g_r,g_s)\bmod 4$ with $M_k$ always containing $(g_2,g_3)$ and
+never $(g_0,g_1)$, and the sum of all $15$ line phases modulo~$4$ equals $2\clash(g_2,g_3)\bmod 4$.
+Structural induction on qubit width $N$ lifts both congruences to arbitrary $N\in\N$: since
+$\clash(g_2,g_3)\equiv 1\pmod 2$ and cross-pair clashes are even, every grid sums to $2\pmod 4$
+(odd parity) and all $15$ lines sum to $2\pmod 4$, forcing $n^-(\nu_L)\equiv 1\pmod 2$.
+For~(c), single-qubit phase identities over $\PP_1^3$ lifted by induction on $N$ verify
+$\nu_Q(i)=\nu_L(i)\oplus s_{q_c,p}(a_i)\oplus s_{q_c,p}(b_i)\oplus s_{q_c,p}(c_i)$ whenever
+$p$ commutes with $g_0,\dots,g_3$; coboundary shifts preserve all $10$ grid parities identically.
+For~(d), every quadratic doily in $\WW(7,2)$ has a unique radical pole $p\in\WW(7,2)$ ($255$
+poles partitioned into weight orbits $12+54+108+81=255$ under the sign-preserving group
+$(C_3^4\times\langle\tau_{XY}\rangle)\rtimes S_4$ of order $3{,}888$), a unique hyperbolic line
+$H\subset p^\perp/\langle p\rangle$ ($336$ lines partitioned into $23+19+16=58$ stabilizer
+orbits for weight-$2,3,4$ poles, while weight-$1$ poles leave signs invariant), and one of $16$
+quadratic twists ($255\times 336\times 16=1{,}370{,}880$), while linear shifts $\lambda_c(m)p$
+cover each of the $91{,}392$ linear doilies exactly $15$ times ($255\times 336\times 16/15=91{,}392$).
+All orbit partitions and histogram sums are verified in-kernel in \code{UniversalDoilies.lean}
+(\code{t6a}--\code{t6d}) and independently confirmed by zero-shortcut brute-force enumeration in
+Safe Rust ($0.15\,\mathrm{s}$) and strict ISO~C11 (matching frontier digest
+\code{6f9838ae5dbc90c6}).
+\end{proof}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exhaustive $3$- and $4$-qubit linear and quadratic doily censuses by negative-line
+    count $n^-$ (\code{QCB-006}, \code{t6d}; Rust/C11 digest \code{6f9838ae5dbc90c6}).}
+  \label{tab:4q-census}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrrrrrrrrr@{}}
+    \toprule
+    Family & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$ & Total \\
+    \midrule
+    3Q Linear & $147$ & $0$ & $162$ & $0$ & $27$ & $0$ & $0$ & $0$ & $0$ & $0$ & $336$ \\
+    3Q Quadratic & $333$ & $324$ & $162$ & $108$ & $81$ & $0$ & $0$ & $0$ & $0$ & $0$ & $1{,}008$ \\
+    4Q Linear & $22{,}596$ & $0$ & $33{,}696$ & $0$ & $32{,}184$ & $0$ & $2{,}592$ & $0$ & $324$ & $0$ & $91{,}392$ \\
+    4Q Quadratic & $210{,}204$ & $313{,}632$ & $255{,}312$ & $183{,}168$ & $240{,}408$ & $132{,}192$ & $34{,}992$ & $\mathbf{0}$ & $972$ & $\mathbf{0}$ & $1{,}370{,}880$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Live Tsotchke Moonlab WebAssembly~1.2.1 verification across all $10$ realizable doily
+    negativity classes ($n^-=3,\dots,12$; $3$ states each: $|0\dots 0\rangle$, $\mathrm{GHZ}_\iu$,
+    \code{non\_clifford\_tilted}; $450$ circuits, $3{,}600$ joint Born probabilities, max error
+    $6.11\times 10^{-16}$, zero wrong-parity mass; \nolinkurl{results/frontier_doilies_moonlab_replay.json}).}
+  \label{tab:ten-classes}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}rll>{\raggedright\arraybackslash}Xrr@{}}
+    \toprule
+    $n^-$ & $N$ & Kind & Canonical Generators / Quadratic Twist $(p,c)$ & $\langle\WW_{\mathcal{D}}\rangle$ vs.\ Cl. & Max Err \\
+    \midrule
+    $3$  & $2$ & Linear    & \code{XI, ZI, IX, IZ} & $15.0$ vs.\ $\le 9$ & $4.44\times 10^{-16}$ \\
+    $4$  & $3$ & Quadratic & \code{IIZ, IXX, XII, ZII}; $p=\code{IZZ}$, $c=0$ & $15.0$ vs.\ $\le 9$ & $2.22\times 10^{-16}$ \\
+    $5$  & $3$ & Linear    & \code{XXZ, ZII, IYY, IIZ} & $15.0$ vs.\ $\le 9$ & $4.44\times 10^{-16}$ \\
+    $6$  & $3$ & Quadratic & \code{IIZ, IXX, XII, ZII}; $p=\code{IZZ}$, $c=12$ & $15.0$ vs.\ $\le 9$ & $2.22\times 10^{-16}$ \\
+    $7$  & $4$ & Linear    & \code{IXXX, ZIIZ, XIXX, IYIZ} & $15.0$ vs.\ $\le 9$ & $5.55\times 10^{-16}$ \\
+    $8$  & $4$ & Quadratic & \code{IIXX, IZIZ, XIII, ZXXX}; $p=\code{IIZZ}$, $c=5$ & $15.0$ vs.\ $\le 9$ & $6.11\times 10^{-16}$ \\
+    $9$  & $4$ & Quadratic & \code{IXII, IZXX, XIII, ZIII}; $p=\code{IIZZ}$, $c=12$ & $15.0$ vs.\ $\le 9$ & $3.33\times 10^{-16}$ \\
+    $10$ & $5$ & Quadratic & \code{XXZXI, YZIZI, IIXZX, ZYIIY}; $p=\code{YIIZX}$, $c=7$ & $15.0$ vs.\ $\le 9$ & $5.55\times 10^{-16}$ \\
+    $11$ & $4$ & Linear    & \code{ZIZZ, ZYZY, YYYI, IZIZ} & $15.0$ vs.\ $\le 9$ & $3.33\times 10^{-16}$ \\
+    $12$ & $5$ & Anti-doily & \code{XXZXI, YZIZI, IIXZX, ZYIIY}; $p=\code{YIIZX}$, $c=12$ & $15.0$ vs.\ $\le 9$ & $4.44\times 10^{-16}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+\section{Universal All-$n$ Zero-Cone Theorem and Spread-Optimal Measurement Grouping}\label{sec:universal-solids}
+
+In version~1.2.0, Theorems~\ref{thm:rank-census} and~\ref{thm:saniga}(a) applied only to the
+explicit eight-qubit solid~\eqref{eq:solid-basis}. Challenge~\code{QCB-007}
+(\code{UniversalRealSolids.lean}) eliminates that single-solid restriction for \emph{all} qubit
+widths $n\in\N$ and \emph{every} bipartition mask $M\in\{\mathrm{true},\mathrm{false}\}^n$, and
+bridges finite-geometry spreads directly to commuting Hamiltonian measurement grouping.
+
+\begin{theorem}[All-$n$ Real-Solid Factorization, Zero-Cone Law, and Spread Optimality, \code{QCB-007}, Lean \code{T7a}--\code{T7c}]\label{thm:universal-solids}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{All-$n$ universal real-solid factorization (\code{t7a}):} For every width $n\in\N$,
+        every bipartition mask $M$ of length~$n$, and any commuting length-$n$ words $u,v$ with
+        $w_Y(u)\equiv 0\pmod 2$, the left/right projections $(u_L,u_R)$, $(v_L,v_R)$ obey
+        $\comm(u_L,v_L)=\comm(u_R,v_R)$ (complementary pairing symmetry $\Omega_L=\Omega_R$),
+        $w_Y(u_L)\equiv w_Y(u_R)\pmod 2$ (pointwise quadric isometry $q_L(u_L)=q_R(u_R)$), and
+        whenever $\comm(u_L,v_L)=\mathrm{true}$, $\negp(u_L,v_L)\oplus\negp(u_R,v_R)=\negp(u,v)$
+        (exact sign factorization $s_L s_R = s_{\mathrm{full}}$).
+  \item \textbf{All-$n$ zero-cone theorem (\code{t7b}):} For \emph{every} $N$-qubit linear doily
+        (\code{SympBasis}), the real ($w_Y\equiv 0\pmod 2$) section has point/line counts strictly
+        either $(9,6)$ (hyperbolic Peres--Mermin grid $\QQ^+(3,2)$) or $(5,0)$ (elliptic ovoid
+        $\QQ^-(3,2)$)---never a degenerate cone $(7,3)$. Moreover, whenever a mask $M$ cuts any
+        real totally isotropic $n$-qubit $\PG(3,2)$ solid into a left linear doily, the right
+        projection is automatically a linear doily of exact degree $d=3$ with identical odd
+        negative-line parity and identical real-section type ($(9,6)$ or $(5,0)$).
+  \item \textbf{Spread-optimal commuting measurement clique covers (\code{t7c}):} Any partition
+        of a Pauli observable set $S$ into $k$ pairwise-commuting cliques of size at most
+        $\alpha_{\max}$ satisfies $k\ge \lceil |S|/\alpha_{\max}\rceil$. Constructive spreads
+        attain exact equality on all three Saniga--Pauli geometries:
+        \begin{itemize}[leftmargin=1.5em]
+          \item $\WW(3,2)$ ($15$ observables, $\alpha_{\max}=3$): $5$ disjoint lines ($3.0\times$ vs.\ single-Pauli);
+          \item Plate~2 $\WW(5,2)$ ($63$ observables, $\alpha_{\max}=7$): $9$ disjoint Lagrangian
+                $\PG(2,2)$ planes ($7.0\times$ vs.\ single-Pauli);
+          \item Plate~1 $\QQ^+(7,2)$ ($135$ observables, $\alpha_{\max}=15$): $9$ disjoint real
+                $\PG(3,2)$ solids ($15.0\times$ vs.\ single-Pauli).
+        \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) follows by structural induction on $(M,u,v)$ using the slotwise identities
+$\clash(u,v)=\clash(u_L,v_L)+\clash(u_R,v_R)$, $w_Y(u)=w_Y(u_L)+w_Y(u_R)$, and
+$\mathrm{phase}(u,v)=\mathrm{phase}(u_L,v_L)+\mathrm{phase}(u_R,v_R)$.
+For~(b), structural induction over $N$ proves that for any \code{SympBasis} $(g_0,g_1,g_2,g_3)$
+and every $m\in\{1,\dots,15\}$, $w_Y(w(m))\bmod 2 = q_c(m)$ where $c_b = w_Y(g_b)\bmod 2$;
+finite evaluation over all $16$ non-degenerate forms $q_c$ confirms that every $q_c$ has
+zero-set $(9,6)$ ($10$ hyperbolic forms) or $(5,0)$ ($6$ elliptic forms) and zero cones.
+Combining with~(a) yields the full real-solid bipartition theorem for arbitrary $n$.
+For~(c), the ceiling lower bound is immediate from $|S|\le k\,\alpha_{\max}$, and exact
+disjointness, pairwise commutativity, and complete coverage of the $5$-line, $9$-plane, and
+$9$-solid spreads are kernel-checked in \code{UniversalRealSolids.lean} (\code{t7c}).
+\end{proof}
+
+\subsection{Algorithm~6.2 (Rank-$r$ Stabilizer Diagonalizer), ABI Canary, and Physical Benchmarks}
+
+Generalizing Algorithm~\ref{alg:clifford} to an arbitrary commuting clique $\CC=\{P_1,\dots,P_m\}$
+of $\F_2$-rank $r\le n$ (\textbf{Algorithm~6.2}, implemented in
+\nolinkurl{scripts/replay_frontier_moonlab_wasm.mjs} and \nolinkurl{site/frontier-doilies.html})
+proceeds in two stages: (1)~if $\CC$ is already qubit-wise commuting (QWC), single-qubit rotations
+($H$ on $X$, $S^\dagger H$ on $Y$) diagonalize all of $\CC$ with \textbf{zero $\CNOT$ gates};
+(2)~otherwise, extract an $\F_2$-independent generator basis $G_0,\dots,G_{r-1}$ and iteratively
+pivot $k=0,\dots,r-1$ on qubits outside previously fixed pivots $\{p_0,\dots,p_{k-1}\}$, mapping
+$G_k$ to pure $Z$ on non-pivot qubits and collapsing via $\CNOT(q\to p_k)$ while tracking every
+$P_j\in\CC$ under identical Clifford conjugation. Every gate at step~$k$ leaves all prior pivots
+$\pm Z_{p_j}$ untouched, terminating with all $m$ observables simultaneously $Z$-diagonal in one
+Moonlab circuit.
+
+To eliminate the WASM32 ABI struct-offset fragility documented in \code{v1.2.0}, every Moonlab
+WebAssembly replay script and browser lab now executes a $6$-probe \textbf{WASM32 Struct-Offset
+Runtime ABI Canary} (\nolinkurl{scripts/moonlab_abi_canary.mjs}) before any simulation: it
+allocates fresh states $|0\rangle$, $|1\rangle$, $|+\rangle$, $|i+\rangle$, $X_0|00\rangle$, and
+$X_1|00\rangle$, verifies 8-byte alignment of \code{HEAPU32[(ptr+8)>>2]} and exact
+\code{double \_Complex} amplitudes to $<10^{-14}$ (observed error $0.0$), and asserts that reading
+offset $+12$ fails. Table~\ref{tab:spread-bench} summarizes live Moonlab WASM execution across
+all three Saniga spreads plus two physical four-qubit Hamiltonians: molecular $\mathrm{H}_2$
+(STO-3G, $R=0.735\,\text{\AA}$, Jordan--Wigner, $15$ Pauli terms, exact FCI ground state
+$E_{\mathrm{FCI}}=-1.1373071604\,\mathrm{Ha}$) and the $4$-spin periodic antiferromagnetic
+Heisenberg ring $H=\sum_{i=0}^3(X_i X_{i+1}+Y_i Y_{i+1}+Z_i Z_{i+1})$ ($12$ terms, exact RVB
+singlet $E_0=-8.0$).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Live Moonlab WASM~1.2.1 benchmarks comparing Algorithm~6.2 spread/symplectic cliques
+    against greedy local QWC and single-Pauli grouping (max error $\le 1.11\times 10^{-15}$).}
+  \label{tab:spread-bench}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}llrrrrr@{}}
+    \toprule
+    Benchmark (State) & Scheme & Circ. & CNOT & Energy & Neyman Var & Unif.\ Var \\
+    \midrule
+    $\WW(3,2)$ ($15$ obs) & Spread / QWC / 1-P & $5$/$9$/$15$ & $2$/$0$/$0$ & --- & --- & --- \\
+    Plate~2 $\WW(5,2)$ ($63$ obs) & Spread / QWC / 1-P & $9$/$27$/$63$ & $31$/$0$/$0$ & --- & --- & --- \\
+    Plate~1 $\QQ^+(7,2)$ ($135$ obs) & Spread / QWC / 1-P & $9$/$41$/$135$ & $27$/$0$/$0$ & --- & --- & --- \\
+    \midrule
+    $\mathrm{H}_2$ STO-3G ($14$ non-$\Id$) & Clique (Alg.~6.2) & $\mathbf{2}$ & $4$ & $-1.137307$ & $0.124511$ & $\mathbf{0.124511}$ \\
+    ($R=0.735\,\text{\AA}$, FCI) & Local QWC & $5$ & $0$ & $-1.137307$ & $0.124511$ & $0.194548$ \\
+    & Single-Pauli & $14$ & $0$ & $-1.137307$ & $0.124511$ & $0.219868$ \\
+    \midrule
+    4-Spin AF Heisenberg & Bell-Bond Clique & $\mathbf{2}$ & $4$ & $-8.000000$ & $48.000000$ & $48.000000$ \\
+    ($12$ terms, RVB singlet) & Local QWC ($X,Y,Z$) & $3$ & $0$ & $-8.000000$ & $\mathbf{32.000000}$ & $\mathbf{32.000000}$ \\
+    & Single-Pauli & $12$ & $0$ & $-8.000000$ & $80.000000$ & $80.000000$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{remark}[Honest Shot-Variance Boundary and Companion Octad Closure]\label{rem:variance-honest}
+Table~\ref{tab:spread-bench} highlights a crucial physical distinction consistent
+with~\cite{crawford2021efficient}: minimizing measurement-circuit count does \emph{not}
+automatically minimize Neyman optimal shot variance $V_{\mathrm{opt}}=(\sum_g\sqrt{\Var(H_g)})^2$.
+On $\mathrm{H}_2$, the $2$-circuit clique cuts circuits $7.0\times$ vs.\ single-Pauli and
+$2.5\times$ vs.\ QWC with $4$ CNOTs, lowers uniform-shot variance $1.56\times$ vs.\ QWC
+($0.1245$ vs.\ $0.1945\,\mathrm{Ha}^2$), and matches Neyman variance exactly because all four
+$XY$ terms are perfectly correlated on the $\{|1100\rangle,|0011\rangle\}$ manifold. On the
+$SU(2)$-invariant $4$-spin Heisenberg singlet, $2$ Bell-bond cliques reduce circuits $1.5\times$
+vs.\ QWC and variance $1.67\times$ vs.\ single-Pauli, yet $3$-circuit local QWC achieves strictly
+lower Neyman variance ($32.0 < 48.0$) with $0$ CNOTs because adjacent bonds exhibit negative
+covariance within each QWC group whereas intra-dimer $XX,YY,ZZ$ terms correlate positively.
+Separately, in our companion Lean~4.35.0 repository
+\nolinkurl{0thernes/pauli-contextuality-lab} (\code{v3.6.0}, \code{OctadExact308.lean}), a
+pure-algebraic $3$-stage double-counting proof with $O^+(8,2)$ transvection transitivity closes
+the contextuality degree of Saniga's Plate~3 octad union
+$\bigcup_{i=1}^8 W_i(5,2)=\QQ^+(7,2)\setminus\{p_\star\}$ from $[303,308]$ to the \textbf{exact
+universal integer $308$} for all $135$ points $p\in\QQ^+(7,2)$, while the $9$-ovoid-quadric
+bracket $[1{,}123,1{,}358]$ remains genuinely open.
+\end{remark}
+
+\FloatBarrier
+
 \section{Multi-Kernel Audit, Claims Ledger, and Verification Boundaries}\label{sec:audit}
 
 Figure~\ref{fig:stack} summarizes the six-layer verification and provenance architecture,
 Table~\ref{tab:claims} records the numbered Claims Ledger with explicit epistemic tags, and
 Table~\ref{tab:engines} summarizes the five independent software engines agreeing on canonical
-digest \code{2d6e76ef4b00f0e0}.
+digest \code{2d6e76ef4b00f0e0} and frontier 4Q census digest \code{6f9838ae5dbc90c6}.
 
 \begin{figure}[htbp]
   \centering
@@ -858,8 +1115,10 @@ digest \code{2d6e76ef4b00f0e0}.
     C3 & \code{kernel-checked} & $35$-cut census $\{0:1,2:18,4:16\}$, $E_4$ parity, $32$ doilies $\{3:3,5:16,7:13\}$ & \code{EightQubitSplits.lean} (\code{T3a}--\code{T3e}) \\
     C4 & \code{kernel-checked} & DIMACS parity, Born wrong-parity $=0$, $M_{-1}^2\le M_0 g$, CHSH bounds & \code{BridgeContracts.lean} (\code{T4a}--\code{T4d}) \\
     C5 & \code{kernel-checked} & $12$-grid/$4$-ovoid isometry; Saniga Plates~1--3 (PPIG, Klein $\QQ^+(5,2)$, octad) & \code{SanigaGeometries.lean} (\code{T5a}--\code{T5d}) \\
-    C6 & \code{executable-exact} & $7{,}740$ Moonlab WASM circuits ($61{,}920$ probs: $33$ doilies + $3$ Saniga plates) & \code{replay\_*\_wasm.mjs} \\
-    C7 & \code{numerical\_approx} & $36$ XXZ/$\mathrm{H}_2$ grouping configs; $28$ QGTL checks; $\mathrm{Cu(NO_3)_2}$ $\nQFI=2.3\pm 0.5$ & \code{results/*\_receipt.json} \\
+    C6 & \code{kernel-checked} & All-$N$ doily cohomology, Linear Parity Lock, quad twist, 4Q $\{10,12\}$ gap ($1.46\mathrm{M}$) & \code{UniversalDoilies.lean} (\code{T6a}--\code{T6d}) \\
+    C7 & \code{kernel-checked} & All-$n$ real-solid factorization, Zero-Cone law, spread covers ($5/9/9$ bases) & \code{UniversalRealSolids.lean} (\code{T7a}--\code{T7c}) \\
+    C8 & \code{executable-exact} & $8{,}190$ Moonlab WASM circuits ($65{,}520$ probs: $33$ doilies, $3$ plates, $10$ classes) + ABI canary & \code{replay\_*\_wasm.mjs} \\
+    C9 & \code{numerical\_approx} & Alg.~6.2 spread/$\mathrm{H}_2$/Heisenberg + $36$ XXZ/$\mathrm{H}_2$ + $28$ QGTL + $\mathrm{Cu(NO_3)_2}$ $\nQFI$ & \code{results/*\_receipt.json} \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -873,11 +1132,11 @@ digest \code{2d6e76ef4b00f0e0}.
     \toprule
     Engine & Scope Certified & Primary Assurance Metric & Digest / Audit \\
     \midrule
-    Lean~4.35.0 & \code{QCB-001}--\code{005} ($38$ decls) & Strictly \code{[propext, Quot.sound]} & $6$ independent kernels \\
-    Safe Rust & $33$ doilies, $35$ cuts, controls & \code{forbid(unsafe\_code)}, $0$ deps, $3$-OS & \code{2d6e76ef4b00f0e0} \\
-    ISO~C11 & $33$ doilies, $35$ cuts, $10^5$ fuzz & \code{-Werror -Wpedantic}, ASan/UBSan & \code{2d6e76ef4b00f0e0} \\
-    Python/NumPy & $31{,}680$ dense probs + \code{QCB-005} & Norm err $4.44\times 10^{-16}$; Hypothesis; $6/6$ mut & \code{2d6e76ef4b00f0e0} \\
-    Moonlab WASM & $7{,}740$ Clifford circuits ($61{,}920$ probs) & Diff $\le 1.11\times 10^{-15}$; wrong-par $=0$ & \code{2d6e76ef4b00f0e0} \\
+    Lean~4.35.0 & \code{QCB-001}--\code{007} ($49$ decls, $31$ targets) & Strictly \code{[propext, Quot.sound]} & $6$ independent kernels \\
+    Safe Rust & $33$ doilies, $35$ cuts, $1.46\mathrm{M}$ 4Q census, $10$ classes & \code{forbid(unsafe\_code)}, $0$ deps, $3$-OS & \code{2d6e76ef}/\code{6f9838ae} \\
+    ISO~C11 & $33$ doilies, $1.46\mathrm{M}$ 4Q census, $10^5$ fuzz & \code{-Werror -Wpedantic}, ASan/UBSan & \code{2d6e76ef}/\code{6f9838ae} \\
+    Python/NumPy & $31{,}680$ dense probs + \code{QCB-005}--\code{007} & Norm err $4.44\times 10^{-16}$; Hypothesis; $6/6$ mut & \code{2d6e76ef4b00f0e0} \\
+    Moonlab WASM & $8{,}190$ circuits + Alg.~6.2 ($65{,}520$ probs) & ABI canary $6/6$; diff $\le 1.11\times 10^{-15}$ & \code{2d6e76ef4b00f0e0} \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -890,13 +1149,19 @@ digest \code{2d6e76ef4b00f0e0}.
   \item \textbf{Classical simulation boundary:} All Moonlab WebAssembly and QGTL runs execute
         on classical CPU hardware using pinned upstream artifacts (\nolinkurl{tsotchke/moonlab}
         \code{cd3b2347}); no physical quantum hardware or quantum advantage is claimed.
-  \item \textbf{Specific eight-qubit solid:} Theorems~\ref{thm:rank-census} and~\ref{thm:32doilies}
-        certify the explicit real totally isotropic $\PG(3,2)$ solid~\eqref{eq:solid-basis}.
-        Classification of arbitrary non-isomorphic solids in $\WW(15,2)$ is outside this release.
+  \item \textbf{WASM32 ABI hardening (formerly an open risk):} Direct memory reads of
+        \code{HEAPU32[(ptr+8)>>2]} are now guarded by our $6$-probe runtime ABI canary
+        (\nolinkurl{scripts/moonlab_abi_canary.mjs}) across every script and browser lab; an
+        upstream struct-layout change will fail loudly before any measurement executes.
+  \item \textbf{Arbitrary solids and higher $N$:} Challenge~\code{QCB-007} eliminates the
+        \code{v1.2.0} single-solid restriction by proving factorization and zero-cone dichotomy
+        for \emph{every} real solid of \emph{every} width $n\in\N$. Exhaustive census of all
+        $N\ge 5$ quadratic doily multiplicities (beyond our explicit $N=5$ $n^-=10$ and
+        anti-doily $n^-=12$ witnesses) remains future work.
   \item \textbf{Statement-fidelity risk:} Mechanical kernel replay guarantees proof soundness
         relative to the formalized definitions rather than external informal usage. We mitigate
-        this by isolating challenge statements in \code{lean/Challenge.lean}, proving five
-        non-vacuity witnesses and eight adversarial refutations, and recording a line-by-line
+        this by isolating challenge statements in \code{lean/Challenge.lean}, proving six
+        non-vacuity witnesses and ten adversarial refutations, and recording a line-by-line
         mapping in \nolinkurl{lean/STATEMENT_FIDELITY.md}.
   \item \textbf{External processed data:} The copper-nitrate $\nQFI=2.299\pm 0.491$ replay uses
         the SHA-256-pinned processed spectrum of Scheie et~al.~\cite{scheie2024tutorial} rather
@@ -929,7 +1194,7 @@ full responsibility for all content.
 \medskip
 \noindent\textbf{Conflict of Interest, Peer-Review Status, and Licensing.}
 The author declares no competing financial interests, no external funding, and no institutional
-affiliation. This preprint (version~1.2.0) has \textbf{not undergone external peer review}.
+affiliation. This preprint (version~2.0.0) has \textbf{not undergone external peer review}.
 Source code is licensed under Apache-2.0 (\code{LICENSE}); manuscript prose and documentation
 are licensed under CC-BY-4.0 (\code{LICENSE-DOCS}); vendored \nolinkurl{tsotchke/moonlab}
 artifacts retain their upstream MIT license (\code{THIRD\_PARTY\_NOTICES.md}).
@@ -939,7 +1204,7 @@ artifacts retain their upstream MIT license (\code{THIRD\_PARTY\_NOTICES.md}).
 All Lean~4.35.0 proofs, Safe Rust and ISO~C11 verifiers, Python/NumPy oracle, naive reference
 oracle, mutation suite, Moonlab WebAssembly replay scripts, SHA-256/RFC~3161/OTS provenance
 manifests, and the zero-CDN interactive browser observatory are publicly archived at
-\url{https://github.com/0thernes/pauli-doily-bridge} (release \code{v1.2.0}) and deployed live
+\url{https://github.com/0thernes/pauli-doily-bridge} (release \code{v2.0.0}) and deployed live
 at \url{https://0thernes.github.io/pauli-doily-bridge/}.
 
 \section*{Acknowledgments}

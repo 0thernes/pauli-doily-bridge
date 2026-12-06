@@ -1,0 +1,2035 @@
+{
+  "schema_version": "2.0.0",
+  "engine": "tsotchke-moonlab-wasm-1.2.1",
+  "upstream_repo": "https://github.com/tsotchke/moonlab",
+  "pinned_commit": "cd3b2347e3739327548708073d7e4ac710cc6a6c",
+  "pinned_sha256": {
+    "moonlab.js": "40d9ba95c0de395c43dbeaf4ee88e44f48abd4020d0cbe0bbd42aff9074e528a",
+    "moonlab.wasm": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950"
+  },
+  "wasm32_abi_canary": {
+    "passed": true,
+    "amp_ptr_offset_bytes": 8,
+    "probes_verified": 6,
+    "max_amplitude_error": 0,
+    "wrong_offset_rejected": true,
+    "probes": [
+      {
+        "probe": "|0>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "|1>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "|+>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "|i+>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "X0|00>=|01>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "X1|00>=|10>",
+        "max_err": 0,
+        "passed": true
+      }
+    ]
+  },
+  "suite_a_ten_doily_classes": {
+    "realizable_negativity_classes": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "states_per_context": [
+      "basis_0",
+      "ghz_phase_i",
+      "non_clifford_tilted"
+    ],
+    "total_circuit_executions": 450,
+    "total_joint_probabilities_verified": 3600,
+    "total_clifford_gates": 3546,
+    "max_abs_error_vs_exact_projectors": 6.106226635438361e-16,
+    "max_wrong_parity_mass": 0,
+    "universal_quantum_witness": 15,
+    "universal_classical_ceiling": 9,
+    "universal_gap": 6,
+    "four_qubit_lacunary_gap": [
+      10,
+      12
+    ],
+    "negative_controls": {
+      "anti_doily_5q_wrong_sign_l1": 2.0000000000000004,
+      "anti_doily_5q_wire_swap_max_diff": 0.1838080674902905,
+      "anti_doily_5q_wire_swap_caught_lines": 10,
+      "algorithm_6_2_non_commuting_rejected": true
+    },
+    "classes": [
+      {
+        "id": "doily-2q-lin-n3",
+        "n_neg": 3,
+        "qubits": 2,
+        "kind": "linear",
+        "gens": [
+          "XI",
+          "ZI",
+          "IX",
+          "IZ"
+        ],
+        "pole": null,
+        "quad_param_c": null,
+        "contextuality_degree": 3,
+        "classical_ceiling": 9,
+        "quantum_witness_by_state": {
+          "basis_0": 15.000000000000002,
+          "ghz_phase_i": 15.000000000000002,
+          "non_clifford_tilted": 15.000000000000002
+        },
+        "quantum_classical_gap": 6,
+        "max_abs_error": 4.440892098500626e-16,
+        "max_wrong_parity_mass": 0,
+        "clifford_gates_3states": 135,
+        "note": "Canonical 2-qubit W(3,2) linear doily (minimum n- = 3)",
+        "sample_lines": [
+          {
+            "words": [
+              "XI",
+              "IX",
+              "XX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XI",
+              "IZ",
+              "XZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XI",
+              "IY",
+              "XY"
+            ],
+            "sign": 1
+          }
+        ],
+        "all_lines": [
+          {
+            "words": [
+              "XI",
+              "IX",
+              "XX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XI",
+              "IZ",
+              "XZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XI",
+              "IY",
+              "XY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZI",
+              "IX",
+              "ZX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZI",
+              "IZ",
+              "ZZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZI",
+              "IY",
+              "ZY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "YI",
+              "IX",
+              "YX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "YI",
+              "IZ",
+              "YZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "YI",
+              "IY",
+              "YY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XX",
+              "ZZ",
+              "YY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XX",
+              "YZ",
+              "ZY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZX",
+              "XZ",
+              "YY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZX",
+              "YZ",
+              "XY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "YX",
+              "XZ",
+              "ZY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "YX",
+              "ZZ",
+              "XY"
+            ],
+            "sign": 1
+          }
+        ]
+      },
+      {
+        "id": "doily-3q-quad-n4",
+        "n_neg": 4,
+        "qubits": 3,
+        "kind": "quadratic",
+        "gens": [
+          "IIZ",
+          "IXX",
+          "XII",
+          "ZII"
+        ],
+        "pole": "IZZ",
+        "quad_param_c": 0,
+        "contextuality_degree": 3,
+        "classical_ceiling": 9,
+        "quantum_witness_by_state": {
+          "basis_0": 15,
+          "ghz_phase_i": 15.000000000000002,
+          "non_clifford_tilted": 15.000000000000002
+        },
+        "quantum_classical_gap": 6,
+        "max_abs_error": 4.440892098500626e-16,
+        "max_wrong_parity_mass": 0,
+        "clifford_gates_3states": 213,
+        "note": "3-qubit quadratic doily rupturing All-N Linear Parity Lock (even n- = 4)",
+        "sample_lines": [
+          {
+            "words": [
+              "IIZ",
+              "XII",
+              "XIZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IIZ",
+              "ZII",
+              "ZIZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IIZ",
+              "YZZ",
+              "YZI"
+            ],
+            "sign": 1
+          }
+        ],
+        "all_lines": [
+          {
+            "words": [
+              "IIZ",
+              "XII",
+              "XIZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IIZ",
+              "ZII",
+              "ZIZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IIZ",
+              "YZZ",
+              "YZI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IXX",
+              "XII",
+              "XXX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IXX",
+              "ZII",
+              "ZXX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IXX",
+              "YZZ",
+              "YYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IYX",
+              "XII",
+              "XYX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IYX",
+              "ZII",
+              "ZYX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IYX",
+              "YZZ",
+              "YXY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XIZ",
+              "ZXX",
+              "YXY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XIZ",
+              "ZYX",
+              "YYY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XXX",
+              "ZIZ",
+              "YXY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XXX",
+              "ZYX",
+              "YZI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XYX",
+              "ZIZ",
+              "YYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XYX",
+              "ZXX",
+              "YZI"
+            ],
+            "sign": -1
+          }
+        ]
+      },
+      {
+        "id": "doily-3q-lin-n5",
+        "n_neg": 5,
+        "qubits": 3,
+        "kind": "linear",
+        "gens": [
+          "XXZ",
+          "ZII",
+          "IYY",
+          "IIZ"
+        ],
+        "pole": null,
+        "quad_param_c": null,
+        "contextuality_degree": 3,
+        "classical_ceiling": 9,
+        "quantum_witness_by_state": {
+          "basis_0": 15.000000000000002,
+          "ghz_phase_i": 15.000000000000002,
+          "non_clifford_tilted": 15.000000000000002
+        },
+        "quantum_classical_gap": 6,
+        "max_abs_error": 2.220446049250313e-16,
+        "max_wrong_parity_mass": 0,
+        "clifford_gates_3states": 270,
+        "note": "3-qubit linear doily (odd n- = 5)",
+        "sample_lines": [
+          {
+            "words": [
+              "XXZ",
+              "IYY",
+              "XZX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XXZ",
+              "IIZ",
+              "XXI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XXZ",
+              "IYX",
+              "XZY"
+            ],
+            "sign": -1
+          }
+        ],
+        "all_lines": [
+          {
+            "words": [
+              "XXZ",
+              "IYY",
+              "XZX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XXZ",
+              "IIZ",
+              "XXI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XXZ",
+              "IYX",
+              "XZY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZII",
+              "IYY",
+              "ZYY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZII",
+              "IIZ",
+              "ZIZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZII",
+              "IYX",
+              "ZYX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "YXZ",
+              "IYY",
+              "YZX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "YXZ",
+              "IIZ",
+              "YXI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "YXZ",
+              "IYX",
+              "YZY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XZX",
+              "ZIZ",
+              "YZY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XZX",
+              "YXI",
+              "ZYX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZYY",
+              "XXI",
+              "YZY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZYY",
+              "YXI",
+              "XZY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "YZX",
+              "XXI",
+              "ZYX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "YZX",
+              "ZIZ",
+              "XZY"
+            ],
+            "sign": 1
+          }
+        ]
+      },
+      {
+        "id": "doily-3q-quad-n6",
+        "n_neg": 6,
+        "qubits": 3,
+        "kind": "quadratic",
+        "gens": [
+          "IIZ",
+          "IXX",
+          "XII",
+          "ZII"
+        ],
+        "pole": "IZZ",
+        "quad_param_c": 12,
+        "contextuality_degree": 3,
+        "classical_ceiling": 9,
+        "quantum_witness_by_state": {
+          "basis_0": 15,
+          "ghz_phase_i": 15.000000000000002,
+          "non_clifford_tilted": 15.000000000000004
+        },
+        "quantum_classical_gap": 6,
+        "max_abs_error": 4.440892098500626e-16,
+        "max_wrong_parity_mass": 0,
+        "clifford_gates_3states": 267,
+        "note": "3-qubit quadratic doily rupturing All-N Linear Parity Lock (even n- = 6)",
+        "sample_lines": [
+          {
+            "words": [
+              "IIZ",
+              "XZZ",
+              "XZI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IIZ",
+              "ZZZ",
+              "ZZI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IIZ",
+              "YZZ",
+              "YZI"
+            ],
+            "sign": 1
+          }
+        ],
+        "all_lines": [
+          {
+            "words": [
+              "IIZ",
+              "XZZ",
+              "XZI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IIZ",
+              "ZZZ",
+              "ZZI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IIZ",
+              "YZZ",
+              "YZI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IXX",
+              "XZZ",
+              "XYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IXX",
+              "ZZZ",
+              "ZYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IXX",
+              "YZZ",
+              "YYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IYX",
+              "XZZ",
+              "XXY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IYX",
+              "ZZZ",
+              "ZXY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IYX",
+              "YZZ",
+              "YXY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XZI",
+              "ZYY",
+              "YXY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XZI",
+              "ZXY",
+              "YYY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XYY",
+              "ZZI",
+              "YXY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XYY",
+              "ZXY",
+              "YZI"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XXY",
+              "ZZI",
+              "YYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XXY",
+              "ZYY",
+              "YZI"
+            ],
+            "sign": 1
+          }
+        ]
+      },
+      {
+        "id": "doily-4q-lin-n7",
+        "n_neg": 7,
+        "qubits": 4,
+        "kind": "linear",
+        "gens": [
+          "IXXX",
+          "ZIIZ",
+          "XIXX",
+          "IYIZ"
+        ],
+        "pole": null,
+        "quad_param_c": null,
+        "contextuality_degree": 3,
+        "classical_ceiling": 9,
+        "quantum_witness_by_state": {
+          "basis_0": 15.000000000000002,
+          "ghz_phase_i": 15.000000000000002,
+          "non_clifford_tilted": 15.000000000000009
+        },
+        "quantum_classical_gap": 6,
+        "max_abs_error": 3.885780586188048e-16,
+        "max_wrong_parity_mass": 0,
+        "clifford_gates_3states": 339,
+        "note": "4-qubit linear doily (odd n- = 7)",
+        "sample_lines": [
+          {
+            "words": [
+              "IXXX",
+              "XIXX",
+              "XXII"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IXXX",
+              "IYIZ",
+              "IZXY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IXXX",
+              "XYXY",
+              "XZIZ"
+            ],
+            "sign": -1
+          }
+        ],
+        "all_lines": [
+          {
+            "words": [
+              "IXXX",
+              "XIXX",
+              "XXII"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IXXX",
+              "IYIZ",
+              "IZXY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IXXX",
+              "XYXY",
+              "XZIZ"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZIIZ",
+              "XIXX",
+              "YIXY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZIIZ",
+              "IYIZ",
+              "ZYII"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZIIZ",
+              "XYXY",
+              "YYXX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZXXY",
+              "XIXX",
+              "YXIZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZXXY",
+              "IYIZ",
+              "ZZXX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZXXY",
+              "XYXY",
+              "YZII"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XXII",
+              "ZYII",
+              "YZII"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XXII",
+              "ZZXX",
+              "YYXX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "YIXY",
+              "IZXY",
+              "YZII"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "YIXY",
+              "ZZXX",
+              "XZIZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "YXIZ",
+              "IZXY",
+              "YYXX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "YXIZ",
+              "ZYII",
+              "XZIZ"
+            ],
+            "sign": -1
+          }
+        ]
+      },
+      {
+        "id": "doily-4q-quad-n8",
+        "n_neg": 8,
+        "qubits": 4,
+        "kind": "quadratic",
+        "gens": [
+          "IIXX",
+          "IZIZ",
+          "XIII",
+          "ZXXX"
+        ],
+        "pole": "IIZZ",
+        "quad_param_c": 5,
+        "contextuality_degree": 3,
+        "classical_ceiling": 9,
+        "quantum_witness_by_state": {
+          "basis_0": 15.000000000000002,
+          "ghz_phase_i": 15.000000000000002,
+          "non_clifford_tilted": 15.000000000000014
+        },
+        "quantum_classical_gap": 6,
+        "max_abs_error": 4.440892098500626e-16,
+        "max_wrong_parity_mass": 0,
+        "clifford_gates_3states": 390,
+        "note": "4-qubit quadratic doily (even n- = 8)",
+        "sample_lines": [
+          {
+            "words": [
+              "IIYY",
+              "XIZZ",
+              "XIXX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IIYY",
+              "ZXXX",
+              "ZXZZ"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IIYY",
+              "YXXX",
+              "YXZZ"
+            ],
+            "sign": -1
+          }
+        ],
+        "all_lines": [
+          {
+            "words": [
+              "IIYY",
+              "XIZZ",
+              "XIXX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IIYY",
+              "ZXXX",
+              "ZXZZ"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IIYY",
+              "YXXX",
+              "YXZZ"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IZIZ",
+              "XIZZ",
+              "XZZI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IZIZ",
+              "ZXXX",
+              "ZYXY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IZIZ",
+              "YXXX",
+              "YYXY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IZXY",
+              "XIZZ",
+              "XZYX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IZXY",
+              "ZXXX",
+              "ZYIZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IZXY",
+              "YXXX",
+              "YYIZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XIXX",
+              "ZYXY",
+              "YYIZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XIXX",
+              "ZYIZ",
+              "YYXY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XZZI",
+              "ZXZZ",
+              "YYIZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XZZI",
+              "ZYIZ",
+              "YXZZ"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XZYX",
+              "ZXZZ",
+              "YYXY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XZYX",
+              "ZYXY",
+              "YXZZ"
+            ],
+            "sign": -1
+          }
+        ]
+      },
+      {
+        "id": "doily-4q-quad-n9",
+        "n_neg": 9,
+        "qubits": 4,
+        "kind": "quadratic",
+        "gens": [
+          "IXII",
+          "IZXX",
+          "XIII",
+          "ZIII"
+        ],
+        "pole": "IIZZ",
+        "quad_param_c": 12,
+        "contextuality_degree": 3,
+        "classical_ceiling": 9,
+        "quantum_witness_by_state": {
+          "basis_0": 15.000000000000002,
+          "ghz_phase_i": 15.000000000000002,
+          "non_clifford_tilted": 15.000000000000012
+        },
+        "quantum_classical_gap": 6,
+        "max_abs_error": 3.3306690738754696e-16,
+        "max_wrong_parity_mass": 0,
+        "clifford_gates_3states": 459,
+        "note": "4-qubit quadratic doily (odd n- = 9)",
+        "sample_lines": [
+          {
+            "words": [
+              "IXII",
+              "XIZZ",
+              "XXZZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IXII",
+              "ZIZZ",
+              "ZXZZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IXII",
+              "YIZZ",
+              "YXZZ"
+            ],
+            "sign": 1
+          }
+        ],
+        "all_lines": [
+          {
+            "words": [
+              "IXII",
+              "XIZZ",
+              "XXZZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IXII",
+              "ZIZZ",
+              "ZXZZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IXII",
+              "YIZZ",
+              "YXZZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IZXX",
+              "XIZZ",
+              "XZYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IZXX",
+              "ZIZZ",
+              "ZZYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IZXX",
+              "YIZZ",
+              "YZYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IYYY",
+              "XIZZ",
+              "XYXX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IYYY",
+              "ZIZZ",
+              "ZYXX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IYYY",
+              "YIZZ",
+              "YYXX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XXZZ",
+              "ZZYY",
+              "YYXX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XXZZ",
+              "ZYXX",
+              "YZYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XZYY",
+              "ZXZZ",
+              "YYXX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XZYY",
+              "ZYXX",
+              "YXZZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XYXX",
+              "ZXZZ",
+              "YZYY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XYXX",
+              "ZZYY",
+              "YXZZ"
+            ],
+            "sign": -1
+          }
+        ]
+      },
+      {
+        "id": "doily-5q-quad-n10",
+        "n_neg": 10,
+        "qubits": 5,
+        "kind": "quadratic",
+        "gens": [
+          "XXZXI",
+          "YZIZI",
+          "IIXZX",
+          "ZYIIY"
+        ],
+        "pole": "YIIZX",
+        "quad_param_c": 7,
+        "contextuality_degree": 3,
+        "classical_ceiling": 9,
+        "quantum_witness_by_state": {
+          "basis_0": 15.000000000000002,
+          "ghz_phase_i": 15.000000000000002,
+          "non_clifford_tilted": 15.00000000000002
+        },
+        "quantum_classical_gap": 6,
+        "max_abs_error": 6.106226635438361e-16,
+        "max_wrong_parity_mass": 0,
+        "clifford_gates_3states": 588,
+        "note": "5-qubit quadratic doily (IMPOSSIBLE at N <= 4 by 4Q {10,12} lacunary gap!)",
+        "sample_lines": [
+          {
+            "words": [
+              "ZXZYX",
+              "YIXII",
+              "XXYYX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZXZYX",
+              "ZYIIY",
+              "IZZYZ"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZXZYX",
+              "ZYXZZ",
+              "IZYXY"
+            ],
+            "sign": -1
+          }
+        ],
+        "all_lines": [
+          {
+            "words": [
+              "ZXZYX",
+              "YIXII",
+              "XXYYX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZXZYX",
+              "ZYIIY",
+              "IZZYZ"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZXZYX",
+              "ZYXZZ",
+              "IZYXY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IZIIX",
+              "YIXII",
+              "YZXIX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IZIIX",
+              "ZYIIY",
+              "ZXIIZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IZIIX",
+              "ZYXZZ",
+              "ZXXZY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XYZXX",
+              "YIXII",
+              "ZYYXX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XYZXX",
+              "ZYIIY",
+              "YIZXZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XYZXX",
+              "ZYXZZ",
+              "YIYYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XXYYX",
+              "ZXIIZ",
+              "YIYYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XXYYX",
+              "YIZXZ",
+              "ZXXZY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "YZXIX",
+              "IZZYZ",
+              "YIYYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "YZXIX",
+              "YIZXZ",
+              "IZYXY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZYYXX",
+              "IZZYZ",
+              "ZXXZY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZYYXX",
+              "ZXIIZ",
+              "IZYXY"
+            ],
+            "sign": -1
+          }
+        ]
+      },
+      {
+        "id": "doily-4q-lin-n11",
+        "n_neg": 11,
+        "qubits": 4,
+        "kind": "linear",
+        "gens": [
+          "ZIZZ",
+          "ZYZY",
+          "YYYI",
+          "IZIZ"
+        ],
+        "pole": null,
+        "quad_param_c": null,
+        "contextuality_degree": 3,
+        "classical_ceiling": 9,
+        "quantum_witness_by_state": {
+          "basis_0": 15.000000000000002,
+          "ghz_phase_i": 15.000000000000002,
+          "non_clifford_tilted": 15.000000000000014
+        },
+        "quantum_classical_gap": 6,
+        "max_abs_error": 3.3306690738754696e-16,
+        "max_wrong_parity_mass": 0,
+        "clifford_gates_3states": 378,
+        "note": "4-qubit linear doily (maximum odd n- = 11)",
+        "sample_lines": [
+          {
+            "words": [
+              "ZIZZ",
+              "YYYI",
+              "XYXZ"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZIZZ",
+              "IZIZ",
+              "ZZZI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZIZZ",
+              "YXYZ",
+              "XXXI"
+            ],
+            "sign": -1
+          }
+        ],
+        "all_lines": [
+          {
+            "words": [
+              "ZIZZ",
+              "YYYI",
+              "XYXZ"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZIZZ",
+              "IZIZ",
+              "ZZZI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZIZZ",
+              "YXYZ",
+              "XXXI"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZYZY",
+              "YYYI",
+              "XIXY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZYZY",
+              "IZIZ",
+              "ZXZX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZYZY",
+              "YXYZ",
+              "XZXX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IYIX",
+              "YYYI",
+              "YIYX"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IYIX",
+              "IZIZ",
+              "IXIY"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "IYIX",
+              "YXYZ",
+              "YZYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XYXZ",
+              "ZXZX",
+              "YZYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XYXZ",
+              "IXIY",
+              "XZXX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XIXY",
+              "ZZZI",
+              "YZYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XIXY",
+              "IXIY",
+              "XXXI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "YIYX",
+              "ZZZI",
+              "XZXX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "YIYX",
+              "ZXZX",
+              "XXXI"
+            ],
+            "sign": -1
+          }
+        ]
+      },
+      {
+        "id": "doily-5q-anti-n12",
+        "n_neg": 12,
+        "qubits": 5,
+        "kind": "quadratic",
+        "gens": [
+          "XXZXI",
+          "YZIZI",
+          "IIXZX",
+          "ZYIIY"
+        ],
+        "pole": "YIIZX",
+        "quad_param_c": 12,
+        "contextuality_degree": 3,
+        "classical_ceiling": 9,
+        "quantum_witness_by_state": {
+          "basis_0": 15.000000000000002,
+          "ghz_phase_i": 15.000000000000002,
+          "non_clifford_tilted": 15.000000000000014
+        },
+        "quantum_classical_gap": 6,
+        "max_abs_error": 4.996003610813204e-16,
+        "max_wrong_parity_mass": 0,
+        "clifford_gates_3states": 507,
+        "note": "5-qubit quadratic ANTI-DOILY (maximum n- = 12; IMPOSSIBLE at N <= 4!)",
+        "sample_lines": [
+          {
+            "words": [
+              "XXZXI",
+              "YIXII",
+              "ZXYXI"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XXZXI",
+              "XYIZZ",
+              "IZZYZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XXZXI",
+              "XYXIY",
+              "IZYXY"
+            ],
+            "sign": -1
+          }
+        ],
+        "all_lines": [
+          {
+            "words": [
+              "XXZXI",
+              "YIXII",
+              "ZXYXI"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XXZXI",
+              "XYIZZ",
+              "IZZYZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "XXZXI",
+              "XYXIY",
+              "IZYXY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "YZIZI",
+              "YIXII",
+              "IZXZI"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "YZIZI",
+              "XYIZZ",
+              "ZXIIZ"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "YZIZI",
+              "XYXIY",
+              "ZXXZY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XYZXX",
+              "YIXII",
+              "ZYYXX"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XYZXX",
+              "XYIZZ",
+              "IIZYY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "XYZXX",
+              "XYXIY",
+              "IIYXZ"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZXYXI",
+              "ZXIIZ",
+              "IIYXZ"
+            ],
+            "sign": 1
+          },
+          {
+            "words": [
+              "ZXYXI",
+              "IIZYY",
+              "ZXXZY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IZXZI",
+              "IZZYZ",
+              "IIYXZ"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "IZXZI",
+              "IIZYY",
+              "IZYXY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZYYXX",
+              "IZZYZ",
+              "ZXXZY"
+            ],
+            "sign": -1
+          },
+          {
+            "words": [
+              "ZYYXX",
+              "ZXIIZ",
+              "IZYXY"
+            ],
+            "sign": -1
+          }
+        ]
+      }
+    ]
+  },
+  "suite_b_spread_measurement_grouping": {
+    "algorithm": "Algorithm 6.2 (General Rank-r Symplectic Stabilizer Clifford Diagonalizer)",
+    "benchmarks": {
+      "w32_two_qubit_doily": {
+        "observables": 15,
+        "spread_optimal": {
+          "circuits": 5,
+          "max_stabilizer_rank": 2,
+          "total_clifford_gates": 16,
+          "total_cnots": 2,
+          "max_expectation_error": 4.440892098500626e-16,
+          "energy": null,
+          "neyman_optimal_variance": null,
+          "uniform_allocation_variance": null,
+          "observables_measured": 15
+        },
+        "local_qwc": {
+          "circuits": 9,
+          "max_stabilizer_rank": 2,
+          "total_clifford_gates": 18,
+          "total_cnots": 0,
+          "max_expectation_error": 4.440892098500626e-16,
+          "energy": null,
+          "neyman_optimal_variance": null,
+          "uniform_allocation_variance": null,
+          "observables_measured": 15
+        },
+        "single_pauli": {
+          "circuits": 15,
+          "max_stabilizer_rank": 1,
+          "total_clifford_gates": 24,
+          "total_cnots": 0,
+          "max_expectation_error": 2.220446049250313e-16,
+          "energy": null,
+          "neyman_optimal_variance": null,
+          "uniform_allocation_variance": null,
+          "observables_measured": 15
+        },
+        "compression_vs_single": 3,
+        "compression_vs_qwc": 1.8
+      },
+      "plate2_w52_conwell_heptad": {
+        "observables": 63,
+        "spread_optimal": {
+          "circuits": 9,
+          "max_stabilizer_rank": 3,
+          "total_clifford_gates": 90,
+          "total_cnots": 31,
+          "max_expectation_error": 7.771561172376096e-16,
+          "energy": null,
+          "neyman_optimal_variance": null,
+          "uniform_allocation_variance": null,
+          "observables_measured": 63
+        },
+        "local_qwc": {
+          "circuits": 27,
+          "max_stabilizer_rank": 3,
+          "total_clifford_gates": 100,
+          "total_cnots": 0,
+          "max_expectation_error": 6.661338147750939e-16,
+          "energy": null,
+          "neyman_optimal_variance": null,
+          "uniform_allocation_variance": null,
+          "observables_measured": 63
+        },
+        "single_pauli": {
+          "circuits": 63,
+          "max_stabilizer_rank": 1,
+          "total_clifford_gates": 192,
+          "total_cnots": 0,
+          "max_expectation_error": 5.551115123125783e-16,
+          "energy": null,
+          "neyman_optimal_variance": null,
+          "uniform_allocation_variance": null,
+          "observables_measured": 63
+        },
+        "compression_vs_single": 7,
+        "compression_vs_qwc": 3
+      },
+      "plate1_q7plus_hyperbolic_quadric": {
+        "observables": 135,
+        "spread_optimal": {
+          "circuits": 9,
+          "max_stabilizer_rank": 4,
+          "total_clifford_gates": 77,
+          "total_cnots": 27,
+          "max_expectation_error": 1.1102230246251565e-15,
+          "energy": null,
+          "neyman_optimal_variance": null,
+          "uniform_allocation_variance": null,
+          "observables_measured": 135
+        },
+        "local_qwc": {
+          "circuits": 41,
+          "max_stabilizer_rank": 4,
+          "total_clifford_gates": 160,
+          "total_cnots": 0,
+          "max_expectation_error": 5.551115123125783e-16,
+          "energy": null,
+          "neyman_optimal_variance": null,
+          "uniform_allocation_variance": null,
+          "observables_measured": 135
+        },
+        "single_pauli": {
+          "circuits": 135,
+          "max_stabilizer_rank": 1,
+          "total_clifford_gates": 368,
+          "total_cnots": 0,
+          "max_expectation_error": 5.551115123125783e-16,
+          "energy": null,
+          "neyman_optimal_variance": null,
+          "uniform_allocation_variance": null,
+          "observables_measured": 135
+        },
+        "compression_vs_single": 15,
+        "compression_vs_qwc": 4.555555555555555
+      },
+      "molecular_h2_sto3g_0735A": {
+        "basis": "STO-3G (Szabo-Ostlund Table 3.8, zeta=1.24, R=0.735 A, Jordan-Wigner)",
+        "total_pauli_terms": 15,
+        "non_identity_terms": 14,
+        "exact_fci_energy_ha": -1.1373071604,
+        "spread_stabilizer_clique": {
+          "circuits": 2,
+          "max_stabilizer_rank": 4,
+          "total_clifford_gates": 13,
+          "total_cnots": 4,
+          "max_expectation_error": 1.942890293094024e-16,
+          "energy": -1.0467291289148084,
+          "neyman_optimal_variance": 0.12451071020931224,
+          "uniform_allocation_variance": 0.12451071020931243,
+          "observables_measured": 14,
+          "total_energy_ha": -1.1373071604138083
+        },
+        "local_qwc": {
+          "circuits": 5,
+          "max_stabilizer_rank": 4,
+          "total_clifford_gates": 24,
+          "total_cnots": 0,
+          "max_expectation_error": 5.551115123125783e-17,
+          "energy": -1.0467291289148084,
+          "neyman_optimal_variance": 0.12451071020931224,
+          "uniform_allocation_variance": 0.19454799327609645,
+          "observables_measured": 14,
+          "total_energy_ha": -1.1373071604138083
+        },
+        "single_pauli": {
+          "circuits": 14,
+          "max_stabilizer_rank": 1,
+          "total_clifford_gates": 24,
+          "total_cnots": 0,
+          "max_expectation_error": 5.551115123125783e-17,
+          "energy": -1.0467291289148086,
+          "neyman_optimal_variance": 0.12451071476290415,
+          "uniform_allocation_variance": 0.21986828383767926,
+          "observables_measured": 14,
+          "total_energy_ha": -1.1373071604138085
+        },
+        "compression_vs_single": 7,
+        "compression_vs_qwc": 2.5,
+        "variance_ratio_qwc_over_clique": 1,
+        "variance_ratio_single_over_clique": 1.0000000365718893
+      },
+      "heisenberg_4spin_af_ring": {
+        "model": "4-spin periodic antiferromagnetic Heisenberg ring H = sum_i (XiXi+1 + YiYi+1 + ZiZi+1)",
+        "total_pauli_terms": 12,
+        "exact_ground_energy": -8,
+        "spread_bell_bond_clique": {
+          "circuits": 2,
+          "max_stabilizer_rank": 4,
+          "total_clifford_gates": 16,
+          "total_cnots": 4,
+          "max_expectation_error": 7.771561172376096e-16,
+          "energy": -8.00000000000001,
+          "neyman_optimal_variance": 47.99999999999996,
+          "uniform_allocation_variance": 47.99999999999996,
+          "observables_measured": 12
+        },
+        "local_qwc": {
+          "circuits": 3,
+          "max_stabilizer_rank": 3,
+          "total_clifford_gates": 12,
+          "total_cnots": 0,
+          "max_expectation_error": 5.551115123125783e-16,
+          "energy": -8.000000000000005,
+          "neyman_optimal_variance": 31.999999999999986,
+          "uniform_allocation_variance": 31.999999999999982,
+          "observables_measured": 12
+        },
+        "single_pauli": {
+          "circuits": 12,
+          "max_stabilizer_rank": 1,
+          "total_clifford_gates": 24,
+          "total_cnots": 0,
+          "max_expectation_error": 2.220446049250313e-16,
+          "energy": -8.000000000000004,
+          "neyman_optimal_variance": 80.00000000000004,
+          "uniform_allocation_variance": 80.00000000000003,
+          "observables_measured": 12
+        },
+        "compression_vs_single": 6,
+        "compression_vs_qwc": 1.5,
+        "variance_ratio_qwc_over_clique": 0.666666666666667,
+        "variance_ratio_single_over_clique": 1.666666666666669
+      }
+    }
+  }
+}

@@ -8,6 +8,19 @@
   "all_projected_degree_3": true,
   "all_projected_optima_640": true,
   "canonical_fnv1a_64": "2d6e76ef4b00f0e0",
+  "frontier_census": {
+    "three_qubit_linear_total": 336,
+    "three_qubit_linear_hist": {"3": 147, "4": 0, "5": 162, "6": 0, "7": 27, "8": 0, "9": 0, "10": 0, "11": 0, "12": 0},
+    "three_qubit_quadratic_total": 1008,
+    "three_qubit_quadratic_hist": {"3": 333, "4": 324, "5": 162, "6": 108, "7": 81, "8": 0, "9": 0, "10": 0, "11": 0, "12": 0},
+    "four_qubit_linear_total": 91392,
+    "four_qubit_linear_hist": {"3": 22596, "4": 0, "5": 33696, "6": 0, "7": 32184, "8": 0, "9": 2592, "10": 0, "11": 324, "12": 0},
+    "four_qubit_quadratic_total": 1370880,
+    "four_qubit_quadratic_hist": {"3": 210204, "4": 313632, "5": 255312, "6": 183168, "7": 240408, "8": 132192, "9": 34992, "10": 0, "11": 972, "12": 0},
+    "four_qubit_lacunary_gap": [10, 12],
+    "ten_class_all_d3_opt640": true,
+    "frontier_fnv1a_64": "6f9838ae5dbc90c6"
+  },
   "rank4_cuts": [
     {"left": "1235", "right": "4678", "left_neg": 7, "right_neg": 3},
     {"left": "1236", "right": "4578", "left_neg": 7, "right_neg": 5},

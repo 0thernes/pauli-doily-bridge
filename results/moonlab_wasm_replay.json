@@ -6,6 +6,45 @@
     "moonlab.js": "40d9ba95c0de395c43dbeaf4ee88e44f48abd4020d0cbe0bbd42aff9074e528a",
     "moonlab.wasm": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950"
   },
+  "wasm32_abi_canary": {
+    "passed": true,
+    "amp_ptr_offset_bytes": 8,
+    "probes_verified": 6,
+    "max_amplitude_error": 0,
+    "wrong_offset_rejected": true,
+    "probes": [
+      {
+        "probe": "|0>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "|1>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "|+>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "|i+>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "X0|00>=|01>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "X1|00>=|10>",
+        "max_err": 0,
+        "passed": true
+      }
+    ]
+  },
   "canonical_fnv1a_64": "2d6e76ef4b00f0e0",
   "doilies_replayed": 33,
   "signed_contexts_replayed": 495,

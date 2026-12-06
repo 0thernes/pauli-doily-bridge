@@ -3,6 +3,29 @@
 All notable changes to `pauli-doily-bridge` are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] — 2026-12-06
+
+### Added
+- **Lean 4.35.0 Challenge `QCB-006` (`UniversalDoilies.lean`, `UniversalDoiliesData.lean`, `T6a`–`T6d`):** Zero-Mathlib, zero-`Classical.choice` pure-kernel proofs (`49/49` audited declarations strictly within `[propext, Quot.sound]`, `31` Palomar Comparator targets):
+  - **`t6a_gq22_cohomology_exactness`:** Closed-form 10-line $\mathbb{F}_2$ coboundary inverse `pointSwitchOfSign` proving that **every** sign vector with all 10 odd Peres–Mermin grids has exact `d = 3`, exact `640` optimal sheets (via involution bijection), and `3 ≤ n⁻ ≤ 12`.
+  - **`t6b_all_n_linear_doily_rigidity_and_parity_lock`:** Structural induction over **all `N : Nat`** proving every `N`-qubit linear doily has `d = 3`, `640` optima, and satisfies the **All-`N` Linear Parity Lock** (`n⁻ ∈ {3, 5, 7, 9, 11}`, always odd).
+  - **`t6c_all_n_quadratic_twist_coboundary_and_rupture`:** Structural induction over **all `N : Nat`** proving the exact quadratic-twist coboundary law $\nu_Q = \nu_L \oplus \delta(s_{q,p})$ plus explicit parity-lock rupture witnesses (`N = 3`: `4, 6`; `N = 4` linear: `11`; `N = 5`: `10` and maximal **anti-doily** `12`).
+  - **`t6d_three_and_four_qubit_exhaustive_census_and_lacunary_gap`:** Pure-kernel exhaustive 3-qubit (`336` linear + `1,008` quadratic) and 4-qubit (`91,392` linear + `1,370,880` quadratic, via algebraic `(C_3^4 × ⟨τ_XY⟩) ⋊ S_4` sign invariance and 58-orbit stabilizer reduction) censuses matching Muller–Saniga–Giorgetti–de Boutray–Holweck (2022) on all `91,392` linear doilies and proving the exact **4-qubit `{10, 12}` lacunary gap**.
+- **Lean 4.35.0 Challenge `QCB-007` (`UniversalRealSolids.lean`, `T7a`–`T7c`):**
+  - **`t7a_all_n_real_solid_factorization`:** Structural induction over **all `n : Nat`** and arbitrary bipartition masks proving $\Omega_L = \Omega_R$, pointwise $q_L(u_L) = q_R(u_R)$, and $s_L s_R = s_{\mathrm{full}}$.
+  - **`t7b_all_n_zero_cone_theorem`:** Proves for **every** `N`-qubit linear doily that its real section is strictly `Q⁺(3,2)` `(9,6)` or `Q⁻(3,2)` `(5,0)` — zero cones ever, completely eliminating `LIMITATIONS.md` #3.
+  - **`t7c_spread_clique_cover_optimality`:** Constructive spread clique covers matching $\lceil |S|/\alpha_{\max}\rceil$ on `W(3,2)` (`5` lines), Plate 2 `W(5,2)` (`9` Lagrangian `PG(2,2)` planes), and Plate 1 `Q⁺(7,2)` (`9` real `PG(3,2)` solids).
+  - Added `nv6_universal_doilies_and_real_solids_witness` (`NonVacuity.lean`) and `adv9`/`adv10` (`AdversarialTests.lean`).
+- **Pre-Flight WASM32 Struct-Offset Runtime ABI Canary (`scripts/moonlab_abi_canary.mjs`):** 6-probe canary (`|0⟩, |1⟩, |+⟩, |i+⟩, X0|00⟩, X1|00⟩`, max err `0.0`, plus wrong-offset `+12` rejection) wired into all Node Moonlab scripts and all HTML WASM labs (hardening `LIMITATIONS.md` #2).
+- **Live Tsotchke Moonlab WASM Frontier Replay (`scripts/replay_frontier_moonlab_wasm.mjs`):**
+  - Suite A: Live execution of **all 10 realizable doily classes `n⁻ = 3..12`** (incl. 5Q `n⁻ = 10` & anti-doily `n⁻ = 12`) across 3 quantum states (`450` circuits, `3,600` Born probs, max err `6.11e-16`, $\langle \mathcal{W}_{\mathcal{D}}\rangle = 15.0$ vs. classical ceiling `≤ 9`, zero wrong-parity mass, plus 5Q anti-doily sign-flip & wire-swap negative controls).
+  - Suite B (**Algorithm 6.2** General Rank-$r$ Stabilizer Clifford Diagonalizer with 0-CNOT QWC fast path): Live benchmarks on `W(3,2)`, Plate 2 `W(5,2)`, Plate 1 `Q⁺(7,2)`, **molecular `H₂` STO-3G (`R = 0.735 Å`, Jordan–Wigner, 15 terms, `E_FCI = -1.13730716 Ha`, `2` circuits vs `5` QWC / `14` single)**, and the **4-spin AF Heisenberg ring (`E₀ = -8.0`, `2` Bell-bond cliques vs `3` QWC / `12` single)** with honest Neyman & uniform-shot variance and CNOT comparisons.
+- **Safe Rust & Strict ISO C11 Exhaustive Brute-Force 4Q Census:** Zero-shortcut enumeration of all `1,344` 3Q + `1,462,272` 4Q doilies + all 10 realizable classes (`d = 3`, `640` optima) agreeing bit-for-bit on `canonical_fnv1a_64 = 2d6e76ef4b00f0e0` AND `frontier_fnv1a_64 = 6f9838ae5dbc90c6`.
+- **New Lab 5 (`site/frontier-doilies.html`):** Interactive zero-CDN 10-class doily + 5Q anti-doily WASM runner, WASM32 ABI canary badge, 4Q `{10, 12}` lacunary gap chart, and live Algorithm 6.2 `H₂`/Heisenberg/Plates 1–2 benchmark.
+
+### Fixed
+- **`.github/workflows/release.yml`:** Fixed duplicate basename upload collision (`data/MANIFEST.sha256` colliding with root `MANIFEST.sha256` on `gh release create`) by staging `data/MANIFEST.sha256*` as `data-MANIFEST.sha256*` before generating `SHA256SUMS` and SLSA attestations.
+
 ## [1.2.0] — 2026-12-04
 
 ### Added

@@ -58,6 +58,7 @@
         <a href="./doily-bridge.html">Doily &amp; Peres–Mermin</a>
         <a href="./splits-and-replay.html">35 Cuts &amp; Moonlab WASM</a>
         <a href="./saniga-geometries.html" aria-current="page">Saniga 4Q Plates &amp; WASM</a>
+        <a href="./frontier-doilies.html">Frontier: 10 Classes &amp; Spreads</a>
         <a href="./tsotchke-bridge.html">Tsotchke Bridge &amp; Spectroscopy</a>
         <a href="./blueprint/index.html">Lean 4 Blueprint</a>
         <a href="./Donahue_2026_pauli_doily_bridge.pdf">White Paper (PDF)</a>
@@ -305,7 +306,33 @@
       const resp = await fetch("./vendor/moonlab/moonlab.wasm");
       if (!resp.ok) throw new Error("Failed to fetch vendor/moonlab/moonlab.wasm");
       const wasmBinary = new Uint8Array(await resp.arrayBuffer());
-      moonlabMod = await MoonlabModule({ wasmBinary, print: () => {}, printErr: () => {} });
+      const m = await MoonlabModule({ wasmBinary, print: () => {}, printErr: () => {} });
+      // Pre-flight WASM32 struct-offset ABI canary (|0>, |1>, |+>, |i+>, X0|00>, X1|00>)
+      const s = Math.SQRT1_2;
+      const probes = [
+        [1, () => {}, [[1,0],[0,0]]],
+        [1, p => m._gate_pauli_x(p, 0), [[0,0],[1,0]]],
+        [1, p => m._gate_hadamard(p, 0), [[s,0],[s,0]]],
+        [1, p => { m._gate_hadamard(p, 0); m._gate_s(p, 0); }, [[s,0],[0,s]]],
+        [2, p => m._gate_pauli_x(p, 0), [[0,0],[1,0],[0,0],[0,0]]],
+        [2, p => m._gate_pauli_x(p, 1), [[0,0],[0,0],[1,0],[0,0]]]
+      ];
+      for (const [n, prep, exp] of probes) {
+        const p = m._malloc(256);
+        m.HEAPU8.fill(0, p, p + 256);
+        if (m._quantum_state_init(p, n) !== 0) { m._free(p); throw new Error("WASM32 ABI canary init failed"); }
+        prep(p);
+        const ap = m.HEAPU32[(p + 8) >> 2];
+        if (!ap || (ap & 7) !== 0) { m._quantum_state_free(p); m._free(p); throw new Error("WASM32 ABI canary offset +8 invalid"); }
+        const b = ap >> 3;
+        for (let i = 0; i < exp.length; i++) {
+          if (Math.abs(m.HEAPF64[b + 2 * i] - exp[i][0]) > 1e-14 || Math.abs(m.HEAPF64[b + 2 * i + 1] - exp[i][1]) > 1e-14) {
+            m._quantum_state_free(p); m._free(p); throw new Error("WASM32 ABI canary amplitude mismatch");
+          }
+        }
+        m._quantum_state_free(p); m._free(p);
+      }
+      moonlabMod = m;
       return moonlabMod;
     }
     function runContextWasm(mod, stateKey, wordA, wordB, trueSign, mode) {

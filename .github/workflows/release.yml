@@ -24,15 +24,24 @@ jobs:
           sha256sum -c MANIFEST.sha256
           python3 scripts/stamp_timestamps.py --verify --negative-test
 
-      - name: Generate release SHA256SUMS
+      - name: Stage release assets with unique basenames & generate SHA256SUMS
         run: |
-          sha256sum \
-            dist/Donahue_2026_pauli_doily_bridge.pdf \
-            dist/arxiv_submission.tar.gz \
+          rm -rf release_assets
+          mkdir -p release_assets
+          cp dist/Donahue_2026_pauli_doily_bridge.pdf release_assets/Donahue_2026_pauli_doily_bridge.pdf
+          cp dist/arxiv_submission.tar.gz release_assets/arxiv_submission.tar.gz
+          cp MANIFEST.sha256 release_assets/MANIFEST.sha256
+          cp data/MANIFEST.sha256 release_assets/data-MANIFEST.sha256
+          cp data/MANIFEST.sha256.tsr release_assets/data-MANIFEST.sha256.tsr
+          cp data/MANIFEST.sha256.ots release_assets/data-MANIFEST.sha256.ots
+          (cd release_assets && sha256sum \
+            Donahue_2026_pauli_doily_bridge.pdf \
+            arxiv_submission.tar.gz \
             MANIFEST.sha256 \
-            data/MANIFEST.sha256 \
-            data/MANIFEST.sha256.tsr \
-            data/MANIFEST.sha256.ots > SHA256SUMS
+            data-MANIFEST.sha256 \
+            data-MANIFEST.sha256.tsr \
+            data-MANIFEST.sha256.ots > ../SHA256SUMS)
+          cp SHA256SUMS release_assets/SHA256SUMS
           cat SHA256SUMS
 
       - name: Attach SLSA Build Provenance Attestation
@@ -40,13 +49,13 @@ jobs:
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
-            dist/Donahue_2026_pauli_doily_bridge.pdf
-            dist/arxiv_submission.tar.gz
-            MANIFEST.sha256
-            data/MANIFEST.sha256
-            data/MANIFEST.sha256.tsr
-            data/MANIFEST.sha256.ots
-            SHA256SUMS
+            release_assets/Donahue_2026_pauli_doily_bridge.pdf
+            release_assets/arxiv_submission.tar.gz
+            release_assets/MANIFEST.sha256
+            release_assets/data-MANIFEST.sha256
+            release_assets/data-MANIFEST.sha256.tsr
+            release_assets/data-MANIFEST.sha256.ots
+            release_assets/SHA256SUMS
 
       - name: Create or update GitHub Release
         env:
@@ -55,22 +64,22 @@ jobs:
           TAG="${GITHUB_REF_NAME}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" \
-              dist/Donahue_2026_pauli_doily_bridge.pdf \
-              dist/arxiv_submission.tar.gz \
-              MANIFEST.sha256 \
-              data/MANIFEST.sha256 \
-              data/MANIFEST.sha256.tsr \
-              data/MANIFEST.sha256.ots \
-              SHA256SUMS --clobber
+              release_assets/Donahue_2026_pauli_doily_bridge.pdf \
+              release_assets/arxiv_submission.tar.gz \
+              release_assets/MANIFEST.sha256 \
+              release_assets/data-MANIFEST.sha256 \
+              release_assets/data-MANIFEST.sha256.tsr \
+              release_assets/data-MANIFEST.sha256.ots \
+              release_assets/SHA256SUMS --clobber
           else
             gh release create "$TAG" \
-              dist/Donahue_2026_pauli_doily_bridge.pdf \
-              dist/arxiv_submission.tar.gz \
-              MANIFEST.sha256 \
-              data/MANIFEST.sha256 \
-              data/MANIFEST.sha256.tsr \
-              data/MANIFEST.sha256.ots \
-              SHA256SUMS \
+              release_assets/Donahue_2026_pauli_doily_bridge.pdf \
+              release_assets/arxiv_submission.tar.gz \
+              release_assets/MANIFEST.sha256 \
+              release_assets/data-MANIFEST.sha256 \
+              release_assets/data-MANIFEST.sha256.tsr \
+              release_assets/data-MANIFEST.sha256.ots \
+              release_assets/SHA256SUMS \
               --title "pauli-doily-bridge $TAG" \
-              --notes "Machine-checked zero-Mathlib Lean 4.35.0 six-kernel formalization, 5-engine bit-exact verification (FNV-1a 2d6e76ef4b00f0e0), 14-page AMS-LaTeX white paper (0 warnings), DigiCert RFC 3161 & Bitcoin OpenTimestamps proofs, and zero-CDN interactive observatory. See CHANGELOG.md for full details."
+              --notes "Machine-checked zero-Mathlib Lean 4.35.0 six-kernel formalization (49/49 declarations strictly within [propext, Quot.sound], 31 Palomar targets: QCB-001 through QCB-007), 5-engine bit-exact verification (canonical FNV-1a 2d6e76ef4b00f0e0 + exhaustive 4Q 1,462,272-doily census proving {10,12} lacunary gap), live Tsotchke Moonlab WASM 10-class (incl. 5Q anti-doily) & Algorithm 6.2 H2/Heisenberg spread grouping with WASM32 ABI canary, AMS-LaTeX white paper (0 warnings), DigiCert RFC 3161 & Bitcoin OpenTimestamps proofs, and zero-CDN 5-lab observatory. See CHANGELOG.md for full details."
           fi

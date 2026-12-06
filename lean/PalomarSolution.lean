@@ -39,6 +39,13 @@ public theorem prove_t5a : T5aStmt := Solution.prove_t5a
 public theorem prove_t5b : T5bStmt := Solution.prove_t5b
 public theorem prove_t5c : T5cStmt := Solution.prove_t5c
 public theorem prove_t5d : T5dStmt := Solution.prove_t5d
+public theorem prove_t6a : T6aStmt := Solution.prove_t6a
+public theorem prove_t6b : T6bStmt := Solution.prove_t6b
+public theorem prove_t6c : T6cStmt := Solution.prove_t6c
+public theorem prove_t6d : T6dStmt := Solution.prove_t6d
+public theorem prove_t7a : T7aStmt := Solution.prove_t7a
+public theorem prove_t7b : T7bStmt := Solution.prove_t7b
+public theorem prove_t7c : T7cStmt := Solution.prove_t7c
 public theorem prove_all_bridge_theorems : AllBridgeTheoremsStmt := Solution.prove_all_bridge_theorems
 
 end PauliDoilyBridge.Palomar

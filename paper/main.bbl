@@ -16,6 +16,12 @@ Scott Aaronson and Daniel Gottesman, \emph{Improved simulation of stabilizer
 Mario Carneiro, \emph{{Lean4Lean}: Verifying a typechecker for {Lean}, in
   {Lean}}, 2024, \url{https://arxiv.org/abs/2403.14064}.
 
+\bibitem{crawford2021efficient}
+Ophelia Crawford, Barnaby van Straaten, Daochen Wang, Thomas Parks, Earl
+  Campbell, and Stephen Brierley, \emph{Efficient quantum measurement of
+  {Pauli} operators in the presence of finite sampling error}, Quantum
+  \textbf{5} (2021), 385, \url{https://doi.org/10.22331/q-2021-01-20-385}.
+
 \bibitem{mermin1990simple}
 N.~David Mermin, \emph{Simple unified form for the major no-hidden-variables
   theorems}, Physical Review Letters \textbf{65} (1990), 3373--3376,
@@ -31,6 +37,12 @@ Axel Muller, Metod Saniga, Alain Giorgetti, Henri de~Boutray, and
   Fr{\'e}d{\'e}ric Holweck, \emph{Multi-qubit doilies: enumeration for all
   ranks and classification for ranks four and five}, 2022,
   \url{https://arxiv.org/abs/2206.03599}.
+
+\bibitem{muller2024bounds}
+\bysame, \emph{New and improved bounds on the contextuality degree of
+  multi-qubit configurations}, Mathematical Structures in Computer Science
+  \textbf{34} (2024), no.~4, 322--343,
+  \url{https://doi.org/10.1017/S0960129524000082}.
 
 \bibitem{payne2009finite}
 Stanley~E. Payne and Joseph~A. Thas, \emph{Finite generalized quadrangles}, 2nd

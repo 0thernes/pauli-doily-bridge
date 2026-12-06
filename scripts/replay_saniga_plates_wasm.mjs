@@ -17,6 +17,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { verifyMoonlabWasmAbiCanary } from "./moonlab_abi_canary.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = new URL("../", import.meta.url);
@@ -41,6 +42,7 @@ const mod = await moonlabFactory({
   print: () => {},
   printErr: () => {},
 });
+const abiCanary = verifyMoonlabWasmAbiCanary(mod);
 
 // Exact Pauli algebra helpers (8-bit symplectic code: low 4 bits = X, high 4 bits = Z, MSB = slot 0)
 const P_CODE = { I: 0, X: 1, Y: 2, Z: 3 };
@@ -435,6 +437,7 @@ const receipt = {
   upstream_repo: "https://github.com/tsotchke/moonlab",
   pinned_commit: "cd3b2347e3739327548708073d7e4ac710cc6a6c",
   pinned_sha256: observedHashes,
+  wasm32_abi_canary: abiCanary,
   states_replayed: STATES,
   plate1_ppig_qplus72: {
     observables: 135,

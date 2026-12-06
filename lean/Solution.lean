@@ -19,6 +19,8 @@ open PauliDoilyBridge.DoilyContextuality
 open PauliDoilyBridge.EightQubitSplits
 open PauliDoilyBridge.BridgeContracts
 open PauliDoilyBridge.SanigaGeometries
+open PauliDoilyBridge.UniversalDoilies
+open PauliDoilyBridge.UniversalRealSolids
 
 public theorem prove_t1a : T1aStmt := Pauli1.t1a_pauli1_mul_law
 public theorem prove_t1b : T1bStmt := Pauli1.t1b_pauli1_involution
@@ -43,12 +45,21 @@ public theorem prove_t5a : T5aStmt := t5a_rank4_quadric_isometry
 public theorem prove_t5b : T5bStmt := t5b_saniga_heptad_linear_troily_and_klein_quadric
 public theorem prove_t5c : T5cStmt := t5c_saniga_ppig_exact_bijection
 public theorem prove_t5d : T5dStmt := t5d_saniga_octad_nine_ppig_structure
+public theorem prove_t6a : T6aStmt := t6a_gq22_cohomology_exactness
+public theorem prove_t6b : T6bStmt := t6b_all_n_linear_doily_rigidity_and_parity_lock
+public theorem prove_t6c : T6cStmt := t6c_all_n_quadratic_twist_coboundary_and_rupture
+public theorem prove_t6d : T6dStmt := t6d_three_and_four_qubit_exhaustive_census_and_lacunary_gap
+public theorem prove_t7a : T7aStmt := t7a_all_n_real_solid_factorization
+public theorem prove_t7b : T7bStmt := t7b_all_n_real_solid_rank4_zero_cones_and_doily_duality
+public theorem prove_t7c : T7cStmt := t7c_spread_clique_cover_optimality
 
 public theorem prove_all_bridge_theorems : AllBridgeTheoremsStmt :=
   ⟨prove_t1a, prove_t1b, prove_t1c, prove_t1d, prove_t1e, prove_t1f,
    prove_t2a, prove_t2b, prove_t2c, prove_t2d,
    prove_t3a, prove_t3b, prove_t3c, prove_t3d, prove_t3e,
    prove_t4a, prove_t4b, prove_t4c, prove_t4d,
-   prove_t5a, prove_t5b, prove_t5c, prove_t5d⟩
+   prove_t5a, prove_t5b, prove_t5c, prove_t5d,
+   prove_t6a, prove_t6b, prove_t6c, prove_t6d,
+   prove_t7a, prove_t7b, prove_t7c⟩
 
 end Solution

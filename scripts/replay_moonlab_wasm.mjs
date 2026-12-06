@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { verifyMoonlabWasmAbiCanary } from "./moonlab_abi_canary.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = new URL("../", import.meta.url);
@@ -34,6 +35,7 @@ const mod = await moonlabFactory({
   print: () => {},
   printErr: () => {},
 });
+const abiCanary = verifyMoonlabWasmAbiCanary(mod);
 
 // Exact single-qubit Pauli conjugation under U P U† for Moonlab Clifford gates:
 //   H:      X <-> Z, Y -> -Y
@@ -364,6 +366,7 @@ const report = {
   upstream_repo: "https://github.com/tsotchke/moonlab",
   pinned_commit: "cd3b2347e3739327548708073d7e4ac710cc6a6c",
   pinned_sha256: observedHashes,
+  wasm32_abi_canary: abiCanary,
   canonical_fnv1a_64: ref.canonical_fnv1a_64,
   doilies_replayed: 33,
   signed_contexts_replayed: 495,

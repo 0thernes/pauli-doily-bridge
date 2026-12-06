@@ -7,13 +7,18 @@ public import PauliDoilyBridge.DoilyContextuality
 public import PauliDoilyBridge.EightQubitSplits
 public import PauliDoilyBridge.BridgeContracts
 public import PauliDoilyBridge.SanigaGeometries
+public import PauliDoilyBridge.UniversalDoilies
+public import PauliDoilyBridge.UniversalRealSolids
 
 /-!
 # Formal Challenge Statements (`Challenge.lean`)
 
-Exports the 19 canonical statement abbreviations covering all four open bridge challenges
-(`QCB-001` through `QCB-004`), the full 35-cut eight-qubit doily factorization theorem,
-the quantum probability bridge, spectroscopy Cauchy–Schwarz, and Tsotchke Bell-test audit.
+Exports all 31 canonical statement abbreviations covering challenges `QCB-001` through `QCB-007`:
+explicit matrix Pauli algebra, pure-kernel `GQ(2,2)` doily contextuality, 35-cut eight-qubit
+doily factorization, quantum probability / spectroscopy / Bell audit bridge contracts, Metod
+Saniga's three four-qubit geometric plates, universal all-`N` linear & quadratic doily rigidity,
+linear parity lock & exhaustive 4-qubit `{10, 12}` lacunary gap, and universal all-`n` real-solid
+factorization, zero-cone theorem & spread-optimal measurement clique-cover bounds.
 -/
 
 namespace Challenge
@@ -23,6 +28,8 @@ open PauliDoilyBridge.DoilyContextuality
 open PauliDoilyBridge.EightQubitSplits
 open PauliDoilyBridge.BridgeContracts
 open PauliDoilyBridge.SanigaGeometries
+open PauliDoilyBridge.UniversalDoilies
+open PauliDoilyBridge.UniversalRealSolids
 
 public abbrev T1aStmt : Prop :=
   ∀ p q : Pauli1, p.mat * q.mat = Mat2.smul (GInt.iPow (Pauli1.phase p q)) (Pauli1.xor p q).mat
@@ -173,11 +180,113 @@ public abbrev T5dStmt : Prop :=
   count255 (fun u => isReal4 u && comm4 octadCenterCode u) = 71 ∧
   octadMultiplicityStats = (1575, 35, 840, 420, 280)
 
+public abbrev T6aStmt : Prop :=
+  ∀ ν : Nat → Bool, all10GridsOdd ν = true →
+    let s := pointSwitchOfSign ν
+    (∀ i < 15, ν i = xor (stdSign i) (coboundary s i)) ∧
+    (∀ f : Nat → Bool, missesOfSign ν f = doilyMisses (fun m => xor (f m) (s m))) ∧
+    (∀ f : Nat → Bool, missesOfSign ν f ≥ 3) ∧
+    missesOfSign ν s = 3 ∧
+    3 ≤ negCountOfSign ν ∧
+    negCountOfSign ν ≤ 12 ∧
+    (∀ f : Nat → Bool, (fun m => xor (xor (f m) (s m)) (s m)) = f) ∧
+    16 * gaugeFixedOptCount = 640
+
+public abbrev T6bStmt : Prop :=
+  ∀ g0 g1 g2 g3 : PauliWord, SympBasis g0 g1 g2 g3 →
+    let ν := linearDoilySign g0 g1 g2 g3
+    all10GridsOdd ν = true ∧
+    (∀ f : Nat → Bool, missesOfSign ν f ≥ 3) ∧
+    (missesOfSign ν (pointSwitchOfSign ν) = 3) ∧
+    negCountOfSign ν % 2 = 1 ∧
+    3 ≤ negCountOfSign ν ∧
+    negCountOfSign ν ≤ 12
+
+public abbrev T6cStmt : Prop :=
+  (∀ (g0 g1 g2 g3 p : PauliWord), SympBasis g0 g1 g2 g3 →
+    g0.length = p.length →
+    commuteWord g0 p = true → commuteWord g1 p = true →
+    commuteWord g2 p = true → commuteWord g3 p = true →
+    ∀ c : Nat, c < 16 →
+      let νq := quadDoilySign g0 g1 g2 g3 p c
+      let νl := linearDoilySign g0 g1 g2 g3
+      let sw := quadTwistSwitch g0 g1 g2 g3 p c
+      (∀ i < 15, νq i = xor (νl i) (coboundary sw i)) ∧
+      all10GridsOdd νq = true ∧
+      (∀ f : Nat → Bool, missesOfSign νq f ≥ 3) ∧
+      missesOfSign νq (pointSwitchOfSign νq) = 3 ∧
+      3 ≤ negCountOfSign νq ∧ negCountOfSign νq ≤ 12) ∧
+  (SympBasis w3_g0 w3_g1 w3_g2 w3_g3 ∧
+    negCountOfSign (quadDoilySign w3_g0 w3_g1 w3_g2 w3_g3 w3_pole 0) = 4 ∧
+    negCountOfSign (quadDoilySign w3_g0 w3_g1 w3_g2 w3_g3 w3_pole 12) = 6) ∧
+  (SympBasis w4_n11_g0 w4_n11_g1 w4_n11_g2 w4_n11_g3 ∧
+    negCountOfSign (linearDoilySign w4_n11_g0 w4_n11_g1 w4_n11_g2 w4_n11_g3) = 11) ∧
+  (SympBasis w5_g0 w5_g1 w5_g2 w5_g3 ∧
+    negCountOfSign (quadDoilySign w5_g0 w5_g1 w5_g2 w5_g3 w5_pole 7) = 10 ∧
+    negCountOfSign (quadDoilySign w5_g0 w5_g1 w5_g2 w5_g3 w5_pole 12) = 12)
+
+public abbrev T6dStmt : Prop :=
+  census3QLinear = [147, 0, 162, 0, 27, 0, 0, 0, 0, 0] ∧
+  census3QQuadratic = [333, 324, 162, 108, 81, 0, 0, 0, 0, 0] ∧
+  count255 (fun u => weight4 u == 1) = 12 ∧
+  count255 (fun u => weight4 u == 2) = 54 ∧
+  count255 (fun u => weight4 u == 3) = 108 ∧
+  count255 (fun u => weight4 u == 4) = 81 ∧
+  all256 (fun u => !comm4 u 16 || !negSign4 u 16) = true ∧
+  checkPoleOrbits 48  stabElems_IIZZ orbits_IIZZ = true ∧
+  checkPoleOrbits 112 stabElems_IZZZ orbits_IZZZ = true ∧
+  checkPoleOrbits 240 stabElems_ZZZZ orbits_ZZZZ = true ∧
+  census4QLinearTimes15 = scaleHist10 15 [22596, 0, 33696, 0, 32184, 0, 2592, 0, 324, 0] ∧
+  census4QQuadratic = [210204, 313632, 255312, 183168, 240408, 132192, 34992, 0, 972, 0] ∧
+  census4QQuadratic.foldl (· + ·) 0 = 1370880
+
+public abbrev T7aStmt : Prop :=
+  ∀ (mask : List Bool) (u v : PauliWord),
+    mask.length = u.length → mask.length = v.length →
+    commuteWord u v = true →
+    yCount u % 2 = 0 →
+    let uL := projLeft mask u;  let vL := projLeft mask v
+    let uR := projRight mask u; let vR := projRight mask v
+    commuteWord uL vL = commuteWord uR vR ∧
+    (yCount uL % 2 == 0) = (yCount uR % 2 == 0) ∧
+    (commuteWord uL vL = true → xor (tripleNeg uL vL) (tripleNeg uR vR) = tripleNeg u v)
+
+public abbrev T7bStmt : Prop :=
+  ∀ (mask : List Bool) (g0 g1 g2 g3 : PauliWord),
+    mask.length = g0.length →
+    RealSolidBasis g0 g1 g2 g3 →
+    let l0 := projLeft mask g0;  let l1 := projLeft mask g1
+    let l2 := projLeft mask g2;  let l3 := projLeft mask g3
+    let r0 := projRight mask g0; let r1 := projRight mask g1
+    let r2 := projRight mask g2; let r3 := projRight mask g3
+    SympBasis l0 l1 l2 l3 →
+      SympBasis r0 r1 r2 r3 ∧
+      (∀ f : Nat → Bool, missesOfSign (linearDoilySign l0 l1 l2 l3) f ≥ 3) ∧
+      (∀ f : Nat → Bool, missesOfSign (linearDoilySign r0 r1 r2 r3) f ≥ 3) ∧
+      negCountOfSign (linearDoilySign l0 l1 l2 l3) % 2 = 1 ∧
+      negCountOfSign (linearDoilySign r0 r1 r2 r3) % 2 = 1 ∧
+      realPointCountOfBasis l0 l1 l2 l3 = realPointCountOfBasis r0 r1 r2 r3 ∧
+      realLineCountOfBasis l0 l1 l2 l3 = realLineCountOfBasis r0 r1 r2 r3 ∧
+      ((realPointCountOfBasis l0 l1 l2 l3 = 9 ∧ realLineCountOfBasis l0 l1 l2 l3 = 6) ∨
+       (realPointCountOfBasis l0 l1 l2 l3 = 5 ∧ realLineCountOfBasis l0 l1 l2 l3 = 0))
+
+public abbrev T7cStmt : Prop :=
+  w32SpreadLines.length = 5 ∧
+  checkW32Spread = true ∧
+  plate2W52SpreadPlanes.length = 9 ∧
+  checkSpreadCover4 inLinearTroily4
+    (plate2W52SpreadPlanes.map fun (a, b, c) => planePoints7 a b c) 7 = true ∧
+  plate1Q7pSpreadSolids.length = 9 ∧
+  checkSpreadCover4 isReal4
+    (plate1Q7pSpreadSolids.map fun (a, b, c, d) => solidPoints15 a b c d) 15 = true
+
 public abbrev AllBridgeTheoremsStmt : Prop :=
   T1aStmt ∧ T1bStmt ∧ T1cStmt ∧ T1dStmt ∧ T1eStmt ∧ T1fStmt ∧
   T2aStmt ∧ T2bStmt ∧ T2cStmt ∧ T2dStmt ∧
   T3aStmt ∧ T3bStmt ∧ T3cStmt ∧ T3dStmt ∧ T3eStmt ∧
   T4aStmt ∧ T4bStmt ∧ T4cStmt ∧ T4dStmt ∧
-  T5aStmt ∧ T5bStmt ∧ T5cStmt ∧ T5dStmt
+  T5aStmt ∧ T5bStmt ∧ T5cStmt ∧ T5dStmt ∧
+  T6aStmt ∧ T6bStmt ∧ T6cStmt ∧ T6dStmt ∧
+  T7aStmt ∧ T7bStmt ∧ T7cStmt
 
 end Challenge

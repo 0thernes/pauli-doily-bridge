@@ -7,6 +7,8 @@ public import PauliDoilyBridge.DoilyContextuality
 public import PauliDoilyBridge.EightQubitSplits
 public import PauliDoilyBridge.BridgeContracts
 public import PauliDoilyBridge.SanigaGeometries
+public import PauliDoilyBridge.UniversalDoilies
+public import PauliDoilyBridge.UniversalRealSolids
 
 /-!
 # Non-Vacuity Witnesses (`PauliDoilyBridge.NonVacuity`)
@@ -18,7 +20,7 @@ non-vacuously inhabited. Strictly zero `Classical.choice`.
 
 namespace PauliDoilyBridge.NonVacuity
 
-open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts SanigaGeometries
+open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts SanigaGeometries UniversalDoilies UniversalRealSolids
 
 /-- Explicit non-commuting pair (`X, Y`) and commuting real triple (`XX, YY, ZZ` with sign `-I`). -/
 public theorem nv1_pauli_triple_witness :
@@ -66,5 +68,18 @@ public theorem nv5_saniga_three_plates_witness :
     comm4 (octadPoleCodes.getD 0 0) octadCenterCode = false ∧
     isReal4 (encode4 [.I, .I, .X, .I]) = true := by
   decide
+
+/-- Explicit `QCB-006` / `QCB-007` non-vacuity witness: 5-qubit anti-doily (`n⁻ = 12`, `d = 3`),
+    4-qubit linear maximal odd doily (`n⁻ = 11`), and 8-qubit real-solid basis satisfying `RealSolidBasis`. -/
+public theorem nv6_universal_doilies_and_real_solids_witness :
+    SympBasis w5_g0 w5_g1 w5_g2 w5_g3 ∧
+    negCountOfSign (quadDoilySign w5_g0 w5_g1 w5_g2 w5_g3 w5_pole 12) = 12 ∧
+    missesOfSign (quadDoilySign w5_g0 w5_g1 w5_g2 w5_g3 w5_pole 12)
+      (pointSwitchOfSign (quadDoilySign w5_g0 w5_g1 w5_g2 w5_g3 w5_pole 12)) = 3 ∧
+    RealSolidBasis (solidWord 1) (solidWord 2) (solidWord 4) (solidWord 8) := by
+  refine ⟨⟨rfl, rfl, rfl, by decide, by decide, by decide, by decide, by decide, by decide⟩,
+    by decide, by decide,
+    ⟨rfl, rfl, rfl, by decide, by decide, by decide, by decide, by decide, by decide,
+     by decide, by decide, by decide, by decide⟩⟩
 
 end PauliDoilyBridge.NonVacuity

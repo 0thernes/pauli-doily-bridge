@@ -235,6 +235,7 @@ def test_observatory_html_wcag_and_zero_cdn_csp() -> None:
         ROOT / "site" / "doily-bridge.html",
         ROOT / "site" / "splits-and-replay.html",
         ROOT / "site" / "saniga-geometries.html",
+        ROOT / "site" / "frontier-doilies.html",
         ROOT / "site" / "tsotchke-bridge.html",
         ROOT / "site" / "blueprint" / "index.html",
     ]
@@ -318,11 +319,64 @@ def test_saniga_three_plates_qcb005_and_moonlab_receipt() -> None:
     assert rec["plate3_octad_of_eight_troilies"]["multiplicity_histogram"] == {
         "0": 35, "1": 840, "2": 420, "3": 280
     }
+    assert rec["wasm32_abi_canary"]["passed"] is True
+    assert rec["wasm32_abi_canary"]["wrong_offset_rejected"] is True
     assert rec["negative_controls"]["plate1_sign_flip_l1_error"] == pytest.approx(2.0, abs=1e-12)
     assert rec["negative_controls"]["plate2_sign_flip_l1_error"] == pytest.approx(2.0, abs=1e-12)
     assert rec["negative_controls"]["plate2_wire_swap_max_diff"] > 0.2
     assert rec["negative_controls"]["non_commuting_heptad_pair_rejected"] is True
     assert rec["negative_controls"]["non_commuting_ppig_offset_rejected"] is True
+
+
+def test_frontier_qcb006_qcb007_and_moonlab_receipt() -> None:
+    """Verify QCB-006/QCB-007 receipts: ABI canary, 10 doily classes, 4Q {10,12} gap, and Alg. 6.2 spreads."""
+    rec_path = ROOT / "results" / "frontier_doilies_moonlab_replay.json"
+    site_rec_path = ROOT / "site" / "data" / "frontier_doilies_moonlab_replay.json"
+    assert rec_path.exists() and site_rec_path.exists()
+    assert rec_path.read_bytes() == site_rec_path.read_bytes()
+    rec = json.loads(rec_path.read_text(encoding="utf-8"))
+
+    # Pre-flight WASM32 ABI canary
+    assert rec["wasm32_abi_canary"]["passed"] is True
+    assert rec["wasm32_abi_canary"]["probes_verified"] == 6
+    assert rec["wasm32_abi_canary"]["wrong_offset_rejected"] is True
+
+    # Suite A: All 10 realizable doily classes n- = 3..12 (incl. 5Q anti-doily n- = 12)
+    sa = rec["suite_a_ten_doily_classes"]
+    assert sa["realizable_negativity_classes"] == list(range(3, 13))
+    assert sa["total_circuit_executions"] == 450
+    assert sa["total_joint_probabilities_verified"] == 3600
+    assert sa["max_wrong_parity_mass"] == 0
+    assert sa["max_abs_error_vs_exact_projectors"] < 1e-13
+    assert sa["four_qubit_lacunary_gap"] == [10, 12]
+    assert sa["negative_controls"]["anti_doily_5q_wrong_sign_l1"] == pytest.approx(2.0, abs=1e-12)
+    assert sa["negative_controls"]["anti_doily_5q_wire_swap_max_diff"] > 0.1
+    assert sa["negative_controls"]["algorithm_6_2_non_commuting_rejected"] is True
+
+    # Suite B: Algorithm 6.2 spread-optimal grouping + H2 & Heisenberg benchmarks
+    sb = rec["suite_b_spread_measurement_grouping"]["benchmarks"]
+    assert sb["w32_two_qubit_doily"]["spread_optimal"]["circuits"] == 5
+    assert sb["plate2_w52_conwell_heptad"]["spread_optimal"]["circuits"] == 9
+    assert sb["plate1_q7plus_hyperbolic_quadric"]["spread_optimal"]["circuits"] == 9
+    h2 = sb["molecular_h2_sto3g_0735A"]
+    assert h2["spread_stabilizer_clique"]["circuits"] == 2
+    assert h2["local_qwc"]["total_cnots"] == 0
+    assert h2["single_pauli"]["total_cnots"] == 0
+    assert h2["spread_stabilizer_clique"]["total_energy_ha"] == pytest.approx(-1.1373071604, abs=1e-9)
+    heis = sb["heisenberg_4spin_af_ring"]
+    assert heis["spread_bell_bond_clique"]["circuits"] == 2
+    assert heis["local_qwc"]["total_cnots"] == 0
+    assert heis["spread_bell_bond_clique"]["energy"] == pytest.approx(-8.0, abs=1e-12)
+    # Honest negative-covariance boundary: QWC Neyman variance < Bell-bond clique on SU(2) singlet
+    assert heis["local_qwc"]["neyman_optimal_variance"] < heis["spread_bell_bond_clique"]["neyman_optimal_variance"]
+
+    # Cross-engine Rust & C11 bit-exact frontier 4Q census digest
+    rust_rec = json.loads((ROOT / "results" / "rust_verify.json").read_text(encoding="utf-8"))
+    c11_rec = json.loads((ROOT / "results" / "c11_verify.json").read_text(encoding="utf-8"))
+    assert rust_rec["frontier_census"]["four_qubit_linear_total"] == 91392
+    assert rust_rec["frontier_census"]["four_qubit_quadratic_total"] == 1370880
+    assert rust_rec["frontier_census"]["four_qubit_lacunary_gap"] == [10, 12]
+    assert rust_rec["frontier_census"]["frontier_fnv1a_64"] == c11_rec["frontier_census"]["frontier_fnv1a_64"] == "6f9838ae5dbc90c6"
 
 
 def test_lean_axioms_receipt_zero_classical_choice() -> None:
@@ -336,3 +390,7 @@ def test_lean_axioms_receipt_zero_classical_choice() -> None:
     assert "PauliDoilyBridge.Palomar.prove_all_bridge_theorems" in txt
     assert "PauliDoilyBridge.Palomar.prove_t5a" in txt
     assert "PauliDoilyBridge.Palomar.prove_t5d" in txt
+    assert "PauliDoilyBridge.Palomar.prove_t6a" in txt
+    assert "PauliDoilyBridge.Palomar.prove_t6d" in txt
+    assert "PauliDoilyBridge.Palomar.prove_t7a" in txt
+    assert "PauliDoilyBridge.Palomar.prove_t7c" in txt

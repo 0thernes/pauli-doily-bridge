@@ -255,6 +255,308 @@ struct VerificationSummary {
     all_projected_optima_eq_640: bool,
     canonical_digest: String,
     rank4_cuts: Vec<(String, String, u32, u32)>,
+    lin_3q_hist: [u64; 16],
+    quad_3q_hist: [u64; 16],
+    lin_4q_hist: [u64; 16],
+    quad_4q_hist: [u64; 16],
+    ten_class_all_d3_opt640: bool,
+    frontier_digest: String,
+}
+
+const STD_LINES: [(usize, usize, usize); 15] = [
+    (1, 4, 5), (1, 8, 9), (1, 12, 13),
+    (2, 4, 6), (2, 8, 10), (2, 12, 14),
+    (3, 4, 7), (3, 8, 11), (3, 12, 15),
+    (5, 10, 15), (5, 11, 14), (6, 9, 15),
+    (6, 11, 13), (7, 9, 14), (7, 10, 13),
+];
+
+#[inline]
+fn comm4_u8(u: u8, v: u8) -> bool {
+    let ux = u & 15;
+    let uz = u >> 4;
+    let vx = v & 15;
+    let vz = v >> 4;
+    (((ux & vz).count_ones() + (uz & vx).count_ones()) & 1) == 0
+}
+
+#[inline]
+fn neg4_u8(u: u8, v: u8) -> bool {
+    let ux = u & 15;
+    let uz = u >> 4;
+    let vx = v & 15;
+    let vz = v >> 4;
+    let wx = ux ^ vx;
+    let wz = uz ^ vz;
+    let ph = (ux & uz).count_ones()
+        + (vx & vz).count_ones()
+        + 2 * (uz & vx).count_ones()
+        + 4
+        - (wx & wz).count_ones();
+    (ph & 3) == 2
+}
+
+#[inline]
+fn qform4_bit(c: u32, m: u32) -> bool {
+    let q0 = (((m & 1) != 0 && (m & 2) != 0) ^ ((m & 4) != 0 && (m & 8) != 0)) as u32;
+    let lin = (c & m).count_ones() & 1;
+    (q0 ^ lin) == 1
+}
+
+#[inline]
+fn coboundary_bits(sw: u16) -> u16 {
+    let mut out = 0u16;
+    for (i, &(a, b, c)) in STD_LINES.iter().enumerate() {
+        let ba = (sw >> (a - 1)) & 1;
+        let bb = (sw >> (b - 1)) & 1;
+        let bc = (sw >> (c - 1)) & 1;
+        if (ba ^ bb ^ bc) != 0 {
+            out |= 1u16 << i;
+        }
+    }
+    out
+}
+
+/// Exhaustive zero-shortcut census of ALL 3-qubit (`336` linear + `1,008` quadratic) and
+/// ALL 4-qubit (`91,392` linear + `1,370,880` quadratic) doilies directly over `W(5,2)` & `W(7,2)`,
+/// plus exhaustive `2^15` check of all 10 realizable negativity classes `n- = 3..12` (incl. 5Q anti-doily).
+fn run_frontier_census() -> ([u64; 16], [u64; 16], [u64; 16], [u64; 16], bool, String) {
+    let mut qmasks = [0u16; 16];
+    let mut lmasks = [0u16; 16];
+    for c in 0..16u32 {
+        let mut qm = 0u16;
+        let mut lm = 0u16;
+        for m in 1..16u32 {
+            if qform4_bit(c, m) {
+                qm |= 1u16 << (m - 1);
+            }
+            if ((c & m).count_ones() & 1) == 1 {
+                lm |= 1u16 << (m - 1);
+            }
+        }
+        qmasks[c as usize] = qm;
+        lmasks[c as usize] = lm;
+    }
+
+    // --- 3-qubit exhaustive census (63 poles, 336 linear + 1,008 quadratic) ---
+    let mut pts3 = Vec::with_capacity(63);
+    for x in 0..8u8 {
+        for z in 0..8u8 {
+            let u = x | (z << 4);
+            if u != 0 {
+                pts3.push(u);
+            }
+        }
+    }
+    assert_eq!(pts3.len(), 63);
+    let mut lin3_raw = [0u64; 16];
+    let mut quad3 = [0u64; 16];
+    for &p in &pts3 {
+        let mut cosets = Vec::with_capacity(15);
+        for &u in &pts3 {
+            if u != p && comm4_u8(u, p) && u < (u ^ p) {
+                cosets.push(u);
+            }
+        }
+        assert_eq!(cosets.len(), 15);
+        let g0 = cosets[0];
+        let g1 = *cosets.iter().find(|&&v| !comm4_u8(g0, v)).unwrap();
+        let g2 = *cosets.iter().find(|&&v| comm4_u8(g0, v) && comm4_u8(g1, v)).unwrap();
+        let g3 = *cosets.iter().find(|&&v| comm4_u8(g0, v) && comm4_u8(g1, v) && !comm4_u8(g2, v)).unwrap();
+        let mut w = [0u8; 16];
+        for (m, slot) in w.iter_mut().enumerate().skip(1) {
+            let mut v = 0u8;
+            if (m & 1) != 0 { v ^= g0; }
+            if (m & 2) != 0 { v ^= g1; }
+            if (m & 4) != 0 { v ^= g2; }
+            if (m & 8) != 0 { v ^= g3; }
+            *slot = v;
+        }
+        let mut nu0 = 0u16;
+        for (i, &(a, b, _)) in STD_LINES.iter().enumerate() {
+            if neg4_u8(w[a], w[b]) {
+                nu0 |= 1u16 << i;
+            }
+        }
+        let mut tau = 0u16;
+        for (m, &wm) in w.iter().enumerate().skip(1) {
+            if neg4_u8(wm, p) {
+                tau |= 1u16 << (m - 1);
+            }
+        }
+        for c in 0..16usize {
+            let nq = (nu0 ^ coboundary_bits(qmasks[c] & tau)).count_ones() as usize;
+            let nl = (nu0 ^ coboundary_bits(lmasks[c] & tau)).count_ones() as usize;
+            quad3[nq] += 1;
+            lin3_raw[nl] += 1;
+        }
+    }
+    let mut lin3 = [0u64; 16];
+    for k in 0..16 {
+        assert_eq!(lin3_raw[k] % 3, 0);
+        lin3[k] = lin3_raw[k] / 3;
+    }
+    assert_eq!(lin3.iter().sum::<u64>(), 336);
+    assert_eq!(quad3.iter().sum::<u64>(), 1008);
+    assert_eq!((lin3[3], lin3[5], lin3[7]), (147, 162, 27));
+    assert_eq!((quad3[3], quad3[4], quad3[5], quad3[6], quad3[7]), (333, 324, 162, 108, 81));
+
+    // --- 4-qubit exhaustive census (255 poles x 336 hyperbolic lines x 16 = 1,370,880 quadratic + 91,392 linear) ---
+    let mut lin4_raw = [0u64; 16];
+    let mut quad4 = [0u64; 16];
+    for p in 1..=255u8 {
+        let mut cosets = [0u8; 63];
+        let mut cn = 0usize;
+        for u in 1..=255u8 {
+            if u != p && comm4_u8(u, p) && u < (u ^ p) {
+                cosets[cn] = u;
+                cn += 1;
+            }
+        }
+        assert_eq!(cn, 63);
+        let mut hyp_count = 0usize;
+        for i in 0..63usize {
+            let h0 = cosets[i];
+            for j in (i + 1)..63usize {
+                let h1 = cosets[j];
+                if comm4_u8(h0, h1) {
+                    continue;
+                }
+                let raw2 = h0 ^ h1;
+                let h2 = raw2.min(raw2 ^ p);
+                if h2 <= h1 {
+                    continue;
+                }
+                hyp_count += 1;
+                // Symplectic 4-basis of H^perp inside cosets
+                let mut g0 = 0u8;
+                let mut g1 = 0u8;
+                let mut g2 = 0u8;
+                let mut g3 = 0u8;
+                for &v in &cosets {
+                    if comm4_u8(v, h0) && comm4_u8(v, h1) {
+                        if g0 == 0 {
+                            g0 = v;
+                        } else if g1 == 0 && !comm4_u8(v, g0) {
+                            g1 = v;
+                        }
+                    }
+                }
+                for &v in &cosets {
+                    if comm4_u8(v, h0) && comm4_u8(v, h1) && comm4_u8(v, g0) && comm4_u8(v, g1) {
+                        if g2 == 0 {
+                            g2 = v;
+                        } else if g3 == 0 && !comm4_u8(v, g2) {
+                            g3 = v;
+                            break;
+                        }
+                    }
+                }
+                let mut w = [0u8; 16];
+                for (m, slot) in w.iter_mut().enumerate().skip(1) {
+                    let mut v = 0u8;
+                    if (m & 1) != 0 { v ^= g0; }
+                    if (m & 2) != 0 { v ^= g1; }
+                    if (m & 4) != 0 { v ^= g2; }
+                    if (m & 8) != 0 { v ^= g3; }
+                    *slot = v;
+                }
+                let mut nu0 = 0u16;
+                for (li, &(a, b, _)) in STD_LINES.iter().enumerate() {
+                    if neg4_u8(w[a], w[b]) {
+                        nu0 |= 1u16 << li;
+                    }
+                }
+                let mut tau = 0u16;
+                for (m, &wm) in w.iter().enumerate().skip(1) {
+                    if neg4_u8(wm, p) {
+                        tau |= 1u16 << (m - 1);
+                    }
+                }
+                for c in 0..16usize {
+                    let nq = (nu0 ^ coboundary_bits(qmasks[c] & tau)).count_ones() as usize;
+                    let nl = (nu0 ^ coboundary_bits(lmasks[c] & tau)).count_ones() as usize;
+                    quad4[nq] += 1;
+                    lin4_raw[nl] += 1;
+                }
+            }
+        }
+        assert_eq!(hyp_count, 336);
+    }
+    let mut lin4 = [0u64; 16];
+    for k in 0..16 {
+        assert_eq!(lin4_raw[k] % 15, 0);
+        lin4[k] = lin4_raw[k] / 15;
+    }
+    assert_eq!(lin4.iter().sum::<u64>(), 91_392);
+    assert_eq!(quad4.iter().sum::<u64>(), 1_370_880);
+    assert_eq!(
+        [lin4[3], lin4[4], lin4[5], lin4[6], lin4[7], lin4[8], lin4[9], lin4[10], lin4[11], lin4[12]],
+        [22_596, 0, 33_696, 0, 32_184, 0, 2_592, 0, 324, 0]
+    );
+    assert_eq!(
+        [quad4[3], quad4[4], quad4[5], quad4[6], quad4[7], quad4[8], quad4[9], quad4[10], quad4[11], quad4[12]],
+        [210_204, 313_632, 255_312, 183_168, 240_408, 132_192, 34_992, 0, 972, 0]
+    );
+
+    // --- All 10 realizable doily classes n- = 3..12 (incl. 5Q n-=10 & anti-doily n-=12) ---
+    type ClassSpec<'a> = (u32, [&'a str; 4], Option<(&'a str, u32)>);
+    let ten_specs: [ClassSpec<'_>; 10] = [
+        (3,  ["XI", "ZI", "IX", "IZ"], None),
+        (4,  ["IIZ", "IXX", "XII", "ZII"], Some(("IZZ", 0))),
+        (5,  ["XXZ", "ZII", "IYY", "IIZ"], None),
+        (6,  ["IIZ", "IXX", "XII", "ZII"], Some(("IZZ", 12))),
+        (7,  ["IXXX", "ZIIZ", "XIXX", "IYIZ"], None),
+        (8,  ["IIXX", "IZIZ", "XIII", "ZXXX"], Some(("IIZZ", 5))),
+        (9,  ["IXII", "IZXX", "XIII", "ZIII"], Some(("IIZZ", 12))),
+        (10, ["XXZXI", "YZIZI", "IIXZX", "ZYIIY"], Some(("YIIZX", 7))),
+        (11, ["ZIZZ", "ZYZY", "YYYI", "IZIZ"], None),
+        (12, ["XXZXI", "YZIZI", "IIXZX", "ZYIIY"], Some(("YIIZX", 12))),
+    ];
+    let mut fdig: u64 = 0xcbf29ce484222325;
+    for k in 0..16usize {
+        let s = format!("H3:{}:{}:{}\n", k, lin3[k], quad3[k]);
+        fdig = fnv1a_update(fdig, s.as_bytes());
+    }
+    for k in 0..16usize {
+        let s = format!("H4:{}:{}:{}\n", k, lin4[k], quad4[k]);
+        fdig = fnv1a_update(fdig, s.as_bytes());
+    }
+    let mut all_ten_ok = true;
+    for &(exp_neg, gens_s, quad_opt) in &ten_specs {
+        let gs: Vec<Vec<u8>> = gens_s.iter().map(|s| parse_word(s)).collect();
+        let n = gs[0].len();
+        let mut ws = generate_words(&gs);
+        if let Some((pole_s, c_param)) = quad_opt {
+            let pw = parse_word(pole_s);
+            for (m, slot) in ws.iter_mut().enumerate().skip(1) {
+                if qform4_bit(c_param, m as u32) {
+                    *slot = xor_word(slot, &pw);
+                }
+            }
+        }
+        let mut lines = Vec::with_capacity(15);
+        for &(a, b, c) in &STD_LINES {
+            assert_eq!(xor_word(&ws[a], &ws[b]), ws[c]);
+            assert!(commute_word(&ws[a], &ws[b]));
+            lines.push(SignedLine { a, b, c, neg: triple_neg(&ws[a], &ws[b]) });
+        }
+        let nc = lines.iter().filter(|l| l.neg).count() as u32;
+        assert_eq!(nc, exp_neg);
+        let (deg, opt) = exhaustive_doily_check(&lines);
+        if deg != 3 || opt != 640 {
+            all_ten_ok = false;
+        }
+        let mut mask15 = 0u32;
+        for (i, l) in lines.iter().enumerate() {
+            if l.neg { mask15 |= 1u32 << i; }
+        }
+        let rec = format!("CLASS:N={}:nneg={}:d={}:opt={}:mask={:04x}\n", n, nc, deg, opt, mask15);
+        fdig = fnv1a_update(fdig, rec.as_bytes());
+    }
+    assert!(all_ten_ok);
+
+    (lin3, quad3, lin4, quad4, all_ten_ok, format!("{:016x}", fdig))
 }
 
 fn run_verification() -> VerificationSummary {
@@ -398,6 +700,9 @@ fn run_verification() -> VerificationSummary {
     assert_eq!(proj_checked, 32);
     assert!(all_d3 && all_o640);
 
+    let (lin_3q_hist, quad_3q_hist, lin_4q_hist, quad_4q_hist, ten_class_all_d3_opt640, frontier_digest) =
+        run_frontier_census();
+
     VerificationSummary {
         two_qubit_deg: d2,
         two_qubit_optima: opt2,
@@ -410,7 +715,20 @@ fn run_verification() -> VerificationSummary {
         all_projected_optima_eq_640: all_o640,
         canonical_digest: format!("{:016x}", digest),
         rank4_cuts,
+        lin_3q_hist,
+        quad_3q_hist,
+        lin_4q_hist,
+        quad_4q_hist,
+        ten_class_all_d3_opt640,
+        frontier_digest,
     }
+}
+
+fn fmt_hist(h: &[u64; 16]) -> String {
+    let entries: Vec<String> = (3..=12usize)
+        .map(|k| format!("\"{}\": {}", k, h[k]))
+        .collect();
+    format!("{{{}}}", entries.join(", "))
 }
 
 fn main() {
@@ -429,7 +747,7 @@ fn main() {
             })
             .collect();
         println!(
-            "{{\n  \"engine\": \"rust-safe-zero-dep\",\n  \"two_qubit_degree\": {},\n  \"two_qubit_optima\": {},\n  \"rank_histogram\": {{\"0\": {}, \"2\": {}, \"4\": {}}},\n  \"projected_doilies_checked\": {},\n  \"total_signed_doily_contexts\": {},\n  \"all_projected_degree_3\": {},\n  \"all_projected_optima_640\": {},\n  \"canonical_fnv1a_64\": \"{}\",\n  \"rank4_cuts\": [\n{}\n  ]\n}}",
+            "{{\n  \"engine\": \"rust-safe-zero-dep\",\n  \"two_qubit_degree\": {},\n  \"two_qubit_optima\": {},\n  \"rank_histogram\": {{\"0\": {}, \"2\": {}, \"4\": {}}},\n  \"projected_doilies_checked\": {},\n  \"total_signed_doily_contexts\": {},\n  \"all_projected_degree_3\": {},\n  \"all_projected_optima_640\": {},\n  \"canonical_fnv1a_64\": \"{}\",\n  \"frontier_census\": {{\n    \"three_qubit_linear_total\": 336,\n    \"three_qubit_linear_hist\": {},\n    \"three_qubit_quadratic_total\": 1008,\n    \"three_qubit_quadratic_hist\": {},\n    \"four_qubit_linear_total\": 91392,\n    \"four_qubit_linear_hist\": {},\n    \"four_qubit_quadratic_total\": 1370880,\n    \"four_qubit_quadratic_hist\": {},\n    \"four_qubit_lacunary_gap\": [10, 12],\n    \"ten_class_all_d3_opt640\": {},\n    \"frontier_fnv1a_64\": \"{}\"\n  }},\n  \"rank4_cuts\": [\n{}\n  ]\n}}",
             s.two_qubit_deg,
             s.two_qubit_optima,
             s.rank0,
@@ -440,13 +758,19 @@ fn main() {
             s.all_projected_deg_eq_3,
             s.all_projected_optima_eq_640,
             s.canonical_digest,
+            fmt_hist(&s.lin_3q_hist),
+            fmt_hist(&s.quad_3q_hist),
+            fmt_hist(&s.lin_4q_hist),
+            fmt_hist(&s.quad_4q_hist),
+            s.ten_class_all_d3_opt640,
+            s.frontier_digest,
             cuts_json.join(",\n")
         );
     } else {
         println!(
-            "PASS rust-safe: W(3,2) d={} (opt={}); 35 cuts -> r0={} r2={} r4={}; all {} projected 4Q doilies ({} total contexts) d=3 (opt=640); digest={}",
+            "PASS rust-safe: W(3,2) d={} (opt={}); 35 cuts -> r0={} r2={} r4={}; all {} projected 4Q doilies ({} total contexts) d=3 (opt=640); 4Q census 91,392 lin + 1,370,880 quad (gap {{10,12}}); 10/10 classes d=3; digest={} frontier={}",
             s.two_qubit_deg, s.two_qubit_optima, s.rank0, s.rank2, s.rank4,
-            s.projected_doilies_checked, s.total_signed_doily_contexts, s.canonical_digest
+            s.projected_doilies_checked, s.total_signed_doily_contexts, s.canonical_digest, s.frontier_digest
         );
     }
 }
@@ -465,6 +789,10 @@ mod tests {
         assert_eq!(s.total_signed_doily_contexts, 495);
         assert!(s.all_projected_deg_eq_3);
         assert!(s.all_projected_optima_eq_640);
+        assert_eq!(s.lin_4q_hist[11], 324);
+        assert_eq!(s.quad_4q_hist[10], 0);
+        assert_eq!(s.quad_4q_hist[12], 0);
+        assert!(s.ten_class_all_d3_opt640);
     }
 
     #[test]

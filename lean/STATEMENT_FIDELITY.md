@@ -1,7 +1,7 @@
 # Lean 4.35.0 Statement Fidelity Audit (`STATEMENT_FIDELITY.md`)
 
 Maps every Palomar Comparator target (`lean/comparator.json`), NonVacuity witness, and
-Adversarial refutation to the exact challenge ID (`QCB-001`–`QCB-005`) and white-paper theorem.
+Adversarial refutation to the exact challenge ID (`QCB-001`–`QCB-007`) and white-paper theorem.
 
 | Lean Declaration | Challenge / Paper Ref | Formal Mathematical Meaning | Audited Axioms |
 |---|---|---|---|
@@ -28,7 +28,15 @@ Adversarial refutation to the exact challenge ID (`QCB-001`–`QCB-005`) and whi
 | `PauliDoilyBridge.Palomar.prove_t5b` | `QCB-005` / Thm 5.1(b) | Plate 2 4Q Conwell heptad `YZIX..IYXX` spans $W(5,2)$ (63 pts, 315 lines: 118 neg, 197 pos), all 5 dotted-triangle products, and 35-pt/105-line Klein quadric $\mathcal{Q}^+(5,2)$ orthogonal to `{IXXZ, ZYXI, ZZIZ}` | `[propext]` |
 | `PauliDoilyBridge.Palomar.prove_t5c` | `QCB-005` / Thm 5.1(c) | Plate 1 15-fold Singer-cycle PPIG `Z15`/`X15` commute at `[0,2,3,6,8,13,14]` and bijectively cover all 135 points of $\mathcal{Q}^+(7,2)$ | `[propext]` |
 | `PauliDoilyBridge.Palomar.prove_t5d` | `QCB-005` / Thm 5.1(d) | Plate 3 octad poles sum to `YZYZ` (71 collinear pts), each induces 63-pt troily excluding `YZYZ`, and $\mathcal{Q}^+(7,2)$ lines partition by multiplicity into `{0:35, 1:840, 2:420, 3:280}` | `[propext, Quot.sound]` |
-| `PauliDoilyBridge.Palomar.prove_all_bridge_theorems` | All / Palomar | Conjunction of `T1aStmt`–`T5dStmt` (24 Palomar Comparator targets) | `[propext, Quot.sound]` |
+| `PauliDoilyBridge.Palomar.prove_t6a` | `QCB-006` / Thm 7.1(a) | Exact 10-line $\mathbb{F}_2$ coboundary inverse on $\mathrm{GQ}(2,2)$: all 10 odd grids $\implies d=3$, $640$ optima, $3\le n^-\le 12$ | `[propext, Quot.sound]` |
+| `PauliDoilyBridge.Palomar.prove_t6b` | `QCB-006` / Thm 7.1(b) | All-$N$ linear doily rigidity ($d=3$, $640$ optima) and **All-$N$ Linear Parity Lock** ($n^-\equiv 1\pmod 2 \implies n^-\in\{3,5,7,9,11\}$) | `[propext, Quot.sound]` |
+| `PauliDoilyBridge.Palomar.prove_t6c` | `QCB-006` / Thm 7.1(c) | All-$N$ quadratic-twist coboundary law $\nu_Q=\nu_L\oplus\delta s_{q,p}$ plus explicit rupture witnesses ($N=3$: $4,6$; $N=4$: $11$; $N=5$: $10$ and anti-doily $12$) | `[propext, Quot.sound]` |
+| `PauliDoilyBridge.Palomar.prove_t6d` | `QCB-006` / Thm 7.1(d) | Exhaustive 3Q (`336` lin / `1,008` quad) & 4Q (`91,392` lin / `1,370,880` quad) doily censuses proving the exact 4Q `{10, 12}` lacunary gap | `[propext]` |
+| `PauliDoilyBridge.Palomar.prove_t7a` | `QCB-007` / Thm 8.1(a) | All-$n$ universal real-solid factorization across arbitrary bipartition masks ($\Omega_L=\Omega_R$, $q_L=q_R$, $s_L s_R = s_{\mathrm{full}}$) | `[propext, Quot.sound]` |
+| `PauliDoilyBridge.Palomar.prove_t7b` | `QCB-007` / Thm 8.1(b) | **All-$n$ Zero-Cone Theorem**: every linear doily's real section is strictly $\mathcal{Q}^+(3,2)$ $(9,6)$ or $\mathcal{Q}^-(3,2)$ $(5,0)$ — zero cones ever | `[propext, Quot.sound]` |
+| `PauliDoilyBridge.Palomar.prove_t7c` | `QCB-007` / Thm 8.1(c) | Constructive spread-optimal clique covers hitting $\lceil |S|/\alpha_{\max}\rceil$: $W(3,2)$ (`5`), Plate 2 $W(5,2)$ (`9`), Plate 1 $\mathcal{Q}^+(7,2)$ (`9`) | `[propext]` |
+| `PauliDoilyBridge.Palomar.prove_all_bridge_theorems` | All / Palomar | Conjunction of `T1aStmt`–`T7cStmt` (31 Palomar Comparator targets) | `[propext, Quot.sound]` |
 | `SanigaGeometries.encode4_bridge_sound` | `QCB-005` / Bridge | Exact equivalence between 8-bit symplectic `Nat` encoding and `PauliAlgebra` 4Q list operations | `[propext]` |
-| `NonVacuity.nv1`–`nv5` | Non-vacuity | Constructive witnesses inhabiting every hypothesis bundle (incl. Plate 1/2/3 & 12-grid/4-ovoid witness) | $\subseteq$ `[propext]` |
-| `AdversarialTests.adv1`–`adv8` | Sharpness / Negative controls | Refutes $d\ge 4$, PM $d\ge 2$, flipped sign, rank-0/rank-2 cuts as doilies, wrong DIMACS parity, non-commuting PPIG offset `d=1`, and degenerate cone cuts; proves Cauchy–Schwarz tightness | $\subseteq$ `[propext, Quot.sound]` |
+| `UniversalDoilies.sym4_preserves_comm_and_sign` | `QCB-006` / Bridge | Algebraic proof that $(C_3^4 \times \langle\tau_{XY}\rangle) \rtimes S_4$ preserves commutation and triple signs | `[propext, Quot.sound]` |
+| `NonVacuity.nv1`–`nv6` | Non-vacuity | Constructive witnesses inhabiting every hypothesis bundle (incl. Plate 1/2/3 & 5Q anti-doily / all-$n$ real solid) | $\subseteq$ `[propext]` |
+| `AdversarialTests.adv1`–`adv10` | Sharpness / Negative controls | Refutes $d\ge 4$, PM $d\ge 2$, flipped sign, rank-0/2 cuts as doilies, wrong DIMACS parity, non-commuting PPIG offset `d=1`, even linear $n^-$, 4Q `{10,12}` doilies, and degenerate `(7,3)` cones | $\subseteq$ `[propext, Quot.sound]` |

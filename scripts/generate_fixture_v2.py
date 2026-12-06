@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -23,7 +24,7 @@ from pauli_doily_bridge.oracle import (  # noqa: E402
 
 
 def main() -> None:
-    dataset = build_bridge_dataset()
+    dataset: dict[str, Any] = build_bridge_dataset()
     fixture_path = ROOT / "fixtures" / "pauli-doily-bridge-v2.json"
     fixture_path.write_text(json.dumps(dataset, indent=2) + "\n", encoding="utf-8", newline="\n")
 
@@ -35,28 +36,30 @@ def main() -> None:
     max_norm_err = 0.0
 
     # Export exact reference probabilities for Moonlab WASM cross-check
-    wasm_ref = {
+    cases: list[dict[str, Any]] = []
+    wasm_ref: dict[str, Any] = {
         "canonical_fnv1a_64": dataset["canonical_fnv1a_64"],
         "states": {
             "2": list(states_by_n[2].keys()),
             "4": list(states_by_n[4].keys()),
         },
-        "cases": [],
+        "cases": cases,
     }
 
-    for doily in dataset["doilies"]:
-        n = doily["qubits"]
+    doilies: list[dict[str, Any]] = dataset["doilies"]
+    for doily in doilies:
+        n: int = doily["qubits"]
         st_map = states_by_n[n]
         for st_name, vec in st_map.items():
             for line in doily["lines"]:
                 wa, wb, wc = line["words"]
-                res = dense_projector_probs(wa, wb, wc, vec, little_endian=True)
+                res: dict[str, Any] = dense_projector_probs(wa, wb, wc, vec, little_endian=True)
                 assert res["sign"] == line["sign"], f"Sign mismatch on {doily['id']} {wa},{wb},{wc}"
-                max_wrong_parity = max(max_wrong_parity, res["wrong_parity_mass"])
-                max_norm_err = max(max_norm_err, abs(res["sum"] - 1.0))
+                max_wrong_parity = max(max_wrong_parity, float(res["wrong_parity_mass"]))
+                max_norm_err = max(max_norm_err, abs(float(res["sum"]) - 1.0))
                 total_cases += 1
                 total_probs += 8
-                wasm_ref["cases"].append(
+                cases.append(
                     {
                         "doily_id": doily["id"],
                         "qubits": n,
@@ -75,34 +78,36 @@ def main() -> None:
     ref_path = results_dir / "dense_projector_reference.json"
     ref_path.write_text(json.dumps(wasm_ref) + "\n", encoding="utf-8", newline="\n")
 
-    summary = {
+    ds_summary: dict[str, Any] = dataset["summary"]
+    witness_k_by_half: list[dict[str, Any]] = [
+        {
+            "doily_id": d["id"],
+            "slots": d["slots"],
+            "neg": d["negative_line_count"],
+            "k": d["first_gauge_fixed_witness_k"],
+        }
+        for d in doilies
+        if d["qubits"] == 4
+    ]
+    summary: dict[str, Any] = {
         "engine": "python-numpy-dense-projectors",
         "canonical_fnv1a_64": dataset["canonical_fnv1a_64"],
-        "total_balanced_cuts": dataset["summary"]["total_balanced_cuts"],
-        "rank_histogram": dataset["summary"]["rank_histogram"],
-        "total_doilies": dataset["summary"]["total_doilies_count"],
-        "total_signed_doily_contexts": dataset["summary"]["total_signed_doily_contexts"],
-        "projected_negative_line_histogram": dataset["summary"]["projected_negative_line_histogram"],
+        "total_balanced_cuts": ds_summary["total_balanced_cuts"],
+        "rank_histogram": ds_summary["rank_histogram"],
+        "total_doilies": ds_summary["total_doilies_count"],
+        "total_signed_doily_contexts": ds_summary["total_signed_doily_contexts"],
+        "projected_negative_line_histogram": ds_summary["projected_negative_line_histogram"],
         "dense_replay_context_state_cases": total_cases,
         "dense_replay_joint_probabilities": total_probs,
         "max_wrong_parity_mass": max_wrong_parity,
         "max_normalization_error": max_norm_err,
-        "witness_k_by_half": [
-            {
-                "doily_id": d["id"],
-                "slots": d["slots"],
-                "neg": d["negative_line_count"],
-                "k": d["first_gauge_fixed_witness_k"],
-            }
-            for d in dataset["doilies"]
-            if d["qubits"] == 4
-        ],
+        "witness_k_by_half": witness_k_by_half,
     }
     summary_path = results_dir / "python_verify.json"
     summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in summary.items() if k != "witness_k_by_half"}, indent=2))
-    print("Max witness k across 32 projected halves:", max(x["k"] for x in summary["witness_k_by_half"]))
-    print("Witness k list:", [(x["slots"], x["k"]) for x in summary["witness_k_by_half"]])
+    print("Max witness k across 32 projected halves:", max(int(x["k"]) for x in witness_k_by_half))
+    print("Witness k list:", [(x["slots"], x["k"]) for x in witness_k_by_half])
 
 
 if __name__ == "__main__":
