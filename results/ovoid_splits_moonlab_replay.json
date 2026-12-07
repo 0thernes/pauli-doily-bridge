@@ -1,0 +1,1774 @@
+{
+  "schema_version": "2.1.0",
+  "challenge_id": "QCB-008",
+  "engine": "tsotchke-moonlab-wasm-1.2.1",
+  "execution_honesty": "Classical CPU WebAssembly execution of Tsotchke Moonlab v1.2.1 state-vector simulator; zero external quantum hardware claimed.",
+  "moonlab_sha256": {
+    "moonlab.js": "40d9ba95c0de395c43dbeaf4ee88e44f48abd4020d0cbe0bbd42aff9074e528a",
+    "moonlab.wasm": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950"
+  },
+  "abi_canary": {
+    "passed": true,
+    "amp_ptr_offset_bytes": 8,
+    "probes_verified": 6,
+    "max_amplitude_error": 0,
+    "wrong_offset_rejected": true,
+    "probes": [
+      {
+        "probe": "|0>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "|1>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "|+>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "|i+>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "X0|00>=|01>",
+        "max_err": 0,
+        "passed": true
+      },
+      {
+        "probe": "X1|00>=|10>",
+        "max_err": 0,
+        "passed": true
+      }
+    ]
+  },
+  "ovoid_splits_census": {
+    "total_q7plus_ovoids": 960,
+    "total_splits": 2880,
+    "grid_split_counts_0_1_2_3": [
+      760,
+      192,
+      0,
+      8
+    ],
+    "split_k_taxonomy_G_T1_T2_T3": [
+      216,
+      1944,
+      648,
+      72
+    ],
+    "all_216_grid_splits_ag23": true,
+    "double_neg_y_counts_4_2_0": [
+      24,
+      96,
+      96
+    ],
+    "profile_histogram": {
+      "2,2,3": 24,
+      "2,2,2": 8,
+      "1,2,3": 48,
+      "1,1,2": 288,
+      "1,2,2": 120,
+      "1,1,1": 272,
+      "0,1,1": 192,
+      "0,0,0": 8
+    },
+    "ovoid_splits_fnv1a_64": "71b3bb10bddb0341",
+    "b4_orbits_count": 13,
+    "b4_orbits": [
+      {
+        "orbit_id": 0,
+        "rep_codes": [
+          1,
+          16,
+          51,
+          87,
+          125,
+          159,
+          185,
+          219,
+          245
+        ],
+        "rep_words": [
+          "IIIX",
+          "IIIZ",
+          "IIYY",
+          "IYXY",
+          "XYZY",
+          "YXXY",
+          "YIZY",
+          "YZXY",
+          "ZYZY"
+        ],
+        "size": 24,
+        "stabilizer_order": 16,
+        "split_k_profile": [
+          2,
+          2,
+          3
+        ],
+        "grid_splits": 0,
+        "weight_hist_1_2_3_4": [
+          2,
+          1,
+          2,
+          4
+        ],
+        "y_hist_0_2_4": [
+          2,
+          7,
+          0
+        ]
+      },
+      {
+        "orbit_id": 1,
+        "rep_codes": [
+          1,
+          16,
+          55,
+          93,
+          115,
+          155,
+          185,
+          213,
+          255
+        ],
+        "rep_words": [
+          "IIIX",
+          "IIIZ",
+          "IXYY",
+          "XYIY",
+          "IZYY",
+          "YIXY",
+          "YIZY",
+          "ZYIY",
+          "YYYY"
+        ],
+        "size": 8,
+        "stabilizer_order": 48,
+        "split_k_profile": [
+          2,
+          2,
+          2
+        ],
+        "grid_splits": 0,
+        "weight_hist_1_2_3_4": [
+          2,
+          0,
+          6,
+          1
+        ],
+        "y_hist_0_2_4": [
+          2,
+          6,
+          1
+        ]
+      },
+      {
+        "orbit_id": 2,
+        "rep_codes": [
+          1,
+          18,
+          48,
+          85,
+          126,
+          157,
+          186,
+          217,
+          246
+        ],
+        "rep_words": [
+          "IIIX",
+          "IIXZ",
+          "IIZZ",
+          "IYIY",
+          "XYYZ",
+          "YXIY",
+          "YIYZ",
+          "YZIY",
+          "ZYYZ"
+        ],
+        "size": 48,
+        "stabilizer_order": 8,
+        "split_k_profile": [
+          1,
+          2,
+          3
+        ],
+        "grid_splits": 0,
+        "weight_hist_1_2_3_4": [
+          1,
+          3,
+          3,
+          2
+        ],
+        "y_hist_0_2_4": [
+          3,
+          6,
+          0
+        ]
+      },
+      {
+        "orbit_id": 3,
+        "rep_codes": [
+          1,
+          18,
+          52,
+          87,
+          120,
+          157,
+          190,
+          219,
+          240
+        ],
+        "rep_words": [
+          "IIIX",
+          "IIXZ",
+          "IXZZ",
+          "IYXY",
+          "XZZZ",
+          "YXIY",
+          "YXYZ",
+          "YZXY",
+          "ZZZZ"
+        ],
+        "size": 192,
+        "stabilizer_order": 2,
+        "split_k_profile": [
+          1,
+          1,
+          2
+        ],
+        "grid_splits": 0,
+        "weight_hist_1_2_3_4": [
+          1,
+          1,
+          3,
+          4
+        ],
+        "y_hist_0_2_4": [
+          5,
+          4,
+          0
+        ]
+      },
+      {
+        "orbit_id": 4,
+        "rep_codes": [
+          1,
+          18,
+          52,
+          95,
+          112,
+          153,
+          186,
+          215,
+          252
+        ],
+        "rep_words": [
+          "IIIX",
+          "IIXZ",
+          "IXZZ",
+          "XYXY",
+          "IZZZ",
+          "YIIY",
+          "YIYZ",
+          "ZYXY",
+          "YYZZ"
+        ],
+        "size": 96,
+        "stabilizer_order": 4,
+        "split_k_profile": [
+          1,
+          2,
+          2
+        ],
+        "grid_splits": 0,
+        "weight_hist_1_2_3_4": [
+          1,
+          2,
+          3,
+          3
+        ],
+        "y_hist_0_2_4": [
+          4,
+          5,
+          0
+        ]
+      },
+      {
+        "orbit_id": 5,
+        "rep_codes": [
+          1,
+          22,
+          52,
+          88,
+          115,
+          157,
+          186,
+          208,
+          255
+        ],
+        "rep_words": [
+          "IIIX",
+          "IXXZ",
+          "IXZZ",
+          "XZIZ",
+          "IZYY",
+          "YXIY",
+          "YIYZ",
+          "ZZIZ",
+          "YYYY"
+        ],
+        "size": 48,
+        "stabilizer_order": 8,
+        "split_k_profile": [
+          1,
+          1,
+          1
+        ],
+        "grid_splits": 0,
+        "weight_hist_1_2_3_4": [
+          1,
+          0,
+          7,
+          1
+        ],
+        "y_hist_0_2_4": [
+          5,
+          3,
+          1
+        ]
+      },
+      {
+        "orbit_id": 6,
+        "rep_codes": [
+          1,
+          22,
+          56,
+          90,
+          125,
+          159,
+          180,
+          208,
+          243
+        ],
+        "rep_words": [
+          "IIIX",
+          "IXXZ",
+          "XIZZ",
+          "XZXZ",
+          "XYZY",
+          "YXXY",
+          "ZXZZ",
+          "ZZIZ",
+          "ZZYY"
+        ],
+        "size": 64,
+        "stabilizer_order": 6,
+        "split_k_profile": [
+          1,
+          1,
+          1
+        ],
+        "grid_splits": 0,
+        "weight_hist_1_2_3_4": [
+          1,
+          0,
+          3,
+          5
+        ],
+        "y_hist_0_2_4": [
+          6,
+          3,
+          0
+        ]
+      },
+      {
+        "orbit_id": 7,
+        "rep_codes": [
+          3,
+          18,
+          36,
+          85,
+          104,
+          159,
+          174,
+          217,
+          224
+        ],
+        "rep_words": [
+          "IIXX",
+          "IIXZ",
+          "IXZI",
+          "IYIY",
+          "XZZI",
+          "YXXY",
+          "YXYI",
+          "YZIY",
+          "ZZZI"
+        ],
+        "size": 96,
+        "stabilizer_order": 4,
+        "split_k_profile": [
+          1,
+          1,
+          2
+        ],
+        "grid_splits": 0,
+        "weight_hist_1_2_3_4": [
+          0,
+          4,
+          4,
+          1
+        ],
+        "y_hist_0_2_4": [
+          5,
+          4,
+          0
+        ]
+      },
+      {
+        "orbit_id": 8,
+        "rep_codes": [
+          3,
+          18,
+          36,
+          93,
+          96,
+          155,
+          170,
+          213,
+          236
+        ],
+        "rep_words": [
+          "IIXX",
+          "IIXZ",
+          "IXZI",
+          "XYIY",
+          "IZZI",
+          "YIXY",
+          "YIYI",
+          "ZYIY",
+          "YYZI"
+        ],
+        "size": 24,
+        "stabilizer_order": 16,
+        "split_k_profile": [
+          1,
+          2,
+          2
+        ],
+        "grid_splits": 0,
+        "weight_hist_1_2_3_4": [
+          0,
+          5,
+          4,
+          0
+        ],
+        "y_hist_0_2_4": [
+          4,
+          5,
+          0
+        ]
+      },
+      {
+        "orbit_id": 9,
+        "rep_codes": [
+          3,
+          20,
+          37,
+          82,
+          104,
+          153,
+          175,
+          222,
+          224
+        ],
+        "rep_words": [
+          "IIXX",
+          "IXIZ",
+          "IXZX",
+          "IZXZ",
+          "XZZI",
+          "YIIY",
+          "YXYX",
+          "YYXZ",
+          "ZZZI"
+        ],
+        "size": 96,
+        "stabilizer_order": 4,
+        "split_k_profile": [
+          1,
+          1,
+          1
+        ],
+        "grid_splits": 0,
+        "weight_hist_1_2_3_4": [
+          0,
+          3,
+          4,
+          2
+        ],
+        "y_hist_0_2_4": [
+          6,
+          3,
+          0
+        ]
+      },
+      {
+        "orbit_id": 10,
+        "rep_codes": [
+          3,
+          20,
+          37,
+          90,
+          96,
+          157,
+          171,
+          210,
+          236
+        ],
+        "rep_words": [
+          "IIXX",
+          "IXIZ",
+          "IXZX",
+          "XZXZ",
+          "IZZI",
+          "YXIY",
+          "YIYX",
+          "ZZXZ",
+          "YYZI"
+        ],
+        "size": 64,
+        "stabilizer_order": 6,
+        "split_k_profile": [
+          1,
+          1,
+          1
+        ],
+        "grid_splits": 0,
+        "weight_hist_1_2_3_4": [
+          0,
+          3,
+          4,
+          2
+        ],
+        "y_hist_0_2_4": [
+          6,
+          3,
+          0
+        ]
+      },
+      {
+        "orbit_id": 11,
+        "rep_codes": [
+          3,
+          20,
+          41,
+          88,
+          110,
+          159,
+          165,
+          210,
+          224
+        ],
+        "rep_words": [
+          "IIXX",
+          "IXIZ",
+          "XIZX",
+          "XZIZ",
+          "XYYI",
+          "YXXY",
+          "ZXZX",
+          "ZZXZ",
+          "ZZZI"
+        ],
+        "size": 192,
+        "stabilizer_order": 2,
+        "split_k_profile": [
+          0,
+          1,
+          1
+        ],
+        "grid_splits": 1,
+        "weight_hist_1_2_3_4": [
+          0,
+          2,
+          4,
+          3
+        ],
+        "y_hist_0_2_4": [
+          7,
+          2,
+          0
+        ]
+      },
+      {
+        "orbit_id": 12,
+        "rep_codes": [
+          7,
+          26,
+          44,
+          73,
+          112,
+          148,
+          161,
+          194,
+          255
+        ],
+        "rep_words": [
+          "IXXX",
+          "XIXZ",
+          "XXZI",
+          "XZIX",
+          "IZZZ",
+          "ZXIZ",
+          "ZIZX",
+          "ZZXI",
+          "YYYY"
+        ],
+        "size": 8,
+        "stabilizer_order": 48,
+        "split_k_profile": [
+          0,
+          0,
+          0
+        ],
+        "grid_splits": 3,
+        "weight_hist_1_2_3_4": [
+          0,
+          0,
+          8,
+          1
+        ],
+        "y_hist_0_2_4": [
+          8,
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "metod_saniga_three_plates_replay": {
+    "ovoid_id": "O4",
+    "ovoid_words": [
+      "XXIX",
+      "IXXZ",
+      "XIZZ",
+      "XZXI",
+      "IZZX",
+      "ZIXX",
+      "ZXZI",
+      "ZZIZ",
+      "YYYY"
+    ],
+    "total_lines_replayed": 36,
+    "total_circuits_executed": 108,
+    "total_joint_born_probabilities": 864,
+    "max_abs_error": 2.220446049250313e-16,
+    "max_wrong_parity_mass": 0,
+    "plates": [
+      {
+        "split": "12|34",
+        "saniga_pdf": "4qb-ovoid-12+34-comp.pdf",
+        "bold_lines_count": 6,
+        "thin_lines_count": 6,
+        "bold_neg_lines": 1,
+        "thin_neg_lines": 1,
+        "double_neg_intersection": "YYYY",
+        "pm_witness_bold_by_state": {
+          "basis_0": 6.000000000000002,
+          "ghz_phase_i": 6.000000000000002,
+          "non_clifford_tilted": 6.000000000000002
+        },
+        "pm_witness_thin_by_state": {
+          "basis_0": 6.000000000000002,
+          "ghz_phase_i": 6.000000000000002,
+          "non_clifford_tilted": 6.000000000000002
+        },
+        "pm_noncontextual_ceiling": 4,
+        "max_abs_error": 2.220446049250313e-16,
+        "max_wrong_parity_mass": 0,
+        "bold_lines": [
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "XXIX",
+              "IXXZ",
+              "XIZZ"
+            ],
+            "words_2q": [
+              "XX",
+              "IX",
+              "XI"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "XXIX",
+              "ZZIZ",
+              "YYYY"
+            ],
+            "words_2q": [
+              "XX",
+              "ZZ",
+              "YY"
+            ],
+            "sign": -1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "IXXZ",
+              "ZIXX",
+              "ZXZI"
+            ],
+            "words_2q": [
+              "IX",
+              "ZI",
+              "ZX"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "XIZZ",
+              "XZXI",
+              "IZZX"
+            ],
+            "words_2q": [
+              "XI",
+              "XZ",
+              "IZ"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "XZXI",
+              "ZXZI",
+              "YYYY"
+            ],
+            "words_2q": [
+              "XZ",
+              "ZX",
+              "YY"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "IZZX",
+              "ZIXX",
+              "ZZIZ"
+            ],
+            "words_2q": [
+              "IZ",
+              "ZI",
+              "ZZ"
+            ],
+            "sign": 1
+          }
+        ],
+        "thin_lines": [
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "XXIX",
+              "XZXI",
+              "ZIXX"
+            ],
+            "words_2q": [
+              "IX",
+              "XI",
+              "XX"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "XXIX",
+              "IZZX",
+              "ZXZI"
+            ],
+            "words_2q": [
+              "IX",
+              "ZX",
+              "ZI"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "IXXZ",
+              "XZXI",
+              "ZZIZ"
+            ],
+            "words_2q": [
+              "XZ",
+              "XI",
+              "IZ"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "IXXZ",
+              "IZZX",
+              "YYYY"
+            ],
+            "words_2q": [
+              "XZ",
+              "ZX",
+              "YY"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "XIZZ",
+              "ZIXX",
+              "YYYY"
+            ],
+            "words_2q": [
+              "ZZ",
+              "XX",
+              "YY"
+            ],
+            "sign": -1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "XIZZ",
+              "ZXZI",
+              "ZZIZ"
+            ],
+            "words_2q": [
+              "ZZ",
+              "ZI",
+              "IZ"
+            ],
+            "sign": 1
+          }
+        ]
+      },
+      {
+        "split": "13|24",
+        "saniga_pdf": "4qb-ovoid-13+24-comp.pdf",
+        "bold_lines_count": 6,
+        "thin_lines_count": 6,
+        "bold_neg_lines": 1,
+        "thin_neg_lines": 1,
+        "double_neg_intersection": "YYYY",
+        "pm_witness_bold_by_state": {
+          "basis_0": 6.000000000000002,
+          "ghz_phase_i": 6.000000000000002,
+          "non_clifford_tilted": 6.000000000000002
+        },
+        "pm_witness_thin_by_state": {
+          "basis_0": 6.000000000000002,
+          "ghz_phase_i": 6.000000000000002,
+          "non_clifford_tilted": 6.000000000000002
+        },
+        "pm_noncontextual_ceiling": 4,
+        "max_abs_error": 2.220446049250313e-16,
+        "max_wrong_parity_mass": 0,
+        "bold_lines": [
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "XXIX",
+              "IXXZ",
+              "XZXI"
+            ],
+            "words_2q": [
+              "XI",
+              "IX",
+              "XX"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "XXIX",
+              "XIZZ",
+              "IZZX"
+            ],
+            "words_2q": [
+              "XI",
+              "XZ",
+              "IZ"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "IXXZ",
+              "ZIXX",
+              "ZZIZ"
+            ],
+            "words_2q": [
+              "IX",
+              "ZX",
+              "ZI"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "XIZZ",
+              "ZIXX",
+              "YYYY"
+            ],
+            "words_2q": [
+              "XZ",
+              "ZX",
+              "YY"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "XZXI",
+              "ZXZI",
+              "YYYY"
+            ],
+            "words_2q": [
+              "XX",
+              "ZZ",
+              "YY"
+            ],
+            "sign": -1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "IZZX",
+              "ZXZI",
+              "ZZIZ"
+            ],
+            "words_2q": [
+              "IZ",
+              "ZZ",
+              "ZI"
+            ],
+            "sign": 1
+          }
+        ],
+        "thin_lines": [
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "XXIX",
+              "ZIXX",
+              "ZXZI"
+            ],
+            "words_2q": [
+              "XX",
+              "IX",
+              "XI"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "XXIX",
+              "ZZIZ",
+              "YYYY"
+            ],
+            "words_2q": [
+              "XX",
+              "ZZ",
+              "YY"
+            ],
+            "sign": -1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "IXXZ",
+              "XIZZ",
+              "ZXZI"
+            ],
+            "words_2q": [
+              "XZ",
+              "IZ",
+              "XI"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "IXXZ",
+              "IZZX",
+              "YYYY"
+            ],
+            "words_2q": [
+              "XZ",
+              "ZX",
+              "YY"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "XIZZ",
+              "XZXI",
+              "ZZIZ"
+            ],
+            "words_2q": [
+              "IZ",
+              "ZI",
+              "ZZ"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "XZXI",
+              "IZZX",
+              "ZIXX"
+            ],
+            "words_2q": [
+              "ZI",
+              "ZX",
+              "IX"
+            ],
+            "sign": 1
+          }
+        ]
+      },
+      {
+        "split": "14|23",
+        "saniga_pdf": "4qb-ovoid-14+23-comp.pdf",
+        "bold_lines_count": 6,
+        "thin_lines_count": 6,
+        "bold_neg_lines": 1,
+        "thin_neg_lines": 1,
+        "double_neg_intersection": "YYYY",
+        "pm_witness_bold_by_state": {
+          "basis_0": 6.000000000000002,
+          "ghz_phase_i": 6.000000000000002,
+          "non_clifford_tilted": 6.000000000000002
+        },
+        "pm_witness_thin_by_state": {
+          "basis_0": 6.000000000000002,
+          "ghz_phase_i": 6.000000000000002,
+          "non_clifford_tilted": 6.000000000000002
+        },
+        "pm_noncontextual_ceiling": 4,
+        "max_abs_error": 2.220446049250313e-16,
+        "max_wrong_parity_mass": 0,
+        "bold_lines": [
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "XXIX",
+              "XZXI",
+              "IZZX"
+            ],
+            "words_2q": [
+              "XX",
+              "XI",
+              "IX"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "XXIX",
+              "ZZIZ",
+              "YYYY"
+            ],
+            "words_2q": [
+              "XX",
+              "ZZ",
+              "YY"
+            ],
+            "sign": -1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "IXXZ",
+              "XIZZ",
+              "XZXI"
+            ],
+            "words_2q": [
+              "IZ",
+              "XZ",
+              "XI"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "IXXZ",
+              "ZXZI",
+              "ZZIZ"
+            ],
+            "words_2q": [
+              "IZ",
+              "ZI",
+              "ZZ"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "XIZZ",
+              "ZIXX",
+              "YYYY"
+            ],
+            "words_2q": [
+              "XZ",
+              "ZX",
+              "YY"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "bold",
+            "ovoid_words": [
+              "IZZX",
+              "ZIXX",
+              "ZXZI"
+            ],
+            "words_2q": [
+              "IX",
+              "ZX",
+              "ZI"
+            ],
+            "sign": 1
+          }
+        ],
+        "thin_lines": [
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "XXIX",
+              "IXXZ",
+              "ZIXX"
+            ],
+            "words_2q": [
+              "XI",
+              "XX",
+              "IX"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "XXIX",
+              "XIZZ",
+              "ZXZI"
+            ],
+            "words_2q": [
+              "XI",
+              "IZ",
+              "XZ"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "IXXZ",
+              "IZZX",
+              "YYYY"
+            ],
+            "words_2q": [
+              "XX",
+              "ZZ",
+              "YY"
+            ],
+            "sign": -1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "XIZZ",
+              "IZZX",
+              "ZZIZ"
+            ],
+            "words_2q": [
+              "IZ",
+              "ZZ",
+              "ZI"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "XZXI",
+              "ZIXX",
+              "ZZIZ"
+            ],
+            "words_2q": [
+              "ZX",
+              "IX",
+              "ZI"
+            ],
+            "sign": 1
+          },
+          {
+            "half": "thin",
+            "ovoid_words": [
+              "XZXI",
+              "ZXZI",
+              "YYYY"
+            ],
+            "words_2q": [
+              "ZX",
+              "XZ",
+              "YY"
+            ],
+            "sign": 1
+          }
+        ]
+      }
+    ]
+  },
+  "cl9_entanglement_witness_replay": {
+    "theoretical_entangled_max": 3,
+    "theoretical_2plus2_ag23_ceiling": 2.8284271247461903,
+    "theoretical_gap": 0.1715728752538097,
+    "max_cascade_pauli_error": 2.6645352591003757e-15,
+    "max_product_pauli_error": 1.942890293094024e-16,
+    "triple_grid_ovoids": [
+      {
+        "ovoid_id": "O0",
+        "spread": "A",
+        "is_metod_pdf_ovoid": false,
+        "codes": [
+          7,
+          26,
+          44,
+          73,
+          112,
+          148,
+          161,
+          194,
+          255
+        ],
+        "words": [
+          "IXXX",
+          "XIXZ",
+          "XXZI",
+          "XZIX",
+          "IZZZ",
+          "ZXIZ",
+          "ZIZX",
+          "ZZXI",
+          "YYYY"
+        ],
+        "cascade_gate_count": 116,
+        "cascade_cnot_count": 51,
+        "entangled_H_expectation": 3.0000000000000187,
+        "product_2plus2_H_expectation": 2.8284271247461885,
+        "entanglement_witness_gap": 0.17157287525383014,
+        "per_pauli_entangled": {
+          "IXXX": 0.3333333333333358,
+          "XIXZ": 0.33333333333333537,
+          "XXZI": 0.33333333333333565,
+          "XZIX": 0.3333333333333353,
+          "IZZZ": 0.33333333333333526,
+          "ZXIZ": 0.3333333333333356,
+          "ZIZX": 0.3333333333333353,
+          "ZZXI": 0.33333333333333537,
+          "YYYY": 0.3333333333333355
+        },
+        "per_pauli_product_2plus2": {
+          "IXXX": 0.35355339059327356,
+          "XIXZ": 0.35355339059327356,
+          "XXZI": 0.35355339059327356,
+          "XZIX": 0.35355339059327356,
+          "IZZZ": 0.35355339059327356,
+          "ZXIZ": 0.35355339059327356,
+          "ZIZX": 0.35355339059327356,
+          "ZZXI": 0.35355339059327356,
+          "YYYY": -1.942890293094024e-16
+        }
+      },
+      {
+        "ovoid_id": "O1",
+        "spread": "B",
+        "is_metod_pdf_ovoid": false,
+        "codes": [
+          7,
+          28,
+          41,
+          74,
+          112,
+          146,
+          164,
+          193,
+          255
+        ],
+        "words": [
+          "IXXX",
+          "XXIZ",
+          "XIZX",
+          "XZXI",
+          "IZZZ",
+          "ZIXZ",
+          "ZXZI",
+          "ZZIX",
+          "YYYY"
+        ],
+        "cascade_gate_count": 116,
+        "cascade_cnot_count": 51,
+        "entangled_H_expectation": 3.0000000000000213,
+        "product_2plus2_H_expectation": 2.8284271247461885,
+        "entanglement_witness_gap": 0.1715728752538328,
+        "per_pauli_entangled": {
+          "IXXX": 0.3333333333333354,
+          "XXIZ": 0.3333333333333357,
+          "XIZX": 0.33333333333333587,
+          "XZXI": 0.3333333333333356,
+          "IZZZ": 0.3333333333333358,
+          "ZIXZ": 0.3333333333333355,
+          "ZXZI": 0.33333333333333554,
+          "ZZIX": 0.3333333333333356,
+          "YYYY": 0.3333333333333359
+        },
+        "per_pauli_product_2plus2": {
+          "IXXX": 0.35355339059327356,
+          "XXIZ": 0.35355339059327356,
+          "XIZX": 0.35355339059327356,
+          "XZXI": 0.35355339059327356,
+          "IZZZ": 0.35355339059327356,
+          "ZIXZ": 0.35355339059327356,
+          "ZXZI": 0.35355339059327356,
+          "ZZIX": 0.35355339059327356,
+          "YYYY": -1.942890293094024e-16
+        }
+      },
+      {
+        "ovoid_id": "O2",
+        "spread": "B",
+        "is_metod_pdf_ovoid": false,
+        "codes": [
+          11,
+          22,
+          44,
+          88,
+          97,
+          133,
+          176,
+          194,
+          255
+        ],
+        "words": [
+          "XIXX",
+          "IXXZ",
+          "XXZI",
+          "XZIZ",
+          "IZZX",
+          "ZXIX",
+          "ZIZZ",
+          "ZZXI",
+          "YYYY"
+        ],
+        "cascade_gate_count": 116,
+        "cascade_cnot_count": 51,
+        "entangled_H_expectation": 3.000000000000017,
+        "product_2plus2_H_expectation": 2.8284271247461885,
+        "entanglement_witness_gap": 0.17157287525382836,
+        "per_pauli_entangled": {
+          "XIXX": 0.3333333333333356,
+          "IXXZ": 0.33333333333333526,
+          "XXZI": 0.33333333333333565,
+          "XZIZ": 0.33333333333333515,
+          "IZZX": 0.3333333333333351,
+          "ZXIX": 0.3333333333333352,
+          "ZIZZ": 0.33333333333333504,
+          "ZZXI": 0.3333333333333353,
+          "YYYY": 0.3333333333333352
+        },
+        "per_pauli_product_2plus2": {
+          "XIXX": 0.35355339059327356,
+          "IXXZ": 0.35355339059327356,
+          "XXZI": 0.35355339059327356,
+          "XZIZ": 0.35355339059327356,
+          "IZZX": 0.35355339059327356,
+          "ZXIX": 0.35355339059327356,
+          "ZIZZ": 0.35355339059327356,
+          "ZZXI": 0.35355339059327356,
+          "YYYY": -1.942890293094024e-16
+        }
+      },
+      {
+        "ovoid_id": "O3",
+        "spread": "A",
+        "is_metod_pdf_ovoid": false,
+        "codes": [
+          11,
+          28,
+          37,
+          82,
+          104,
+          134,
+          176,
+          193,
+          255
+        ],
+        "words": [
+          "XIXX",
+          "XXIZ",
+          "IXZX",
+          "IZXZ",
+          "XZZI",
+          "ZXXI",
+          "ZIZZ",
+          "ZZIX",
+          "YYYY"
+        ],
+        "cascade_gate_count": 116,
+        "cascade_cnot_count": 51,
+        "entangled_H_expectation": 3.0000000000000195,
+        "product_2plus2_H_expectation": 2.8284271247461885,
+        "entanglement_witness_gap": 0.17157287525383103,
+        "per_pauli_entangled": {
+          "XIXX": 0.33333333333333487,
+          "XXIZ": 0.3333333333333355,
+          "IXZX": 0.33333333333333565,
+          "IZXZ": 0.33333333333333565,
+          "XZZI": 0.3333333333333356,
+          "ZXXI": 0.3333333333333354,
+          "ZIZZ": 0.33333333333333554,
+          "ZZIX": 0.33333333333333537,
+          "YYYY": 0.3333333333333359
+        },
+        "per_pauli_product_2plus2": {
+          "XIXX": 0.35355339059327356,
+          "XXIZ": 0.35355339059327356,
+          "IXZX": 0.35355339059327356,
+          "IZXZ": 0.35355339059327356,
+          "XZZI": 0.35355339059327356,
+          "ZXXI": 0.35355339059327356,
+          "ZIZZ": 0.35355339059327356,
+          "ZZIX": 0.35355339059327356,
+          "YYYY": -1.942890293094024e-16
+        }
+      },
+      {
+        "ovoid_id": "O4",
+        "spread": "A",
+        "is_metod_pdf_ovoid": true,
+        "codes": [
+          13,
+          22,
+          56,
+          74,
+          97,
+          131,
+          164,
+          208,
+          255
+        ],
+        "words": [
+          "XXIX",
+          "IXXZ",
+          "XIZZ",
+          "XZXI",
+          "IZZX",
+          "ZIXX",
+          "ZXZI",
+          "ZZIZ",
+          "YYYY"
+        ],
+        "cascade_gate_count": 116,
+        "cascade_cnot_count": 51,
+        "entangled_H_expectation": 3.0000000000000204,
+        "product_2plus2_H_expectation": 2.8284271247461885,
+        "entanglement_witness_gap": 0.1715728752538319,
+        "per_pauli_entangled": {
+          "XXIX": 0.333333333333336,
+          "IXXZ": 0.33333333333333565,
+          "XIZZ": 0.3333333333333355,
+          "XZXI": 0.33333333333333554,
+          "IZZX": 0.33333333333333565,
+          "ZIXX": 0.3333333333333354,
+          "ZXZI": 0.3333333333333355,
+          "ZZIZ": 0.3333333333333356,
+          "YYYY": 0.3333333333333355
+        },
+        "per_pauli_product_2plus2": {
+          "XXIX": 0.35355339059327356,
+          "IXXZ": 0.35355339059327356,
+          "XIZZ": 0.35355339059327356,
+          "XZXI": 0.35355339059327356,
+          "IZZX": 0.35355339059327356,
+          "ZIXX": 0.35355339059327356,
+          "ZXZI": 0.35355339059327356,
+          "ZZIZ": 0.35355339059327356,
+          "YYYY": -1.942890293094024e-16
+        },
+        "generators": [
+          {
+            "step": 1,
+            "target_pauli": "XXIX",
+            "generator_word": "ZZYZ",
+            "generator_sign": -1,
+            "theta_rad": -0.3398369094541219
+          },
+          {
+            "step": 2,
+            "target_pauli": "IXXZ",
+            "generator_word": "YZZX",
+            "generator_sign": 1,
+            "theta_rad": -0.3613671239067078
+          },
+          {
+            "step": 3,
+            "target_pauli": "XIZZ",
+            "generator_word": "ZYXX",
+            "generator_sign": -1,
+            "theta_rad": -0.3875966866551807
+          },
+          {
+            "step": 4,
+            "target_pauli": "XZXI",
+            "generator_word": "ZXZY",
+            "generator_sign": 1,
+            "theta_rad": -0.4205343352839651
+          },
+          {
+            "step": 5,
+            "target_pauli": "IZZX",
+            "generator_word": "YXXZ",
+            "generator_sign": -1,
+            "theta_rad": -0.4636476090008061
+          },
+          {
+            "step": 6,
+            "target_pauli": "ZIXX",
+            "generator_word": "XYZZ",
+            "generator_sign": 1,
+            "theta_rad": -0.5235987755982989
+          },
+          {
+            "step": 7,
+            "target_pauli": "ZXZI",
+            "generator_word": "XZXY",
+            "generator_sign": -1,
+            "theta_rad": -0.6154797086703873
+          },
+          {
+            "step": 8,
+            "target_pauli": "ZZIZ",
+            "generator_word": "XXYX",
+            "generator_sign": 1,
+            "theta_rad": -0.7853981633974483
+          }
+        ]
+      },
+      {
+        "ovoid_id": "O5",
+        "spread": "B",
+        "is_metod_pdf_ovoid": false,
+        "codes": [
+          13,
+          26,
+          52,
+          67,
+          104,
+          134,
+          161,
+          208,
+          255
+        ],
+        "words": [
+          "XXIX",
+          "XIXZ",
+          "IXZZ",
+          "IZXX",
+          "XZZI",
+          "ZXXI",
+          "ZIZX",
+          "ZZIZ",
+          "YYYY"
+        ],
+        "cascade_gate_count": 116,
+        "cascade_cnot_count": 51,
+        "entangled_H_expectation": 3.000000000000021,
+        "product_2plus2_H_expectation": 2.8284271247461885,
+        "entanglement_witness_gap": 0.17157287525383236,
+        "per_pauli_entangled": {
+          "XXIX": 0.3333333333333357,
+          "XIXZ": 0.3333333333333357,
+          "IXZZ": 0.3333333333333354,
+          "IZXX": 0.33333333333333587,
+          "XZZI": 0.3333333333333356,
+          "ZXXI": 0.33333333333333565,
+          "ZIZX": 0.33333333333333537,
+          "ZZIZ": 0.3333333333333356,
+          "YYYY": 0.33333333333333576
+        },
+        "per_pauli_product_2plus2": {
+          "XXIX": 0.35355339059327356,
+          "XIXZ": 0.35355339059327356,
+          "IXZZ": 0.35355339059327356,
+          "IZXX": 0.35355339059327356,
+          "XZZI": 0.35355339059327356,
+          "ZXXI": 0.35355339059327356,
+          "ZIZX": 0.35355339059327356,
+          "ZZIZ": 0.35355339059327356,
+          "YYYY": -1.942890293094024e-16
+        }
+      },
+      {
+        "ovoid_id": "O6",
+        "spread": "B",
+        "is_metod_pdf_ovoid": false,
+        "codes": [
+          14,
+          37,
+          56,
+          73,
+          82,
+          131,
+          148,
+          224,
+          255
+        ],
+        "words": [
+          "XXXI",
+          "IXZX",
+          "XIZZ",
+          "XZIX",
+          "IZXZ",
+          "ZIXX",
+          "ZXIZ",
+          "ZZZI",
+          "YYYY"
+        ],
+        "cascade_gate_count": 116,
+        "cascade_cnot_count": 51,
+        "entangled_H_expectation": 3.0000000000000204,
+        "product_2plus2_H_expectation": 2.8284271247461885,
+        "entanglement_witness_gap": 0.1715728752538319,
+        "per_pauli_entangled": {
+          "XXXI": 0.3333333333333358,
+          "IXZX": 0.3333333333333354,
+          "XIZZ": 0.33333333333333537,
+          "XZIX": 0.3333333333333356,
+          "IZXZ": 0.333333333333336,
+          "ZIXX": 0.33333333333333554,
+          "ZXIZ": 0.33333333333333554,
+          "ZZZI": 0.3333333333333354,
+          "YYYY": 0.3333333333333356
+        },
+        "per_pauli_product_2plus2": {
+          "XXXI": 0.35355339059327356,
+          "IXZX": 0.35355339059327356,
+          "XIZZ": 0.35355339059327356,
+          "XZIX": 0.35355339059327356,
+          "IZXZ": 0.35355339059327356,
+          "ZIXX": 0.35355339059327356,
+          "ZXIZ": 0.35355339059327356,
+          "ZZZI": 0.35355339059327356,
+          "YYYY": -1.942890293094024e-16
+        }
+      },
+      {
+        "ovoid_id": "O7",
+        "spread": "A",
+        "is_metod_pdf_ovoid": false,
+        "codes": [
+          14,
+          41,
+          52,
+          67,
+          88,
+          133,
+          146,
+          224,
+          255
+        ],
+        "words": [
+          "XXXI",
+          "XIZX",
+          "IXZZ",
+          "IZXX",
+          "XZIZ",
+          "ZXIX",
+          "ZIXZ",
+          "ZZZI",
+          "YYYY"
+        ],
+        "cascade_gate_count": 116,
+        "cascade_cnot_count": 51,
+        "entangled_H_expectation": 3.0000000000000195,
+        "product_2plus2_H_expectation": 2.8284271247461885,
+        "entanglement_witness_gap": 0.17157287525383103,
+        "per_pauli_entangled": {
+          "XXXI": 0.3333333333333357,
+          "XIZX": 0.3333333333333354,
+          "IXZZ": 0.33333333333333526,
+          "IZXX": 0.33333333333333576,
+          "XZIZ": 0.33333333333333504,
+          "ZXIX": 0.33333333333333587,
+          "ZIXZ": 0.3333333333333354,
+          "ZZZI": 0.3333333333333357,
+          "YYYY": 0.3333333333333355
+        },
+        "per_pauli_product_2plus2": {
+          "XXXI": 0.35355339059327356,
+          "XIZX": 0.35355339059327356,
+          "IXZZ": 0.35355339059327356,
+          "IZXX": 0.35355339059327356,
+          "XZIZ": 0.35355339059327356,
+          "ZXIX": 0.35355339059327356,
+          "ZIXZ": 0.35355339059327356,
+          "ZZZI": 0.35355339059327356,
+          "YYYY": -1.942890293094024e-16
+        }
+      }
+    ],
+    "negative_controls_and_honest_boundaries": {
+      "o4_yyyy_sign_flip_H": 2.333333333333349,
+      "o4_yyyy_sign_flip_expected": 2.3333333333333335,
+      "o4_wire_reversal_H": 1.440112974420162,
+      "o4_1plus3_biseparable_exact_max": 2.999999999999998,
+      "o4_1plus3_bloch_q0": [
+        -0.6546536707079771,
+        0.3779644730092272,
+        0.6546536707079771
+      ],
+      "o4_1plus3_real_xz_max_at_pi4": 2.8284271247461907,
+      "o4_2plus2_separable_numerical_max": 2.828427124746192,
+      "orbit0_t3_2plus2_separable_max": 3.000000000000002,
+      "boundary_note": "H_O on the 8 triple-grid ovoids witnesses simultaneous all-3 2+2 bipartition entanglement (3.0 > 2*sqrt(2) across 12|34, 13|24, 14|23), NOT 1|3 genuine multipartite entanglement (1|3 biseparable states attain 3.0 on all 13 orbits; T2/T3 splits attain 3.0 even on 2+2 separable states)."
+    }
+  }
+}

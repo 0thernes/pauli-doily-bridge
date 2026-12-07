@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Alexander Stephen Donahue
 """
 Generate the zero-CDN interactive Lean 4.35.0 Dependency Blueprint (`site/blueprint/index.html`)
-mapping Challenges QCB-001..QCB-007 and all 49 audited declarations with verbatim axioms.
+mapping Challenges QCB-001..QCB-008 and all 56 audited declarations with verbatim axioms.
 """
 
 from __future__ import annotations
@@ -52,7 +52,12 @@ NODES = [
     ("t7b", "T7b · All-n Zero-Cone", "QCB-007", "UniversalRealSolids.lean", 450, 900, ["t7a", "t6b"], "Every real section of any all-n linear doily is strictly Q+(3,2) or Q-(3,2) — zero cones"),
     ("t7c", "T7c · Spread Optimality", "QCB-007", "UniversalRealSolids.lean", 720, 900, ["t5b", "t5c"], "Constructive spread clique covers: W(3,2) 5 lines, Plate 2 W(5,2) 9 planes, Plate 1 Q+(7,2) 9 solids"),
 
-    ("all", "All 30 Bridge Theorems", "Palomar", "PalomarSolution.lean", 450, 1005, ["t1f", "t2d", "t3e", "t4a", "t4b", "t4c", "t4d", "t5a", "t5b", "t5c", "t5d", "t6d", "t7b", "t7c"], "Unified Palomar Comparator contract (31 targets) + 6 NonVacuity + 10 Adversarial"),
+    ("t8a", "T8a · Pole Rigidity AG(2,3)", "QCB-008", "OvoidSplitsAG23.lean", 120, 1005, ["t5c"], "Asymmetric grid obstruction (6+6>10); all 72 Q+(3,2)xQ+(3,2) bijections embed into AG(2,3)"),
+    ("t8b", "T8b · All 960 Ovoids / 13 B4", "QCB-008", "OvoidSplitsAG23.lean", 340, 1005, ["t8a"], "Exact O+(8,2) count 960 = 13 B4-orbits; Zero-Two Gap [760,192,0,8]; 3:27:9:1 taxonomy"),
+    ("t8c", "T8c · 8 Triple-Grid & Spreads", "QCB-008", "OvoidSplitsAG23.lean", 570, 1005, ["t8b"], "All 8 triple-grid ovoids (incl. Metod O4), 4-line YYYY-pencil (28 union), 2 spreads (33 pts, 0 lines)"),
+    ("t8d", "T8d · 36 PM Lines & Cl9 Norm", "QCB-008", "OvoidSplitsAG23.lean", 785, 1005, ["t8c"], "Metod 3 plates (36 PM lines), universal symbolic Cl9 cross-term cancellation, 8 < 9 gap"),
+
+    ("all", "All 34 Bridge Theorems", "Palomar", "PalomarSolution.lean", 450, 1110, ["t1f", "t2d", "t3e", "t4a", "t4b", "t4c", "t4d", "t5a", "t5b", "t5c", "t5d", "t6d", "t7b", "t7c", "t8d"], "Unified Palomar Comparator contract (35 targets) + 7 NonVacuity + 12 Adversarial"),
 ]
 
 
@@ -89,6 +94,7 @@ def main() -> None:
         "QCB-005": ("#fceaea", "#a62b2b"),
         "QCB-006": ("#e0f2fe", "#0369a1"),
         "QCB-007": ("#dcfce7", "#15803d"),
+        "QCB-008": ("#fef3c7", "#b45309"),
         "Palomar": ("#1a2126", "#0f5c64"),
     }
 
@@ -138,7 +144,7 @@ def main() -> None:
     <div class="topbar-inner">
       <a class="brand" href="../index.html">
         <span>Pauli–Doily–Moonlab Observatory</span>
-        <span class="brand-badge">v2.0.0 · 6 Kernels</span>
+        <span class="brand-badge">v2.1.0 · 6 Kernels</span>
       </a>
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="../index.html">Overview</a>
@@ -146,6 +152,7 @@ def main() -> None:
         <a href="../splits-and-replay.html">35 Cuts &amp; Moonlab WASM</a>
         <a href="../saniga-geometries.html">Saniga 4Q Plates &amp; WASM</a>
         <a href="../frontier-doilies.html">Frontier: 10 Classes &amp; Spreads</a>
+        <a href="../ovoid-splits.html">960 Ovoids &amp; AG(2,3)</a>
         <a href="../tsotchke-bridge.html">Tsotchke Bridge &amp; Spectroscopy</a>
         <a href="./index.html" aria-current="page">Lean 4 Blueprint</a>
         <a href="../Donahue_2026_pauli_doily_bridge.pdf">White Paper (PDF)</a>
@@ -158,17 +165,17 @@ def main() -> None:
       <div class="kicker">Zero-Mathlib · Zero-Classical.choice · Zero-sorry · 6-Kernel Palomar Comparator Certified</div>
       <h1>Interactive Lean 4.35.0 Dependency Blueprint</h1>
       <p class="lead">
-        Complete theorem dependency graph closing all seven formal challenges (<code>QCB-001</code>&ndash;<code>QCB-007</code>)
+        Complete theorem dependency graph closing all eight formal challenges (<code>QCB-001</code>&ndash;<code>QCB-008</code>)
         in Lean 4.35.0 with zero external dependencies, zero <code>Classical.choice</code>, zero <code>bv_check</code>/<code>native_decide</code>,
-        and full 31-target Palomar Comparator &amp; multi-kernel verification. Click any node to inspect its formal claim and audited axioms.
+        and full 35-target Palomar Comparator &amp; multi-kernel verification. Click any node to inspect its formal claim and audited axioms.
       </p>
     </section>
 
     <section class="section-card">
-      <h2>1. Theorem Dependency Graph (30 Core Theorems + Palomar Umbrella)</h2>
+      <h2>1. Theorem Dependency Graph (34 Core Theorems + Palomar Umbrella)</h2>
       <div id="nodeDetail" class="callout" aria-live="polite">Click any theorem node below to view its challenge ID, source module, and formal statement summary.</div>
       <div class="bp-wrap">
-        <svg viewBox="0 0 900 1055" width="900" height="1055" role="img" aria-label="Lean 4 theorem dependency graph">
+        <svg viewBox="0 0 900 1160" width="900" height="1160" role="img" aria-label="Lean 4 theorem dependency graph">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c8f92"/>
@@ -181,7 +188,7 @@ def main() -> None:
     </section>
 
     <section class="section-card">
-      <h2>2. Verbatim <code>#print axioms</code> Audit ({len(axioms)} / 49 Declarations)</h2>
+      <h2>2. Verbatim <code>#print axioms</code> Audit ({len(axioms)} / 56 Declarations)</h2>
       <p style="color:var(--ink-muted);margin-top:0">
         Generated verbatim from <code>lake env lean VerifyAxioms.lean</code> (Lean 4.35.0). Every audited declaration
         depends strictly on a subset of <code>[propext, Quot.sound]</code> — zero <code>Classical.choice</code>,

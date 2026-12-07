@@ -21,6 +21,7 @@
 \setlength{\evensidemargin}{0.125in}
 \setlength{\topmargin}{-0.15in}
 \setlength{\emergencystretch}{2em}
+\raggedbottom
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -54,6 +55,7 @@
 \newcommand{\iu}{\mathrm{i}}
 \newcommand{\Id}{\mathrm{I}}
 \newcommand{\PG}{\mathrm{PG}}
+\newcommand{\AG}{\mathrm{AG}}
 \newcommand{\GQ}{\mathrm{GQ}}
 \newcommand{\QQ}{\mathcal{Q}}
 \newcommand{\WW}{\mathcal{W}}
@@ -62,16 +64,16 @@
 \newcommand{\CC}{\mathcal{C}}
 \newcommand{\code}[1]{\textup{\texttt{#1}}}
 
-\title[Pauli--Doily Contextuality and Multi-Engine Verification (v2.0.0)]{%
+\title[Pauli--Doily Contextuality and Multi-Engine Verification (v2.1.0)]{%
   Machine-Checked All-$N$ Pauli--Doily Cohomology, Real-Solid Zero-Cone Theorems,%
-  \\Saniga Four-Qubit Plates, and Spread-Optimal Moonlab WASM Verification}
+  \\960-Ovoid $\AG(2,3)$ Splits, and Moonlab WASM Verification}
 
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, WA, USA}
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 6, 2026 (Version 2.0.0; release tag \code{v2.0.0})}
+\date{December 7, 2026 (Version 2.1.0; release tag \code{v2.1.0})}
 
 \subjclass[2020]{Primary 81P13, 51E12; Secondary 68V20, 81P68, 81V73}
 \keywords{Pauli contextuality, generalized quadrangle $\GQ(2,2)$, symplectic polar spaces,
@@ -86,8 +88,8 @@ linking finite-geometry Pauli contextuality with classical quantum-circuit simul
 commuting Hamiltonian measurement grouping, and spin-response spectroscopy. Every algebraic and
 combinatorial theorem is mechanized in zero-Mathlib Lean~4.35.0 strictly within
 \code{[propext, Quot.sound]}---zero \code{Classical.choice}, zero \code{sorry}, and zero
-compiler-trusted tactics (\code{bv\_decide}/\code{native\_decide})---closing seven challenges
-(\code{QCB-001}--\code{QCB-007}) across $49$ audited declarations ($31$ Palomar targets)
+compiler-trusted tactics (\code{bv\_decide}/\code{native\_decide})---closing eight challenges
+(\code{QCB-001}--\code{QCB-008}) across $56$ audited declarations ($35$ Palomar targets)
 replayed through six independent Lean kernels. We prove:
 (i)~exact single- and $n$-qubit Pauli algebra from $2\times 2$ matrices over $\Z[\iu]$;
 (ii)~exact degree $d=3$ and $640$ optimal sheets on $\WW(3,2)\cong\GQ(2,2)$;
@@ -106,14 +108,20 @@ $N=5$: $10$ and anti-doily $12$), and exhaustive $3$-qubit ($336$/$1{,}008$) and
 gap}; and
 (vi)~\textbf{All-$n$ Universal Real-Solid Factorization and Zero-Cone Theorems} plus
 spread-optimal clique covers (\code{QCB-007}: $5$, $9$, $9$ bases on $\WW(3,2)$, $\WW(5,2)$,
-$\QQ^+(7,2)$). Five independent engines (Lean, Safe Rust, ISO~C11 with ASan/UBSan and $100\mathrm{k}$
-fuzz, Python/NumPy, and pinned Tsotchke Moonlab WASM~1.2.1 guarded by a $6$-probe WASM32 ABI
-canary) cross-verify all $33$ baseline doilies, Saniga's three plates, all $1{,}462{,}272$
-four-qubit doilies, all $10$ realizable doily classes ($n^-=3,\dots,12$), and rank-$r$
-stabilizer groupings on $\mathrm{H}_2$ (STO-3G) and the $4$-spin Heisenberg ring ($8{,}190$
-circuits, $65{,}520$ Born probabilities, max error $1.11\times 10^{-15}$, zero wrong-parity
-mass).
-\emph{Notice: this preprint (v2.0.0) is AI-assisted and has not undergone external peer review.}
+$\QQ^+(7,2)$); and
+(vii)~\textbf{Complete $960$-Ovoid Classification of $\QQ^+(7,2)$} (\code{QCB-008}, answering
+Metod Saniga's Dec.~5, 2026 problem): pole rigidity ($6+6>10$), $O^+(8,2)$ count $960$ across
+$13$ $B_4$-orbits, Zero-Two Gap ($[760,192,0,8]$), $3{:}27{:}9{:}1$ split taxonomy ($216\,\mathrm{G}$,
+$1{,}944\,\mathrm{T1}$, $648\,\mathrm{T2}$, $72\,\mathrm{T3}$), $4$-line $\mathrm{YYYY}$-pencil
+and two $4$-ovoid spreads, symbolic $\mathrm{Cl}_9$ norm cancellation ($H_O^2=9\Id_{16}$), and
+an $8$-rotation Givens cascade witnessing simultaneous $2+2$ entanglement ($3.0>2\sqrt{2}$).
+Five independent engines (Lean, Safe Rust, ISO~C11 with ASan/UBSan and $100\mathrm{k}$ fuzz,
+Python/NumPy, and pinned Moonlab WASM~1.2.1 with $6$-probe ABI canary) cross-verify all $33$
+doilies, Saniga's plates, $1{,}462{,}272$ four-qubit doilies, $10$ doily classes, $960$ ovoids
+(FNV-1a \code{71b3bb10bddb0341}), $36$ Peres--Mermin lines, $8$ $\mathrm{Cl}_9$ cascades, and
+rank-$r$ groupings on $\mathrm{H}_2$ and Heisenberg rings ($8{,}298$ circuits, $66{,}384$ Born
+probabilities, max error $1.11\times 10^{-15}$, zero wrong-parity mass).
+\emph{Notice: this preprint (v2.1.0) is AI-assisted and has not undergone external peer review.}
 \end{abstract}
 
 \maketitle
@@ -1084,12 +1092,166 @@ bracket $[1{,}123,1{,}358]$ remains genuinely open.
 
 \FloatBarrier
 
+\section{Complete 960-Ovoid Classification of $\QQ^+(7,2)$ under $2+2$ Splits and $\AG(2,3)$ Embeddings}\label{sec:ovoid-splits}
+
+On December~5, 2026, Metod Saniga posed the following finite-geometric classification problem
+accompanied by three affine-plane plates (\nolinkurl{4qb-ovoid-12+34-comp.pdf},
+\nolinkurl{4qb-ovoid-13+24-comp.pdf}, and \nolinkurl{4qb-ovoid-14+23-comp.pdf}) illustrating a
+single four-qubit ovoid
+\[
+  O_4 = \{\mathrm{YYYY},\,\mathrm{ZXZI},\,\mathrm{XIZZ},\,\mathrm{XZXI},\,\mathrm{IZZX},\,
+          \mathrm{ZIXX},\,\mathrm{IXXZ},\,\mathrm{ZZIZ},\,\mathrm{XXIX}\} \subset \QQ^+(7,2)
+\]
+whose three balanced $2+2$ bipartitions ($12|34$, $13|24$, $14|23$) each factor into two
+complementary Peres--Mermin grids embedded as $6$ bold and $6$ thin lines inside the affine
+plane of order three $\AG(2,3)$: \emph{analyse all $960$ ovoids of $\QQ^+(7,2)$ under all
+three $2+2$ splits}. Challenge~\code{QCB-008} (\nolinkurl{lean/PauliDoilyBridge/OvoidSplitsAG23.lean})
+closes this problem completely inside zero-Mathlib, zero-\code{Classical.choice} Lean~4.35.0
+and cross-verifies it bit-exactly across Safe Rust, ISO~C11, Python, and live Moonlab WASM~1.2.1.
+
+\begin{theorem}[Unique-Symmetric-Grid Pole Rigidity and Universal $\AG(2,3)$ Embedding; \code{T8a}]\label{thm:t8a}
+Among the $10$ hyperbolic Peres--Mermin grids $\QQ^+_a(3,2)\subset\WW(3,2)$ indexed by
+$a\in\QQ^+(3,2)\cup\{\Id\Id\}$ ($9$ grids with $1$ negative line and $1$ grid, $a=\mathrm{YY}$,
+with $3$ negative lines):
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item Only the symmetric pole $a=\Id\Id$ has all $9$ points real ($\#Y$ even). Every asymmetric
+        grid $a\neq\Id\Id$ contains exactly $5$ real points inducing $6$ commuting pairs. Since
+        $6+6=12>10=\binom{5}{2}$, no pair of grids with an asymmetric factor can form a
+        pairwise-anticommuting ovoid on $\QQ^+(7,2)$.
+  \item All $72 = |\mathrm{Aut}(K_3\square K_3)|$ complementary bijections on
+        $\QQ^+(3,2)\otimes\QQ^+(3,2)$ yield pairwise-distinct valid ovoids of $\QQ^+(7,2)$,
+        and \textbf{100\%} of them embed faithfully into $\AG(2,3)$ ($6$ bold $+ 6$ thin lines
+        covering all $36$ unordered pairs uniquely) with a unique weight-$4$ double-negative
+        intersection point ($8$ with $\mathrm{YYYY}$, $32$ with $\#Y=2$, $32$ with $\#Y=0$ per split,
+        giving $24+96+96=216$ across all three splits).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete $960$-Ovoid Census, $13$ $B_4$-Orbits, Zero-Two Gap, and $3{:}27{:}9{:}1$ Taxonomy; \code{T8b}]\label{thm:t8b}
+By three-stage $O^+(8,2)$ reflection transitivity ($135\to 64\to 28$ via $\le 2$ orthogonal
+reflections $R_v(x)=x\oplus\omega_4(v,x)v$ with odd-$Y$ poles) and exhaustive $6$-clique counting
+($=2$) on the $12$-vertex residual $A(p_0)\cap A(p_1)\cap A(p_2)$, the symmetric quadric
+$\QQ^+(7,2)$ contains exactly
+\[
+  \frac{135\times 64\times 28\times 2}{9\times 8\times 7} = 960
+\]
+ovoids, which partition into exactly $13$ pairwise-disjoint orbits under the hyperoctahedral
+group $B_4=C_2^4\rtimes S_4$ (order $384$, sizes summing to $960$, certified disjoint by $13$
+pairwise-distinct $(\mathrm{splitProfile}_3,\mathrm{weightHist}_4,|\mathrm{Stab}_{B_4}|)$
+signatures). Across all $960$ ovoids and all $2{,}880=960\times 3$ splits:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Identity-Free $\AG(2,3)$ Equivalence:} A split yields $(\text{Grid},\text{Grid})$
+        if and only if it is identity-free ($k=0$ projections equal to $\Id\Id$), if and only if
+        its $6+6$ lines form an exact $\AG(2,3)$ plane.
+  \item \textbf{Grid-Split Census and Zero-Two Gap:} Exactly $8$ ovoids are triple-grid
+        $(0,0,0)$, \textbf{$0$ ovoids are double-grid}, $192$ are single-grid $(0,1,1)$
+        ($64$ per split), and $760$ are zero-grid ($760+192+0+8=960$; $216=3\times 72$
+        $(\text{Grid},\text{Grid})$ split instances total).
+  \item \textbf{$4$-Type Split Taxonomy ($3{:}27{:}9{:}1$):} Grouping the $2{,}880$ splits by
+        identity-projection count $k\in\{0,1,2,3\}$ yields $216$ Type~$\mathrm{G}$ ($k=0$),
+        $1{,}944$ Type~$\mathrm{T1}$ ($k=1$), $648$ Type~$\mathrm{T2}$ ($k=2$), and $72$
+        Type~$\mathrm{T3}$ ($k=3$). Every Type~$\mathrm{T3}$ split pairs an exact $5$-point
+        elliptic ovoid $\QQ^-(3,2)$ on the identity-free half with a $6$-point $3$-regular grid
+        complement $\WW(3,2)\setminus\QQ^+(3,2)$ on the identity half.
+  \item \textbf{$8$-Class Profile Census:} The sorted $3$-split $k$-profiles occur with exact
+        multiplicities summarized in Table~\ref{tab:ovoid-profiles}; Lean, Rust, ISO~C11, and
+        Node.js agree on the canonical $960$-ovoid FNV-1a digest \code{71b3bb10bddb0341}.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Complete classification of all $960$ ovoids of $\QQ^+(7,2)$ by sorted $3$-split
+    identity-projection profile $(k_1,k_2,k_3)$, $B_4$-orbit decomposition, and numerical $2+2$
+    separable ceiling of $H_O=\sum_{P\in O} P$.}
+  \label{tab:ovoid-profiles}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrcccl@{}}
+    \toprule
+    Profile & Ovoids & $B_4$-Orbits (Sizes) & \#Grid & Split Types & $2{+}2$ Sep.\ Max & Representative Geometry \\
+    \midrule
+    $(0,0,0)$ & $8$   & $1$ ($8$)           & $3$ & $3\,\mathrm{G}$             & $2\sqrt{2}$ (all $3$) & Saniga $O_4$; two $4$-ovoid spreads \\
+    $(0,1,1)$ & $192$ & $1$ ($192$)         & $1$ & $\mathrm{G},2\,\mathrm{T1}$ & $2\sqrt{2}$ / $2.864$ & Single $\AG(2,3)$ ($64$ per split) \\
+    $(1,1,1)$ & $272$ & $4$ ($48,64,96,64$) & $0$ & $3\,\mathrm{T1}$            & $2.864$ (all $3$)     & Triple $k=1$ partial-grid splits \\
+    $(1,1,2)$ & $288$ & $2$ ($192,96$)      & $0$ & $2\,\mathrm{T1},\mathrm{T2}$ & $2.864$ / $3.000$    & Mixed $\mathrm{T1}/\mathrm{T2}$ \\
+    $(1,2,2)$ & $120$ & $2$ ($96,24$)       & $0$ & $\mathrm{T1},2\,\mathrm{T2}$ & $2.864$ / $3.000$    & Double $\mathrm{T2}$ \\
+    $(2,2,2)$ & $8$   & $1$ ($8$)           & $0$ & $3\,\mathrm{T2}$            & $3.000$ (all $3$)     & Symmetric triple $\mathrm{T2}$ ($|S|=48$) \\
+    $(1,2,3)$ & $48$  & $1$ ($48$)          & $0$ & $\mathrm{T1},\mathrm{T2},\mathrm{T3}$ & $2.864$ / $3.0$ & Elliptic $\QQ^-(3,2)\times 6$-pt \\
+    $(2,2,3)$ & $24$  & $1$ ($24$)          & $0$ & $2\,\mathrm{T2},\mathrm{T3}$ & $3.000$ (all $3$)    & Orbit~$0$; $\QQ^-(3,2)\times 6$-pt \\
+    \midrule
+    Total     & $960$ & $13$ ($384/|S|$)    & $216$ & $216{:}1944{:}648{:}72$     & $3{:}27{:}9{:}1$      & FNV-1a \code{71b3bb10bddb0341} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{theorem}[Eight Triple-Grid Ovoids, $4$-Line $\mathrm{YYYY}$-Pencil, and Two $4$-Ovoid Spreads; \code{T8c}]\label{thm:t8c}
+The $8$ triple-grid ovoids $O_0,\dots,O_7$ (with $O_4$ equal to Saniga's Dec~5 PDF ovoid) form a
+single $B_4$-orbit ($|\mathrm{Stab}|=48$). Every $O_m$ has $\bigoplus_{P\in O_m} P=\Id\Id\Id\Id$,
+contains $\mathrm{YYYY}$ plus $8$ weight-$3$ real $\{I,X,Z\}$-Paulis, and has $\mathrm{YYYY}$ as
+its unique double-negative intersection on all three splits. Moreover:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{$4$-Line $\mathrm{YYYY}$-Pencil Theorem:} Writing $\mathcal{A}_s$ ($|\mathcal{A}_s|=12$)
+        for the $\AG(2,3)$ line set on split $s\in\{12|34,13|24,14|23\}$, every pairwise and triple
+        intersection equals the exact $4$-line pencil through $\mathrm{YYYY}$:
+        \[
+          |\mathcal{A}_0\cap\mathcal{A}_1|
+          = |\mathcal{A}_0\cap\mathcal{A}_2|
+          = |\mathcal{A}_1\cap\mathcal{A}_2|
+          = |\mathcal{A}_0\cap\mathcal{A}_1\cap\mathcal{A}_2| = 4,
+        \]
+        splitting $1\text{--}1\text{--}1\text{--}1$ across bold and thin halves, with union size
+        $|\bigcup_s\mathcal{A}_s|=28$.
+  \item \textbf{Two Complementary $4$-Ovoid Spreads:} These eight ovoids partition into
+        Spread~$\mathrm{A}=\{O_0,O_3,O_4,O_7\}$ and Spread~$\mathrm{B}=\{O_1,O_2,O_5,O_6\}$:
+        distinct ovoids in the same spread meet solely in $\{\mathrm{YYYY}\}$ ($|O_a\cap O_b|=1$),
+        cross-spread pairs meet in $3$ points, and both spread unions equal the $33$-point set
+        $S_{33}$ consisting of $\mathrm{YYYY}$ together with all $32$ weight-$3$ real Paulis
+        (which contains $0$ commuting $3$-point lines).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Saniga Plates, $\mathrm{Cl}_9$ Norm Identity, and Simultaneous $2+2$ Entanglement Witness; \code{T8d}]\label{thm:t8d}
+On $O_4$, all $36$ Peres--Mermin lines across Saniga's three plates carry exactly $1$ negative
+line per half meeting at $\mathrm{YYYY}$. For arbitrary integer weights $c\colon\mathrm{Fin}\,9\to\Z$
+and any anticommuting $9$-tuple ($s_{ji}=-s_{ij}$), the off-diagonal cross sum vanishes identically
+in \code{OvoidSplitsAG23.lean}, yielding $H_O^2=(\sum_{k=1}^9 P_k)^2=9\Id_{16}$ and spectral norm
+$\|H_O\|=3$. On all $8$ triple-grid ovoids:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item Starting from $|\mathrm{GHZ}_4^+\rangle$ ($\mathrm{YYYY}$-eigenvalue $+1$), an exact
+        $8$-rotation Givens cascade $U_k=\exp(-\iu\frac{\theta_k}{2}G_k)$ with Hermitian generators
+        $G_k=\iu P_0 P_k$ and $\sin\theta_k=-1/\sqrt{10-k}$ prepares a $+3$ eigenstate $|\Psi_+\rangle$
+        satisfying $\langle P_k\rangle=+1/3$ for all $k$ and $\langle H_O\rangle=3.000000$.
+  \item The product state $|R_y(\pi/4)\rangle^{\otimes 4}$ attains exact squared witness
+        $(8/(2\sqrt{2}))^2=8<9$ ($\langle H_O\rangle=2\sqrt{2}\approx 2.828427$), matching the
+        numerical $2+2$ separable ceiling across all $512$ sign vectors on $O_4$ and all
+        Type~$\mathrm{G}$ splits. Live Moonlab WASM~1.2.1 execution
+        (\nolinkurl{replay_ovoid_splits_moonlab_wasm.mjs}) verifies all $36$ Peres--Mermin lines
+        $\times 3$ states ($108$ circuits, $864$ Born probs, max error $2.22\times 10^{-16}$,
+        zero wrong-parity mass) and all $8$ Givens cascades (max Pauli error
+        $2.66\times 10^{-15}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Honest $2+2$ vs.\ $1|3$ Entanglement Boundary]\label{rem:ovoid-honest}
+On the $8$ triple-grid ovoids, $\langle H_O\rangle>2\sqrt{2}$ certifies simultaneous entanglement
+across \emph{all three} $2+2$ bipartitions ($12|34$, $13|24$, $14|23$). It does \emph{not}, however,
+certify genuine multipartite entanglement across $1|3$ cuts: on $O_4$, choosing the single-qubit
+Bloch vector $\vec{n}_{q_0}=(-\sqrt{3/7},+1/\sqrt{7},+\sqrt{3/7})$ yields an exact analytical
+$1|3$ biseparable product eigenstate $|\vec{n}_{q_0}\rangle\otimes|\phi_3\rangle$ with
+$\langle P_k\rangle=+1/3$ for every $k$ and $\langle H_{O_4}\rangle=3.000000$, and on
+Type~$\mathrm{T2}/\mathrm{T3}$ splits even $2+2$ separable states reach $3.000000$.
+\end{remark}
+
+\FloatBarrier
+
 \section{Multi-Kernel Audit, Claims Ledger, and Verification Boundaries}\label{sec:audit}
 
 Figure~\ref{fig:stack} summarizes the six-layer verification and provenance architecture,
 Table~\ref{tab:claims} records the numbered Claims Ledger with explicit epistemic tags, and
 Table~\ref{tab:engines} summarizes the five independent software engines agreeing on canonical
-digest \code{2d6e76ef4b00f0e0} and frontier 4Q census digest \code{6f9838ae5dbc90c6}.
+digest \code{2d6e76ef4b00f0e0}, frontier 4Q census digest \code{6f9838ae5dbc90c6}, and
+$960$-ovoid split digest \code{71b3bb10bddb0341}.
 
 \begin{figure}[htbp]
   \centering
@@ -1117,8 +1279,9 @@ digest \code{2d6e76ef4b00f0e0} and frontier 4Q census digest \code{6f9838ae5dbc9
     C5 & \code{kernel-checked} & $12$-grid/$4$-ovoid isometry; Saniga Plates~1--3 (PPIG, Klein $\QQ^+(5,2)$, octad) & \code{SanigaGeometries.lean} (\code{T5a}--\code{T5d}) \\
     C6 & \code{kernel-checked} & All-$N$ doily cohomology, Linear Parity Lock, quad twist, 4Q $\{10,12\}$ gap ($1.46\mathrm{M}$) & \code{UniversalDoilies.lean} (\code{T6a}--\code{T6d}) \\
     C7 & \code{kernel-checked} & All-$n$ real-solid factorization, Zero-Cone law, spread covers ($5/9/9$ bases) & \code{UniversalRealSolids.lean} (\code{T7a}--\code{T7c}) \\
-    C8 & \code{executable-exact} & $8{,}190$ Moonlab WASM circuits ($65{,}520$ probs: $33$ doilies, $3$ plates, $10$ classes) + ABI canary & \code{replay\_*\_wasm.mjs} \\
-    C9 & \code{numerical\_approx} & Alg.~6.2 spread/$\mathrm{H}_2$/Heisenberg + $36$ XXZ/$\mathrm{H}_2$ + $28$ QGTL + $\mathrm{Cu(NO_3)_2}$ $\nQFI$ & \code{results/*\_receipt.json} \\
+    C8 & \code{kernel-checked} & All $960$ $\QQ^+(7,2)$ ovoids, $13$ $B_4$-orbits, Zero-Two Gap, $216$ $\AG(2,3)$, $\mathrm{Cl}_9$ norm & \code{OvoidSplitsAG23.lean} (\code{T8a}--\code{T8d}) \\
+    C9 & \code{executable-exact} & $8{,}298$ Moonlab WASM circuits ($66{,}384$ probs: doilies, plates, $10$ classes, $36$ PM, $8$ $\mathrm{Cl}_9$) & \code{replay\_*\_wasm.mjs} \\
+    C10 & \code{numerical\_approx} & Alg.~6.2 spread/$\mathrm{H}_2$/Heisenberg + $2{+}2$/$1{|}3$ ovoid ceilings + $28$ QGTL + $\mathrm{Cu(NO_3)_2}$ & \code{results/*\_receipt.json} \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -1132,11 +1295,11 @@ digest \code{2d6e76ef4b00f0e0} and frontier 4Q census digest \code{6f9838ae5dbc9
     \toprule
     Engine & Scope Certified & Primary Assurance Metric & Digest / Audit \\
     \midrule
-    Lean~4.35.0 & \code{QCB-001}--\code{007} ($49$ decls, $31$ targets) & Strictly \code{[propext, Quot.sound]} & $6$ independent kernels \\
-    Safe Rust & $33$ doilies, $35$ cuts, $1.46\mathrm{M}$ 4Q census, $10$ classes & \code{forbid(unsafe\_code)}, $0$ deps, $3$-OS & \code{2d6e76ef}/\code{6f9838ae} \\
-    ISO~C11 & $33$ doilies, $1.46\mathrm{M}$ 4Q census, $10^5$ fuzz & \code{-Werror -Wpedantic}, ASan/UBSan & \code{2d6e76ef}/\code{6f9838ae} \\
-    Python/NumPy & $31{,}680$ dense probs + \code{QCB-005}--\code{007} & Norm err $4.44\times 10^{-16}$; Hypothesis; $6/6$ mut & \code{2d6e76ef4b00f0e0} \\
-    Moonlab WASM & $8{,}190$ circuits + Alg.~6.2 ($65{,}520$ probs) & ABI canary $6/6$; diff $\le 1.11\times 10^{-15}$ & \code{2d6e76ef4b00f0e0} \\
+    Lean~4.35.0 & \code{QCB-001}--\code{008} ($56$ decls, $35$ targets) & Strictly \code{[propext, Quot.sound]} & $6$ independent kernels \\
+    Safe Rust & $33$ doilies, $1.46\mathrm{M}$ 4Q census, $960$ ovoids & \code{forbid(unsafe\_code)}, $0$ deps, $3$-OS & \code{2d6e76ef}/\code{6f9838ae}/\code{71b3bb10} \\
+    ISO~C11 & $33$ doilies, $1.46\mathrm{M}$ 4Q, $960$ ovoids, $10^5$ fuzz & \code{-Werror -Wpedantic}, ASan/UBSan & \code{2d6e76ef}/\code{6f9838ae}/\code{71b3bb10} \\
+    Python/NumPy & $31{,}680$ probs + \code{QCB-005}--\code{008} ($960$ ovoids) & Norm err $4.44\times 10^{-16}$; Hypothesis; $6/6$ mut & \code{2d6e76ef}/\code{71b3bb10} \\
+    Moonlab WASM & $8{,}298$ circuits + $8$ $\mathrm{Cl}_9$ cascades ($66{,}384$ probs) & ABI canary $6/6$; diff $\le 1.11\times 10^{-15}$ & \code{2d6e76ef}/\code{71b3bb10} \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -1160,9 +1323,14 @@ digest \code{2d6e76ef4b00f0e0} and frontier 4Q census digest \code{6f9838ae5dbc9
         anti-doily $n^-=12$ witnesses) remains future work.
   \item \textbf{Statement-fidelity risk:} Mechanical kernel replay guarantees proof soundness
         relative to the formalized definitions rather than external informal usage. We mitigate
-        this by isolating challenge statements in \code{lean/Challenge.lean}, proving six
-        non-vacuity witnesses and ten adversarial refutations, and recording a line-by-line
+        this by isolating challenge statements in \code{lean/Challenge.lean}, proving seven
+        non-vacuity witnesses and twelve adversarial refutations, and recording a line-by-line
         mapping in \nolinkurl{lean/STATEMENT_FIDELITY.md}.
+  \item \textbf{Ovoid witness boundary ($2+2$ vs.\ $1|3$):} While $H_O^2=9\Id_{16}$ and the
+        rational-square gap $8<9$ are kernel-proved in \code{T8d}, the global $2+2$ separable
+        ceiling $2\sqrt{2}$ over all product states on Type~$\mathrm{G}$ splits is verified
+        numerically (across all $13$ orbits and all $512$ sign vectors on $O_4$), and $1|3$
+        biseparable states attain $3.0$ exactly (Remark~\ref{rem:ovoid-honest}).
   \item \textbf{External processed data:} The copper-nitrate $\nQFI=2.299\pm 0.491$ replay uses
         the SHA-256-pinned processed spectrum of Scheie et~al.~\cite{scheie2024tutorial} rather
         than raw neutron event logs.
@@ -1194,7 +1362,7 @@ full responsibility for all content.
 \medskip
 \noindent\textbf{Conflict of Interest, Peer-Review Status, and Licensing.}
 The author declares no competing financial interests, no external funding, and no institutional
-affiliation. This preprint (version~2.0.0) has \textbf{not undergone external peer review}.
+affiliation. This preprint (version~2.1.0) has \textbf{not undergone external peer review}.
 Source code is licensed under Apache-2.0 (\code{LICENSE}); manuscript prose and documentation
 are licensed under CC-BY-4.0 (\code{LICENSE-DOCS}); vendored \nolinkurl{tsotchke/moonlab}
 artifacts retain their upstream MIT license (\code{THIRD\_PARTY\_NOTICES.md}).
@@ -1204,16 +1372,17 @@ artifacts retain their upstream MIT license (\code{THIRD\_PARTY\_NOTICES.md}).
 All Lean~4.35.0 proofs, Safe Rust and ISO~C11 verifiers, Python/NumPy oracle, naive reference
 oracle, mutation suite, Moonlab WebAssembly replay scripts, SHA-256/RFC~3161/OTS provenance
 manifests, and the zero-CDN interactive browser observatory are publicly archived at
-\url{https://github.com/0thernes/pauli-doily-bridge} (release \code{v2.0.0}) and deployed live
+\url{https://github.com/0thernes/pauli-doily-bridge} (release \code{v2.1.0}) and deployed live
 at \url{https://0thernes.github.io/pauli-doily-bridge/}.
 
 \section*{Acknowledgments}
 
 The author thanks Metod Saniga for introducing the balanced $4+4$ eight-qubit totally isotropic
 solid factorizations, sharing his four-qubit PPIG, Conwell heptad, and octad-of-troilies figure
-plates, and stimulating discussions on multi-qubit linear doilies, and acknowledges
-the open-source authors of \nolinkurl{tsotchke/moonlab},
-\nolinkurl{tsotchke/quantum_geometric_tensor},
+plates, posing the December~5, 2026 $960$-ovoid $\QQ^+(7,2)$ split and $\AG(2,3)$ embedding
+problem with its three \code{4qb-ovoid-*-comp.pdf} plates, and stimulating discussions on
+multi-qubit linear doilies, and acknowledges the open-source authors of
+\nolinkurl{tsotchke/moonlab}, \nolinkurl{tsotchke/quantum_geometric_tensor},
 and the Scheie et~al.\ neutron-spectroscopy tutorial dataset.
 
 {\raggedright

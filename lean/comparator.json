@@ -32,6 +32,10 @@
     "PauliDoilyBridge.Palomar.prove_t7a",
     "PauliDoilyBridge.Palomar.prove_t7b",
     "PauliDoilyBridge.Palomar.prove_t7c",
+    "PauliDoilyBridge.Palomar.prove_t8a",
+    "PauliDoilyBridge.Palomar.prove_t8b",
+    "PauliDoilyBridge.Palomar.prove_t8c",
+    "PauliDoilyBridge.Palomar.prove_t8d",
     "PauliDoilyBridge.Palomar.prove_all_bridge_theorems"
   ],
   "definition_names": [],

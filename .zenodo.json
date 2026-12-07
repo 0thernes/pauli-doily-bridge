@@ -1,9 +1,9 @@
 {
-  "title": "Machine-Checked All-N Pauli–Doily Cohomology, Real-Solid Zero-Cone Theorems, Saniga Four-Qubit Plates, and Spread-Optimal Moonlab WASM Verification",
-  "description": "Zero-Mathlib Lean 4.35.0 six-kernel constructive formalization (49 audited declarations strictly within [propext, Quot.sound], 31 Palomar Comparator targets QCB-001..QCB-007, zero Classical.choice, zero sorry) and five-engine computational verification proving All-N universal linear and quadratic doily cohomology rigidity, the All-N Linear Parity Lock, exhaustive 3Q (336/1,008) and 4Q (91,392 linear + 1,370,880 quadratic) doily censuses with the exact 4Q {10,12} lacunary gap, the All-n Real-Solid Factorization and Zero-Cone Theorems, constructive spread-optimal clique covers on W(3,2)/W(5,2)/Q+(7,2), and live Tsotchke Moonlab WASM 1.2.1 execution (65,520 verified joint Born probabilities guarded by a 6-probe WASM32 ABI canary, incl. all 10 realizable doily classes n-=3..12, 5Q anti-doily, molecular H2 STO-3G, and 4-spin AF Heisenberg benchmarks).",
+  "title": "Machine-Checked All-N Pauli–Doily Cohomology, Real-Solid Zero-Cone Theorems, 960-Ovoid AG(2,3) Splits, and Moonlab WASM Verification",
+  "description": "Zero-Mathlib Lean 4.35.0 six-kernel constructive formalization (56 audited declarations strictly within [propext, Quot.sound], 35 Palomar Comparator targets QCB-001..QCB-008, zero Classical.choice, zero sorry) and five-engine computational verification proving All-N universal linear and quadratic doily cohomology rigidity, the All-N Linear Parity Lock, exhaustive 3Q (336/1,008) and 4Q (91,392 linear + 1,370,880 quadratic) doily censuses with the exact 4Q {10,12} lacunary gap, the All-n Real-Solid Factorization and Zero-Cone Theorems, complete 960-ovoid Q+(7,2) split classification & AG(2,3) embeddings across 13 B4-orbits (Zero-Two Gap [760,192,0,8], 3:27:9:1 taxonomy, 4-line YYYY-pencil, two complementary 4-ovoid spreads, Cl9 norm identity, digest 71b3bb10bddb0341), constructive spread-optimal clique covers on W(3,2)/W(5,2)/Q+(7,2), and live Tsotchke Moonlab WASM 1.2.1 execution (66,384 verified joint Born probabilities guarded by a 6-probe WASM32 ABI canary, incl. all 10 realizable doily classes, 36 Metod PM lines, 8 Cl9 Givens cascades, H2 STO-3G, and 4-spin AF Heisenberg benchmarks).",
   "upload_type": "software",
-  "version": "2.0.0",
-  "publication_date": "2026-12-06",
+  "version": "2.1.0",
+  "publication_date": "2026-12-07",
   "access_right": "open",
   "license": "Apache-2.0",
   "creators": [

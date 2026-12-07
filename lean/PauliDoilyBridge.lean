@@ -10,5 +10,6 @@ public import PauliDoilyBridge.SanigaGeometries
 public import PauliDoilyBridge.UniversalDoiliesData
 public import PauliDoilyBridge.UniversalDoilies
 public import PauliDoilyBridge.UniversalRealSolids
+public import PauliDoilyBridge.OvoidSplitsAG23
 public import PauliDoilyBridge.NonVacuity
 public import PauliDoilyBridge.AdversarialTests

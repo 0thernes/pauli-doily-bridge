@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pauli-doily-bridge"
-version = "2.0.0"
+version = "2.1.0"
 description = "Machine-checked Pauli-doily contextuality, eight-qubit solid factorizations, and multi-engine quantum-simulator verification."
 readme = "README.md"
 license = { text = "Apache-2.0" }

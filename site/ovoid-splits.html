@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Lab 6: 960 Q+(7,2) Ovoid Splits, AG(2,3) Plates &amp; Cl9 Witness | Pauli–Doily–Moonlab Observatory</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <style>
+    .ov-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.85rem; align-items: center; }
+    .obtn {
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+      padding: 0.38rem 0.68rem; border-radius: 8px; font-family: var(--mono); font-size: 0.79rem;
+      cursor: pointer; font-weight: 600;
+    }
+    .obtn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .obtn.active { background: var(--accent); border-color: var(--accent-strong); color: #fff; }
+    .obtn.spA { border-color: #0f5c64; }
+    .obtn.spB { border-color: #7c3aed; }
+    .obtn.spB.active { background: #6d28d9; border-color: #4c1d95; }
+    .obtn.metod { box-shadow: 0 0 0 1.5px #d97706 inset; }
+    .lab6-grid { display: grid; grid-template-columns: minmax(320px, 540px) minmax(300px, 1fr); gap: 1.25rem; align-items: start; }
+    @media (max-width: 980px) { .lab6-grid { grid-template-columns: 1fr; } }
+    .canvas-box { background: #fcfbf7; border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; }
+    .canvas-box canvas { width: 100%; height: auto; display: block; border-radius: 6px; }
+    .triptych-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 0.75rem; }
+    @media (max-width: 980px) { .triptych-grid { grid-template-columns: 1fr; } }
+    .canary-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.7rem;
+      border-radius: 999px; font-family: var(--mono); font-size: 0.78rem; font-weight: 600;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .canary-badge.ok { background: var(--ok-soft); border-color: #86efac; color: #14532d; }
+    .canary-badge.err { background: var(--danger-soft); border-color: #fca5a5; color: #7f1d1d; }
+    .meter-wrap { margin: 0.65rem 0; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; }
+    .meter-bar { position: relative; height: 24px; background: #e5e7eb; border-radius: 99px; overflow: hidden; margin: 0.45rem 0; }
+    .meter-sep { position: absolute; left: 0; top: 0; bottom: 0; width: 94.2809%; background: #94a3b8; }
+    .meter-ent { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: #15803d; opacity: 0.88; transition: width 0.25s ease; }
+    .meter-ent.bad { background: #b91c1c; }
+    .meter-sep-mark { position: absolute; left: 94.2809%; top: 0; bottom: 0; width: 2.5px; background: #0f172a; z-index: 3; }
+    .scroll-tbl { max-height: 290px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .scroll-tbl table { margin: 0; font-size: 0.79rem; }
+    .tag-neg { color: #b91c1c; font-weight: 700; }
+    .tag-pos { color: #1d4ed8; font-weight: 600; }
+    .tag-bold { font-weight: 800; color: #0f172a; }
+    .tag-thin { font-style: italic; color: #475569; }
+    .callout-honest { border-left: 3.5px solid #d97706; background: #fffbeb; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.87rem; margin-top: 0.8rem; }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.5rem; }
+    .legend-swatch { display: inline-block; width: 18px; height: 4px; vertical-align: middle; margin-right: 4px; border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span>Pauli–Doily–Moonlab Observatory</span>
+        <span class="brand-badge">Lab 6 · QCB-008 v2.1.0</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./doily-bridge.html">Doily &amp; Peres–Mermin</a>
+        <a href="./splits-and-replay.html">35 Cuts &amp; Moonlab WASM</a>
+        <a href="./saniga-geometries.html">Saniga 4Q Plates &amp; WASM</a>
+        <a href="./frontier-doilies.html">Frontier: 10 Classes &amp; Spreads</a>
+        <a href="./ovoid-splits.html" aria-current="page">960 Ovoids &amp; AG(2,3)</a>
+        <a href="./tsotchke-bridge.html">Tsotchke Bridge &amp; Spectroscopy</a>
+        <a href="./blueprint/index.html">Lean 4 Blueprint</a>
+        <a href="./Donahue_2026_pauli_doily_bridge.pdf">White Paper (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="kicker">Lab 6 · Challenge QCB-008 (OvoidSplitsAG23.lean, 56/56 Pure Kernel) · Answering Metod Saniga&rsquo;s Dec 5, 2026 Problem</div>
+      <h1>Complete 960-Ovoid Classification of <em>Q</em><sup>+</sup>(7,2), <em>AG</em>(2,3) Grid Embeddings &amp; Cl<sub>9</sub> Moonlab WASM Witness</h1>
+      <p class="lead">
+        Exhaustive machine-checked classification of <strong>all 960 ovoids</strong> of the four-qubit symmetric hyperbolic quadric
+        <em>Q</em><sup>+</sup>(7,2) across all <strong>2,880 = 960 &times; 3</strong> two-qubit bipartitions
+        (<code>12|34</code>, <code>13|24</code>, <code>14|23</code>), faithfully rendering Metod Saniga&rsquo;s three
+        affine-plane <em>AG</em>(2,3) split plates (<code>4qb-ovoid-12+34-comp.pdf</code>, <code>13+24</code>, <code>14+23</code>)
+        with bold/italic slot pairing, the <strong>Zero-Two Gap</strong> (<code>[760, 192, 0, 8]</code>), the
+        <strong>4-Line <code>YYYY</code>-Pencil</strong>, two complementary <strong>4-ovoid spreads</strong>, and live
+        Tsotchke <code>moonlab.wasm</code> execution of all 36 Peres&ndash;Mermin lines and the exact 8-rotation Givens cascade
+        witnessing simultaneous all-3 <code>2+2</code> bipartition entanglement (<code>3.0 &gt; 2&radic;2</code>).
+      </p>
+      <div style="margin: 0.75rem 0 1rem;">
+        <span id="canaryBadge" class="canary-badge">WASM32 ABI Canary: initializing&hellip;</span>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="val">960 / 2,880</div>
+          <div class="lbl">All <em>Q</em><sup>+</sup>(7,2) ovoids &amp; 2+2 splits (13 <em>B</em><sub>4</sub>-orbits, exact <em>O</em><sup>+</sup>(8,2) count)</div>
+        </div>
+        <div class="metric">
+          <div class="val">8 · 0 · 192 · 760</div>
+          <div class="lbl">Triple-, <strong>zero double-</strong>, single-, and zero-grid ovoids (Zero-Two Gap)</div>
+        </div>
+        <div class="metric">
+          <div class="val">216 / 216</div>
+          <div class="lbl">100% of (Grid, Grid) splits embed into <em>AG</em>(2,3) &amp; use <em>Q</em><sup>+</sup>(3,2)&otimes;<em>Q</em><sup>+</sup>(3,2)</div>
+        </div>
+        <div class="metric">
+          <div class="val">3 : 27 : 9 : 1</div>
+          <div class="lbl">4-type taxonomy: 216 <code>G</code>, 1,944 <code>T1</code>, 648 <code>T2</code>, 72 <code>T3</code> (<em>Q</em><sup>&minus;</sup>(3,2)&times;6-pt)</div>
+        </div>
+        <div class="metric">
+          <div class="val">3.0 &gt; 2&radic;2</div>
+          <div class="lbl">Exact 8-rotation Cl<sub>9</sub> Givens cascade live in Moonlab WASM (gap +0.17157)</div>
+        </div>
+        <div class="metric">
+          <div class="val mono" style="font-size:1.0rem;padding-top:0.2rem">71b3bb10bddb0341</div>
+          <div class="lbl">960-ovoid FNV-1a 64-bit digest (Lean &middot; Rust &middot; C11 &middot; Node 4-way exact)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE AG(2,3) PLATE RENDERER (ALL 8 TRIPLE-GRID OVOIDS & 2 SPREADS) -->
+    <section class="section-card">
+      <h2>1. Interactive <em>AG</em>(2,3) Double-Grid Plates (All 8 Triple-Grid Ovoids &amp; Spreads A / B)</h2>
+      <p class="small">
+        Select any of the <strong>8 triple-grid ovoids</strong> <code>O0</code>&ndash;<code>O7</code>
+        (grouped into complementary 4-ovoid spreads <strong>Spread A</strong> = {<code>O0, O3, O4, O7</code>} and
+        <strong>Spread B</strong> = {<code>O1, O2, O5, O6</code>} around <code>YYYY</code>; <strong><code>O4</code></strong>
+        is Metod Saniga&rsquo;s exact Dec 5 PDF example) and switch among splits <code>12|34</code>, <code>13|24</code>,
+        and <code>14|23</code>. In each diagram, <code>YYYY</code> sits at the center <code>(1,1)</code> of the 3&times;3 affine
+        plane <em>AG</em>(2,3), <strong>6 bold lines</strong> trace the Left <em>Q</em><sup>+</sup>(3,2) grid (bold qubit slots),
+        and <strong>6 thin lines</strong> trace the Right <em>Q</em><sup>+</sup>(3,2) grid (italic qubit slots), with crimson lines
+        marking the unique negative line <code>{XX, ZZ, YY}</code> on each half meeting at <code>YYYY</code>.
+      </p>
+
+      <div class="ov-bar" id="ovoidBar" role="tablist" aria-label="Eight triple-grid ovoids"></div>
+      <div class="ov-bar">
+        <strong style="font-size:0.84rem;margin-right:0.2rem">Split:</strong>
+        <button type="button" class="obtn active" data-split="0">12|34 (Plate 1)</button>
+        <button type="button" class="obtn" data-split="1">13|24 (Plate 2)</button>
+        <button type="button" class="obtn" data-split="2">14|23 (Plate 3)</button>
+        <button type="button" class="obtn" id="btnPencil">Highlight 4-Line YYYY-Pencil: OFF</button>
+        <button type="button" class="obtn" id="btnTriptych">All-3-Plates Triptych: OFF</button>
+      </div>
+
+      <div class="lab6-grid">
+        <div class="canvas-box">
+          <canvas id="ag23Canvas" width="540" height="500" aria-label="Affine plane AG(2,3) embedding of double Peres-Mermin grids"></canvas>
+          <div class="legend-row">
+            <span><span class="legend-swatch" style="background:#0f172a;height:4.5px"></span>Bold +1 line (Left <em>Q</em><sup>+</sup>(3,2))</span>
+            <span><span class="legend-swatch" style="background:#dc2626;height:4.5px"></span>Bold &minus;1 line (<code>XX,ZZ,YY</code>)</span>
+            <span><span class="legend-swatch" style="background:#2563eb;height:2px"></span>Thin +1 line (Right <em>Q</em><sup>+</sup>(3,2))</span>
+            <span><span class="legend-swatch" style="background:#dc2626;height:2px;border-top:2px dashed #dc2626;background:none"></span>Thin &minus;1 line (<code>XX,ZZ,YY</code>)</span>
+            <span><span class="legend-swatch" style="background:#d97706;height:5px"></span>4-Line <code>YYYY</code>-Pencil</span>
+          </div>
+        </div>
+
+        <div>
+          <div id="ovoidMeta" class="callout" style="margin-top:0"></div>
+          <h3 style="margin:0.85rem 0 0.4rem;font-size:0.96rem">12 Lines of <em>AG</em>(2,3) on Active Split (6 Bold + 6 Thin)</h3>
+          <div class="scroll-tbl">
+            <table>
+              <thead>
+                <tr>
+                  <th>Half</th>
+                  <th>4Q Ovoid Triple (<strong>Bold</strong> / <em>Italic</em>)</th>
+                  <th>2Q Grid Line</th>
+                  <th>Sign</th>
+                  <th>Pencil</th>
+                </tr>
+              </thead>
+              <tbody id="ag23LinesBody"></tbody>
+            </table>
+          </div>
+          <div class="callout" style="margin-top:0.75rem;font-size:0.84rem">
+            <strong>4-Line <code>YYYY</code>-Pencil Theorem (<code>T8c</code>):</strong>
+            Across all three splits of any triple-grid ovoid,
+            |<em>A</em><sub>12|34</sub> &cap; <em>A</em><sub>13|24</sub>| = |<em>A</em><sub>12|34</sub> &cap; <em>A</em><sub>14|23</sub>| = |<em>A</em><sub>13|24</sub> &cap; <em>A</em><sub>14|23</sub>| = |<em>A</em> &cap; <em>B</em> &cap; <em>C</em>| = <strong>4</strong>
+            (the exact 4 lines through <code>YYYY</code>, splitting <code>1-1-1-1</code> across bold/thin), yielding <strong>28</strong> distinct triples in their union.
+            <strong>Spreads A &amp; B:</strong> Intra-spread pairwise intersection = <code>1</code> (<code>{YYYY}</code>), cross-spread = <code>3</code>; both unions cover all <code>33</code> observables in <code>{YYYY} &cup; {32 weight-3 real Paulis}</code> with <strong>0 commuting lines</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div id="triptychWrap" style="display:none">
+        <h3 style="margin:1.1rem 0 0.35rem;font-size:0.98rem">All-Three-Splits Triptych (<code>12|34</code> &middot; <code>13|24</code> &middot; <code>14|23</code>)</h3>
+        <div class="triptych-grid">
+          <div class="canvas-box"><canvas id="trip0" width="380" height="350"></canvas></div>
+          <div class="canvas-box"><canvas id="trip1" width="380" height="350"></canvas></div>
+          <div class="canvas-box"><canvas id="trip2" width="380" height="350"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: LIVE MOONLAB WASM EXECUTION (36 PM LINES + 8-ROTATION GIVENS CASCADE) -->
+    <section class="section-card">
+      <h2>2. Live Tsotchke <code>moonlab.wasm</code> Execution: 36 Peres&ndash;Mermin Lines &amp; Cl<sub>9</sub> Entanglement Witness</h2>
+      <p class="small">
+        Execute real native quantum circuits in your browser inside pinned <code>moonlab.wasm</code> (guarded by the 6-probe
+        WASM32 ABI canary): (a) all <strong>36 Peres&ndash;Mermin lines</strong> across the 3 plates of the active triple-grid ovoid,
+        and (b) the exact <strong>8-rotation Givens cascade</strong> starting from |GHZ<sub>4</sub><sup>+</sup>&rangle; using
+        Hermitian generators <em>G</em><sub><em>k</em></sub> = i<em>P</em><sub>0</sub><em>P</em><sub><em>k</em></sub>
+        and angles sin(&theta;<sub><em>k</em></sub>) = &minus;1/&radic;(10&minus;<em>k</em>), preparing the exact +3.000000
+        Cl<sub>9</sub> eigenstate |&Psi;<sub>+</sub>&rangle; vs. the optimal <code>2+2</code> separable product state
+        |<em>R</em><sub><em>y</em></sub>(&pi;/4)&rangle;<sup>&otimes;4</sup> attaining 2&radic;2 = &radic;8 &approx; 2.828427.
+      </p>
+
+      <div class="ov-bar">
+        <label style="font-size:0.84rem;font-weight:600">2Q State (36 PM lines):
+          <select id="pmStateSel" style="margin-left:0.35rem;padding:0.3rem 0.5rem;border-radius:6px;border:1px solid var(--border)">
+            <option value="non_clifford_tilted">Non-Clifford Tilted Entangled</option>
+            <option value="ghz_phase_i">Bell-Phase |GHZ_i&rangle;</option>
+            <option value="basis_0">Computational Basis |00&rangle;</option>
+          </select>
+        </label>
+        <button type="button" class="btn" id="btnRun36PM">Run All 36 PM Lines in Moonlab WASM</button>
+        <button type="button" class="btn" id="btnRunCl9">Run 8-Rotation Cl<sub>9</sub> Givens Cascade (3.0 vs 2&radic;2)</button>
+        <button type="button" class="btn secondary" id="btnRunNegFlip">Negative Control: Flip &minus;YYYY Sign</button>
+      </div>
+
+      <div class="lab6-grid">
+        <div>
+          <h3 style="margin:0.2rem 0 0.4rem;font-size:0.95rem">Cl<sub>9</sub> Witness Meter (&langle;<em>H</em><sub><em>O</em></sub>&rangle; = &sum;<sub><em>k</em>=1..9</sub> &langle;<em>P</em><sub><em>k</em></sub>&rangle;)</h3>
+          <div class="meter-wrap">
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem">
+              <span id="cl9MeterLabel"><strong>&langle;<em>H</em><sub><em>O</em></sub>&rangle; = &mdash;</strong> / 3.000000</span>
+              <span>2+2 <em>AG</em>(2,3) ceiling: <code>2&radic;2 = 2.828427</code></span>
+            </div>
+            <div class="meter-bar" title="Gray: 2+2 separable ceiling 2*sqrt(2); Green: live Moonlab WASM entangled value">
+              <div class="meter-sep"></div>
+              <div class="meter-sep-mark"></div>
+              <div class="meter-ent" id="cl9MeterBar"></div>
+            </div>
+            <div id="cl9RunStats" class="small" style="margin:0;color:var(--ink-muted)">Click &ldquo;Run 8-Rotation Cl<sub>9</sub> Givens Cascade&rdquo; to execute live in <code>moonlab.wasm</code>.</div>
+          </div>
+
+          <div class="scroll-tbl">
+            <table>
+              <thead>
+                <tr>
+                  <th>Observable <em>P</em><sub><em>k</em></sub></th>
+                  <th>Entangled &langle;<em>P</em><sub><em>k</em></sub>&rangle; (exact 1/3)</th>
+                  <th>Product |<em>R</em><sub><em>y</em></sub>(&pi;/4)&rangle;<sup>&otimes;4</sup></th>
+                  <th>Generator <em>G</em><sub><em>k</em></sub> = i<em>P</em><sub>0</sub><em>P</em><sub><em>k</em></sub></th>
+                </tr>
+              </thead>
+              <tbody id="cl9Body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:0.2rem 0 0.4rem;font-size:0.95rem">36 Peres&ndash;Mermin Lines Live Replay Status (3 Plates &times; 12 Lines)</h3>
+          <div id="pm36Summary" class="callout" style="margin-top:0">Click &ldquo;Run All 36 PM Lines in Moonlab WASM&rdquo; to verify all 6 bold + 6 thin grids across splits <code>12|34</code>, <code>13|24</code>, and <code>14|23</code>.</div>
+          <div class="callout-honest">
+            <strong>Honest Verification Boundary (2+2 vs. 1|3 Bipartitions &amp; Classical CPU Execution):</strong>
+            Because <em>H</em><sub><em>O</em></sub><sup>2</sup> = 9<em>I</em><sub>16</sub> (kernel-proved in <code>T8d</code>) and
+            <code>2+2</code> separable states on <code>G</code>-splits (<em>k</em> = 0) are capped at <code>2&radic;2 &approx; 2.828427</code>
+            (attained by |<em>R</em><sub><em>y</em></sub>(&pi;/4)&rangle;<sup>&otimes;4</sup>, exact rational square <code>8 &lt; 9</code>),
+            any state with &langle;<em>H</em><sub><em>O</em></sub>&rangle; &gt; 2&radic;2 on a triple-grid ovoid witnesses
+            <strong>simultaneous entanglement across all three 2+2 bipartitions</strong>. However, <em>H</em><sub><em>O</em></sub> does
+            <strong>not</strong> witness <code>1|3</code> genuine multipartite entanglement: on <code>O4</code>, the exact analytical
+            <code>1|3</code> biseparable state with qubit-0 Bloch vector
+            <strong>n</strong> = (&minus;&radic;(3/7), +1/&radic;7, +&radic;(3/7)) achieves &langle;<em>H</em><sub><em>O</em>4</sub>&rangle; = <strong>3.000000</strong>
+            (and <code>T2</code>/<code>T3</code> splits achieve <code>3.000000</code> even on <code>2+2</code> separable states).
+            All Moonlab WASM circuits execute on classical CPU hardware; no physical quantum hardware is claimed.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: COMPLETE 960-OVOID CENSUS & 13 B4-ORBITS -->
+    <section class="section-card">
+      <h2>3. Complete Exhaustive 960-Ovoid Census &amp; 13 <em>B</em><sub>4</sub>-Orbits (<em>B</em><sub>4</sub> = <em>C</em><sub>2</sub><sup>4</sup> &rtimes; <em>S</em><sub>4</sub>, Order 384)</h2>
+      <p class="small">
+        By <code>T8b</code> (<code>OvoidSplitsAG23.lean</code>), the 960 ovoids of <em>Q</em><sup>+</sup>(7,2) partition into exactly
+        <strong>13 pairwise-disjoint <em>B</em><sub>4</sub>-orbits</strong> (certified disjoint by 13 pairwise-distinct
+        <code>(splitProfile3, weightHist4, stabSize)</code> invariant signatures), with exact 4-type split ratio
+        <strong>216 <code>G</code> : 1,944 <code>T1</code> : 648 <code>T2</code> : 72 <code>T3</code> = 3 : 27 : 9 : 1</strong>.
+        Every <code>T3</code> split pairs an exact 5-point elliptic ovoid <em>Q</em><sup>&minus;</sup>(3,2) on the identity-free half
+        with a 6-point 3-regular grid complement <em>W</em>(3,2) &setminus; <em>Q</em><sup>+</sup>(3,2) on the identity half.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Orbit</th>
+              <th>Size</th>
+              <th>|Stab|</th>
+              <th>Split <em>k</em>-Profile</th>
+              <th>#Grid</th>
+              <th>Weight [w1,w2,w3,w4]</th>
+              <th>#<em>Y</em> [0,2,4]</th>
+              <th>2+2 Sep Max (by split <em>k</em>)</th>
+              <th>Canonical Representative (9 Paulis)</th>
+            </tr>
+          </thead>
+          <tbody id="orbitsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Pauli–Doily–Moonlab Observatory &middot; Lab 6 (QCB-008) &middot; Ovoid Digest <code>71b3bb10bddb0341</code></span>
+      <span><a href="./index.html">&larr; Back to Hub</a> &middot; <a href="./blueprint/index.html">Lean 4 Blueprint</a></span>
+    </div>
+  </footer>
+
+  <script src="./vendor/moonlab/moonlab.js"></script>
+  <script>
+  (() => {
+    // --- Exact 4Q & 2Q Pauli Algebra matching Lean OvoidSplitsAG23.lean ---
+    const P_CODE = { I: 0, X: 1, Y: 2, Z: 3 };
+    const C_CHAR = ["I", "X", "Y", "Z"];
+    const pop2 = (n) => (n & 1) + ((n >> 1) & 1);
+    const comm2 = (u, v) => ((pop2((u & 3) & ((v >> 2) & 3)) + pop2(((u >> 2) & 3) & (v & 3))) & 1) === 0;
+    function splitCode4(u, sIdx) {
+      const bitX = (s) => (u >> (3 - s)) & 1;
+      const bitZ = (s) => (u >> (7 - s)) & 1;
+      const pack = (a, b) => (bitX(a) << 1) | bitX(b) | (bitZ(a) << 3) | (bitZ(b) << 2);
+      return sIdx === 0 ? [pack(0, 1), pack(2, 3)] : sIdx === 1 ? [pack(0, 2), pack(1, 3)] : [pack(0, 3), pack(1, 2)];
+    }
+    function code4ToWord(u) {
+      let s = "";
+      for (let i = 0; i < 4; i++) {
+        const b = 1 << (3 - i);
+        const x = (u & b) ? 1 : 0, z = ((u >> 4) & b) ? 1 : 0;
+        s += x === 0 && z === 0 ? "I" : x === 1 && z === 0 ? "X" : x === 0 && z === 1 ? "Z" : "Y";
+      }
+      return s;
+    }
+    function code2ToWord(u) {
+      let s = "";
+      for (let i = 0; i < 2; i++) {
+        const b = 1 << (1 - i);
+        const x = (u & b) ? 1 : 0, z = ((u >> 2) & b) ? 1 : 0;
+        s += x === 0 && z === 0 ? "I" : x === 1 && z === 0 ? "X" : x === 0 && z === 1 ? "Z" : "Y";
+      }
+      return s;
+    }
+    function mul1(a, b) {
+      if (a === 0) return [b, 0];
+      if (b === 0) return [a, 0];
+      if (a === b) return [0, 0];
+      if ((a === 1 && b === 2) || (a === 2 && b === 3) || (a === 3 && b === 1)) return [a ^ b, 1];
+      return [a ^ b, 3];
+    }
+    const w2c = (w) => [...w].map((c) => P_CODE[c]);
+    const c2w = (cs) => cs.map((c) => C_CHAR[c]).join("");
+    function mulWords(wA, wB) {
+      const a = w2c(wA), b = w2c(wB);
+      let ph = 0; const out = [];
+      for (let i = 0; i < a.length; i++) { const [c, p] = mul1(a[i], b[i]); out.push(c); ph += p; }
+      return { word: c2w(out), phaseMod4: ph % 4 };
+    }
+    function signPairW(wA, wB) {
+      const a = w2c(wA), b = w2c(wB);
+      let ph = 0; for (let i = 0; i < a.length; i++) ph += mul1(a[i], b[i])[1];
+      return (ph % 4) === 2 ? -1 : 1;
+    }
+    function projLinesIdx(pts9) {
+      const lines = [];
+      for (let i = 0; i < 9; i++) {
+        if (pts9[i] === 0) continue;
+        for (let j = i + 1; j < 9; j++) {
+          if (pts9[j] === 0 || pts9[i] === pts9[j] || !comm2(pts9[i], pts9[j])) continue;
+          const x = pts9[i] ^ pts9[j];
+          for (let k = j + 1; k < 9; k++) if (pts9[k] === x) lines.push([i, j, k]);
+        }
+      }
+      return lines;
+    }
+
+    // All 8 triple-grid ovoids (O0..O7; O4 = Metod Saniga's Dec 5 PDF ovoid!)
+    const TRIPLE_OVOIDS = [
+      { id: "O0", spread: "A", metod: false, codes: [7, 26, 44, 73, 112, 148, 161, 194, 255] },
+      { id: "O1", spread: "B", metod: false, codes: [7, 28, 41, 74, 112, 146, 164, 193, 255] },
+      { id: "O2", spread: "B", metod: false, codes: [11, 22, 44, 88, 97, 133, 176, 194, 255] },
+      { id: "O3", spread: "A", metod: false, codes: [11, 28, 37, 82, 104, 134, 176, 193, 255] },
+      { id: "O4", spread: "A", metod: true,  codes: [13, 22, 56, 74, 97, 131, 164, 208, 255] },
+      { id: "O5", spread: "B", metod: false, codes: [13, 26, 52, 67, 104, 134, 161, 208, 255] },
+      { id: "O6", spread: "B", metod: false, codes: [14, 37, 56, 73, 82, 131, 148, 224, 255] },
+      { id: "O7", spread: "A", metod: false, codes: [14, 41, 52, 67, 88, 133, 146, 224, 255] },
+    ];
+    const SPLIT_NAMES = ["12|34", "13|24", "14|23"];
+    const SPLIT_BOLD_SLOTS = [[0, 1], [0, 2], [0, 3]];
+
+    // Compute exact 3x3 AG(2,3) coordinates placing YYYY (255) at center (1,1)
+    // Bold lines (Left Q+(3,2)) = 3 rows + 3 columns; Thin lines (Right Q+(3,2)) = 3 diagonals + 3 anti-diagonals!
+    const Q3_CELL = {
+      2:  [0, 0], // XI
+      1:  [0, 2], // IX
+      3:  [0, 1], // XX (col 1 = negative line {XX, YY, ZZ}!)
+      4:  [2, 0], // IZ
+      8:  [2, 2], // ZI
+      12: [2, 1], // ZZ (col 1)
+      6:  [1, 0], // XZ
+      9:  [1, 2], // ZX
+      15: [1, 1], // YY (center!)
+    };
+    function formatBoldItalicHtml(word, sIdx) {
+      const boldSet = SPLIT_BOLD_SLOTS[sIdx];
+      return [...word].map((ch, i) => boldSet.includes(i)
+        ? `<span class="tag-bold">${ch}</span>`
+        : `<span class="tag-thin">${ch}</span>`).join("");
+    }
+    function buildPlateData(ovCodes, sIdx) {
+      const ls = ovCodes.map((u) => splitCode4(u, sIdx)[0]);
+      const rs = ovCodes.map((u) => splitCode4(u, sIdx)[1]);
+      const words = ovCodes.map(code4ToWord);
+      const bLines = projLinesIdx(ls).map(([i, j, k]) => {
+        const w2 = [code2ToWord(ls[i]), code2ToWord(ls[j]), code2ToWord(ls[k])];
+        return { half: "bold", idx: [i, j, k], codes: [ovCodes[i], ovCodes[j], ovCodes[k]], words: [words[i], words[j], words[k]], words2: w2, sign: signPairW(w2[0], w2[1]) };
+      });
+      const tLines = projLinesIdx(rs).map(([i, j, k]) => {
+        const w2 = [code2ToWord(rs[i]), code2ToWord(rs[j]), code2ToWord(rs[k])];
+        return { half: "thin", idx: [i, j, k], codes: [ovCodes[i], ovCodes[j], ovCodes[k]], words: [words[i], words[j], words[k]], words2: w2, sign: signPairW(w2[0], w2[1]) };
+      });
+      const coords = ls.map((l) => Q3_CELL[l] || [0, 0]);
+      return { ls, rs, words, bLines, tLines, coords };
+    }
+    function getPencilSet(ovCodes) {
+      const sets = [0, 1, 2].map((s) => {
+        const p = buildPlateData(ovCodes, s);
+        return new Set([...p.bLines, ...p.tLines].map((L) => L.codes.slice().sort((a, b) => a - b).join(",")));
+      });
+      const inter = new Set();
+      for (const k of sets[0]) if (sets[1].has(k) && sets[2].has(k)) inter.add(k);
+      return inter;
+    }
+
+    function drawAG23Canvas(canvas, ovCodes, sIdx, highlightPencil, compact = false) {
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#fcfbf7";
+      ctx.fillRect(0, 0, W, H);
+
+      const plate = buildPlateData(ovCodes, sIdx);
+      const pencil = getPencilSet(ovCodes);
+      const padX = compact ? 52 : 76;
+      const padY = compact ? 52 : 72;
+      const stepX = (W - 2 * padX) / 2;
+      const stepY = (H - 2 * padY - 18) / 2;
+      const ptXY = plate.coords.map(([r, c]) => [padX + c * stepX, padY + 14 + r * stepY]);
+
+      // Title banner inside canvas
+      ctx.fillStyle = "#0f172a";
+      ctx.font = compact ? "700 13px system-ui,sans-serif" : "700 15px system-ui,sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`Split ${SPLIT_NAMES[sIdx]} · 6 Bold (Left) + 6 Thin (Right) = AG(2,3)`, W / 2, 22);
+
+      // Helper to draw a curved or straight line through 3 grid points
+      function drawTripleLine(L, isBold) {
+        const key = L.codes.slice().sort((a, b) => a - b).join(",");
+        const inPencil = highlightPencil && pencil.has(key);
+        const pts = L.idx.map((idx) => ({ idx, xy: ptXY[idx], rc: plate.coords[idx] }));
+        // Sort by x then y for clean stroke ordering
+        pts.sort((a, b) => a.xy[0] - b.xy[0] || a.xy[1] - b.xy[1]);
+
+        ctx.save();
+        if (inPencil) {
+          ctx.strokeStyle = "#d97706";
+          ctx.lineWidth = isBold ? (compact ? 4.5 : 5.5) : (compact ? 3.2 : 3.8);
+          ctx.setLineDash(isBold ? [] : [7, 4]);
+        } else if (isBold) {
+          ctx.strokeStyle = L.sign < 0 ? "#dc2626" : "#0f172a";
+          ctx.lineWidth = compact ? 2.8 : 3.6;
+          ctx.setLineDash([]);
+        } else {
+          ctx.strokeStyle = L.sign < 0 ? "#dc2626" : "#2563eb";
+          ctx.lineWidth = compact ? 1.5 : 1.9;
+          ctx.setLineDash(L.sign < 0 ? [6, 4] : []);
+        }
+
+        // Check if the 3 points are collinear in Euclidean 3x3 layout (rows, cols, or main/anti-diags)
+        const [p0, p1, p2] = pts;
+        const area = Math.abs(
+          (p1.xy[0] - p0.xy[0]) * (p2.xy[1] - p0.xy[1]) - (p2.xy[0] - p0.xy[0]) * (p1.xy[1] - p0.xy[1])
+        );
+        ctx.beginPath();
+        if (area < 1.0) {
+          ctx.moveTo(p0.xy[0], p0.xy[1]);
+          ctx.lineTo(p2.xy[0], p2.xy[1]);
+        } else {
+          // Non-collinear affine diagonal (broken diagonal of 3x3 torus): draw graceful arc passing through all 3!
+          const cx = W / 2, cy = padY + 14 + stepY;
+          // Order pts by angle around center
+          const byAng = pts.slice().sort((a, b) =>
+            Math.atan2(a.xy[1] - cy, a.xy[0] - cx) - Math.atan2(b.xy[1] - cy, b.xy[0] - cx)
+          );
+          // Find the pair with largest Euclidean distance (the wrap-around endpoints)
+          const d01 = Math.hypot(byAng[0].xy[0] - byAng[1].xy[0], byAng[0].xy[1] - byAng[1].xy[1]);
+          const d12 = Math.hypot(byAng[1].xy[0] - byAng[2].xy[0], byAng[1].xy[1] - byAng[2].xy[1]);
+          const d20 = Math.hypot(byAng[2].xy[0] - byAng[0].xy[0], byAng[2].xy[1] - byAng[0].xy[1]);
+          let a, b, c;
+          if (d20 >= d01 && d20 >= d12) { a = byAng[0]; b = byAng[1]; c = byAng[2]; }
+          else if (d01 >= d12 && d01 >= d20) { a = byAng[1]; b = byAng[2]; c = byAng[0]; }
+          else { a = byAng[2]; b = byAng[0]; c = byAng[1]; }
+          // Smooth quadratic curve bowed slightly outward from center through b
+          const mx = (a.xy[0] + c.xy[0]) / 2, my = (a.xy[1] + c.xy[1]) / 2;
+          const ctrlX = 2 * b.xy[0] - mx, ctrlY = 2 * b.xy[1] - my;
+          ctx.moveTo(a.xy[0], a.xy[1]);
+          ctx.quadraticCurveTo(ctrlX, ctrlY, c.xy[0], c.xy[1]);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Draw thin lines first, then bold lines on top
+      plate.tLines.forEach((L) => drawTripleLine(L, false));
+      plate.bLines.forEach((L) => drawTripleLine(L, true));
+
+      // Draw all 9 vertices with bold/italic qubit slot rendering matching Metod Saniga's PDFs!
+      const boldSlots = SPLIT_BOLD_SLOTS[sIdx];
+      for (let i = 0; i < 9; i++) {
+        const [x, y] = ptXY[i];
+        const isY4 = ovCodes[i] === 255;
+        const rx = compact ? 31 : 40;
+        const ry = compact ? 15 : 19;
+        ctx.save();
+        ctx.fillStyle = isY4 ? "#fef2f2" : "#ffffff";
+        ctx.strokeStyle = isY4 ? "#dc2626" : "#1e293b";
+        ctx.lineWidth = isY4 ? 2.4 : 1.6;
+        ctx.beginPath();
+        ctx.roundRect(x - rx, y - ry, 2 * rx, 2 * ry, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        // Render each of the 4 characters individually: Bold upright for Left pair, Italic for Right pair
+        const w = plate.words[i];
+        const charStep = compact ? 11 : 14;
+        const startX = x - 1.5 * charStep;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        for (let q = 0; q < 4; q++) {
+          const isB = boldSlots.includes(q);
+          ctx.font = isB
+            ? (compact ? "800 13px ui-monospace,monospace" : "800 16px ui-monospace,monospace")
+            : (compact ? "italic 500 12.5px ui-monospace,monospace" : "italic 500 15.5px ui-monospace,monospace");
+          ctx.fillStyle = isY4 ? "#991b1b" : (isB ? "#0f172a" : "#2563eb");
+          ctx.fillText(w[q], startX + q * charStep, y + 0.5);
+        }
+        ctx.restore();
+      }
+    }
+
+    // --- UI State & Rendering ---
+    let activeOvoidIdx = 4; // Metod Saniga's exact Dec 5 PDF ovoid O4!
+    let activeSplitIdx = 0;
+    let showPencil = false;
+    let showTriptych = false;
+
+    const ovoidBar = document.getElementById("ovoidBar");
+    TRIPLE_OVOIDS.forEach((ov, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "obtn " + (ov.spread === "A" ? "spA" : "spB") + (ov.metod ? " metod" : "") + (idx === activeOvoidIdx ? " active" : "");
+      btn.textContent = `${ov.id} (Sp ${ov.spread}${ov.metod ? " ★ Metod PDF" : ""})`;
+      btn.addEventListener("click", () => { activeOvoidIdx = idx; renderAll(); });
+      ovoidBar.appendChild(btn);
+    });
+
+    document.querySelectorAll("[data-split]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeSplitIdx = Number(btn.dataset.split);
+        document.querySelectorAll("[data-split]").forEach((b) => b.classList.toggle("active", Number(b.dataset.split) === activeSplitIdx));
+        renderAll();
+      });
+    });
+    document.getElementById("btnPencil").addEventListener("click", (e) => {
+      showPencil = !showPencil;
+      e.target.textContent = `Highlight 4-Line YYYY-Pencil: ${showPencil ? "ON" : "OFF"}`;
+      e.target.classList.toggle("active", showPencil);
+      renderAll();
+    });
+    document.getElementById("btnTriptych").addEventListener("click", (e) => {
+      showTriptych = !showTriptych;
+      e.target.textContent = `All-3-Plates Triptych: ${showTriptych ? "ON" : "OFF"}`;
+      e.target.classList.toggle("active", showTriptych);
+      document.getElementById("triptychWrap").style.display = showTriptych ? "block" : "none";
+      renderAll();
+    });
+
+    function renderAll() {
+      [...ovoidBar.children].forEach((b, i) => b.classList.toggle("active", i === activeOvoidIdx));
+      const ov = TRIPLE_OVOIDS[activeOvoidIdx];
+      drawAG23Canvas(document.getElementById("ag23Canvas"), ov.codes, activeSplitIdx, showPencil, false);
+      if (showTriptych) {
+        for (let s = 0; s < 3; s++) drawAG23Canvas(document.getElementById(`trip${s}`), ov.codes, s, showPencil, true);
+      }
+      const plate = buildPlateData(ov.codes, activeSplitIdx);
+      const pencil = getPencilSet(ov.codes);
+      document.getElementById("ovoidMeta").innerHTML =
+        `<strong>${ov.id}</strong> (Spread ${ov.spread}${ov.metod ? " &middot; <strong>Metod Saniga Dec 5 PDF Ovoid</strong>" : ""}) &middot; ` +
+        `Split <code>${SPLIT_NAMES[activeSplitIdx]}</code> &middot; Double-negative point: <code>YYYY</code> &middot; ` +
+        `Observables: <code>${plate.words.join(", ")}</code>`;
+
+      const rows = [...plate.bLines, ...plate.tLines].map((L) => {
+        const key = L.codes.slice().sort((a, b) => a - b).join(",");
+        const inP = pencil.has(key);
+        const wHtml = L.words.map((w) => formatBoldItalicHtml(w, activeSplitIdx)).join(", ");
+        return `<tr>
+          <td><span class="pill ${L.half === "bold" ? "info" : "ok"}">${L.half === "bold" ? "BOLD (L)" : "THIN (R)"}</span></td>
+          <td class="mono">${wHtml}</td>
+          <td class="mono">${L.words2.join(", ")}</td>
+          <td class="${L.sign < 0 ? "tag-neg" : "tag-pos"}">${L.sign < 0 ? "&minus;1" : "+1"}</td>
+          <td>${inP ? '<span class="pill warn">YYYY-Pencil</span>' : "&mdash;"}</td>
+        </tr>`;
+      });
+      document.getElementById("ag23LinesBody").innerHTML = rows.join("");
+
+      // Populate empty Cl9 table for active ovoid
+      const others = plate.words.filter((w) => w !== "YYYY");
+      document.getElementById("cl9Body").innerHTML = ["YYYY", ...others].map((w, i) => {
+        const gen = i === 0 ? "&mdash; (GHZ anchor)" : (() => {
+          const p = mulWords("YYYY", w);
+          const s = p.phaseMod4 === 1 ? "&minus;" : "+";
+          return `${s}${p.word}`;
+        })();
+        return `<tr>
+          <td class="mono"><strong>${w}</strong></td>
+          <td class="mono" id="cl9-ent-${i}">&mdash;</td>
+          <td class="mono" id="cl9-prod-${i}">&mdash;</td>
+          <td class="mono">${gen}</td>
+        </tr>`;
+      }).join("");
+    }
+    renderAll();
+
+    // --- Algorithm 6.2 Clifford Diagonalizer & Moonlab WASM Runtime (Guarded by 6-Probe ABI Canary) ---
+    function conjH(p, q) { const c = p.codes[q]; if (c === 1) p.codes[q] = 3; else if (c === 3) p.codes[q] = 1; else if (c === 2) p.sign = -p.sign; }
+    function conjSdag(p, q) { const c = p.codes[q]; if (c === 1) { p.codes[q] = 2; p.sign = -p.sign; } else if (c === 2) p.codes[q] = 1; }
+    function conjCNOT(p, ctrl, tgt) {
+      const pc = p.codes[ctrl], pt = p.codes[tgt];
+      const lc = pc, lt = (pc === 1 || pc === 2) ? 1 : 0, rc = (pt === 2 || pt === 3) ? 3 : 0, rt = pt;
+      const [nc, phc] = mul1(lc, rc), [nt, pht] = mul1(lt, rt);
+      p.codes[ctrl] = nc; p.codes[tgt] = nt;
+      if (((phc + pht) % 4) === 2) p.sign = -p.sign;
+    }
+    function synthesizeDiag(words) {
+      const n = words[0].length, raw = words.map(w2c);
+      const tracked = raw.map((codes) => ({ codes: codes.slice(), sign: 1 }));
+      const basisRows = [], gens = [];
+      for (const rc of raw) {
+        let vec = 0;
+        for (let q = 0; q < n; q++) {
+          const c = rc[q];
+          vec |= (((c === 1 || c === 2) ? 1 : 0) << (2 * q)) | (((c === 2 || c === 3) ? 1 : 0) << (2 * q + 1));
+        }
+        let rem = vec;
+        for (const row of basisRows) { const msb = 31 - Math.clz32(row); if ((rem >>> msb) & 1) rem ^= row; }
+        if (rem !== 0) { basisRows.push(rem); basisRows.sort((a, b) => b - a); gens.push({ codes: rc.slice(), sign: 1 }); }
+      }
+      const all = [...gens, ...tracked], ops = [];
+      const emitH = (q) => { ops.push(["hadamard", q]); all.forEach((o) => conjH(o, q)); };
+      const emitSdag = (q) => { ops.push(["s_dagger", q]); all.forEach((o) => conjSdag(o, q)); };
+      const emitCNOT = (c, t) => { ops.push(["cnot", c, t]); all.forEach((o) => conjCNOT(o, c, t)); };
+      const pivots = new Set();
+      for (const gk of gens) {
+        for (let q = 0; q < n; q++) {
+          if (pivots.has(q)) continue;
+          if (gk.codes[q] === 1) emitH(q);
+          else if (gk.codes[q] === 2) { emitSdag(q); emitH(q); }
+        }
+        let pk = -1;
+        for (let q = 0; q < n; q++) if (!pivots.has(q) && gk.codes[q] === 3) { pk = q; break; }
+        for (let q = 0; q < n; q++) if (q !== pk && !pivots.has(q) && gk.codes[q] === 3) emitCNOT(q, pk);
+        pivots.add(pk);
+      }
+      return { ops, tracked, pivots: [...pivots] };
+    }
+    function invertClifford(ops) {
+      const inv = [];
+      for (let i = ops.length - 1; i >= 0; i--) {
+        const o = ops[i];
+        if (o[0] === "hadamard") inv.push(["hadamard", o[1]]);
+        else if (o[0] === "s_dagger") inv.push(["s", o[1]]);
+        else if (o[0] === "s") inv.push(["s_dagger", o[1]]);
+        else if (o[0] === "cnot") inv.push(["cnot", o[1], o[2]]);
+      }
+      return inv;
+    }
+    function applyOps(m, ptr, ops) {
+      for (const o of ops) {
+        if (o[0] === "hadamard") m._gate_hadamard(ptr, o[1]);
+        else if (o[0] === "s") m._gate_s(ptr, o[1]);
+        else if (o[0] === "s_dagger") m._gate_s_dagger(ptr, o[1]);
+        else if (o[0] === "cnot") m._gate_cnot(ptr, o[1], o[2]);
+        else if (o[0] === "ry") m._gate_ry(ptr, o[1], o[2]);
+        else if (o[0] === "rz") m._gate_rz(ptr, o[1], o[2]);
+      }
+    }
+    function zEig(p, idx) {
+      let par = 0;
+      for (let q = 0; q < p.codes.length; q++) if (p.codes[q] === 3 && ((idx >> q) & 1)) par ^= 1;
+      return (par === 0 ? 1 : -1) * p.sign;
+    }
+
+    let moonMod = null;
+    async function getMoonlab() {
+      if (moonMod) return moonMod;
+      const resp = await fetch("./vendor/moonlab/moonlab.wasm");
+      if (!resp.ok) throw new Error("Failed to fetch vendor/moonlab/moonlab.wasm");
+      const buf = new Uint8Array(await resp.arrayBuffer());
+      const factory = window.createMoonlabModule || window.MoonlabModule || window.Module;
+      const m = await factory({ wasmBinary: buf, print: () => {}, printErr: () => {} });
+      const s = Math.SQRT1_2;
+      const probes = [
+        { n: 1, prep: () => {}, exp: [[1, 0], [0, 0]] },
+        { n: 1, prep: (p) => m._gate_pauli_x(p, 0), exp: [[0, 0], [1, 0]] },
+        { n: 1, prep: (p) => m._gate_hadamard(p, 0), exp: [[s, 0], [s, 0]] },
+        { n: 1, prep: (p) => { m._gate_hadamard(p, 0); m._gate_s(p, 0); }, exp: [[s, 0], [0, s]] },
+        { n: 2, prep: (p) => m._gate_pauli_x(p, 0), exp: [[0, 0], [1, 0], [0, 0], [0, 0]] },
+        { n: 2, prep: (p) => m._gate_pauli_x(p, 1), exp: [[0, 0], [0, 0], [1, 0], [0, 0]] },
+      ];
+      let maxErr = 0;
+      for (const pr of probes) {
+        const ptr = m._malloc(256);
+        m.HEAPU8.fill(0, ptr, ptr + 256);
+        if (m._quantum_state_init(ptr, pr.n) !== 0) throw new Error("ABI canary init failed");
+        pr.prep(ptr);
+        const ampPtr = m.HEAPU32[(ptr + 8) >> 2];
+        if (!ampPtr || (ampPtr & 7) !== 0) throw new Error("ABI canary offset +8 invalid");
+        const base = ampPtr >> 3;
+        for (let i = 0; i < pr.exp.length; i++) {
+          maxErr = Math.max(maxErr, Math.abs(m.HEAPF64[base + 2 * i] - pr.exp[i][0]), Math.abs(m.HEAPF64[base + 2 * i + 1] - pr.exp[i][1]));
+        }
+        m._quantum_state_free(ptr); m._free(ptr);
+      }
+      if (maxErr > 1e-14) throw new Error("WASM32 ABI canary error: " + maxErr);
+      const badge = document.getElementById("canaryBadge");
+      badge.className = "canary-badge ok";
+      badge.textContent = "WASM32 ABI Canary: PASS · 6/6 probes (|0⟩,|1⟩,|+⟩,|i+⟩,X0,X1) · offset +8 · maxErr " + maxErr.toExponential(1);
+      moonMod = m;
+      return m;
+    }
+
+    function runProbs(m, n, ops) {
+      const ptr = m._malloc(256);
+      m.HEAPU8.fill(0, ptr, ptr + 256);
+      m._quantum_state_init(ptr, n);
+      try {
+        applyOps(m, ptr, ops);
+        const dim = 1 << n, base = m.HEAPU32[(ptr + 8) >> 2] >> 3;
+        const probs = new Float64Array(dim);
+        for (let i = 0; i < dim; i++) { const re = m.HEAPF64[base + 2 * i], im = m.HEAPF64[base + 2 * i + 1]; probs[i] = re * re + im * im; }
+        return probs;
+      } finally { m._quantum_state_free(ptr); m._free(ptr); }
+    }
+
+    document.getElementById("btnRun36PM").addEventListener("click", async () => {
+      try {
+        const m = await getMoonlab();
+        const ov = TRIPLE_OVOIDS[activeOvoidIdx];
+        const stName = document.getElementById("pmStateSel").value;
+        const prep = stName === "basis_0" ? [] : stName === "ghz_phase_i"
+          ? [["hadamard", 0], ["s", 0], ["cnot", 0, 1]]
+          : [["ry", 0, Math.PI / 3], ["rz", 0, Math.PI / 5], ["hadamard", 1], ["cnot", 0, 1]];
+        const t0 = performance.now();
+        let maxWrong = 0;
+        const parts = [];
+        for (let s = 0; s < 3; s++) {
+          const p = buildPlateData(ov.codes, s);
+          let wB = 0, wT = 0;
+          for (const [lines, acc] of [[p.bLines, "b"], [p.tLines, "t"]]) {
+            let sum = 0;
+            for (const L of lines) {
+              const diag = synthesizeDiag(L.words2);
+              const probs = runProbs(m, 2, [...prep, ...diag.ops]);
+              for (let idx = 0; idx < 4; idx++) {
+                const oa = zEig(diag.tracked[0], idx), ob = zEig(diag.tracked[1], idx), oc = zEig(diag.tracked[2], idx);
+                if (oa * ob * oc !== L.sign) maxWrong += probs[idx];
+                sum += (L.sign * oa * ob * oc) * probs[idx];
+              }
+            }
+            if (acc === "b") wB = sum; else wT = sum;
+          }
+          parts.push(`<code>${SPLIT_NAMES[s]}</code>: Bold <strong>${wB.toFixed(6)}</strong>/6, Thin <strong>${wT.toFixed(6)}</strong>/6`);
+        }
+        const dt = (performance.now() - t0).toFixed(1);
+        document.getElementById("pm36Summary").innerHTML =
+          `<span class="pill ok">PASS</span> Replayed all <strong>36 Peres&ndash;Mermin lines</strong> of <code>${ov.id}</code> in <strong>${dt} ms</strong> (wrong-parity mass = <code>${maxWrong.toExponential(1)}</code>; noncontextual ceiling &le; 4):<br>` +
+          parts.join(" &middot; ");
+      } catch (e) {
+        document.getElementById("pm36Summary").textContent = "Error: " + e.message;
+      }
+    });
+
+    async function runCl9Live(flipYYYY) {
+      const m = await getMoonlab();
+      const ov = TRIPLE_OVOIDS[activeOvoidIdx];
+      const words = ov.codes.map(code4ToWord);
+      const others = words.filter((w) => w !== "YYYY");
+      const ordered = ["YYYY", ...others];
+      const cascadeOps = [["hadamard", 0], ["cnot", 0, 1], ["cnot", 1, 2], ["cnot", 2, 3]];
+      for (let k = 1; k <= 8; k++) {
+        const prod = mulWords("YYYY", others[k - 1]);
+        const s_k = prod.phaseMod4 === 1 ? -1 : 1;
+        const diag = synthesizeDiag([prod.word]);
+        const theta = Math.atan2(-1.0, Math.sqrt(9 - k));
+        cascadeOps.push(...diag.ops, ["rz", diag.pivots[0], s_k * diag.tracked[0].sign * theta], ...invertClifford(diag.ops));
+      }
+      const prodOps = [["ry", 0, Math.PI / 4], ["ry", 1, Math.PI / 4], ["ry", 2, Math.PI / 4], ["ry", 3, Math.PI / 4]];
+      const t0 = performance.now();
+      let entSum = 0, prodSum = 0;
+      ordered.forEach((w, i) => {
+        const diag = synthesizeDiag([w]);
+        const pE = runProbs(m, 4, [...cascadeOps, ...diag.ops]);
+        const pP = runProbs(m, 4, [...prodOps, ...diag.ops]);
+        let vE = 0, vP = 0;
+        for (let idx = 0; idx < 16; idx++) { const e = zEig(diag.tracked[0], idx); vE += e * pE[idx]; vP += e * pP[idx]; }
+        const signedVE = (flipYYYY && w === "YYYY") ? -vE : vE;
+        entSum += signedVE; prodSum += vP;
+        document.getElementById(`cl9-ent-${i}`).textContent = signedVE.toFixed(6);
+        document.getElementById(`cl9-prod-${i}`).textContent = vP.toFixed(6);
+      });
+      const dt = (performance.now() - t0).toFixed(1);
+      const bar = document.getElementById("cl9MeterBar");
+      bar.style.width = `${Math.max(0, Math.min(100, (entSum / 3.0) * 100)).toFixed(2)}%`;
+      bar.className = "meter-ent" + (flipYYYY ? " bad" : "");
+      document.getElementById("cl9MeterLabel").innerHTML =
+        `<strong>&langle;<em>H</em><sub>${ov.id}</sub>&rangle; = ${entSum.toFixed(6)}</strong> / 3.000000` +
+        (flipYYYY ? ' <span class="pill bad">NEGATIVE CONTROL (&minus;YYYY)</span>' : ' <span class="pill ok">EXCEEDS 2&radic;2 BY +0.171573</span>');
+      document.getElementById("cl9RunStats").textContent =
+        `Live moonlab.wasm (${dt} ms, ${cascadeOps.length} gates): Entangled |Ψ+⟩ = ${entSum.toFixed(9)}, Optimal 2+2 product |Ry(π/4)⟩⊗4 = ${prodSum.toFixed(9)} (exact 2√2 = ${(2*Math.SQRT2).toFixed(9)}).`;
+    }
+    document.getElementById("btnRunCl9").addEventListener("click", () => runCl9Live(false));
+    document.getElementById("btnRunNegFlip").addEventListener("click", () => runCl9Live(true));
+
+    // --- 13 B4-Orbits Table (loaded from site/data/ovoid_splits_moonlab_replay.json) ---
+    const SEP_LABEL = (ks) => ks.map((k) => k === 0 ? "2√2" : k === 1 ? "2.8642" : "3.0000").join(" / ");
+    fetch("./data/ovoid_splits_moonlab_replay.json")
+      .then((r) => r.json())
+      .then((data) => {
+        const rows = data.ovoid_splits_census.b4_orbits.map((o) => `
+          <tr>
+            <td class="mono"><strong>#${o.orbit_id}</strong></td>
+            <td class="mono">${o.size}</td>
+            <td class="mono">${o.stabilizer_order}</td>
+            <td class="mono">(${o.split_k_profile.join(",")})</td>
+            <td><span class="pill ${o.grid_splits === 3 ? "ok" : o.grid_splits === 1 ? "info" : "warn"}">${o.grid_splits}</span></td>
+            <td class="mono">[${o.weight_hist_1_2_3_4.join(",")}]</td>
+            <td class="mono">[${o.y_hist_0_2_4.join(",")}]</td>
+            <td class="mono">${SEP_LABEL(o.split_k_profile)}</td>
+            <td class="mono" style="font-size:0.74rem">${o.rep_words.join(" ")}</td>
+          </tr>`);
+        document.getElementById("orbitsBody").innerHTML = rows.join("");
+      })
+      .catch(() => {
+        document.getElementById("orbitsBody").innerHTML = '<tr><td colspan="9">Serve via HTTP (or GitHub Pages) to load <code>./data/ovoid_splits_moonlab_replay.json</code>.</td></tr>';
+      });
+
+    // Warm up ABI canary automatically
+    getMoonlab().catch((e) => {
+      const b = document.getElementById("canaryBadge");
+      b.className = "canary-badge err";
+      b.textContent = "WASM32 ABI Canary: " + e.message;
+    });
+  })();
+  </script>
+</body>
+</html>

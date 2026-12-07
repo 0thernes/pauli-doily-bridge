@@ -28,6 +28,10 @@
 'PauliDoilyBridge.Palomar.prove_t7a' depends on axioms: [propext, Quot.sound]
 'PauliDoilyBridge.Palomar.prove_t7b' depends on axioms: [propext, Quot.sound]
 'PauliDoilyBridge.Palomar.prove_t7c' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t8a' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t8b' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t8c' depends on axioms: [propext]
+'PauliDoilyBridge.Palomar.prove_t8d' depends on axioms: [propext, Quot.sound]
 'PauliDoilyBridge.Palomar.prove_all_bridge_theorems' depends on axioms: [propext, Quot.sound]
 'PauliDoilyBridge.SanigaGeometries.encode4_bridge_sound' depends on axioms: [propext]
 'PauliDoilyBridge.UniversalDoilies.sym4_preserves_comm_and_sign' depends on axioms: [propext, Quot.sound]
@@ -37,6 +41,7 @@
 'PauliDoilyBridge.NonVacuity.nv4_bridge_contracts_witness' does not depend on any axioms
 'PauliDoilyBridge.NonVacuity.nv5_saniga_three_plates_witness' depends on axioms: [propext]
 'PauliDoilyBridge.NonVacuity.nv6_universal_doilies_and_real_solids_witness' depends on axioms: [propext]
+'PauliDoilyBridge.NonVacuity.nv7_saniga_ovoid_ag23_and_t3_witness' depends on axioms: [propext]
 'PauliDoilyBridge.AdversarialTests.adv1_doily_not_ge_4' depends on axioms: [propext, Quot.sound]
 'PauliDoilyBridge.AdversarialTests.adv2_pm_square_not_ge_2' depends on axioms: [propext, Quot.sound]
 'PauliDoilyBridge.AdversarialTests.adv3_wrong_sign_mutation_rejected' depends on axioms: [propext]
@@ -49,3 +54,5 @@
  Quot.sound]
 'PauliDoilyBridge.AdversarialTests.adv10_all_n_no_degenerate_cone_and_spread_sharp' depends on axioms: [propext,
  Quot.sound]
+'PauliDoilyBridge.AdversarialTests.adv11_zero_double_grid_ovoids_and_asymmetric_grid_obstruction' depends on axioms: [propext]
+'PauliDoilyBridge.AdversarialTests.adv12_t3_not_ag23_and_33pt_zero_lines' depends on axioms: [propext]

@@ -13,7 +13,7 @@
     <div class="topbar-inner">
       <a class="brand" href="./index.html">
         <span>Pauli–Doily–Moonlab Observatory</span>
-        <span class="brand-badge">v2.0.0</span>
+        <span class="brand-badge">v2.1.0</span>
       </a>
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="./index.html" aria-current="page">Overview</a>
@@ -21,6 +21,7 @@
         <a href="./splits-and-replay.html">35 Cuts &amp; Moonlab WASM</a>
         <a href="./saniga-geometries.html">Saniga 4Q Plates &amp; WASM</a>
         <a href="./frontier-doilies.html">Frontier: 10 Classes &amp; Spreads</a>
+        <a href="./ovoid-splits.html">960 Ovoids &amp; AG(2,3)</a>
         <a href="./tsotchke-bridge.html">Tsotchke Bridge &amp; Spectroscopy</a>
         <a href="./blueprint/index.html">Lean 4 Blueprint</a>
         <a href="./Donahue_2026_pauli_doily_bridge.pdf">White Paper (PDF)</a>
@@ -42,7 +43,8 @@
         Hamiltonian commuting measurement grouping, and quantum geometric tensor spin spectroscopy.
       </p>
       <div class="btn-row">
-        <a class="btn" href="./frontier-doilies.html">Launch Lab 5: 10 Classes, 4Q Gap &amp; Spreads</a>
+        <a class="btn" href="./ovoid-splits.html">Launch Lab 6: 960 Ovoids, AG(2,3) &amp; Cl<sub>9</sub> WASM</a>
+        <a class="btn secondary" href="./frontier-doilies.html">Lab 5: 10 Classes, 4Q Gap &amp; Spreads</a>
         <a class="btn secondary" href="./saniga-geometries.html">Saniga 3-Plate &amp; Moonlab WASM</a>
         <a class="btn secondary" href="./splits-and-replay.html">35-Cut &amp; PPIG Section Lab</a>
         <a class="btn secondary" href="./doily-bridge.html">5-Fold Doily &amp; Peres–Mermin</a>
@@ -54,6 +56,10 @@
 
       <div class="metrics-grid" aria-label="Verified quantitative summary">
         <div class="metric">
+          <div class="val">960 / 2,880</div>
+          <div class="lbl">All <em>Q</em><sup>+</sup>(7,2) ovoids &amp; 2+2 splits classified: <code>[760,192,0,8]</code>, 216 <em>AG</em>(2,3), 13 <em>B</em><sub>4</sub>-orbits</div>
+        </div>
+        <div class="metric">
           <div class="val">1,462,272</div>
           <div class="lbl">Exhaustive 4Q doilies proved (91,392 linear + 1,370,880 quadratic; <code>{10,12}</code> gap)</div>
         </div>
@@ -62,20 +68,16 @@
           <div class="lbl">Realizable doily classes <em>n</em><sup>&minus;</sup> = 3&ndash;12 live in Moonlab WASM (incl. 5Q anti-doily)</div>
         </div>
         <div class="metric">
-          <div class="val">15&times; / 7&times; / 3&times;</div>
-          <div class="lbl">Spread clique-cover compression on <em>Q<sup>+</sup>(7,2)</em>, <em>W(5,2)</em>, <em>W(3,2)</em> + H<sub>2</sub> (2 bases)</div>
+          <div class="val">66,384</div>
+          <div class="lbl">Verified Moonlab WASM Born probs (incl. 36 Metod PM lines &amp; 8 Cl<sub>9</sub> Givens cascades)</div>
         </div>
         <div class="metric">
-          <div class="val">65,520</div>
-          <div class="lbl">Verified Moonlab WASM Born probs (31,680 + 30,240 + 3,600) + WASM32 ABI canary</div>
+          <div class="val">56 / 56</div>
+          <div class="lbl">Lean 4.35.0 audited theorems strictly in <code>[propext, Quot.sound]</code> (35 targets)</div>
         </div>
         <div class="metric">
-          <div class="val">49 / 49</div>
-          <div class="lbl">Lean 4.35.0 audited theorems strictly in <code>[propext, Quot.sound]</code> (31 targets)</div>
-        </div>
-        <div class="metric">
-          <div class="val mono" style="font-size:0.95rem;padding-top:0.2rem">2d6e76ef4b00f0e0</div>
-          <div class="lbl">Canonical FNV-1a (33 doilies) · Frontier 4Q census <code>6f9838ae5dbc90c6</code></div>
+          <div class="val mono" style="font-size:0.92rem;padding-top:0.2rem">71b3bb10bddb0341</div>
+          <div class="lbl">960-Ovoid FNV-1a · Baseline <code>2d6e76ef4b00f0e0</code> · 4Q Census <code>6f9838ae5dbc90c6</code></div>
         </div>
       </div>
     </section>
@@ -123,7 +125,22 @@
       </article>
 
       <article class="card">
-        <span class="pill ok">Lab 5 · New in v2.0.0 · Universal Doilies &amp; Spread Grouping</span>
+        <span class="pill ok">Lab 6 · New in v2.1.0 · QCB-008 · Saniga 960 Ovoids</span>
+        <h2>All 960 <em>Q</em><sup>+</sup>(7,2) Ovoid Splits, <em>AG</em>(2,3) Plates &amp; Cl<sub>9</sub> WASM</h2>
+        <p>
+          Answering Metod Saniga&rsquo;s Dec 5, 2026 problem across all 960 ovoids and 2,880 splits: faithfully render
+          all 8 triple-grid <em>AG</em>(2,3) double-grid plates (with bold/italic slot pairing &amp; 4-line <code>YYYY</code>-pencil
+          around Spreads A/B), inspect all 13 <em>B</em><sub>4</sub>-orbits &amp; Zero-Two Gap (<code>[760,192,0,8]</code>),
+          and execute all 36 Peres&ndash;Mermin lines plus the exact 8-rotation Cl<sub>9</sub> Givens cascade (<code>3.0 &gt; 2&radic;2</code>)
+          live in <code>moonlab.wasm</code>.
+        </p>
+        <div class="btn-row" style="margin-top:auto">
+          <a class="btn" href="./ovoid-splits.html">Open Lab 6 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="pill ok">Lab 5 · Universal Doilies &amp; Spread Grouping</span>
         <h2>All 10 Doily Classes (<em>n</em><sup>&minus;</sup> = 3&ndash;12), 4Q {10, 12} Gap &amp; H<sub>2</sub> Spreads</h2>
         <p>
           Execute all 10 realizable doily classes (including the 5-qubit quadratic anti-doily <em>n</em><sup>&minus;</sup> = 12)
@@ -170,32 +187,32 @@
           <tbody>
             <tr>
               <td><strong>Lean 4.35.0</strong> (pure kernel, 0 Mathlib)</td>
-              <td>Challenges <code>QCB-001</code>&ndash;<code>QCB-007</code> (31 Palomar targets + umbrella + 6 non-vacuity + 10 adversarial)</td>
-              <td>49/49 audited strictly in <code>[propext, Quot.sound]</code>; zero <code>Classical.choice</code>, zero <code>sorry</code>, zero <code>_native</code></td>
+              <td>Challenges <code>QCB-001</code>&ndash;<code>QCB-008</code> (35 Palomar targets + umbrella + 7 non-vacuity + 12 adversarial)</td>
+              <td>56/56 audited strictly in <code>[propext, Quot.sound]</code>; zero <code>Classical.choice</code>, zero <code>sorry</code>, zero <code>_native</code></td>
               <td><span class="pill ok">VERIFIED</span></td>
             </tr>
             <tr>
               <td><strong>Safe Rust</strong> (<code>#![forbid(unsafe_code)]</code>)</td>
-              <td>33 doilies + exhaustive 3Q (1,344) &amp; 4Q (1,462,272) doily census + 10/10 classes (incl. 5Q anti-doily)</td>
-              <td>Digests <code>2d6e76ef4b00f0e0</code> &amp; <code>6f9838ae5dbc90c6</code>; <code>clippy -D warnings</code> clean; 0 dependencies</td>
+              <td>33 doilies + exhaustive 3Q/4Q (1,462,272) doily census + all 960 <em>Q</em><sup>+</sup>(7,2) ovoids &amp; 2,880 splits (216 <em>AG</em>(2,3))</td>
+              <td>Digests <code>2d6e76ef</code>, <code>6f9838ae</code> &amp; <code>71b3bb10</code>; <code>clippy -D warnings</code> clean; 0 deps</td>
               <td><span class="pill ok">VERIFIED</span></td>
             </tr>
             <tr>
               <td><strong>ISO C11</strong> (<code>-Wall -Wextra -Werror -Wpedantic</code>)</td>
-              <td>33 doilies + exhaustive 3Q/4Q 1,462,272 census + 10/10 classes + ASan/UBSan + 100k fuzz oracle</td>
-              <td>Digests <code>2d6e76ef4b00f0e0</code> &amp; <code>6f9838ae5dbc90c6</code>; 0 warnings, 0 sanitizer findings</td>
+              <td>33 doilies + 1.46M 4Q doily census + all 960 ovoids &amp; 216 <em>AG</em>(2,3) splits + ASan/UBSan + 100k fuzz</td>
+              <td>Digests <code>2d6e76ef</code>, <code>6f9838ae</code> &amp; <code>71b3bb10</code>; 0 warnings, 0 sanitizer findings</td>
               <td><span class="pill ok">VERIFIED</span></td>
             </tr>
             <tr>
               <td><strong>Python + NumPy</strong> (dense 2<sup>n</sup>&times;2<sup>n</sup> projectors)</td>
-              <td>33 doilies &times; 15 contexts &times; 8 states = 3,960 cases (31,680 probs) + 4Q census + Hypothesis suite</td>
-              <td>Digest <code>2d6e76ef4b00f0e0</code>; wrong-parity mass = <code>0.0</code>; max norm err <code>4.44&times;10<sup>&minus;16</sup></code></td>
+              <td>33 doilies &times; 15 contexts &times; 8 states = 3,960 cases (31,680 probs) + 4Q census + 960 ovoids + Hypothesis</td>
+              <td>Digests <code>2d6e76ef</code> &amp; <code>71b3bb10</code>; wrong-parity mass = <code>0.0</code>; max norm err <code>4.44&times;10<sup>&minus;16</sup></code></td>
               <td><span class="pill ok">VERIFIED</span></td>
             </tr>
             <tr>
               <td><strong>Tsotchke Moonlab WASM 1.2.1</strong> (pinned <code>cd3b234</code>)</td>
-              <td>WASM32 ABI canary + 3,960 doily runs + 3,780 Saniga 3-plate runs + 450 10-class runs + Alg. 6.2 spread/H<sub>2</sub>/Heisenberg benchmarks (65,520 joint Born probs)</td>
-              <td>ABI canary 6/6 PASS (0 err); max diff &le; <code>1.11&times;10<sup>&minus;15</sup></code>; wrong-parity = <code>0</code>; all sign-flip &amp; wire-swap controls caught</td>
+              <td>ABI canary + 8,298 circuits (66,384 Born probs: 33 doilies, 3 plates, 10 classes, 36 Metod PM lines) + 8 Cl<sub>9</sub> Givens cascades + Alg. 6.2 spreads</td>
+              <td>ABI canary 6/6 PASS; max diff &le; <code>1.11&times;10<sup>&minus;15</sup></code> (<code>2.22&times;10<sup>&minus;16</sup></code> on 36 PM lines); all controls caught</td>
               <td><span class="pill ok">VERIFIED</span></td>
             </tr>
           </tbody>

@@ -261,6 +261,9 @@ struct VerificationSummary {
     quad_4q_hist: [u64; 16],
     ten_class_all_d3_opt640: bool,
     frontier_digest: String,
+    ovoid_splits_digest: String,
+    ovoid_grid_split_hist: [u64; 4],
+    ovoid_split_k_hist: [u64; 4],
 }
 
 const STD_LINES: [(usize, usize, usize); 15] = [
@@ -559,6 +562,183 @@ fn run_frontier_census() -> ([u64; 16], [u64; 16], [u64; 16], [u64; 16], bool, S
     (lin3, quad3, lin4, quad4, all_ten_ok, format!("{:016x}", fdig))
 }
 
+/// Independent zero-shortcut exhaustive enumeration & classification of all 960 ovoids of Q+(7,2)
+/// across all 2,880 = 960 x 3 bipartitions (12|34, 13|24, 14|23), matching Lean QCB-008 & C11.
+fn run_ovoid_splits_census() -> ([u64; 4], [u64; 4], String) {
+    // 1. All 135 real symmetric 4-qubit Paulis in encode4 (low4=X, high4=Z, MSB=q0)
+    let mut pts = Vec::with_capacity(135);
+    for u in 1u16..256u16 {
+        let b = u as u8;
+        if (((b & 15) & (b >> 4)).count_ones() & 1) == 0 {
+            pts.push(b);
+        }
+    }
+    assert_eq!(pts.len(), 135);
+
+    // 2. Anticommutation adjacency bitmasks (135 x u128 pair -> [u64; 3])
+    let mut anti = [[0u64; 3]; 135];
+    for i in 0..135usize {
+        for j in 0..135usize {
+            if !comm4_u8(pts[i], pts[j]) {
+                anti[i][j / 64] |= 1u64 << (j % 64);
+            }
+        }
+    }
+
+    // 3. Exhaustive Bron-Kerbosch enumeration of all 9-cliques (ovoids of Q+(7,2))
+    fn bk(
+        pts: &[u8],
+        anti: &[[u64; 3]; 135],
+        cur: &mut Vec<u8>,
+        mut cand: [u64; 3],
+        out: &mut Vec<[u8; 9]>,
+    ) {
+        let k = cur.len();
+        if k == 9 {
+            let mut ov = [0u8; 9];
+            ov.copy_from_slice(cur);
+            ov.sort_unstable();
+            out.push(ov);
+            return;
+        }
+        let rem = (cand[0].count_ones() + cand[1].count_ones() + cand[2].count_ones()) as usize;
+        if k + rem < 9 {
+            return;
+        }
+        for w in 0..3usize {
+            while cand[w] != 0 {
+                let tz = cand[w].trailing_zeros() as usize;
+                let v = w * 64 + tz;
+                cand[w] &= cand[w] - 1;
+                let next = [cand[0] & anti[v][0], cand[1] & anti[v][1], cand[2] & anti[v][2]];
+                cur.push(pts[v]);
+                bk(pts, anti, cur, next, out);
+                cur.pop();
+            }
+        }
+    }
+
+    let mut init_cand = [!0u64, !0u64, (1u64 << (135 - 128)) - 1];
+    let _ = &mut init_cand;
+    let mut cur = Vec::with_capacity(9);
+    let mut ovoids: Vec<[u8; 9]> = Vec::with_capacity(960);
+    bk(&pts, &anti, &mut cur, init_cand, &mut ovoids);
+    assert_eq!(ovoids.len(), 960);
+    ovoids.sort_unstable();
+
+    let split_code = |u: u8, s: usize| -> (u8, u8) {
+        let bx = |q: usize| -> u8 { (u >> (3 - q)) & 1 };
+        let bz = |q: usize| -> u8 { (u >> (7 - q)) & 1 };
+        let pack = |a: usize, b: usize| -> u8 {
+            (bx(a) << 1) | bx(b) | (bz(a) << 3) | (bz(b) << 2)
+        };
+        match s {
+            0 => (pack(0, 1), pack(2, 3)),
+            1 => (pack(0, 2), pack(1, 3)),
+            _ => (pack(0, 3), pack(1, 2)),
+        }
+    };
+    let comm2 = |a: u8, b: u8| -> bool {
+        let cl = ((a & 3) & (b >> 2)).count_ones() + ((a >> 2) & (b & 3)).count_ones();
+        (cl & 1) == 0
+    };
+    let is_real2 = |a: u8| -> bool { (((a & 3) & (a >> 2)).count_ones() & 1) == 0 };
+
+    let mut grid_split_hist = [0u64; 4];
+    let mut split_k_hist = [0u64; 4];
+    let mut ag23_total = 0u64;
+    let mut dneg_yyyy = 0u64;
+    let mut dneg_y2 = 0u64;
+    let mut dneg_y0 = 0u64;
+    let mut h: u64 = 0xcbf29ce484222325;
+
+    for ov in &ovoids {
+        for &u in ov {
+            h ^= u as u64;
+            h = h.wrapping_mul(0x100000001b3);
+        }
+        let mut ks = [0usize; 3];
+        let mut gg_cnt = 0usize;
+        for (s, ks_slot) in ks.iter_mut().enumerate() {
+            let mut k = 0usize;
+            let mut ls = [0u8; 9];
+            let mut rs = [0u8; 9];
+            for i in 0..9usize {
+                let (l, r) = split_code(ov[i], s);
+                ls[i] = l;
+                rs[i] = r;
+                if l == 0 { k += 1; }
+                if r == 0 { k += 1; }
+            }
+            assert!(k <= 3);
+            *ks_slot = k;
+            split_k_hist[k] += 1;
+            if k == 0 {
+                // Verify both halves are symmetric Q+(3,2) and embed in AG(2,3)
+                let mut l_lines = Vec::new();
+                let mut r_lines = Vec::new();
+                for i in 0..9usize {
+                    assert!(is_real2(ls[i]) && is_real2(rs[i]));
+                    for j in (i + 1)..9usize {
+                        for m in (j + 1)..9usize {
+                            if comm2(ls[i], ls[j]) && (ls[i] ^ ls[j]) == ls[m] {
+                                l_lines.push((i, j, m));
+                            }
+                            if comm2(rs[i], rs[j]) && (rs[i] ^ rs[j]) == rs[m] {
+                                r_lines.push((i, j, m));
+                            }
+                        }
+                    }
+                }
+                assert_eq!(l_lines.len(), 6);
+                assert_eq!(r_lines.len(), 6);
+                let mut cov = [0u8; 81];
+                for &(a, b, c) in l_lines.iter().chain(r_lines.iter()) {
+                    cov[a * 9 + b] += 1;
+                    cov[a * 9 + c] += 1;
+                    cov[b * 9 + c] += 1;
+                }
+                for i in 0..9usize {
+                    for j in (i + 1)..9usize {
+                        assert_eq!(cov[i * 9 + j], 1);
+                    }
+                }
+                let mut dneg = 0usize;
+                let mut dneg_u = 0u8;
+                for i in 0..9usize {
+                    let nl = ls[i] == 3 || ls[i] == 12 || ls[i] == 15;
+                    let nr = rs[i] == 3 || rs[i] == 12 || rs[i] == 15;
+                    if nl && nr {
+                        dneg += 1;
+                        dneg_u = ov[i];
+                    }
+                }
+                assert_eq!(dneg, 1);
+                let yc = ((dneg_u & 15) & (dneg_u >> 4)).count_ones();
+                match yc {
+                    4 => dneg_yyyy += 1,
+                    2 => dneg_y2 += 1,
+                    0 => dneg_y0 += 1,
+                    _ => panic!("unexpected double-neg #Y"),
+                }
+                gg_cnt += 1;
+                ag23_total += 1;
+            }
+        }
+        grid_split_hist[gg_cnt] += 1;
+        ks.sort_unstable();
+        for &kv in &ks {
+            h ^= kv as u64;
+            h = h.wrapping_mul(0x100000001b3);
+        }
+    }
+    assert_eq!(grid_split_hist, [760, 192, 0, 8]);
+    assert_eq!(split_k_hist, [216, 1944, 648, 72]);
+    assert_eq!(ag23_total, 216);
+    assert_eq!((dneg_yyyy, dneg_y2, dneg_y0), (24, 96, 96));
+    (grid_split_hist, split_k_hist, format!("{:016x}", h))
+}
+
 fn run_verification() -> VerificationSummary {
     verify_matrix_pauli1();
 
@@ -702,6 +882,8 @@ fn run_verification() -> VerificationSummary {
 
     let (lin_3q_hist, quad_3q_hist, lin_4q_hist, quad_4q_hist, ten_class_all_d3_opt640, frontier_digest) =
         run_frontier_census();
+    let (ovoid_grid_split_hist, ovoid_split_k_hist, ovoid_splits_digest) =
+        run_ovoid_splits_census();
 
     VerificationSummary {
         two_qubit_deg: d2,
@@ -721,6 +903,9 @@ fn run_verification() -> VerificationSummary {
         quad_4q_hist,
         ten_class_all_d3_opt640,
         frontier_digest,
+        ovoid_splits_digest,
+        ovoid_grid_split_hist,
+        ovoid_split_k_hist,
     }
 }
 
@@ -747,7 +932,7 @@ fn main() {
             })
             .collect();
         println!(
-            "{{\n  \"engine\": \"rust-safe-zero-dep\",\n  \"two_qubit_degree\": {},\n  \"two_qubit_optima\": {},\n  \"rank_histogram\": {{\"0\": {}, \"2\": {}, \"4\": {}}},\n  \"projected_doilies_checked\": {},\n  \"total_signed_doily_contexts\": {},\n  \"all_projected_degree_3\": {},\n  \"all_projected_optima_640\": {},\n  \"canonical_fnv1a_64\": \"{}\",\n  \"frontier_census\": {{\n    \"three_qubit_linear_total\": 336,\n    \"three_qubit_linear_hist\": {},\n    \"three_qubit_quadratic_total\": 1008,\n    \"three_qubit_quadratic_hist\": {},\n    \"four_qubit_linear_total\": 91392,\n    \"four_qubit_linear_hist\": {},\n    \"four_qubit_quadratic_total\": 1370880,\n    \"four_qubit_quadratic_hist\": {},\n    \"four_qubit_lacunary_gap\": [10, 12],\n    \"ten_class_all_d3_opt640\": {},\n    \"frontier_fnv1a_64\": \"{}\"\n  }},\n  \"rank4_cuts\": [\n{}\n  ]\n}}",
+            "{{\n  \"engine\": \"rust-safe-zero-dep\",\n  \"two_qubit_degree\": {},\n  \"two_qubit_optima\": {},\n  \"rank_histogram\": {{\"0\": {}, \"2\": {}, \"4\": {}}},\n  \"projected_doilies_checked\": {},\n  \"total_signed_doily_contexts\": {},\n  \"all_projected_degree_3\": {},\n  \"all_projected_optima_640\": {},\n  \"canonical_fnv1a_64\": \"{}\",\n  \"frontier_census\": {{\n    \"three_qubit_linear_total\": 336,\n    \"three_qubit_linear_hist\": {},\n    \"three_qubit_quadratic_total\": 1008,\n    \"three_qubit_quadratic_hist\": {},\n    \"four_qubit_linear_total\": 91392,\n    \"four_qubit_linear_hist\": {},\n    \"four_qubit_quadratic_total\": 1370880,\n    \"four_qubit_quadratic_hist\": {},\n    \"four_qubit_lacunary_gap\": [10, 12],\n    \"ten_class_all_d3_opt640\": {},\n    \"frontier_fnv1a_64\": \"{}\"\n  }},\n  \"ovoid_splits_census\": {{\n    \"total_q7plus_ovoids\": 960,\n    \"grid_split_counts_0_1_2_3\": [{}, {}, {}, {}],\n    \"split_k_taxonomy_G_T1_T2_T3\": [{}, {}, {}, {}],\n    \"all_216_grid_splits_ag23\": true,\n    \"double_neg_y_counts_4_2_0\": [24, 96, 96],\n    \"ovoid_splits_fnv1a_64\": \"{}\"\n  }},\n  \"rank4_cuts\": [\n{}\n  ]\n}}",
             s.two_qubit_deg,
             s.two_qubit_optima,
             s.rank0,
@@ -764,13 +949,22 @@ fn main() {
             fmt_hist(&s.quad_4q_hist),
             s.ten_class_all_d3_opt640,
             s.frontier_digest,
+            s.ovoid_grid_split_hist[0],
+            s.ovoid_grid_split_hist[1],
+            s.ovoid_grid_split_hist[2],
+            s.ovoid_grid_split_hist[3],
+            s.ovoid_split_k_hist[0],
+            s.ovoid_split_k_hist[1],
+            s.ovoid_split_k_hist[2],
+            s.ovoid_split_k_hist[3],
+            s.ovoid_splits_digest,
             cuts_json.join(",\n")
         );
     } else {
         println!(
-            "PASS rust-safe: W(3,2) d={} (opt={}); 35 cuts -> r0={} r2={} r4={}; all {} projected 4Q doilies ({} total contexts) d=3 (opt=640); 4Q census 91,392 lin + 1,370,880 quad (gap {{10,12}}); 10/10 classes d=3; digest={} frontier={}",
+            "PASS rust-safe: W(3,2) d={} (opt={}); 35 cuts -> r0={} r2={} r4={}; all {} projected 4Q doilies ({} total contexts) d=3 (opt=640); 4Q census 91,392 lin + 1,370,880 quad (gap {{10,12}}); 10/10 classes d=3; 960 ovoids [760,192,0,8] (216 AG(2,3)); digest={} frontier={} ovoids={}",
             s.two_qubit_deg, s.two_qubit_optima, s.rank0, s.rank2, s.rank4,
-            s.projected_doilies_checked, s.total_signed_doily_contexts, s.canonical_digest, s.frontier_digest
+            s.projected_doilies_checked, s.total_signed_doily_contexts, s.canonical_digest, s.frontier_digest, s.ovoid_splits_digest
         );
     }
 }
@@ -793,6 +987,9 @@ mod tests {
         assert_eq!(s.quad_4q_hist[10], 0);
         assert_eq!(s.quad_4q_hist[12], 0);
         assert!(s.ten_class_all_d3_opt640);
+        assert_eq!(s.ovoid_grid_split_hist, [760, 192, 0, 8]);
+        assert_eq!(s.ovoid_split_k_hist, [216, 1944, 648, 72]);
+        assert_eq!(s.ovoid_splits_digest, "71b3bb10bddb0341");
     }
 
     #[test]

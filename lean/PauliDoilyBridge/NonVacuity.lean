@@ -9,6 +9,7 @@ public import PauliDoilyBridge.BridgeContracts
 public import PauliDoilyBridge.SanigaGeometries
 public import PauliDoilyBridge.UniversalDoilies
 public import PauliDoilyBridge.UniversalRealSolids
+public import PauliDoilyBridge.OvoidSplitsAG23
 
 /-!
 # Non-Vacuity Witnesses (`PauliDoilyBridge.NonVacuity`)
@@ -20,7 +21,7 @@ non-vacuously inhabited. Strictly zero `Classical.choice`.
 
 namespace PauliDoilyBridge.NonVacuity
 
-open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts SanigaGeometries UniversalDoilies UniversalRealSolids
+open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts SanigaGeometries UniversalDoilies UniversalRealSolids OvoidSplitsAG23
 
 /-- Explicit non-commuting pair (`X, Y`) and commuting real triple (`XX, YY, ZZ` with sign `-I`). -/
 public theorem nv1_pauli_triple_witness :
@@ -81,5 +82,17 @@ public theorem nv6_universal_doilies_and_real_solids_witness :
     by decide, by decide,
     ⟨rfl, rfl, rfl, by decide, by decide, by decide, by decide, by decide, by decide,
      by decide, by decide, by decide, by decide⟩⟩
+
+/-- Explicit `QCB-008` non-vacuity witness: Metod Saniga's Dec 5 PDF ovoid `O₄` is a valid
+    triple-grid `AG(2,3)` ovoid on all 3 splits, and Orbit 0 exhibits an exact `T3` elliptic-ovoid
+    `Q⁻(3,2)` × grid-complement split. -/
+public theorem nv7_saniga_ovoid_ag23_and_t3_witness :
+    isValidOvoid4 metodPdfOvoid = true ∧
+    isAG23Split metodPdfOvoid 0 = true ∧
+    isAG23Split metodPdfOvoid 1 = true ∧
+    isAG23Split metodPdfOvoid 2 = true ∧
+    doubleNegPoints metodPdfOvoid 0 = [255] ∧
+    isT3EllipticComplementSplit (b4OrbitReps.getD 0 []) 0 = true := by
+  decide +kernel
 
 end PauliDoilyBridge.NonVacuity

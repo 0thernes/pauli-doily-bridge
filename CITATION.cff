@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software, Lean 4 formalization, or white paper, please cite it using these metadata."
 type: software
-title: "Machine-Checked All-N Pauli–Doily Cohomology, Real-Solid Zero-Cone Theorems, Saniga Four-Qubit Plates, and Spread-Optimal Moonlab WASM Verification"
-version: 2.0.0
-date-released: 2026-12-06
+title: "Machine-Checked All-N Pauli–Doily Cohomology, Real-Solid Zero-Cone Theorems, 960-Ovoid AG(2,3) Splits, and Moonlab WASM Verification"
+version: 2.1.0
+date-released: 2026-12-07
 license: Apache-2.0
 repository-code: "https://github.com/0thernes/pauli-doily-bridge"
 url: "https://0thernes.github.io/pauli-doily-bridge/"

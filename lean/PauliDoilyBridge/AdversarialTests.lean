@@ -9,6 +9,7 @@ public import PauliDoilyBridge.BridgeContracts
 public import PauliDoilyBridge.SanigaGeometries
 public import PauliDoilyBridge.UniversalDoilies
 public import PauliDoilyBridge.UniversalRealSolids
+public import PauliDoilyBridge.OvoidSplitsAG23
 
 /-!
 # Adversarial Refutations & Sharpness Bounds (`PauliDoilyBridge.AdversarialTests`)
@@ -20,7 +21,7 @@ sign/wire/cut mutations are rejected. Strictly zero `Classical.choice`.
 namespace PauliDoilyBridge.AdversarialTests
 
 open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts SanigaGeometries
-open UniversalDoilies UniversalRealSolids
+open UniversalDoilies UniversalRealSolids OvoidSplitsAG23
 
 /-- Sharpness: demanding `doilyMisses f ≥ 4` for all assignments is FALSE. -/
 public theorem adv1_doily_not_ge_4 :
@@ -114,5 +115,25 @@ public theorem adv10_all_n_no_degenerate_cone_and_spread_sharp :
   rcases sympBasis_zero_cones hb with ⟨h9, _⟩ | ⟨h5, _⟩
   · exact ⟨(fun h => by rw [h9] at h; cases h), (fun h => by rw [h9] at h; cases h)⟩
   · exact ⟨(fun h => by rw [h5] at h; cases h), (fun h => by rw [h5] at h; cases h)⟩
+
+/-- Adversarial refutation for `QCB-008` (part 1): NO ovoid of `Q⁺(7,2)` has exactly `2`
+    `(Grid, Grid)` splits (Zero-Two Gap), and NO asymmetric grid `Q⁺_a(3,2)` (`a ≠ II`) has
+    fewer than `6` commuting pairs on its `5` even-`Y` points (`6 + 6 = 12 > 10 = C(5,2)`). -/
+public theorem adv11_zero_double_grid_ovoids_and_asymmetric_grid_obstruction :
+    countOvoidsWithGridSplits orbitSizes13 2 = 0 ∧
+    (allGridPoles2.filter fun a => a != 0 && commPairCount2 ((hypGrid2 a).filter isReal2) ≤ 5).length = 0 ∧
+    (6 + 6 > 10) := by
+  refine ⟨?_, by decide, by decide⟩
+  have h := t8b_all_960_ovoids_exhaustive_census_and_split_taxonomy.2.2.2.2.2.2.2.2.2.2.1
+  simp only [List.cons.injEq] at h
+  exact h.2.2.1
+
+/-- Adversarial refutation for `QCB-008` (part 2): a `T3` elliptic-ovoid split (`Orbit 0`, split `0`)
+    is NOT an `AG(2,3)` `(Grid, Grid)` split, and `all33CodesLiteral` has zero commuting lines. -/
+public theorem adv12_t3_not_ag23_and_33pt_zero_lines :
+    isAG23Split (b4OrbitReps.getD 0 []) 0 = false ∧
+    splitIdCount (b4OrbitReps.getD 0 []) 0 = 3 ∧
+    countLinesInSet all33CodesLiteral all33CodesLiteral = 0 := by
+  decide +kernel
 
 end PauliDoilyBridge.AdversarialTests

@@ -9,16 +9,18 @@ public import PauliDoilyBridge.BridgeContracts
 public import PauliDoilyBridge.SanigaGeometries
 public import PauliDoilyBridge.UniversalDoilies
 public import PauliDoilyBridge.UniversalRealSolids
+public import PauliDoilyBridge.OvoidSplitsAG23
 
 /-!
 # Formal Challenge Statements (`Challenge.lean`)
 
-Exports all 31 canonical statement abbreviations covering challenges `QCB-001` through `QCB-007`:
+Exports all 35 canonical statement abbreviations covering challenges `QCB-001` through `QCB-008`:
 explicit matrix Pauli algebra, pure-kernel `GQ(2,2)` doily contextuality, 35-cut eight-qubit
 doily factorization, quantum probability / spectroscopy / Bell audit bridge contracts, Metod
 Saniga's three four-qubit geometric plates, universal all-`N` linear & quadratic doily rigidity,
-linear parity lock & exhaustive 4-qubit `{10, 12}` lacunary gap, and universal all-`n` real-solid
-factorization, zero-cone theorem & spread-optimal measurement clique-cover bounds.
+linear parity lock & exhaustive 4-qubit `{10, 12}` lacunary gap, universal all-`n` real-solid
+factorization, zero-cone theorem & spread-optimal measurement clique-cover bounds, and the
+complete classification of all `960` ovoids of `Q⁺(7,2)` under 2+2 splits & `AG(2,3)` embeddings.
 -/
 
 namespace Challenge
@@ -30,6 +32,7 @@ open PauliDoilyBridge.BridgeContracts
 open PauliDoilyBridge.SanigaGeometries
 open PauliDoilyBridge.UniversalDoilies
 open PauliDoilyBridge.UniversalRealSolids
+open PauliDoilyBridge.OvoidSplitsAG23
 
 public abbrev T1aStmt : Prop :=
   ∀ p q : Pauli1, p.mat * q.mat = Mat2.smul (GInt.iPow (Pauli1.phase p q)) (Pauli1.xor p q).mat
@@ -280,6 +283,78 @@ public abbrev T7cStmt : Prop :=
   checkSpreadCover4 isReal4
     (plate1Q7pSpreadSolids.map fun (a, b, c, d) => solidPoints15 a b c d) 15 = true
 
+public abbrev T8aStmt : Prop :=
+  allGridPoles2.length = 10 ∧
+  (allGridPoles2.filter fun a => negLineCount2 (hypGrid2 a) == 1).length = 9 ∧
+  (allGridPoles2.filter fun a => negLineCount2 (hypGrid2 a) == 3).length = 1 ∧
+  negLineCount2 (hypGrid2 15) = 3 ∧
+  (allGridPoles2.all fun a =>
+    if a == 0 then (hypGrid2 a).length == 9 && (hypGrid2 a).all isReal2
+    else let ev := (hypGrid2 a).filter isReal2; ev.length == 5 && commPairCount2 ev == 6) = true ∧
+  all72GridOvoids12_34.length = 72 ∧
+  allDistinctLists (all72GridOvoids12_34.map sortNat) = true ∧
+  (all72GridOvoids12_34.all fun ov => isValidOvoid4 ov && isAG23Split ov 0) = true ∧
+  (all72GridOvoids12_34.all fun ov => (doubleNegPoints ov 0).length == 1) = true ∧
+  (all72GridOvoids12_34.filter fun ov => doubleNegPoints ov 0 == [255]).length = 8 ∧
+  (all72GridOvoids12_34.filter fun ov =>
+    match doubleNegPoints ov 0 with
+    | [w] => weight4Code w == 4 && yCount4Code w == 2
+    | _ => false).length = 32 ∧
+  (all72GridOvoids12_34.filter fun ov =>
+    match doubleNegPoints ov 0 with
+    | [w] => weight4Code w == 4 && yCount4Code w == 0
+    | _ => false).length = 32
+
+public abbrev T8bStmt : Prop :=
+  checkO8pTransitivity = true ∧
+  countAntiCliques 6 antiA3 = 2 ∧
+  135 * 64 * 28 * 2 = 960 * (9 * 8 * 7) ∧
+  b4OrbitReps.length = 13 ∧
+  strictLexSorted b4OrbitReps = true ∧
+  (b4OrbitReps.all fun ov => isValidOvoid4 ov && isStrictAsc ov) = true ∧
+  allDistinctLists ((b4OrbitReps.zip orbitStabs13).map fun (ov, st) => orbitInvariantSig ov st) = true ∧
+  orbitSizes13 = [24, 8, 48, 192, 96, 48, 64, 96, 24, 96, 64, 192, 8] ∧
+  orbitSizes13.foldl (· + ·) 0 = 960 ∧
+  (b4OrbitReps.all fun ov =>
+    [0, 1, 2].all fun s =>
+      let k := splitIdCount ov s
+      (k == 0) == isAG23Split ov s &&
+      (k != 3 || isT3EllipticComplementSplit ov s)) = true ∧
+  [countOvoidsWithGridSplits orbitSizes13 0, countOvoidsWithGridSplits orbitSizes13 1,
+   countOvoidsWithGridSplits orbitSizes13 2, countOvoidsWithGridSplits orbitSizes13 3] = [760, 192, 0, 8] ∧
+  [countSplitsWithK orbitSizes13 0, countSplitsWithK orbitSizes13 1,
+   countSplitsWithK orbitSizes13 2, countSplitsWithK orbitSizes13 3] = [216, 1944, 648, 72] ∧
+  [countOvoidsWithProfile orbitSizes13 [0,0,0], countOvoidsWithProfile orbitSizes13 [0,1,1],
+   countOvoidsWithProfile orbitSizes13 [1,1,1], countOvoidsWithProfile orbitSizes13 [1,1,2],
+   countOvoidsWithProfile orbitSizes13 [1,2,2], countOvoidsWithProfile orbitSizes13 [2,2,2],
+   countOvoidsWithProfile orbitSizes13 [1,2,3], countOvoidsWithProfile orbitSizes13 [2,2,3]] =
+    [8, 192, 272, 288, 120, 8, 48, 24]
+
+public abbrev T8cStmt : Prop :=
+  all8TripleGridOvoids.length = 8 ∧
+  strictLexSorted all8TripleGridOvoids = true ∧
+  all8TripleGridOvoids.getD 4 [] = metodPdfOvoid ∧
+  (all8TripleGridOvoids.all fun ov =>
+    isValidOvoid4 ov &&
+    ov.foldl Nat.xor 0 == 0 &&
+    (ov.filter fun u => weight4Code u == 3 && yCount4Code u == 0).length == 8 &&
+    ov.contains 255 &&
+    isAG23Split ov 0 && isAG23Split ov 1 && isAG23Split ov 2 &&
+    doubleNegPoints ov 0 == [255] &&
+    doubleNegPoints ov 1 == [255] &&
+    doubleNegPoints ov 2 == [255] &&
+    checkTripleAG23Pencil ov) = true ∧
+  all33Weight3PlusYYYY = all33CodesLiteral ∧
+  checkTwoComplementarySpreads = true
+
+public abbrev T8dStmt : Prop :=
+  checkMetodThreePlates36Lines = true ∧
+  (∀ (c : Fin 9 → Int) (s : Fin 9 → Fin 9 → Int),
+    (∀ i j : Fin 9, s j i = - s i j) →
+    offDiagCl9 c s = 0) ∧
+  cl9SquareDiag (fun _ => 1) = 9 ∧
+  witnessProductSquare8 < cl9SquareDiag (fun _ => 1)
+
 public abbrev AllBridgeTheoremsStmt : Prop :=
   T1aStmt ∧ T1bStmt ∧ T1cStmt ∧ T1dStmt ∧ T1eStmt ∧ T1fStmt ∧
   T2aStmt ∧ T2bStmt ∧ T2cStmt ∧ T2dStmt ∧
@@ -287,6 +362,7 @@ public abbrev AllBridgeTheoremsStmt : Prop :=
   T4aStmt ∧ T4bStmt ∧ T4cStmt ∧ T4dStmt ∧
   T5aStmt ∧ T5bStmt ∧ T5cStmt ∧ T5dStmt ∧
   T6aStmt ∧ T6bStmt ∧ T6cStmt ∧ T6dStmt ∧
-  T7aStmt ∧ T7bStmt ∧ T7cStmt
+  T7aStmt ∧ T7bStmt ∧ T7cStmt ∧
+  T8aStmt ∧ T8bStmt ∧ T8cStmt ∧ T8dStmt
 
 end Challenge

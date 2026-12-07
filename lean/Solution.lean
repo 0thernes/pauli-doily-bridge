@@ -8,7 +8,7 @@ public import PauliDoilyBridge
 /-!
 # Formal Solution (`Solution.lean`)
 
-Complete zero-`sorry`, zero-`Classical.choice` proofs of all 20 target statements.
+Complete zero-`sorry`, zero-`Classical.choice` proofs of all 35 target statements (`QCB-001`–`QCB-008`).
 -/
 
 namespace Solution
@@ -21,6 +21,7 @@ open PauliDoilyBridge.BridgeContracts
 open PauliDoilyBridge.SanigaGeometries
 open PauliDoilyBridge.UniversalDoilies
 open PauliDoilyBridge.UniversalRealSolids
+open PauliDoilyBridge.OvoidSplitsAG23
 
 public theorem prove_t1a : T1aStmt := Pauli1.t1a_pauli1_mul_law
 public theorem prove_t1b : T1bStmt := Pauli1.t1b_pauli1_involution
@@ -52,6 +53,10 @@ public theorem prove_t6d : T6dStmt := t6d_three_and_four_qubit_exhaustive_census
 public theorem prove_t7a : T7aStmt := t7a_all_n_real_solid_factorization
 public theorem prove_t7b : T7bStmt := t7b_all_n_real_solid_rank4_zero_cones_and_doily_duality
 public theorem prove_t7c : T7cStmt := t7c_spread_clique_cover_optimality
+public theorem prove_t8a : T8aStmt := t8a_grid_pair_pole_rigidity_and_ag23_universality
+public theorem prove_t8b : T8bStmt := t8b_all_960_ovoids_exhaustive_census_and_split_taxonomy
+public theorem prove_t8c : T8cStmt := t8c_triple_grid_eight_ovoids_pencil_and_spreads
+public theorem prove_t8d : T8dStmt := t8d_metod_three_plates_and_cl9_clifford_identity
 
 public theorem prove_all_bridge_theorems : AllBridgeTheoremsStmt :=
   ⟨prove_t1a, prove_t1b, prove_t1c, prove_t1d, prove_t1e, prove_t1f,
@@ -60,6 +65,7 @@ public theorem prove_all_bridge_theorems : AllBridgeTheoremsStmt :=
    prove_t4a, prove_t4b, prove_t4c, prove_t4d,
    prove_t5a, prove_t5b, prove_t5c, prove_t5d,
    prove_t6a, prove_t6b, prove_t6c, prove_t6d,
-   prove_t7a, prove_t7b, prove_t7c⟩
+   prove_t7a, prove_t7b, prove_t7c,
+   prove_t8a, prove_t8b, prove_t8c, prove_t8d⟩
 
 end Solution

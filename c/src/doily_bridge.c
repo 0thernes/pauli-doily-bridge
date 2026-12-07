@@ -42,6 +42,10 @@ static uint8_t clash1(uint8_t p, uint8_t q) {
     return (p != 0 && q != 0 && p != q) ? 1u : 0u;
 }
 
+static int pop4(uint8_t x) {
+    return (int)((x & 1u) + ((x >> 1) & 1u) + ((x >> 2) & 1u) + ((x >> 3) & 1u));
+}
+
 static uint64_t fnv1a_str(uint64_t h, const char *s) {
     for (; *s; s++) {
         h ^= (uint64_t)(uint8_t)(*s);
@@ -501,6 +505,176 @@ int main(int argc, char **argv) {
     uint64_t lin3[16], quad3[16], lin4[16], quad4[16];
     uint64_t frontier_digest = run_frontier_census(lin3, quad3, lin4, quad4);
 
+    /* Independent zero-shortcut exhaustive enumeration of all 960 ovoids of Q+(7,2) */
+    uint8_t q7_pts[135];
+    int q7_n = 0;
+    for (int u = 1; u < 256; u++) {
+        uint8_t b = (uint8_t)u;
+        if ((pop4((uint8_t)((b & 15u) & (b >> 4))) & 1) == 0) q7_pts[q7_n++] = b;
+    }
+    assert(q7_n == 135);
+    uint64_t anti_m[135][3];
+    memset(anti_m, 0, sizeof(anti_m));
+    for (int i = 0; i < 135; i++) {
+        for (int j = 0; j < 135; j++) {
+            if (!comm4_u8(q7_pts[i], q7_pts[j])) {
+                anti_m[i][j / 64] |= (uint64_t)1u << (j % 64);
+            }
+        }
+    }
+    static uint8_t ov_list[1024][9];
+    int ov_cnt = 0;
+    /* Iterative stack-based Bron-Kerbosch over 135 vertices for 9-cliques */
+    typedef struct {
+        int depth;
+        uint8_t cur[9];
+        uint64_t cand[3];
+    } BKFrame;
+    static BKFrame stk[16];
+    int sp = 0;
+    stk[0].depth = 0;
+    stk[0].cand[0] = ~((uint64_t)0u);
+    stk[0].cand[1] = ~((uint64_t)0u);
+    stk[0].cand[2] = (((uint64_t)1u) << (135 - 128)) - 1u;
+    sp = 1;
+    while (sp > 0) {
+        BKFrame *fr = &stk[sp - 1];
+        if (fr->depth == 9) {
+            assert(ov_cnt < 1024);
+            for (int i = 0; i < 9; i++) ov_list[ov_cnt][i] = fr->cur[i];
+            /* Insertion sort 9 bytes ascending */
+            for (int i = 1; i < 9; i++) {
+                uint8_t key = ov_list[ov_cnt][i];
+                int j = i - 1;
+                while (j >= 0 && ov_list[ov_cnt][j] > key) {
+                    ov_list[ov_cnt][j + 1] = ov_list[ov_cnt][j];
+                    j--;
+                }
+                ov_list[ov_cnt][j + 1] = key;
+            }
+            ov_cnt++;
+            sp--;
+            continue;
+        }
+        int rem = 0;
+        for (int w = 0; w < 3; w++) {
+            uint64_t x = fr->cand[w];
+            while (x) { x &= x - 1u; rem++; }
+        }
+        if (fr->depth + rem < 9) { sp--; continue; }
+        int found = -1;
+        for (int w = 0; w < 3; w++) {
+            if (fr->cand[w] != 0u) {
+                uint64_t lsb = fr->cand[w] & (0u - fr->cand[w]);
+                int bit = 0;
+                uint64_t t = lsb;
+                while ((t >>= 1) != 0u) bit++;
+                fr->cand[w] ^= lsb;
+                found = w * 64 + bit;
+                break;
+            }
+        }
+        if (found < 0) { sp--; continue; }
+        BKFrame *nf = &stk[sp];
+        nf->depth = fr->depth + 1;
+        for (int i = 0; i < fr->depth; i++) nf->cur[i] = fr->cur[i];
+        nf->cur[fr->depth] = q7_pts[found];
+        for (int w = 0; w < 3; w++) nf->cand[w] = fr->cand[w] & anti_m[found][w];
+        sp++;
+    }
+    assert(ov_cnt == 960);
+    /* Sort all 960 ovoids lexicographically */
+    for (int i = 1; i < ov_cnt; i++) {
+        uint8_t tmp[9];
+        memcpy(tmp, ov_list[i], 9);
+        int j = i - 1;
+        while (j >= 0 && memcmp(ov_list[j], tmp, 9) > 0) {
+            memcpy(ov_list[j + 1], ov_list[j], 9);
+            j--;
+        }
+        memcpy(ov_list[j + 1], tmp, 9);
+    }
+    uint64_t ov_grid_hist[4] = {0, 0, 0, 0};
+    uint64_t ov_k_hist[4] = {0, 0, 0, 0};
+    uint64_t ov_ag23 = 0, ov_dneg4 = 0, ov_dneg2 = 0, ov_dneg0 = 0;
+    uint64_t ov_digest = 0xcbf29ce484222325ULL;
+    const int sp_pairs[3][4] = {{0, 1, 2, 3}, {0, 2, 1, 3}, {0, 3, 1, 2}};
+    for (int idx = 0; idx < 960; idx++) {
+        for (int i = 0; i < 9; i++) {
+            ov_digest ^= (uint64_t)ov_list[idx][i];
+            ov_digest *= 0x100000001b3ULL;
+        }
+        int ks[3] = {0, 0, 0};
+        int gg = 0;
+        for (int s = 0; s < 3; s++) {
+            uint8_t ls[9], rs[9];
+            int k = 0;
+            for (int i = 0; i < 9; i++) {
+                uint8_t u = ov_list[idx][i];
+                int a = sp_pairs[s][0], b = sp_pairs[s][1], c = sp_pairs[s][2], d = sp_pairs[s][3];
+                uint8_t la = (uint8_t)((((u >> (3 - a)) & 1u) << 1) | ((u >> (3 - b)) & 1u) |
+                                       (((u >> (7 - a)) & 1u) << 3) | (((u >> (7 - b)) & 1u) << 2));
+                uint8_t ra = (uint8_t)((((u >> (3 - c)) & 1u) << 1) | ((u >> (3 - d)) & 1u) |
+                                       (((u >> (7 - c)) & 1u) << 3) | (((u >> (7 - d)) & 1u) << 2));
+                ls[i] = la; rs[i] = ra;
+                if (la == 0u) k++;
+                if (ra == 0u) k++;
+            }
+            assert(k <= 3);
+            ks[s] = k;
+            ov_k_hist[k]++;
+            if (k == 0) {
+                uint8_t cov[81];
+                memset(cov, 0, sizeof(cov));
+                int ll = 0, rl = 0;
+                for (int i = 0; i < 9; i++) {
+                    assert((pop4((uint8_t)((ls[i] & 3u) & (ls[i] >> 2))) & 1) == 0);
+                    assert((pop4((uint8_t)((rs[i] & 3u) & (rs[i] >> 2))) & 1) == 0);
+                    for (int j = i + 1; j < 9; j++) {
+                        int cl_l = pop4((uint8_t)((ls[i] & 3u) & (ls[j] >> 2))) + pop4((uint8_t)((ls[i] >> 2) & (ls[j] & 3u)));
+                        int cl_r = pop4((uint8_t)((rs[i] & 3u) & (rs[j] >> 2))) + pop4((uint8_t)((rs[i] >> 2) & (rs[j] & 3u)));
+                        for (int m = j + 1; m < 9; m++) {
+                            if ((cl_l & 1) == 0 && (uint8_t)(ls[i] ^ ls[j]) == ls[m]) {
+                                ll++; cov[i * 9 + j]++; cov[i * 9 + m]++; cov[j * 9 + m]++;
+                            }
+                            if ((cl_r & 1) == 0 && (uint8_t)(rs[i] ^ rs[j]) == rs[m]) {
+                                rl++; cov[i * 9 + j]++; cov[i * 9 + m]++; cov[j * 9 + m]++;
+                            }
+                        }
+                    }
+                }
+                assert(ll == 6 && rl == 6);
+                for (int i = 0; i < 9; i++)
+                    for (int j = i + 1; j < 9; j++) assert(cov[i * 9 + j] == 1);
+                int dn = 0; uint8_t dnu = 0;
+                for (int i = 0; i < 9; i++) {
+                    int nl = (ls[i] == 3u || ls[i] == 12u || ls[i] == 15u);
+                    int nr = (rs[i] == 3u || rs[i] == 12u || rs[i] == 15u);
+                    if (nl && nr) { dn++; dnu = ov_list[idx][i]; }
+                }
+                assert(dn == 1);
+                int yc = pop4((uint8_t)((dnu & 15u) & (dnu >> 4)));
+                if (yc == 4) ov_dneg4++;
+                else if (yc == 2) ov_dneg2++;
+                else { assert(yc == 0); ov_dneg0++; }
+                gg++; ov_ag23++;
+            }
+        }
+        ov_grid_hist[gg]++;
+        /* Sort 3 ints */
+        if (ks[0] > ks[1]) { int t = ks[0]; ks[0] = ks[1]; ks[1] = t; }
+        if (ks[1] > ks[2]) { int t = ks[1]; ks[1] = ks[2]; ks[2] = t; }
+        if (ks[0] > ks[1]) { int t = ks[0]; ks[0] = ks[1]; ks[1] = t; }
+        for (int s = 0; s < 3; s++) {
+            ov_digest ^= (uint64_t)ks[s];
+            ov_digest *= 0x100000001b3ULL;
+        }
+    }
+    assert(ov_grid_hist[0] == 760 && ov_grid_hist[1] == 192 && ov_grid_hist[2] == 0 && ov_grid_hist[3] == 8);
+    assert(ov_k_hist[0] == 216 && ov_k_hist[1] == 1944 && ov_k_hist[2] == 648 && ov_k_hist[3] == 72);
+    assert(ov_ag23 == 216 && ov_dneg4 == 24 && ov_dneg2 == 96 && ov_dneg0 == 96);
+    assert(ov_digest == 0x71b3bb10bddb0341ULL);
+
     if (json_mode) {
         printf("{\"engine\":\"c11-strict\",\"two_qubit_degree\":%d,\"two_qubit_optima\":%d,"
                "\"rank_histogram\":{\"0\":%d,\"2\":%d,\"4\":%d},"
@@ -510,12 +684,24 @@ int main(int argc, char **argv) {
                "\"three_qubit_linear_total\":336,\"three_qubit_quadratic_total\":1008,"
                "\"four_qubit_linear_total\":91392,\"four_qubit_quadratic_total\":1370880,"
                "\"four_qubit_lacunary_gap\":[10,12],\"ten_class_all_d3_opt640\":true,"
-               "\"frontier_fnv1a_64\":\"%016llx\"}}\n",
+               "\"frontier_fnv1a_64\":\"%016llx\"},"
+               "\"ovoid_splits_census\":{"
+               "\"total_q7plus_ovoids\":960,"
+               "\"grid_split_counts_0_1_2_3\":[%llu,%llu,%llu,%llu],"
+               "\"split_k_taxonomy_G_T1_T2_T3\":[%llu,%llu,%llu,%llu],"
+               "\"all_216_grid_splits_ag23\":true,"
+               "\"double_neg_y_counts_4_2_0\":[24,96,96],"
+               "\"ovoid_splits_fnv1a_64\":\"%016llx\"}}\n",
                d2, opt2, r0, r2, r4, proj, 15 + 15 * proj,
-               (unsigned long long)digest, (unsigned long long)frontier_digest);
+               (unsigned long long)digest, (unsigned long long)frontier_digest,
+               (unsigned long long)ov_grid_hist[0], (unsigned long long)ov_grid_hist[1],
+               (unsigned long long)ov_grid_hist[2], (unsigned long long)ov_grid_hist[3],
+               (unsigned long long)ov_k_hist[0], (unsigned long long)ov_k_hist[1],
+               (unsigned long long)ov_k_hist[2], (unsigned long long)ov_k_hist[3],
+               (unsigned long long)ov_digest);
     } else {
-        printf("PASS c11-strict: W(3,2) d=%d (opt=%d); 35 cuts -> r0=%d r2=%d r4=%d; %d projected doilies (495 contexts) d=3; 4Q census 91,392 lin + 1,370,880 quad (gap {10,12}); 10/10 classes d=3; digest=%016llx frontier=%016llx\n",
-               d2, opt2, r0, r2, r4, proj, (unsigned long long)digest, (unsigned long long)frontier_digest);
+        printf("PASS c11-strict: W(3,2) d=%d (opt=%d); 35 cuts -> r0=%d r2=%d r4=%d; %d projected doilies (495 contexts) d=3; 4Q census 91,392 lin + 1,370,880 quad (gap {10,12}); 10/10 classes d=3; 960 ovoids [760,192,0,8] (216 AG(2,3)); digest=%016llx frontier=%016llx ovoids=%016llx\n",
+               d2, opt2, r0, r2, r4, proj, (unsigned long long)digest, (unsigned long long)frontier_digest, (unsigned long long)ov_digest);
     }
     return 0;
 }

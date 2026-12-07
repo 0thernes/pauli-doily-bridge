@@ -236,6 +236,7 @@ def test_observatory_html_wcag_and_zero_cdn_csp() -> None:
         ROOT / "site" / "splits-and-replay.html",
         ROOT / "site" / "saniga-geometries.html",
         ROOT / "site" / "frontier-doilies.html",
+        ROOT / "site" / "ovoid-splits.html",
         ROOT / "site" / "tsotchke-bridge.html",
         ROOT / "site" / "blueprint" / "index.html",
     ]
@@ -379,6 +380,54 @@ def test_frontier_qcb006_qcb007_and_moonlab_receipt() -> None:
     assert rust_rec["frontier_census"]["frontier_fnv1a_64"] == c11_rec["frontier_census"]["frontier_fnv1a_64"] == "6f9838ae5dbc90c6"
 
 
+def test_ovoid_splits_qcb008_four_way_consensus_and_moonlab_receipt() -> None:
+    """Verify QCB-008: 960 Q+(7,2) ovoids, Zero-Two Gap, 216 AG(2,3) splits, Cl9 cascade & 1|3 boundary."""
+    rec_path = ROOT / "results" / "ovoid_splits_moonlab_replay.json"
+    site_rec_path = ROOT / "site" / "data" / "ovoid_splits_moonlab_replay.json"
+    assert rec_path.exists() and site_rec_path.exists()
+    assert rec_path.read_bytes() == site_rec_path.read_bytes()
+    rec = json.loads(rec_path.read_text(encoding="utf-8"))
+
+    assert rec["abi_canary"]["passed"] is True
+    assert rec["abi_canary"]["wrong_offset_rejected"] is True
+
+    cen = rec["ovoid_splits_census"]
+    assert cen["total_q7plus_ovoids"] == 960
+    assert cen["total_splits"] == 2880
+    assert cen["grid_split_counts_0_1_2_3"] == [760, 192, 0, 8]
+    assert cen["split_k_taxonomy_G_T1_T2_T3"] == [216, 1944, 648, 72]
+    assert cen["all_216_grid_splits_ag23"] is True
+    assert cen["double_neg_y_counts_4_2_0"] == [24, 96, 96]
+    assert cen["b4_orbits_count"] == 13
+    assert cen["ovoid_splits_fnv1a_64"] == "71b3bb10bddb0341"
+
+    plates = rec["metod_saniga_three_plates_replay"]
+    assert plates["ovoid_id"] == "O4"
+    assert plates["total_lines_replayed"] == 36
+    assert plates["total_circuits_executed"] == 108
+    assert plates["total_joint_born_probabilities"] == 864
+    assert plates["max_wrong_parity_mass"] == 0
+    assert plates["max_abs_error"] < 1e-13
+
+    cl9 = rec["cl9_entanglement_witness_replay"]
+    assert cl9["max_cascade_pauli_error"] < 1e-13
+    assert cl9["max_product_pauli_error"] < 1e-13
+    assert len(cl9["triple_grid_ovoids"]) == 8
+    for ov in cl9["triple_grid_ovoids"]:
+        assert ov["entangled_H_expectation"] == pytest.approx(3.0, abs=1e-12)
+        assert ov["product_2plus2_H_expectation"] == pytest.approx(2.0 * np.sqrt(2.0), abs=1e-12)
+    neg = cl9["negative_controls_and_honest_boundaries"]
+    assert neg["o4_yyyy_sign_flip_H"] == pytest.approx(7.0 / 3.0, abs=1e-12)
+    assert neg["o4_1plus3_biseparable_exact_max"] == pytest.approx(3.0, abs=1e-12)
+    assert neg["o4_2plus2_separable_numerical_max"] == pytest.approx(2.0 * np.sqrt(2.0), abs=1e-9)
+    assert neg["orbit0_t3_2plus2_separable_max"] == pytest.approx(3.0, abs=1e-9)
+
+    rust_rec = json.loads((ROOT / "results" / "rust_verify.json").read_text(encoding="utf-8"))
+    c11_rec = json.loads((ROOT / "results" / "c11_verify.json").read_text(encoding="utf-8"))
+    assert rust_rec["ovoid_splits_census"] == c11_rec["ovoid_splits_census"]
+    assert rust_rec["ovoid_splits_census"]["ovoid_splits_fnv1a_64"] == "71b3bb10bddb0341"
+
+
 def test_lean_axioms_receipt_zero_classical_choice() -> None:
     """Verify Lean axioms receipt has zero sorryAx, zero _native, zero Classical.choice."""
     ax_path = ROOT / "results" / "lean_axioms.txt"
@@ -394,3 +443,5 @@ def test_lean_axioms_receipt_zero_classical_choice() -> None:
     assert "PauliDoilyBridge.Palomar.prove_t6d" in txt
     assert "PauliDoilyBridge.Palomar.prove_t7a" in txt
     assert "PauliDoilyBridge.Palomar.prove_t7c" in txt
+    assert "PauliDoilyBridge.Palomar.prove_t8a" in txt
+    assert "PauliDoilyBridge.Palomar.prove_t8d" in txt

@@ -21,6 +21,14 @@
     "ten_class_all_d3_opt640": true,
     "frontier_fnv1a_64": "6f9838ae5dbc90c6"
   },
+  "ovoid_splits_census": {
+    "total_q7plus_ovoids": 960,
+    "grid_split_counts_0_1_2_3": [760, 192, 0, 8],
+    "split_k_taxonomy_G_T1_T2_T3": [216, 1944, 648, 72],
+    "all_216_grid_splits_ag23": true,
+    "double_neg_y_counts_4_2_0": [24, 96, 96],
+    "ovoid_splits_fnv1a_64": "71b3bb10bddb0341"
+  },
   "rank4_cuts": [
     {"left": "1235", "right": "4678", "left_neg": 7, "right_neg": 3},
     {"left": "1236", "right": "4578", "left_neg": 7, "right_neg": 5},

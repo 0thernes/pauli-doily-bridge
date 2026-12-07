@@ -3,6 +3,20 @@
 All notable changes to `pauli-doily-bridge` are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] — 2026-12-07
+
+### Added
+- **Lean 4.35.0 Challenge `QCB-008` (`lean/PauliDoilyBridge/OvoidSplitsAG23.lean`, `T8a`–`T8d`):** Zero-Mathlib, zero-`Classical.choice` pure-kernel formalization (`56/56` audited declarations strictly within `[propext, Quot.sound]`, `35` Palomar Comparator targets) answering Metod Saniga's Dec 5, 2026 correspondence (`4qb-ovoid-{12+34,13+24,14+23}-comp.pdf`) completely across all `960` ovoids of `Q⁺(7,2)` and `2,880` splits:
+  - **`t8a_grid_pair_pole_rigidity_and_ag23_universality`:** Proves the asymmetric-grid obstruction (`6 + 6 = 12 > 10 = C(5,2)` on every `a ≠ II` grid's `5` even-`Y` points) forcing `100%` of `(Grid, Grid)` splits to be `Q⁺(3,2) ⊗ Q⁺(3,2)`, and certifies all `72` complementary grid bijections embed into `AG(2,3)` with a unique weight-4 double-negative intersection (`8` `YYYY`, `32` `#Y=2`, `32` `#Y=0` per split).
+  - **`t8b_all_960_ovoids_exhaustive_census_and_split_taxonomy`:** Proves exact cardinality `960 = 135 × 64 × 28 × 2 / (9 × 8 × 7)` via 3-stage `O⁺(8,2)` reflection transitivity + exhaustive 12-vertex residual 6-clique count `2`, exhaustive cover by `13` pairwise-disjoint `B₄ = C₂⁴ ⋊ S₄` orbits (certified disjoint via 13 pairwise-distinct invariant signatures), Identity-Free `AG(2,3)` Equivalence, **Zero-Two Gap (`[760, 192, 0, 8]`)**, exact `3 : 27 : 9 : 1` 4-type split taxonomy (`216 G`, `1,944 T1`, `648 T2`, `72 T3` pairing `Q⁻(3,2)` with `W(3,2)\Q⁺(3,2)`), and exact 8-class profile census `[8, 192, 272, 288, 120, 8, 48, 24]`.
+  - **`t8c_triple_grid_eight_ovoids_pencil_and_spreads`:** Explicitly verifies all `8` triple-grid ovoids `O₀..O₇` (`O₄` = Metod's exact Dec 5 PDF ovoid), the **4-Line `YYYY`-Pencil Theorem** (`|A∩B| = |A∩C| = |B∩C| = |A∩B∩C| = 4`, `1-1-1-1` bold/thin split, `28` union), and decomposition into **two complementary 4-ovoid spreads around `YYYY`** (`{O0,O3,O4,O7}` and `{O1,O2,O5,O6}`, both covering `{YYYY} ∪ {32 weight-3 real Paulis}` with `0` commuting 3-point lines).
+  - **`t8d_metod_three_plates_and_cl9_clifford_identity`:** Certifies all `36` Peres–Mermin lines across Metod's 3 plates, proves universal symbolic `Cl₉` anticommutation cross-term cancellation (`H_O² = 9I`), and verifies the rational-square witness gap (`8 < 9`).
+  - Added `nv7_saniga_ovoid_ag23_and_t3_witness` (`NonVacuity.lean`) and `adv11`/`adv12` (`AdversarialTests.lean`).
+- **Four-Way Bit-Exact 960-Ovoid Verification (`ovoid_splits_fnv1a_64 = 71b3bb10bddb0341`):** Extended Safe Rust (`rust/src/main.rs`), strict ISO C11 (`c/src/doily_bridge.c`), and Node.js (`scripts/replay_ovoid_splits_moonlab_wasm.mjs`) with independent zero-shortcut Bron–Kerbosch 960-ovoid enumerators and full 2,880-split / 216-`AG(2,3)` verifiers.
+- **Live Tsotchke Moonlab WASM Replay (`scripts/replay_ovoid_splits_moonlab_wasm.mjs`):** Guarded by the 6-probe ABI canary, executes all `36` Peres–Mermin lines across Metod's 3 plates × `3` states (`108` circuits, `864` Born probs, `maxErr = 2.22e-16`, `0` wrong-parity mass) AND the exact 8-rotation Givens cascade (`H, S, S†, CNOT, RZ`) on all `8` triple-grid ovoids (`<H_O> = 3.000000` vs. `|Ry(π/4)⟩^⊗4 = 2√2`, `maxCascadeErr = 2.66e-15`), plus sign-flip/wire-swap controls and exact analytical `1|3` biseparable boundary (`n = (-√(3/7), 1/√7, √(3/7))` → `3.0`).
+- **New Lab 6 (`site/ovoid-splits.html`):** Faithful zero-CDN Canvas renderer of Metod's 3 `AG(2,3)` split figures (bold/italic qubit slots, 6 bold + 6 thin lines, 4-line `YYYY`-pencil toggle, All-3-Plates Triptych, all 8 triple-grid ovoids + Spreads A/B, 13 `B₄`-orbits table, live Moonlab WASM runner).
+- **Updated AMS-LaTeX Preprint (Section 10), Blueprint (`56/56`), `ROADMAP.md`, and Fresh RFC 3161 + Bitcoin OTS Timestamps.**
+
 ## [2.0.0] — 2026-12-06
 
 ### Added

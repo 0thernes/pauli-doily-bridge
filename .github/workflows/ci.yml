@@ -37,7 +37,7 @@ jobs:
           lake build
           lake build PalomarChallenge
 
-      - name: Audit axioms (49/49 strictly within propext, Quot.sound; zero Classical.choice)
+      - name: Audit axioms (56/56 strictly within propext, Quot.sound; zero Classical.choice)
         working-directory: lean
         run: |
           lake env lean VerifyAxioms.lean > ../results/ci_lean_axioms.txt
@@ -51,7 +51,7 @@ jobs:
           lake env leanchecker --fresh PalomarSolution
           lake env leanchecker-paranoid --fresh PalomarSolution
 
-      - name: Replay all 31 Palomar targets across all 6 independent kernels
+      - name: Replay all 35 Palomar targets across all 6 independent kernels
         working-directory: lean
         run: |
           lake check --paranoid
@@ -143,6 +143,7 @@ jobs:
           node scripts/replay_moonlab_wasm.mjs
           node scripts/replay_saniga_plates_wasm.mjs
           node scripts/replay_frontier_moonlab_wasm.mjs
+          node scripts/replay_ovoid_splits_moonlab_wasm.mjs
           pytest -v tests/test_bridge.py
           python scripts/mutate.py
           python scripts/check_readme_axioms.py
