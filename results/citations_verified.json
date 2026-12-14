@@ -1,5 +1,5 @@
 {
-  "total_entries": 16,
+  "total_entries": 18,
   "entries": {
     "aaronson2004improved": {
       "type": "article",
@@ -9,6 +9,15 @@
       "status": "OK",
       "retracted": false,
       "title_api": "Improved simulation of stabilizer circuits"
+    },
+    "bodor2026nonlocal": {
+      "type": "misc",
+      "title_bib": "Quantum advantage and its robustness to noise in doily-like nonlocal games",
+      "source": "arxiv",
+      "eprint": "2612.12092",
+      "status": "OK",
+      "retracted": false,
+      "title_api": "Quantum advantage and its robustness to noise in doily-like nonlocal games"
     },
     "carneiro2024lean4lean": {
       "type": "misc",
@@ -27,6 +36,15 @@
       "status": "OK",
       "retracted": false,
       "title_api": "Efficient quantum measurement of Pauli operators in the presence of finite sampling error"
+    },
+    "li2026fourqubit": {
+      "type": "misc",
+      "title_bib": "Contextuality Degrees of the Four-Qubit {Pauli} Space and Its Quadrics",
+      "source": "arxiv",
+      "eprint": "2610.26465",
+      "status": "OK",
+      "retracted": false,
+      "title_api": "Contextuality Degrees of the Four-Qubit Pauli Space and Its Quadrics"
     },
     "mathlib2020lean": {
       "type": "inproceedings",

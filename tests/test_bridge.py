@@ -36,6 +36,7 @@ from pauli_doily_bridge.oracle import (  # noqa: E402
     dense_projector_probs,
     generate_words,
     gf2_rank4,
+    nonad_decad_census,
     pairing_matrix,
     pauli_word_matrix_endian,
     triple_sign,
@@ -445,3 +446,18 @@ def test_lean_axioms_receipt_zero_classical_choice() -> None:
     assert "PauliDoilyBridge.Palomar.prove_t7c" in txt
     assert "PauliDoilyBridge.Palomar.prove_t8a" in txt
     assert "PauliDoilyBridge.Palomar.prove_t8d" in txt
+    assert "PauliDoilyBridge.Palomar.prove_t9a" in txt
+    assert "PauliDoilyBridge.Palomar.prove_t9d" in txt
+
+
+def test_nonad_decad_qcb009_four_way_consensus() -> None:
+    """Verify QCB-009 four-way bit-exact parity (Lean 4, Safe Rust, ISO C11, Python): digest d5f1cc0e2ca7c449."""
+    py_rec = nonad_decad_census()
+    rust_rec = json.loads((ROOT / "results" / "rust_verify.json").read_text(encoding="utf-8"))
+    c11_rec = json.loads((ROOT / "results" / "c11_verify.json").read_text(encoding="utf-8"))
+    assert py_rec == rust_rec["nonad_decad_census"] == c11_rec["nonad_decad_census"]
+    assert py_rec["nonad_decad_fnv1a_64"] == "d5f1cc0e2ca7c449"
+    assert py_rec["witness_w72_nonad_e034"] == [1596, 1358, 252]
+    assert py_rec["css_sign_w72_nonad"] == [1575, 1365]
+    assert py_rec["css_sign_all_130560_min"] == 1365
+    assert py_rec["em_universal_bounds"] == [27, 99]

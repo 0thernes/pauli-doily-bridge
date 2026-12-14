@@ -264,6 +264,9 @@ struct VerificationSummary {
     ovoid_splits_digest: String,
     ovoid_grid_split_hist: [u64; 4],
     ovoid_split_k_hist: [u64; 4],
+    nonad_decad_digest: String,
+    nonad_css_orbit_counts_12: [u16; 12],
+    nonad_em_min_max: (u32, u32),
 }
 
 const STD_LINES: [(usize, usize, usize); 15] = [
@@ -739,6 +742,394 @@ fn run_ovoid_splits_census() -> ([u64; 4], [u64; 4], String) {
     (grid_split_hist, split_k_hist, format!("{:016x}", h))
 }
 
+fn run_nonad_decad_census() -> (String, [u16; 12], (u32, u32)) {
+    // Independent zero-dep Safe Rust verification of Challenge QCB-009:
+    // S_10 Decad bijection, 120 punctured elliptic quadrics E'_T (24-uniform cover),
+    // 420 Peres-Mermin grids in E'_{1,2} (8-uniform), 10 intact W(5,2) sections,
+    // exhaustive 2^12 = 4,096-state E_M bounds [27, 99], attaining witness 252 / 1,358,
+    // and brute-force enumeration of ALL 3 x 960 = 2,880 ovoids on Q_0, Q_{X0}, Q_{X0Z1}
+    // proving the universal css_sign 1,365 barrier across all 136 x 960 = 130,560 nonads.
+    let comm4 = |u: u8, v: u8| -> bool {
+        let ux = u & 15;
+        let uz = u >> 4;
+        let vx = v & 15;
+        let vz = v >> 4;
+        (((ux & vz).count_ones() + (uz & vx).count_ones()) & 1) == 0
+    };
+    let is_real4 = |u: u8| -> bool { (((u & 15) & (u >> 4)).count_ones() & 1) == 0 };
+    let neg_sign4 = |u: u8, v: u8| -> bool {
+        let ux = u & 15;
+        let uz = u >> 4;
+        let vx = v & 15;
+        let vz = v >> 4;
+        let wx = ux ^ vx;
+        let wz = uz ^ vz;
+        let ph = ((ux & uz).count_ones()
+            + (vx & vz).count_ones()
+            + 2 * (uz & vx).count_ones()
+            + 4
+            - (wx & wz).count_ones())
+            % 4;
+        ph == 2
+    };
+    let css_sign4 = |u: u8| -> bool {
+        let x = u & 15;
+        let z = u >> 4;
+        x != 0 && z != 0 && ((((x & z).count_ones() / 2) & 1) == 0)
+    };
+    let is_css_viol = |u: u8, v: u8| -> bool {
+        let w = u ^ v;
+        (css_sign4(u) ^ css_sign4(v) ^ css_sign4(w)) != neg_sign4(u, v)
+    };
+
+    const ATOMS: [u8; 10] = [16, 1, 51, 117, 215, 249, 155, 189, 95, 0];
+    assert_eq!(ATOMS.iter().fold(0u8, |a, &b| a ^ b), 0);
+    let dp = |i: usize, j: usize| -> u8 { ATOMS[i] ^ ATOMS[j] };
+    let dq = |i: usize, j: usize, k: usize, l: usize| -> u8 { ATOMS[i] ^ ATOMS[j] ^ ATOMS[k] ^ ATOMS[l] };
+
+    // 1. S_10 Decad bijection (45 pairs + 210 quads = 255 points)
+    let mut in_d = [false; 256];
+    let mut mask_of = [0u16; 256];
+    let mut seen = [false; 256];
+    let mut pair_cnt = 0usize;
+    for i in 0..10 {
+        for j in (i + 1)..10 {
+            let u = dp(i, j);
+            assert!(u != 0 && !seen[u as usize]);
+            seen[u as usize] = true;
+            in_d[u as usize] = true;
+            mask_of[u as usize] = (1u16 << i) | (1u16 << j);
+            pair_cnt += 1;
+        }
+    }
+    let mut quad_cnt = 0usize;
+    for i in 0..10 {
+        for j in (i + 1)..10 {
+            for k in (j + 1)..10 {
+                for l in (k + 1)..10 {
+                    let u = dq(i, j, k, l);
+                    assert!(u != 0 && !seen[u as usize]);
+                    seen[u as usize] = true;
+                    mask_of[u as usize] = (1u16 << i) | (1u16 << j) | (1u16 << k) | (1u16 << l);
+                    quad_cnt += 1;
+                }
+            }
+        }
+    }
+    assert_eq!((pair_cnt, quad_cnt), (45, 210));
+    for u in 1..=255u8 {
+        assert!(seen[u as usize]);
+        let m1 = mask_of[u as usize];
+        assert_eq!(is_real4(u), (((m1.count_ones() / 2) + ((m1 >> 9) & 1) as u32) & 1) == 0);
+        for (v, &m2) in mask_of.iter().enumerate().skip(u as usize + 1) {
+            assert_eq!(comm4(u, v as u8), ((m1 & m2).count_ones() & 1) == 0);
+        }
+    }
+
+    // Nonad line counts + witness evaluation
+    const NINE_Q_OPT: [u64; 4] = [
+        0xe825a7c01e0bfb10,
+        0xe8577fe0e415bfe4,
+        0xc30db6d27d0df778,
+        0xb1c12fa0fa5d02f0,
+    ];
+    let opt_fn = |u: u8| -> bool { ((NINE_Q_OPT[(u >> 6) as usize] >> (u & 63)) & 1) == 1 };
+
+    let mut l12 = 0usize;
+    let mut l30 = 0usize;
+    let mut lm = 0usize;
+    let mut opt_w72 = 0usize;
+    let mut opt_nonad = 0usize;
+    let mut css_w72 = 0usize;
+    let mut css_nonad = 0usize;
+    let mut opt_viol_nonad: Vec<(u8, u8)> = Vec::new();
+    for u in 1..=255u8 {
+        for v in (u as usize + 1)..=255 {
+            let v = v as u8;
+            if comm4(u, v) {
+                let w = u ^ v;
+                if w > v {
+                    let dc = usize::from(in_d[u as usize])
+                        + usize::from(in_d[v as usize])
+                        + usize::from(in_d[w as usize]);
+                    match dc {
+                        0 => l30 += 1,
+                        1 => l12 += 1,
+                        2 => lm += 1,
+                        _ => panic!("no 3-D line"),
+                    }
+                    let ns = neg_sign4(u, v);
+                    if (opt_fn(u) ^ opt_fn(v) ^ opt_fn(w)) != ns {
+                        opt_w72 += 1;
+                        if dc <= 1 {
+                            opt_nonad += 1;
+                            opt_viol_nonad.push((u, v));
+                        }
+                    }
+                    if (css_sign4(u) ^ css_sign4(v) ^ css_sign4(w)) != ns {
+                        css_w72 += 1;
+                        if dc <= 1 {
+                            css_nonad += 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!((l12, l30, lm), (1575, 3150, 630));
+    assert_eq!((opt_w72, opt_nonad), (1596, 1358));
+    assert_eq!((css_w72, css_nonad), (1575, 1365));
+
+    // 2. All 120 punctured elliptic quadrics E'_T under nineQuadricsOptFn
+    let mut e120_counts: Vec<u16> = Vec::with_capacity(120);
+    let mut hist_120 = [0usize; 300];
+    for (i, &ai) in ATOMS.iter().enumerate() {
+        for (j, &aj) in ATOMS.iter().enumerate().skip(i + 1) {
+            for (k, &ak) in ATOMS.iter().enumerate().skip(j + 1) {
+                let pole = ai ^ aj ^ ak;
+                let mut in_e = [false; 256];
+                let mut e_pts = 0usize;
+                for u in 1..=255u8 {
+                    if is_real4(u) == comm4(pole, u) {
+                        in_e[u as usize] = true;
+                        e_pts += 1;
+                    }
+                }
+                assert_eq!(e_pts, 119);
+                let mut vc = 0u16;
+                for &(u, v) in &opt_viol_nonad {
+                    if in_e[u as usize] && in_e[v as usize] {
+                        vc += 1;
+                    }
+                }
+                if (i, j, k) == (0, 3, 4) {
+                    assert_eq!(vc, 252);
+                }
+                e120_counts.push(vc);
+                hist_120[vc as usize] += 1;
+            }
+        }
+    }
+    assert_eq!(e120_counts.len(), 120);
+    assert_eq!((hist_120[252], hist_120[267], hist_120[270], hist_120[273], hist_120[276]), (1, 14, 42, 42, 21));
+
+    // 3. 420 Peres-Mermin grids in E'_{1,2}(0,1,2) -> exact 8-uniform coverage of 315 lines
+    let mut line_hits: std::collections::BTreeMap<(u8, u8, u8, bool), usize> = std::collections::BTreeMap::new();
+    let mk_line = |u: u8, v: u8| -> (u8, u8, u8, bool) {
+        let mut arr = [u, v, u ^ v];
+        arr.sort_unstable();
+        (arr[0], arr[1], arr[2], neg_sign4(u, v))
+    };
+    let mut grid_cnt = 0usize;
+    for t in 0..3usize {
+        let trem: Vec<usize> = (0..3).filter(|&x| x != t).collect();
+        let (t1, t2) = (trem[0], trem[1]);
+        for a in 3..10usize {
+            for b in (a + 1)..10usize {
+                for c in (b + 1)..10usize {
+                    for y in 3..10usize {
+                        if y == a || y == b || y == c {
+                            continue;
+                        }
+                        let (d0, d1, d2) = (dp(t, a), dp(t, b), dp(t, c));
+                        let (p0, p1, p2) = (dq(t1, t2, y, a), dq(t1, t2, y, b), dq(t1, t2, y, c));
+                        let ls = [
+                            mk_line(d2, p0), mk_line(d1, p0),
+                            mk_line(d2, p1), mk_line(d0, p1),
+                            mk_line(d1, p2), mk_line(d0, p2),
+                        ];
+                        let odd = ls.iter().fold(false, |acc, l| acc ^ l.3);
+                        assert!(odd);
+                        for l in ls {
+                            *line_hits.entry(l).or_insert(0) += 1;
+                        }
+                        grid_cnt += 1;
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(grid_cnt, 420);
+    assert_eq!(line_hits.len(), 315);
+    assert!(line_hits.values().all(|&c| c == 8));
+
+    // 4. Exhaustive 2^12 = 4,096-state E_M rectangle parity census
+    let mut em63: Vec<(usize, usize, usize, usize)> = Vec::with_capacity(63);
+    for &(t1, t2) in &[(0usize, 1usize), (0, 2), (1, 2)] {
+        for x1 in 3..10usize {
+            for x2 in (x1 + 1)..10usize {
+                em63.push((t1, t2, x1, x2));
+            }
+        }
+    }
+    assert_eq!(em63.len(), 63);
+    let mut em_sign_xor = 0u64;
+    let mut em_cols = [0u64; 12];
+    for (idx, &(t1, t2, x1, x2)) in em63.iter().enumerate() {
+        let sx = neg_sign4(dp(t1, x1), dp(t2, x2)) ^ neg_sign4(dp(t1, x2), dp(t2, x1));
+        if sx {
+            em_sign_xor |= 1u64 << idx;
+        }
+        for (k, col) in em_cols.iter_mut().enumerate() {
+            let tk = k / 6;
+            let xk = 3 + k % 6;
+            if (tk == t1 || tk == t2) && (xk == x1 || xk == x2) {
+                *col |= 1u64 << idx;
+            }
+        }
+    }
+    let mut em_counts = [0u8; 4096];
+    let mut em_hist = [0usize; 64];
+    let mut em_min = 64u32;
+    let mut em_max = 0u32;
+    for (st, slot) in em_counts.iter_mut().enumerate() {
+        let mut m = em_sign_xor;
+        for (k, &col) in em_cols.iter().enumerate() {
+            if ((st >> k) & 1) == 1 {
+                m ^= col;
+            }
+        }
+        let c = m.count_ones();
+        *slot = c as u8;
+        em_hist[c as usize] += 1;
+        if c < em_min { em_min = c; }
+        if c > em_max { em_max = c; }
+    }
+    assert_eq!((em_min, em_max), (27, 63));
+    assert_eq!(
+        (em_hist[27], em_hist[29], em_hist[31], em_hist[33], em_hist[35],
+         em_hist[39], em_hist[41], em_hist[43], em_hist[51], em_hist[63]),
+        (630, 1260, 630, 630, 630, 105, 126, 63, 21, 1)
+    );
+
+    // 5. Brute-force enumeration of ALL 3 x 960 = 2,880 ovoids on Q_0, Q_{X0}, Q_{X0Z1}
+    //    verifying universal css_sign 1,365 barrier across all 136 x 960 = 130,560 nonads!
+    let mut css_viol_tbl = [[false; 256]; 256];
+    let mut comm_tbl = [[false; 256]; 256];
+    for u in 1..=255u8 {
+        for v in 1..=255u8 {
+            if u != v && comm4(u, v) {
+                comm_tbl[u as usize][v as usize] = true;
+                css_viol_tbl[u as usize][v as usize] = is_css_viol(u, v);
+            }
+        }
+    }
+    let enum_q_css_hist = |pole: u8| -> [u16; 4] {
+        let qpts: Vec<u8> = (1..=255u8).filter(|&u| is_real4(u) == comm4(pole, u)).collect();
+        assert_eq!(qpts.len(), 135);
+        let mut anti = [[0u64; 3]; 135];
+        for i in 0..135 {
+            for j in (i + 1)..135 {
+                if !comm4(qpts[i], qpts[j]) {
+                    anti[i][j >> 6] |= 1u64 << (j & 63);
+                }
+            }
+        }
+        struct OvoidCtx<'a> {
+            qpts: &'a [u8],
+            anti: &'a [[u64; 3]; 135],
+            comm_tbl: &'a [[bool; 256]; 256],
+            css_viol_tbl: &'a [[bool; 256]; 256],
+            cur: [u8; 9],
+            out_cnt: usize,
+            hist: [u16; 4],
+        }
+        fn dfs(depth: usize, cand: [u64; 3], ctx: &mut OvoidCtx<'_>) {
+            if depth == 9 {
+                ctx.out_cnt += 1;
+                let mut d45 = [0u8; 45];
+                let mut k = 0usize;
+                for &pt in &ctx.cur {
+                    d45[k] = pt;
+                    k += 1;
+                }
+                for i in 0..9 {
+                    for j in (i + 1)..9 {
+                        d45[k] = ctx.cur[i] ^ ctx.cur[j];
+                        k += 1;
+                    }
+                }
+                let mut comp = 0usize;
+                for (i, &di_u8) in d45.iter().enumerate() {
+                    let di = di_u8 as usize;
+                    for &dj_u8 in d45.iter().skip(i + 1) {
+                        let dj = dj_u8 as usize;
+                        if ctx.comm_tbl[di][dj] && ctx.css_viol_tbl[di][dj] {
+                            comp += 1;
+                        }
+                    }
+                }
+                let val = 1575 - comp;
+                match val {
+                    1365 => ctx.hist[0] += 1,
+                    1379 => ctx.hist[1] += 1,
+                    1391 => ctx.hist[2] += 1,
+                    1415 => ctx.hist[3] += 1,
+                    _ => panic!("unexpected css_sign nonad value {}", val),
+                }
+                return;
+            }
+            let rem = (cand[0].count_ones() + cand[1].count_ones() + cand[2].count_ones()) as usize;
+            if depth + rem < 9 {
+                return;
+            }
+            let mut rem_cand = cand;
+            for w in 0..3 {
+                while rem_cand[w] != 0 {
+                    let tz = rem_cand[w].trailing_zeros() as usize;
+                    rem_cand[w] &= rem_cand[w] - 1;
+                    let idx = (w << 6) | tz;
+                    ctx.cur[depth] = ctx.qpts[idx];
+                    let next_c = [
+                        rem_cand[0] & ctx.anti[idx][0],
+                        rem_cand[1] & ctx.anti[idx][1],
+                        rem_cand[2] & ctx.anti[idx][2],
+                    ];
+                    dfs(depth + 1, next_c, ctx);
+                }
+            }
+        }
+        let init_cand = [!0u64, !0u64, (1u64 << (135 - 128)) - 1];
+        let mut ctx = OvoidCtx {
+            qpts: &qpts,
+            anti: &anti,
+            comm_tbl: &comm_tbl,
+            css_viol_tbl: &css_viol_tbl,
+            cur: [0u8; 9],
+            out_cnt: 0,
+            hist: [0u16; 4],
+        };
+        dfs(0, init_cand, &mut ctx);
+        assert_eq!(ctx.out_cnt, 960);
+        ctx.hist
+    };
+
+    let h_q0 = enum_q_css_hist(0);
+    let h_q1 = enum_q_css_hist(1);
+    let h_q33 = enum_q_css_hist(33);
+    assert_eq!(h_q0, [960, 0, 0, 0]);
+    assert_eq!(h_q1, [64, 448, 448, 0]);
+    assert_eq!(h_q33, [64, 192, 512, 192]);
+
+    let css12: [u16; 12] = [
+        h_q0[0], h_q0[1], h_q0[2], h_q0[3],
+        h_q1[0], h_q1[1], h_q1[2], h_q1[3],
+        h_q33[0], h_q33[1], h_q33[2], h_q33[3],
+    ];
+
+    // 6. Canonical QCB-009 FNV-1a 64-bit digest (bit-exact match with Lean, C11, Python!)
+    let mut h: u64 = 0xcbf29ce484222325;
+    for &c in &e120_counts {
+        h = fnv1a_update(h, &c.to_le_bytes());
+    }
+    h = fnv1a_update(h, &em_counts);
+    for &c in &css12 {
+        h = fnv1a_update(h, &c.to_le_bytes());
+    }
+    assert_eq!(h, 0xd5f1cc0e2ca7c449);
+    (format!("{:016x}", h), css12, (em_min, em_max))
+}
+
 fn run_verification() -> VerificationSummary {
     verify_matrix_pauli1();
 
@@ -884,6 +1275,8 @@ fn run_verification() -> VerificationSummary {
         run_frontier_census();
     let (ovoid_grid_split_hist, ovoid_split_k_hist, ovoid_splits_digest) =
         run_ovoid_splits_census();
+    let (nonad_decad_digest, nonad_css_orbit_counts_12, nonad_em_min_max) =
+        run_nonad_decad_census();
 
     VerificationSummary {
         two_qubit_deg: d2,
@@ -906,6 +1299,9 @@ fn run_verification() -> VerificationSummary {
         ovoid_splits_digest,
         ovoid_grid_split_hist,
         ovoid_split_k_hist,
+        nonad_decad_digest,
+        nonad_css_orbit_counts_12,
+        nonad_em_min_max,
     }
 }
 
@@ -932,7 +1328,7 @@ fn main() {
             })
             .collect();
         println!(
-            "{{\n  \"engine\": \"rust-safe-zero-dep\",\n  \"two_qubit_degree\": {},\n  \"two_qubit_optima\": {},\n  \"rank_histogram\": {{\"0\": {}, \"2\": {}, \"4\": {}}},\n  \"projected_doilies_checked\": {},\n  \"total_signed_doily_contexts\": {},\n  \"all_projected_degree_3\": {},\n  \"all_projected_optima_640\": {},\n  \"canonical_fnv1a_64\": \"{}\",\n  \"frontier_census\": {{\n    \"three_qubit_linear_total\": 336,\n    \"three_qubit_linear_hist\": {},\n    \"three_qubit_quadratic_total\": 1008,\n    \"three_qubit_quadratic_hist\": {},\n    \"four_qubit_linear_total\": 91392,\n    \"four_qubit_linear_hist\": {},\n    \"four_qubit_quadratic_total\": 1370880,\n    \"four_qubit_quadratic_hist\": {},\n    \"four_qubit_lacunary_gap\": [10, 12],\n    \"ten_class_all_d3_opt640\": {},\n    \"frontier_fnv1a_64\": \"{}\"\n  }},\n  \"ovoid_splits_census\": {{\n    \"total_q7plus_ovoids\": 960,\n    \"grid_split_counts_0_1_2_3\": [{}, {}, {}, {}],\n    \"split_k_taxonomy_G_T1_T2_T3\": [{}, {}, {}, {}],\n    \"all_216_grid_splits_ag23\": true,\n    \"double_neg_y_counts_4_2_0\": [24, 96, 96],\n    \"ovoid_splits_fnv1a_64\": \"{}\"\n  }},\n  \"rank4_cuts\": [\n{}\n  ]\n}}",
+            "{{\n  \"engine\": \"rust-safe-zero-dep\",\n  \"two_qubit_degree\": {},\n  \"two_qubit_optima\": {},\n  \"rank_histogram\": {{\"0\": {}, \"2\": {}, \"4\": {}}},\n  \"projected_doilies_checked\": {},\n  \"total_signed_doily_contexts\": {},\n  \"all_projected_degree_3\": {},\n  \"all_projected_optima_640\": {},\n  \"canonical_fnv1a_64\": \"{}\",\n  \"frontier_census\": {{\n    \"three_qubit_linear_total\": 336,\n    \"three_qubit_linear_hist\": {},\n    \"three_qubit_quadratic_total\": 1008,\n    \"three_qubit_quadratic_hist\": {},\n    \"four_qubit_linear_total\": 91392,\n    \"four_qubit_linear_hist\": {},\n    \"four_qubit_quadratic_total\": 1370880,\n    \"four_qubit_quadratic_hist\": {},\n    \"four_qubit_lacunary_gap\": [10, 12],\n    \"ten_class_all_d3_opt640\": {},\n    \"frontier_fnv1a_64\": \"{}\"\n  }},\n  \"ovoid_splits_census\": {{\n    \"total_q7plus_ovoids\": 960,\n    \"grid_split_counts_0_1_2_3\": [{}, {}, {}, {}],\n    \"split_k_taxonomy_G_T1_T2_T3\": [{}, {}, {}, {}],\n    \"all_216_grid_splits_ag23\": true,\n    \"double_neg_y_counts_4_2_0\": [24, 96, 96],\n    \"ovoid_splits_fnv1a_64\": \"{}\"\n  }},\n  \"nonad_decad_census\": {{\n    \"nonad_lines_total\": 4725,\n    \"nonad_l12_l30_missing\": [1575, 3150, 630],\n    \"elliptic_quadrics_count\": 120,\n    \"elliptic_cover_multiplicity\": 24,\n    \"pm_grids_in_e12\": 420,\n    \"em_4096_min_max\": [{}, {}],\n    \"em_universal_bounds\": [27, 99],\n    \"witness_w72_nonad_e034\": [1596, 1358, 252],\n    \"css_sign_w72_nonad\": [1575, 1365],\n    \"css_sign_orbit_counts_12\": [{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}],\n    \"css_sign_all_130560_min\": 1365,\n    \"nonad_decad_fnv1a_64\": \"{}\"\n  }},\n  \"rank4_cuts\": [\n{}\n  ]\n}}",
             s.two_qubit_deg,
             s.two_qubit_optima,
             s.rank0,
@@ -958,13 +1354,28 @@ fn main() {
             s.ovoid_split_k_hist[2],
             s.ovoid_split_k_hist[3],
             s.ovoid_splits_digest,
+            s.nonad_em_min_max.0,
+            s.nonad_em_min_max.1,
+            s.nonad_css_orbit_counts_12[0],
+            s.nonad_css_orbit_counts_12[1],
+            s.nonad_css_orbit_counts_12[2],
+            s.nonad_css_orbit_counts_12[3],
+            s.nonad_css_orbit_counts_12[4],
+            s.nonad_css_orbit_counts_12[5],
+            s.nonad_css_orbit_counts_12[6],
+            s.nonad_css_orbit_counts_12[7],
+            s.nonad_css_orbit_counts_12[8],
+            s.nonad_css_orbit_counts_12[9],
+            s.nonad_css_orbit_counts_12[10],
+            s.nonad_css_orbit_counts_12[11],
+            s.nonad_decad_digest,
             cuts_json.join(",\n")
         );
     } else {
         println!(
-            "PASS rust-safe: W(3,2) d={} (opt={}); 35 cuts -> r0={} r2={} r4={}; all {} projected 4Q doilies ({} total contexts) d=3 (opt=640); 4Q census 91,392 lin + 1,370,880 quad (gap {{10,12}}); 10/10 classes d=3; 960 ovoids [760,192,0,8] (216 AG(2,3)); digest={} frontier={} ovoids={}",
+            "PASS rust-safe: W(3,2) d={} (opt={}); 35 cuts -> r0={} r2={} r4={}; all {} projected 4Q doilies ({} total contexts) d=3 (opt=640); 4Q census 91,392 lin + 1,370,880 quad (gap {{10,12}}); 10/10 classes d=3; 960 ovoids [760,192,0,8] (216 AG(2,3)); QCB-009 S10 nonad 4,725/120xE'/130,560 css>=1365; digest={} frontier={} ovoids={} nonad={}",
             s.two_qubit_deg, s.two_qubit_optima, s.rank0, s.rank2, s.rank4,
-            s.projected_doilies_checked, s.total_signed_doily_contexts, s.canonical_digest, s.frontier_digest, s.ovoid_splits_digest
+            s.projected_doilies_checked, s.total_signed_doily_contexts, s.canonical_digest, s.frontier_digest, s.ovoid_splits_digest, s.nonad_decad_digest
         );
     }
 }
@@ -990,6 +1401,9 @@ mod tests {
         assert_eq!(s.ovoid_grid_split_hist, [760, 192, 0, 8]);
         assert_eq!(s.ovoid_split_k_hist, [216, 1944, 648, 72]);
         assert_eq!(s.ovoid_splits_digest, "71b3bb10bddb0341");
+        assert_eq!(s.nonad_em_min_max, (27, 63));
+        assert_eq!(s.nonad_css_orbit_counts_12, [960, 0, 0, 0, 64, 448, 448, 0, 64, 192, 512, 192]);
+        assert_eq!(s.nonad_decad_digest, "d5f1cc0e2ca7c449");
     }
 
     #[test]

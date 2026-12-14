@@ -3,6 +3,21 @@
 All notable changes to `pauli-doily-bridge` are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] — 2026-12-14
+
+### Added
+- **Lean 4.35.0 Challenge `QCB-009` (`lean/PauliDoilyBridge/NonadS10Decad.lean`, `T9a`–`T9d`):** Zero-Mathlib, zero-`Classical.choice`, zero-`sorry` pure-kernel formalization (`62/62` audited declarations strictly within `[propext, Quot.sound]`, `39` Palomar Comparator targets) answering Metod Saniga's Dec 7, 2026 nonad correspondence and formally proving the complete `S₁₀` Decad reduction and universal `css_sign` `1,365` barrier:
+  - **`t9a_s10_decad_bijection_and_24_uniform_elliptic_cover`:** Explicit `S₁₀` Decad bijection `W(7,2) = D(45) ⊔ U(210)` onto `{2, 4}`-subsets of `{0..9}` with universal algebraic symplectic law `ω₄(S, T) = |S ∩ T| mod 2`, `4,725 = 1,575 + 3,150` nonad lines + `630` missing `M` lines (`5,355` total), `10` contained hyperbolic quadrics `Q₀..Q₉`, `120` punctured elliptic quadrics `E'_T` (`119` pts, `945 + 126` lines) forming a `24`-uniform cover, and the universal lifting lemma `24 * V ≥ 120 * M → V ≥ 5 * M`.
+  - **`t9b_pm_grids_53_and_ten_section_super_pigeonhole_89`:** Certifies all `420` Peres–Mermin grids covering `E'_{1,2}` `8`-uniformly (`violE12 f ≥ 53` for every `±1` valuation `f`), proves the exact `10`-section incidence identity `sumIntact10 f + 2 * violE12 f = 4 * violEPrime012 f`, and deduces the super-pigeonhole theorem `violEPrime012 f ≤ 251 → ∃ p ∈ intact10Poles, violSection p f ≤ 89`.
+  - **`t9c_em_exact_4096_states_and_witness_252_1358`:** Certifies all `2¹² = 4,096` normalized rectangle states of `E_M` (exact 10-bucket histogram `[(27,630), (29,1260), (31,630), (33,630), (35,630), (39,105), (41,126), (43,63), (51,21), (63,1)]`, universal sandwich `27 ≤ violEM012 f ≤ 99` for all `f`), verifies the attaining witness `nineQuadricsOptFn` (`(M, L₁₂, L₃₀) = (238, 476, 882)` → `1,358` nonad misses, `E'_{0,3,4} = 252`), and computes all `120` `E'_T` counts via an exact 8-step Fast Walsh–Hadamard Transform (`{252:1, 267:14, 270:42, 273:42, 276:21}`).
+  - **`t9d_css_sign_universal_1365_barrier_and_decad_digest`:** Proves the algebraic `GL(4,2) ⋊ C₂`-invariant closed-form identity for `isCssViolPair4`, verifies the exact `136 = 1 + 30 + 105` pole partition and `9`-orbit stabilizer decomposition covering all `130,560 = 136 × 960` nonads (`9,600@1365`, `33,600@1379`, `67,200@1391`, `20,160@1415`), establishing why `css_sign` hits a universal `1,365` barrier (explaining Axel Muller's July 2024 Qontextium `1,365` baseline) whereas `nineQuadricsOptFn` breaks it to `1,358` strictly on `L_{1,2}` (`476 < 483`), and chains the exact four-way parity digest `nonadDecadFnv1a64 = 0xd5f1cc0e2ca7c449`.
+  - Added `nv8_nonad_decad_and_witness` (`NonVacuity.lean`) and `adv13_nonad_em_not_le_26_and_css_not_le_1364` (`AdversarialTests.lean`).
+- **Four-Way Bit-Exact `QCB-009` Consensus (`nonad_decad_fnv1a_64 = d5f1cc0e2ca7c449`):** Extended Safe Rust (`rust/src/main.rs`), strict ISO C11 (`c/src/doily_bridge.c`, ASan/UBSan clean), and Python (`src/pauli_doily_bridge/oracle.py`, `tests/test_bridge.py`) with independent brute-force enumeration of all `2,880 = 3 × 960` ovoids across `Q₀, Q_{X_0}, Q_{X_0 Z_1}`, confirming bit-exact parity with Lean 4.35.0.
+- **Manuscript, Citations & Provenance:** Added Section 10 (`QCB-009`) to `paper/main.tex` (explicitly noting that the `19`-orbit `W(5,2)` SDP step closing `d(E') = 252` / `d(ℒ_{9Q}) ≥ 1,260` lives in companion `pauli-contextuality-lab v3.8.0` and `[1,260, 1,358]` remains open), added live-verified citations `li2026fourqubit` (`arXiv:2610.26465`) and `bodor2026nonlocal` (`arXiv:2612.12092`), updated Blueprint (`62/62`), Observatory hub (`site/index.html`), and refreshed SHA-256 + DigiCert RFC 3161 + Bitcoin OTS timestamps.
+
+### Fixed
+- Synchronized stale `1.2.0` internal version strings in `lean/lakefile.toml`, `lean/formalization.yaml`, and `paper/main.tex` Section 1.1 to `v2.2.0`.
+
 ## [2.1.0] — 2026-12-07
 
 ### Added

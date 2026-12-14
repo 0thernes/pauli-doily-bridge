@@ -8,7 +8,7 @@ public import PauliDoilyBridge
 /-!
 # Formal Solution (`Solution.lean`)
 
-Complete zero-`sorry`, zero-`Classical.choice` proofs of all 35 target statements (`QCB-001`–`QCB-008`).
+Complete zero-`sorry`, zero-`Classical.choice` proofs of all 39 target statements (`QCB-001`–`QCB-009`).
 -/
 
 namespace Solution
@@ -22,6 +22,7 @@ open PauliDoilyBridge.SanigaGeometries
 open PauliDoilyBridge.UniversalDoilies
 open PauliDoilyBridge.UniversalRealSolids
 open PauliDoilyBridge.OvoidSplitsAG23
+open PauliDoilyBridge.NonadS10Decad
 
 public theorem prove_t1a : T1aStmt := Pauli1.t1a_pauli1_mul_law
 public theorem prove_t1b : T1bStmt := Pauli1.t1b_pauli1_involution
@@ -57,6 +58,10 @@ public theorem prove_t8a : T8aStmt := t8a_grid_pair_pole_rigidity_and_ag23_unive
 public theorem prove_t8b : T8bStmt := t8b_all_960_ovoids_exhaustive_census_and_split_taxonomy
 public theorem prove_t8c : T8cStmt := t8c_triple_grid_eight_ovoids_pencil_and_spreads
 public theorem prove_t8d : T8dStmt := t8d_metod_three_plates_and_cl9_clifford_identity
+public theorem prove_t9a : T9aStmt := t9a_s10_decad_bijection_and_24_uniform_elliptic_cover
+public theorem prove_t9b : T9bStmt := t9b_pm_grids_53_and_ten_section_super_pigeonhole_89
+public theorem prove_t9c : T9cStmt := t9c_em_exact_4096_states_and_witness_252_1358
+public theorem prove_t9d : T9dStmt := t9d_css_sign_universal_1365_barrier_and_decad_digest
 
 public theorem prove_all_bridge_theorems : AllBridgeTheoremsStmt :=
   ⟨prove_t1a, prove_t1b, prove_t1c, prove_t1d, prove_t1e, prove_t1f,
@@ -66,6 +71,7 @@ public theorem prove_all_bridge_theorems : AllBridgeTheoremsStmt :=
    prove_t5a, prove_t5b, prove_t5c, prove_t5d,
    prove_t6a, prove_t6b, prove_t6c, prove_t6d,
    prove_t7a, prove_t7b, prove_t7c,
-   prove_t8a, prove_t8b, prove_t8c, prove_t8d⟩
+   prove_t8a, prove_t8b, prove_t8c, prove_t8d,
+   prove_t9a, prove_t9b, prove_t9c, prove_t9d⟩
 
 end Solution

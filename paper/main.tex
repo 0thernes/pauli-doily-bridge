@@ -64,16 +64,16 @@
 \newcommand{\CC}{\mathcal{C}}
 \newcommand{\code}[1]{\textup{\texttt{#1}}}
 
-\title[Pauli--Doily Contextuality and Multi-Engine Verification (v2.1.0)]{%
+\title[Pauli--Doily Contextuality and Multi-Engine Verification (v2.2.0)]{%
   Machine-Checked All-$N$ Pauli--Doily Cohomology, Real-Solid Zero-Cone Theorems,%
-  \\960-Ovoid $\AG(2,3)$ Splits, and Moonlab WASM Verification}
+  \\960-Ovoid $\AG(2,3)$ Splits, $S_{10}$ Decad Nonads, and Moonlab WASM Verification}
 
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, WA, USA}
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 7, 2026 (Version 2.1.0; release tag \code{v2.1.0})}
+\date{December 14, 2026 (Version 2.2.0; release tag \code{v2.2.0})}
 
 \subjclass[2020]{Primary 81P13, 51E12; Secondary 68V20, 81P68, 81V73}
 \keywords{Pauli contextuality, generalized quadrangle $\GQ(2,2)$, symplectic polar spaces,
@@ -88,8 +88,8 @@ linking finite-geometry Pauli contextuality with classical quantum-circuit simul
 commuting Hamiltonian measurement grouping, and spin-response spectroscopy. Every algebraic and
 combinatorial theorem is mechanized in zero-Mathlib Lean~4.35.0 strictly within
 \code{[propext, Quot.sound]}---zero \code{Classical.choice}, zero \code{sorry}, and zero
-compiler-trusted tactics (\code{bv\_decide}/\code{native\_decide})---closing eight challenges
-(\code{QCB-001}--\code{QCB-008}) across $56$ audited declarations ($35$ Palomar targets)
+compiler-trusted tactics (\code{bv\_decide}/\code{native\_decide})---closing nine challenges
+(\code{QCB-001}--\code{QCB-009}) across $62$ audited declarations ($39$ Palomar targets)
 replayed through six independent Lean kernels. We prove:
 (i)~exact single- and $n$-qubit Pauli algebra from $2\times 2$ matrices over $\Z[\iu]$;
 (ii)~exact degree $d=3$ and $640$ optimal sheets on $\WW(3,2)\cong\GQ(2,2)$;
@@ -114,14 +114,23 @@ Metod Saniga's Dec.~5, 2026 problem): pole rigidity ($6+6>10$), $O^+(8,2)$ count
 $13$ $B_4$-orbits, Zero-Two Gap ($[760,192,0,8]$), $3{:}27{:}9{:}1$ split taxonomy ($216\,\mathrm{G}$,
 $1{,}944\,\mathrm{T1}$, $648\,\mathrm{T2}$, $72\,\mathrm{T3}$), $4$-line $\mathrm{YYYY}$-pencil
 and two $4$-ovoid spreads, symbolic $\mathrm{Cl}_9$ norm cancellation ($H_O^2=9\Id_{16}$), and
-an $8$-rotation Givens cascade witnessing simultaneous $2+2$ entanglement ($3.0>2\sqrt{2}$).
+an $8$-rotation Givens cascade witnessing simultaneous $2+2$ entanglement ($3.0>2\sqrt{2}$); and
+(viii)~\textbf{$S_{10}$ Decad Nonad Geometry and Universal $\code{css\_sign}$ $1{,}365$ Barrier}
+(\code{QCB-009}, answering Metod Saniga's Dec.~7, 2026 nonad correspondence): explicit $S_{10}$
+Decad bijection $\WW(7,2)=D(45)\sqcup U(210)$, $24$-uniform cover by $120$ punctured elliptic
+quadrics $E'_T$, $420$ Peres--Mermin grids ($v(E'_{1,2})\ge 53$), $10$-section super-pigeonhole
+($v(E')\le 251\Rightarrow\exists P,\,v(S_P)\le 89$), exact $2^{12}=4{,}096$-state $E_M$ bounds
+$[27,99]$, attaining witness $(238,476,882)$ ($1{,}358$ nonad misses, $E'_{0,3,4}=252$), and
+algebraic $\mathrm{GL}(4,2)\rtimes C_2$ invariance proving the universal $\code{css\_sign}$
+$1{,}365$ barrier across all $130{,}560$ nonads (four-way FNV-1a \code{d5f1cc0e2ca7c449}).
 Five independent engines (Lean, Safe Rust, ISO~C11 with ASan/UBSan and $100\mathrm{k}$ fuzz,
 Python/NumPy, and pinned Moonlab WASM~1.2.1 with $6$-probe ABI canary) cross-verify all $33$
 doilies, Saniga's plates, $1{,}462{,}272$ four-qubit doilies, $10$ doily classes, $960$ ovoids
-(FNV-1a \code{71b3bb10bddb0341}), $36$ Peres--Mermin lines, $8$ $\mathrm{Cl}_9$ cascades, and
-rank-$r$ groupings on $\mathrm{H}_2$ and Heisenberg rings ($8{,}298$ circuits, $66{,}384$ Born
-probabilities, max error $1.11\times 10^{-15}$, zero wrong-parity mass).
-\emph{Notice: this preprint (v2.1.0) is AI-assisted and has not undergone external peer review.}
+(\code{71b3bb10bddb0341}), $130{,}560$ nonad orbits (\code{d5f1cc0e2ca7c449}), $36$ Peres--Mermin
+lines, $8$ $\mathrm{Cl}_9$ cascades, and rank-$r$ groupings on $\mathrm{H}_2$ and Heisenberg
+rings ($8{,}298$ circuits, $66{,}384$ Born probabilities, max error $1.11\times 10^{-15}$, zero
+wrong-parity mass).
+\emph{Notice: this preprint (v2.2.0) is AI-assisted and has not undergone external peer review.}
 \end{abstract}
 
 \maketitle
@@ -151,15 +160,15 @@ defects in Bell-test utilities.
 
 \subsection{Contributions and Scope}
 
-This paper (synchronized with repository release \code{v1.2.0}) closes the gap between
-finite-geometry contextuality and executable simulator verification through five verified
-contributions:
+This paper (synchronized with repository release \code{v2.2.0}) closes the gap between
+finite-geometry contextuality and executable simulator verification through verified
+contributions spanning challenges \code{QCB-001}--\code{QCB-009}:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
   \item \textbf{Zero-Mathlib, Zero-\code{Classical.choice}, Six-Kernel Lean~4.35.0 Formalization
-        (\code{QCB-001}--\code{QCB-005}).} We formalize $23$ core theorems, one Palomar
-        Comparator umbrella contract ($24$ Comparator targets), one $4$-qubit encoding bridge,
-        $5$ constructive non-vacuity witnesses, and $8$ adversarial sharpness/mutation
-        refutations ($38$ audited declarations) without Mathlib~\cite{mathlib2020lean},
+        (\code{QCB-001}--\code{QCB-009}).} We formalize $38$ core theorems, one Palomar
+        Comparator umbrella contract ($39$ Comparator targets), two algebraic encoding/symmetry
+        bridges, $8$ constructive non-vacuity witnesses, and $13$ adversarial sharpness/mutation
+        refutations ($62$ audited declarations) without Mathlib~\cite{mathlib2020lean},
         without \code{Classical.choice}, and without external SAT/bitvector reflection
         (\code{bv\_decide}/\code{native\_decide}). Every Palomar target is re-verified in CI
         through six independent checkers, including \code{lean4lean}~\cite{carneiro2024lean4lean},
@@ -1082,12 +1091,16 @@ vs.\ QWC and variance $1.67\times$ vs.\ single-Pauli, yet $3$-circuit local QWC 
 lower Neyman variance ($32.0 < 48.0$) with $0$ CNOTs because adjacent bonds exhibit negative
 covariance within each QWC group whereas intra-dimer $XX,YY,ZZ$ terms correlate positively.
 Separately, in our companion Lean~4.35.0 repository
-\nolinkurl{0thernes/pauli-contextuality-lab} (\code{v3.6.0}, \code{OctadExact308.lean}), a
-pure-algebraic $3$-stage double-counting proof with $O^+(8,2)$ transvection transitivity closes
-the contextuality degree of Saniga's Plate~3 octad union
-$\bigcup_{i=1}^8 W_i(5,2)=\QQ^+(7,2)\setminus\{p_\star\}$ from $[303,308]$ to the \textbf{exact
-universal integer $308$} for all $135$ points $p\in\QQ^+(7,2)$, while the $9$-ovoid-quadric
-bracket $[1{,}123,1{,}358]$ remains genuinely open.
+\nolinkurl{0thernes/pauli-contextuality-lab} (\code{v3.8.0}, \code{OctadExact308.lean} and
+\code{NonadS10Decad.lean}), a pure-algebraic $3$-stage double-counting proof closes the
+contextuality degree of Saniga's Plate~3 octad union
+$\bigcup_{i=1}^8 W_i(5,2)=\QQ^+(7,2)\setminus\{p_\star\}$ to the \textbf{exact universal
+integer $308$} for all $135$ points $p\in\QQ^+(7,2)$, and the $S_{10}$ Decad reduction of
+Section~\ref{sec:nonad-decad} combined with an exact-integer SDP verifier closes the punctured
+elliptic quadric degree to $d(E')=252$ and lifts the $9$-ovoid-quadric nonad lower bound from
+$1{,}123$ to $1{,}260$, leaving the tightened bracket $[1{,}260,1{,}358]$ genuinely open
+(see also recent independent four-qubit contextuality advances by Li, Gupta, and
+Ganesh~\cite{li2026fourqubit} and doily-like nonlocal games by Bodor et~al.~\cite{bodor2026nonlocal}).
 \end{remark}
 
 \FloatBarrier
@@ -1245,13 +1258,159 @@ Type~$\mathrm{T2}/\mathrm{T3}$ splits even $2+2$ separable states reach $3.00000
 
 \FloatBarrier
 
+\section{$S_{10}$ Decad Geometry, Punctured Elliptic Quadrics, and the Universal $\code{css\_sign}$ $1{,}365$ Barrier}\label{sec:nonad-decad}
+
+On December~7, 2026, Metod Saniga forwarded Axel Muller's July~2024 Qontextium record for a
+nonad of nine hyperbolic quadrics $\LL_{9Q}(O^*)=\bigcup_{p\in O^*}\QQ^+_p(7,2)\subset\WW(7,2)$
+($4{,}725$ lines, missing $630$ lines of $\WW(7,2)$), which reported an empirical Hamming
+distance of $1{,}365$, contrasting with our earlier upper bound $1{,}358$ and lower bound
+$1{,}123$ (now tightened to $[1{,}260,1{,}358]$ alongside recent four-qubit contextuality results
+in~\cite{li2026fourqubit} and doily-like nonlocal games in~\cite{bodor2026nonlocal}).
+Challenge~\code{QCB-009} (\nolinkurl{lean/PauliDoilyBridge/NonadS10Decad.lean}) mechanizes the
+entire $S_{10}$ Decad geometry, punctured elliptic quadric reduction, exact $2^{12}=4{,}096$-state
+$E_M$ spectrum, witness $252/1{,}358$, and universal $\code{css\_sign}$ $1{,}365$ barrier across
+all $130{,}560=136\times 960$ nonads inside zero-Mathlib, zero-\code{Classical.choice}
+Lean~4.35.0, cross-verified bit-exactly across Safe Rust, ISO~C11 (ASan/UBSan), and Python.
+
+\begin{theorem}[$S_{10}$ Decad Bijection, $5{,}355$-Line Partition, and $24$-Uniform $120$-Quadric Cover; \code{T9a}]\label{thm:t9a}
+Fix the canonical ovoid $O^*=\{o_0,\dots,o_8\}\subset\QQ^+(7,2)$ with $o_0\oplus\dots\oplus o_8=0$
+and set $o_9=0$. Mapping every $2$-subset $\{i,j\}\subset\{0,\dots,9\}$ to $o_i\oplus o_j$ and
+every $4$-subset $\{i,j,k,l\}$ to $o_i\oplus o_j\oplus o_k\oplus o_l$ (identifying complements
+$S\sim S^c$ of even cardinality):
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item Yields an exact bijection $\WW(7,2)=D(45)\sqcup U(210)$ with universal symplectic law
+        $\omega_4(S,T)=|S\cap T|\bmod 2$ for \emph{all} even-cardinality masks $S,T\subset\{0,\dots,9\}$,
+        and exact quadric parity $q_4(S) = (\lfloor|S|/2\rfloor + \mathbf{1}[9\in S])\bmod 2$.
+  \item Partitions all $5{,}355$ lines of $\WW(7,2)$ by $D$-incidence into $630$ missing $M$-lines
+        ($|L\cap D|=2$), $1{,}575$ nonad lines $L_{1,2}$ ($|L\cap D|=1$), and $3{,}150$ nonad lines
+        $L_{3,0}$ ($|L\cap D|=0$), yielding $|\LL_{9Q}(O^*)|=4{,}725$, while all $10$ hyperbolic
+        quadrics $\QQ_0,\dots,\QQ_9$ ($135$ points each) contain $0$ lines of $M$ (so
+        $\bigcup_{q=0}^9\QQ_q=\LL_{9Q}(O^*)$).
+  \item Every triple $T\in\binom{\{0,\dots,9\}}{3}$ ($120$ triples) defines a punctured elliptic
+        quadric $E'_T=E_T\setminus M$ ($119$ points: $21$ in $D$, $98$ in $U$; $945=315+630$ nonad
+        lines plus $126$ missing $E_M$-lines). Both $S_{10}$ nonad-line orbits $L_{1,2}$ and
+        $L_{3,0}$ are covered uniformly $24$ times across the $120$ quadrics, giving the exact
+        lifting inequality $24V\ge 120M\implies V\ge 5M$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$420$ Peres--Mermin Grids and $10$-Section Super-Pigeonhole on $E'$; \code{T9b}]\label{thm:t9b}
+On canonical $E'_{0,1,2}$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item The $420=3\times\binom{7}{3}\times 4$ explicit $3\times 3$ Peres--Mermin grids inside
+        $E'_{1,2}$ ($6$ lines each, odd sign parity) cover all $315$ lines of $E'_{1,2}$ uniformly
+        $8$ times ($420\times 6=8\times 315$). Consequently, \emph{every} valuation
+        $f\colon\WW(7,2)\to\{+1,-1\}$ satisfies $8\,v(E'_{1,2},f)\ge 420$, hence
+        $v(E'_{1,2},f)\ge 53$.
+  \item The $10$ intact $\WW(5,2)$ hyperplane sections $S_P=E'_{0,1,2}\cap P^\perp$ (for the $3$
+        Type~A poles $\{0,1\},\{0,2\},\{1,2\}\in D$ and $7$ Type~B poles $\{0,1,2,x\}\in U$,
+        $x\in\{3,\dots,9\}$) each contain $315$ lines, $0$ lines of $E_M$, and cover every line of
+        $E'_{1,2}$ twice and every line of $E'_{3,0}$ four times. Thus for every valuation $f$,
+        \[
+          \sum_{P\in\mathcal{S}_{10}} v(S_P,f) + 2\,v(E'_{1,2},f) = 4\,v(E'_{0,1,2},f),
+        \]
+        which together with $v(E'_{1,2},f)\ge 53$ enforces the \textbf{$10$-section super-pigeonhole
+        bound}: whenever $v(E'_{0,1,2},f)\le 251$, there exists an intact $\WW(5,2)$ section $S_P$
+        with $v(S_P,f)\le 89$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact $2^{12}=4{,}096$-State $E_M$ Spectrum and Attaining Witness $252/1{,}358$; \code{T9c}]\label{thm:t9c}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item Pairing the $126$ lines of $E_M$ on $E_{0,1,2}$ by their $63$ shared $U$-points yields
+        $63$ $2\times 2$ rectangles on the $3\times 7$ grid $E_D$; normalizing the last row and
+        column reduces all $2^{21}$ assignments to $2^{12}=4{,}096$ states whose exact odd-rectangle
+        histogram is $\{27:630,\;29:1260,\;31:630,\;33:630,\;35:630,\;39:105,\;41:126,\;43:63,\;51:21,\;63:1\}$.
+        Because each odd rectangle contributes at least $1$ miss and at most $1$ satisfaction among
+        its $2$ lines, every valuation $f$ obeys the universal sandwich $27\le v(E_M,f)\le 99$.
+  \item The explicit $256$-bit witness \code{nineQuadricsOptFn} attains the violation triple
+        $(238,476,882)$ on $(M,L_{1,2},L_{3,0})$ ($1{,}596$ misses on $\WW(7,2)$ and
+        $476+882=1{,}358$ misses on $\LL_{9Q}(O^*)$) and achieves $v(E'_{0,3,4})=252$. Using the
+        exact Walsh--Hadamard inclusion identity
+        \[
+          4\cdot\mathbf{1}[L\subset E_p]=1+s_p(u)+s_p(v)+s_p(u\oplus v),
+        \]
+        an $8$-step \code{fwht} evaluates all $120$ exact $E'_T$ violation counts simultaneously,
+        yielding the histogram $\{252:1,\;267:14,\;270:42,\;273:42,\;276:21\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Algebraic $\mathrm{GL}(4,2)\rtimes C_2$ Invariance and Universal $\code{css\_sign}$ $1{,}365$ Barrier; \code{T9d}]\label{thm:t9d}
+Let $\code{cssSign4}(x,z)=\mathbf{1}[x\neq 0\wedge z\neq 0\wedge \lfloor w(x\wedge z)/2\rfloor\equiv 0\pmod 2]$
+be the canonical CSS-sign valuation achieving $d(\WW(7,2))=1{,}575$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item For \emph{every} commuting pair $(u,v)$ in $\WW(7,2)$ with $w=u\oplus v$, writing
+        $h(x,z)=\mathbf{1}[x\neq 0\wedge z\neq 0]$, the violated-line indicator obeys the closed
+        algebraic identity
+        \[
+          \code{isCssViolPair4}(u,v)
+          = \bigl(h(u)\oplus h(v)\oplus h(w)\bigr)
+            \oplus \bigl(\neg\mathrm{isReal}(u)\wedge\neg\mathrm{isReal}(v)\bigr)
+            \oplus \bigl(z_u\cdot x_v \bmod 2\bigr),
+        \]
+        which is manifestly invariant under every symplectic block action
+        $(M,M^{-T})\in\mathrm{GL}(4,2)$ and under $X\leftrightarrow Z$ ($\mathrm{GL}(4,2)\rtimes C_2$,
+        order $40{,}320$).
+  \item Under $\mathrm{GL}(4,2)\rtimes C_2$, the $136$ hyperbolic quadrics of $\WW(7,2)$ split
+        into exactly $3$ pole orbits ($136=1+30+105$, represented by $\QQ_0$, $\QQ_{X_0}$, and
+        $\QQ_{X_0 Z_1}$), and the $960$ ovoids of each representative partition into $1+3+5=9$
+        stabilizer orbits (Table~\ref{tab:nonad-orbits}), covering all $130{,}560=136\times 960$
+        hyperbolic nonads of $\WW(7,2)$ with exact $\code{css\_sign}$ distribution
+        $\{1365:9{,}600,\;1379:33{,}600,\;1391:67{,}200,\;1415:20{,}160\}$.
+  \item Consequently, $\code{css\_sign}$ hits a \textbf{universal $1{,}365$ barrier} across all
+        $130{,}560$ nonads (attaining $(v(M),v(L_{1,2}),v(L_{3,0}))=(210,483,882)$ on $O^*$,
+        explaining Axel Muller's July~2024 Qontextium $1{,}365$ figure), whereas
+        \code{nineQuadricsOptFn} breaks it to $1{,}358$ strictly on $L_{1,2}$ ($476<483$, matching
+        $882=882$ on $L_{3,0}$). Lean~4.35.0, Safe Rust, strict ISO~C11 (ASan/UBSan), and Python
+        (brute-forcing all $2{,}880=3\times 960$ ovoids) agree bit-exactly on the canonical
+        \code{QCB-009} FNV-1a digest \code{d5f1cc0e2ca7c449}.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Complete $\mathrm{GL}(4,2)\rtimes C_2$ orbit decomposition of $\code{css\_sign}$
+    across all $130{,}560=136\times 960$ hyperbolic nonads of $\WW(7,2)$ (\code{QCB-009},
+    \code{t9d}; four-way FNV-1a digest \code{d5f1cc0e2ca7c449}).}
+  \label{tab:nonad-orbits}
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    Pole Orbit & Quadrics & $|\mathrm{Stab}|$ & Ovoid Orbits & $1{,}365$ & $1{,}379$ & $1{,}391$ & $1{,}415$ \\
+    \midrule
+    $\QQ_0$ (symmetric)     & $1$   & $40{,}320$ & $1$ ($960$)                  & $960$ & $0$   & $0$   & $0$   \\
+    $\QQ_{X_0}$ (pure $X/Z$) & $30$  & $1{,}344$  & $3$ ($64,448,448$)           & $64$  & $448$ & $448$ & $0$   \\
+    $\QQ_{X_0 Z_1}$ (mixed) & $105$ & $384$      & $5$ ($64,192,128,384,192$)   & $64$  & $192$ & $512$ & $192$ \\
+    \midrule
+    Total ($130{,}560$ nonads) & $136$ & --- & $9$ orbits & $9{,}600$ & $33{,}600$ & $67{,}200$ & $20{,}160$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{remark}[Honest Boundary Between \code{QCB-009} and Companion SDP Closure]\label{rem:nonad-honest}
+Theorems~\ref{thm:t9a}--\ref{thm:t9d} (\nolinkurl{NonadS10Decad.lean}) are proved purely in
+Lean~4.35.0 without Mathlib or \code{Classical.choice}, strictly within
+\code{[propext, Quot.sound]}. Jointly, they reduce the bound $d(E')\ge 252$ (and hence
+$d(\LL_{9Q})\ge 5\times 252=1{,}260$) to showing that no valuation with an intact $\WW(5,2)$ section achieving $n\le 89$ misses can extend to
+$E'$ with $\le 251$ total misses. That remaining $19$-orbit $\WW(5,2)$ $n\le 89$ branch-and-bound
+census and zero-float exact-integer SDP verifier step closing $d(E')=252$ and
+$d(\LL_{9Q})\ge 1{,}260$ lives in our companion repository
+\nolinkurl{0thernes/pauli-contextuality-lab} (\code{v3.8.0}); the exact integer value of
+$d(\LL_{9Q})$ inside $[1{,}260,1{,}358]$ remains genuinely open.
+\end{remark}
+
+\FloatBarrier
+
 \section{Multi-Kernel Audit, Claims Ledger, and Verification Boundaries}\label{sec:audit}
 
 Figure~\ref{fig:stack} summarizes the six-layer verification and provenance architecture,
 Table~\ref{tab:claims} records the numbered Claims Ledger with explicit epistemic tags, and
 Table~\ref{tab:engines} summarizes the five independent software engines agreeing on canonical
-digest \code{2d6e76ef4b00f0e0}, frontier 4Q census digest \code{6f9838ae5dbc90c6}, and
-$960$-ovoid split digest \code{71b3bb10bddb0341}.
+digest \code{2d6e76ef4b00f0e0}, frontier 4Q census digest \code{6f9838ae5dbc90c6},
+$960$-ovoid split digest \code{71b3bb10bddb0341}, and $S_{10}$ Decad nonad digest
+\code{d5f1cc0e2ca7c449}.
 
 \begin{figure}[htbp]
   \centering
@@ -1280,8 +1439,9 @@ $960$-ovoid split digest \code{71b3bb10bddb0341}.
     C6 & \code{kernel-checked} & All-$N$ doily cohomology, Linear Parity Lock, quad twist, 4Q $\{10,12\}$ gap ($1.46\mathrm{M}$) & \code{UniversalDoilies.lean} (\code{T6a}--\code{T6d}) \\
     C7 & \code{kernel-checked} & All-$n$ real-solid factorization, Zero-Cone law, spread covers ($5/9/9$ bases) & \code{UniversalRealSolids.lean} (\code{T7a}--\code{T7c}) \\
     C8 & \code{kernel-checked} & All $960$ $\QQ^+(7,2)$ ovoids, $13$ $B_4$-orbits, Zero-Two Gap, $216$ $\AG(2,3)$, $\mathrm{Cl}_9$ norm & \code{OvoidSplitsAG23.lean} (\code{T8a}--\code{T8d}) \\
-    C9 & \code{executable-exact} & $8{,}298$ Moonlab WASM circuits ($66{,}384$ probs: doilies, plates, $10$ classes, $36$ PM, $8$ $\mathrm{Cl}_9$) & \code{replay\_*\_wasm.mjs} \\
-    C10 & \code{numerical\_approx} & Alg.~6.2 spread/$\mathrm{H}_2$/Heisenberg + $2{+}2$/$1{|}3$ ovoid ceilings + $28$ QGTL + $\mathrm{Cu(NO_3)_2}$ & \code{results/*\_receipt.json} \\
+    C9 & \code{kernel-checked} & $S_{10}$ Decad, $120$ $E'_T$ $24$-cover, $420$ PM grids ($\ge 53$), $4{,}096$ $E_M$ $[27,99]$, $130{,}560$-nonad $1{,}365$ barrier & \code{NonadS10Decad.lean} (\code{T9a}--\code{T9d}) \\
+    C10 & \code{executable-exact} & $8{,}298$ Moonlab WASM circuits ($66{,}384$ probs: doilies, plates, $10$ classes, $36$ PM, $8$ $\mathrm{Cl}_9$) & \code{replay\_*\_wasm.mjs} \\
+    C11 & \code{numerical\_approx} & Alg.~6.2 spread/$\mathrm{H}_2$/Heisenberg + $2{+}2$/$1{|}3$ ovoid ceilings + $28$ QGTL + $\mathrm{Cu(NO_3)_2}$ & \code{results/*\_receipt.json} \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -1295,10 +1455,10 @@ $960$-ovoid split digest \code{71b3bb10bddb0341}.
     \toprule
     Engine & Scope Certified & Primary Assurance Metric & Digest / Audit \\
     \midrule
-    Lean~4.35.0 & \code{QCB-001}--\code{008} ($56$ decls, $35$ targets) & Strictly \code{[propext, Quot.sound]} & $6$ independent kernels \\
-    Safe Rust & $33$ doilies, $1.46\mathrm{M}$ 4Q census, $960$ ovoids & \code{forbid(unsafe\_code)}, $0$ deps, $3$-OS & \code{2d6e76ef}/\code{6f9838ae}/\code{71b3bb10} \\
-    ISO~C11 & $33$ doilies, $1.46\mathrm{M}$ 4Q, $960$ ovoids, $10^5$ fuzz & \code{-Werror -Wpedantic}, ASan/UBSan & \code{2d6e76ef}/\code{6f9838ae}/\code{71b3bb10} \\
-    Python/NumPy & $31{,}680$ probs + \code{QCB-005}--\code{008} ($960$ ovoids) & Norm err $4.44\times 10^{-16}$; Hypothesis; $6/6$ mut & \code{2d6e76ef}/\code{71b3bb10} \\
+    Lean~4.35.0 & \code{QCB-001}--\code{009} ($62$ decls, $39$ targets) & Strictly \code{[propext, Quot.sound]} & $6$ independent kernels \\
+    Safe Rust & $33$ doilies, $1.46\mathrm{M}$ 4Q, $960$ ovoids, $2{,}880$ nonad ovoids & \code{forbid(unsafe\_code)}, $0$ deps, $3$-OS & \code{2d6e}/\code{6f98}/\code{71b3}/\code{d5f1} \\
+    ISO~C11 & $33$ doilies, $1.46\mathrm{M}$ 4Q, $960$+$2{,}880$ ovoids, $10^5$ fuzz & \code{-Werror -Wpedantic}, ASan/UBSan & \code{2d6e}/\code{6f98}/\code{71b3}/\code{d5f1} \\
+    Python/NumPy & $31{,}680$ probs + \code{QCB-005}--\code{009} ($2{,}880$ nonad ovoids) & Norm err $4.44\times 10^{-16}$; Hypothesis; $6/6$ mut & \code{2d6e}/\code{71b3}/\code{d5f1} \\
     Moonlab WASM & $8{,}298$ circuits + $8$ $\mathrm{Cl}_9$ cascades ($66{,}384$ probs) & ABI canary $6/6$; diff $\le 1.11\times 10^{-15}$ & \code{2d6e76ef}/\code{71b3bb10} \\
     \bottomrule
   \end{tabularx}
@@ -1323,14 +1483,20 @@ $960$-ovoid split digest \code{71b3bb10bddb0341}.
         anti-doily $n^-=12$ witnesses) remains future work.
   \item \textbf{Statement-fidelity risk:} Mechanical kernel replay guarantees proof soundness
         relative to the formalized definitions rather than external informal usage. We mitigate
-        this by isolating challenge statements in \code{lean/Challenge.lean}, proving seven
-        non-vacuity witnesses and twelve adversarial refutations, and recording a line-by-line
+        this by isolating challenge statements in \code{lean/Challenge.lean}, proving eight
+        non-vacuity witnesses and thirteen adversarial refutations, and recording a line-by-line
         mapping in \nolinkurl{lean/STATEMENT_FIDELITY.md}.
   \item \textbf{Ovoid witness boundary ($2+2$ vs.\ $1|3$):} While $H_O^2=9\Id_{16}$ and the
         rational-square gap $8<9$ are kernel-proved in \code{T8d}, the global $2+2$ separable
         ceiling $2\sqrt{2}$ over all product states on Type~$\mathrm{G}$ splits is verified
         numerically (across all $13$ orbits and all $512$ sign vectors on $O_4$), and $1|3$
         biseparable states attain $3.0$ exactly (Remark~\ref{rem:ovoid-honest}).
+  \item \textbf{Nonad SDP step and open $[1{,}260,1{,}358]$ bracket:} Challenge~\code{QCB-009}
+        mechanizes the entire $S_{10}$ Decad reduction (\code{T9a}--\code{T9d}) in zero-Mathlib
+        Lean~4.35.0; the $19$-orbit $\WW(5,2)$ $n\le 89$ census and zero-float integer SDP
+        closure of $d(E')=252$ / $d(\LL_{9Q})\ge 1{,}260$ resides in companion repository
+        \nolinkurl{0thernes/pauli-contextuality-lab} (\code{v3.8.0}), and $[1{,}260,1{,}358]$
+        remains open (Remark~\ref{rem:nonad-honest}).
   \item \textbf{External processed data:} The copper-nitrate $\nQFI=2.299\pm 0.491$ replay uses
         the SHA-256-pinned processed spectrum of Scheie et~al.~\cite{scheie2024tutorial} rather
         than raw neutron event logs.
@@ -1362,7 +1528,7 @@ full responsibility for all content.
 \medskip
 \noindent\textbf{Conflict of Interest, Peer-Review Status, and Licensing.}
 The author declares no competing financial interests, no external funding, and no institutional
-affiliation. This preprint (version~2.1.0) has \textbf{not undergone external peer review}.
+affiliation. This preprint (version~2.2.0) has \textbf{not undergone external peer review}.
 Source code is licensed under Apache-2.0 (\code{LICENSE}); manuscript prose and documentation
 are licensed under CC-BY-4.0 (\code{LICENSE-DOCS}); vendored \nolinkurl{tsotchke/moonlab}
 artifacts retain their upstream MIT license (\code{THIRD\_PARTY\_NOTICES.md}).
@@ -1372,7 +1538,7 @@ artifacts retain their upstream MIT license (\code{THIRD\_PARTY\_NOTICES.md}).
 All Lean~4.35.0 proofs, Safe Rust and ISO~C11 verifiers, Python/NumPy oracle, naive reference
 oracle, mutation suite, Moonlab WebAssembly replay scripts, SHA-256/RFC~3161/OTS provenance
 manifests, and the zero-CDN interactive browser observatory are publicly archived at
-\url{https://github.com/0thernes/pauli-doily-bridge} (release \code{v2.1.0}) and deployed live
+\url{https://github.com/0thernes/pauli-doily-bridge} (release \code{v2.2.0}) and deployed live
 at \url{https://0thernes.github.io/pauli-doily-bridge/}.
 
 \section*{Acknowledgments}
@@ -1380,8 +1546,10 @@ at \url{https://0thernes.github.io/pauli-doily-bridge/}.
 The author thanks Metod Saniga for introducing the balanced $4+4$ eight-qubit totally isotropic
 solid factorizations, sharing his four-qubit PPIG, Conwell heptad, and octad-of-troilies figure
 plates, posing the December~5, 2026 $960$-ovoid $\QQ^+(7,2)$ split and $\AG(2,3)$ embedding
-problem with its three \code{4qb-ovoid-*-comp.pdf} plates, and stimulating discussions on
-multi-qubit linear doilies, and acknowledges the open-source authors of
+problem with its three \code{4qb-ovoid-*-comp.pdf} plates, sharing the December~7, 2026
+hyperbolic-nonad correspondence (with Axel Muller's July~2024 Qontextium $1{,}365$ baseline),
+and bringing our companion formalization to the attention of Zhengyu Li, Amandeep Gupta, and
+Vijay Ganesh~\cite{li2026fourqubit}, and acknowledges the open-source authors of
 \nolinkurl{tsotchke/moonlab}, \nolinkurl{tsotchke/quantum_geometric_tensor},
 and the Scheie et~al.\ neutron-spectroscopy tutorial dataset.
 

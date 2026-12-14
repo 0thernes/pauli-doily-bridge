@@ -29,6 +29,20 @@
     "double_neg_y_counts_4_2_0": [24, 96, 96],
     "ovoid_splits_fnv1a_64": "71b3bb10bddb0341"
   },
+  "nonad_decad_census": {
+    "nonad_lines_total": 4725,
+    "nonad_l12_l30_missing": [1575, 3150, 630],
+    "elliptic_quadrics_count": 120,
+    "elliptic_cover_multiplicity": 24,
+    "pm_grids_in_e12": 420,
+    "em_4096_min_max": [27, 63],
+    "em_universal_bounds": [27, 99],
+    "witness_w72_nonad_e034": [1596, 1358, 252],
+    "css_sign_w72_nonad": [1575, 1365],
+    "css_sign_orbit_counts_12": [960, 0, 0, 0, 64, 448, 448, 0, 64, 192, 512, 192],
+    "css_sign_all_130560_min": 1365,
+    "nonad_decad_fnv1a_64": "d5f1cc0e2ca7c449"
+  },
   "rank4_cuts": [
     {"left": "1235", "right": "4678", "left_neg": 7, "right_neg": 3},
     {"left": "1236", "right": "4578", "left_neg": 7, "right_neg": 5},

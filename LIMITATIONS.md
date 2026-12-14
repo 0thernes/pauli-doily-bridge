@@ -33,9 +33,18 @@
    `2+2` bipartition entanglement ONLY — NOT `1|3` genuine multipartite entanglement, because the
    exact analytical `1|3` biseparable product state at $\vec{n}_{q_0} = (-\sqrt{3/7}, 1/\sqrt{7}, \sqrt{3/7})$
    attains `<H_{O₄}> = 3.000000` (and `T2`/`T3` splits attain `3.0` even on `2+2` separable states).
-6. **Finite-Size Spin Models & External Processed Data:** The QGT spectroscopy bridge covers finite
+6. **Nonad `d(E') = 252` SDP Closure & Open `[1,260, 1,358]` Bracket (Added in `v2.2.0`):** In `QCB-009`,
+   `NonadS10Decad.lean` (`T9a`–`T9d`) kernel-proves the entire `S₁₀` Decad bijection, `24`-uniform
+   `120`-quadric cover, `420`-grid lower bound `v(E'_{1,2}) ≥ 53`, `10`-section super-pigeonhole
+   (`v(E') ≤ 251 → ∃ P, v(S_P) ≤ 89`), exact `4,096`-state `E_M` bounds `[27, 99]`, witness `252 / 1,358`,
+   and the algebraic `GL(4,2) ⋊ C₂` proof of the universal `css_sign` `1,365` barrier across all `130,560`
+   nonads strictly within `[propext, Quot.sound]`. The remaining `19`-orbit `W(5,2)` `n ≤ 89` census and
+   zero-float exact-integer SDP verifier step closing `d(E') = 252` and lifting `d(ℒ_{9Q}) ≥ 1,260`
+   lives in the companion repository `0thernes/pauli-contextuality-lab` (`v3.8.0`); the exact integer
+   `d(ℒ_{9Q})` inside `[1,260, 1,358]` remains genuinely open.
+7. **Finite-Size Spin Models & External Processed Data:** The QGT spectroscopy bridge covers finite
    2-spin and 4-spin Heisenberg models; the copper nitrate `nQFI = 2.299 ± 0.491` replay uses the
    SHA-256-pinned processed neutron structure factor published by Scheie et al. (arXiv:2409.15249), not
    raw detector time-of-flight event files.
-7. **No External Peer Review:** This manuscript (`v2.1.0`) and repository are open-source independent
+8. **No External Peer Review:** This manuscript (`v2.2.0`) and repository are open-source independent
    research artifacts produced with disclosed AI assistance and have not undergone journal peer review.

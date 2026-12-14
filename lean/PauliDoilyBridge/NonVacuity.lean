@@ -10,6 +10,7 @@ public import PauliDoilyBridge.SanigaGeometries
 public import PauliDoilyBridge.UniversalDoilies
 public import PauliDoilyBridge.UniversalRealSolids
 public import PauliDoilyBridge.OvoidSplitsAG23
+public import PauliDoilyBridge.NonadS10Decad
 
 /-!
 # Non-Vacuity Witnesses (`PauliDoilyBridge.NonVacuity`)
@@ -21,7 +22,7 @@ non-vacuously inhabited. Strictly zero `Classical.choice`.
 
 namespace PauliDoilyBridge.NonVacuity
 
-open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts SanigaGeometries UniversalDoilies UniversalRealSolids OvoidSplitsAG23
+open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts SanigaGeometries UniversalDoilies UniversalRealSolids OvoidSplitsAG23 NonadS10Decad
 
 /-- Explicit non-commuting pair (`X, Y`) and commuting real triple (`XX, YY, ZZ` with sign `-I`). -/
 public theorem nv1_pauli_triple_witness :
@@ -94,5 +95,18 @@ public theorem nv7_saniga_ovoid_ag23_and_t3_witness :
     doubleNegPoints metodPdfOvoid 0 = [255] ∧
     isT3EllipticComplementSplit (b4OrbitReps.getD 0 []) 0 = true := by
   decide +kernel
+
+/-- Explicit `QCB-009` non-vacuity witness: canonical ovoid `O*` (`ovoidStar`) is a valid
+    `Q⁺(7,2)` ovoid whose `S₁₀` Decad bijection satisfies `E'_{0,3,4} = 252` and whose attaining
+    witness `nineQuadricsOptFn` yields `(M, L₁₂, L₃₀) = (238, 476, 882)` (`1,358` nonad misses). -/
+public theorem nv8_nonad_decad_and_witness :
+    isValidOvoidOnQ 0 ovoidStar = true ∧
+    violS10Triple nineQuadricsOptFn = (238, 476, 882) ∧
+    sumViol nineQuadricsOptFn (ellipticNonadLines 0 3 4) = 252 ∧
+    cssNonadViol ovoidStar = 1365 :=
+  ⟨by decide +kernel,
+   t9c_em_exact_4096_states_and_witness_252_1358.2.2.2.1,
+   t9c_em_exact_4096_states_and_witness_252_1358.2.2.2.2.1,
+   by decide +kernel⟩
 
 end PauliDoilyBridge.NonVacuity

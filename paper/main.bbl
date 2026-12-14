@@ -12,6 +12,11 @@ Scott Aaronson and Daniel Gottesman, \emph{Improved simulation of stabilizer
   circuits}, Physical Review A \textbf{70} (2004), 052328,
   \url{https://doi.org/10.1103/PhysRevA.70.052328}.
 
+\bibitem{bodor2026nonlocal}
+Andr{\'a}s Bodor, G{\'a}bor Homa, P{\'e}ter Naszvadi, and M{\'a}ty{\'a}s
+  Koniorczyk, \emph{Quantum advantage and its robustness to noise in doily-like
+  nonlocal games}, 2026, \url{https://arxiv.org/abs/2612.12092}.
+
 \bibitem{carneiro2024lean4lean}
 Mario Carneiro, \emph{{Lean4Lean}: Verifying a typechecker for {Lean}, in
   {Lean}}, 2024, \url{https://arxiv.org/abs/2403.14064}.
@@ -21,6 +26,11 @@ Ophelia Crawford, Barnaby van Straaten, Daochen Wang, Thomas Parks, Earl
   Campbell, and Stephen Brierley, \emph{Efficient quantum measurement of
   {Pauli} operators in the presence of finite sampling error}, Quantum
   \textbf{5} (2021), 385, \url{https://doi.org/10.22331/q-2021-01-20-385}.
+
+\bibitem{li2026fourqubit}
+Zhengyu Li, Amandeep Gupta, and Vijay Ganesh, \emph{Contextuality degrees of
+  the four-qubit {Pauli} space and its quadrics}, 2026,
+  \url{https://arxiv.org/abs/2610.26465}.
 
 \bibitem{mermin1990simple}
 N.~David Mermin, \emph{Simple unified form for the major no-hidden-variables

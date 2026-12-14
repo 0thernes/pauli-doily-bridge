@@ -8,7 +8,7 @@ public import Solution
 /-!
 # Palomar Comparator Solution (`PalomarSolution.lean`)
 
-Zero-`sorry`, zero-`Classical.choice` implementation discharging all 35 Palomar Comparator
+Zero-`sorry`, zero-`Classical.choice` implementation discharging all 39 Palomar Comparator
 targets strictly within `[propext, Quot.sound]`.
 -/
 
@@ -50,6 +50,10 @@ public theorem prove_t8a : T8aStmt := Solution.prove_t8a
 public theorem prove_t8b : T8bStmt := Solution.prove_t8b
 public theorem prove_t8c : T8cStmt := Solution.prove_t8c
 public theorem prove_t8d : T8dStmt := Solution.prove_t8d
+public theorem prove_t9a : T9aStmt := Solution.prove_t9a
+public theorem prove_t9b : T9bStmt := Solution.prove_t9b
+public theorem prove_t9c : T9cStmt := Solution.prove_t9c
+public theorem prove_t9d : T9dStmt := Solution.prove_t9d
 public theorem prove_all_bridge_theorems : AllBridgeTheoremsStmt := Solution.prove_all_bridge_theorems
 
 end PauliDoilyBridge.Palomar

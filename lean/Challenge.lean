@@ -10,17 +10,21 @@ public import PauliDoilyBridge.SanigaGeometries
 public import PauliDoilyBridge.UniversalDoilies
 public import PauliDoilyBridge.UniversalRealSolids
 public import PauliDoilyBridge.OvoidSplitsAG23
+public import PauliDoilyBridge.NonadS10Decad
 
 /-!
 # Formal Challenge Statements (`Challenge.lean`)
 
-Exports all 35 canonical statement abbreviations covering challenges `QCB-001` through `QCB-008`:
+Exports all 39 canonical statement abbreviations covering challenges `QCB-001` through `QCB-009`:
 explicit matrix Pauli algebra, pure-kernel `GQ(2,2)` doily contextuality, 35-cut eight-qubit
 doily factorization, quantum probability / spectroscopy / Bell audit bridge contracts, Metod
 Saniga's three four-qubit geometric plates, universal all-`N` linear & quadratic doily rigidity,
 linear parity lock & exhaustive 4-qubit `{10, 12}` lacunary gap, universal all-`n` real-solid
-factorization, zero-cone theorem & spread-optimal measurement clique-cover bounds, and the
-complete classification of all `960` ovoids of `Q⁺(7,2)` under 2+2 splits & `AG(2,3)` embeddings.
+factorization, zero-cone theorem & spread-optimal measurement clique-cover bounds, the complete
+classification of all `960` ovoids of `Q⁺(7,2)` under 2+2 splits & `AG(2,3)` embeddings, and
+the `S₁₀` Decad nonad geometry, punctured elliptic quadrics `E'`, exact `4,096`-state `E_M`
+bounds `[27, 99]`, witness `252 / 1,358`, and universal `css_sign` `1,365` barrier across all
+`130,560` nonads (`QCB-009`).
 -/
 
 namespace Challenge
@@ -33,6 +37,7 @@ open PauliDoilyBridge.SanigaGeometries
 open PauliDoilyBridge.UniversalDoilies
 open PauliDoilyBridge.UniversalRealSolids
 open PauliDoilyBridge.OvoidSplitsAG23
+open PauliDoilyBridge.NonadS10Decad
 
 public abbrev T1aStmt : Prop :=
   ∀ p q : Pauli1, p.mat * q.mat = Mat2.smul (GInt.iPow (Pauli1.phase p q)) (Pauli1.xor p q).mat
@@ -355,6 +360,51 @@ public abbrev T8dStmt : Prop :=
   cl9SquareDiag (fun _ => 1) = 9 ∧
   witnessProductSquare8 < cl9SquareDiag (fun _ => 1)
 
+public abbrev T9aStmt : Prop :=
+  checkDecadBijectionAndAtoms = true ∧
+  (∀ m1 m2 : Nat, m1 < 1024 → m2 < 1024 → pop10F m1 % 2 = 0 → pop10F m2 % 2 = 0 →
+    comm4 (decadMaskCode m1) (decadMaskCode m2) = ((pop10F (m1 &&& m2)) % 2 == 0)) ∧
+  nonadLineCountsS10 = (1575, 3150, 630) ∧
+  checkTenHyperbolicsInNonad = true ∧
+  checkCanonicalEPrimeLinePartition = true ∧
+  check24UniformCombinatorial = true ∧
+  (∀ V M : Nat, 24 * V ≥ 120 * M → V ≥ 5 * M)
+
+public abbrev T9bStmt : Prop :=
+  check420Grids8Uniform = true ∧
+  checkIntact10Coverage = true ∧
+  (∀ f : Nat → Bool, violE12 f ≥ 53) ∧
+  (∀ f : Nat → Bool, sumIntact10 f + 2 * violE12 f = 4 * violEPrime012 f) ∧
+  (∀ f : Nat → Bool, violEPrime012 f ≤ 251 → ∃ p ∈ intact10Poles, violSection p f ≤ 89)
+
+public abbrev T9cStmt : Prop :=
+  checkEmLiteralsAndCornerXor = true ∧
+  em4096Histogram = [(27, 630), (29, 1260), (31, 630), (33, 630), (35, 630),
+                     (39, 105), (41, 126), (43, 63), (51, 21), (63, 1)] ∧
+  (∀ f : Nat → Bool, 27 ≤ violEM012 f ∧ violEM012 f ≤ 99) ∧
+  violS10Triple nineQuadricsOptFn = (238, 476, 882) ∧
+  sumViol nineQuadricsOptFn (ellipticNonadLines 0 3 4) = 252 ∧
+  nineQElliptic120Hist = [(252, 1), (267, 14), (270, 42), (273, 42), (276, 21)]
+
+public abbrev T9dStmt : Prop :=
+  violS10Triple cssSign4 = (210, 483, 882) ∧
+  (∀ u v : Nat, u < 256 → v < 256 → comm4 u v = true →
+    isCssViolPair4 u v =
+      xor (xor (xor (cssSupport4 u) (cssSupport4 v)) (cssSupport4 (Nat.xor u v)))
+          (xor (!isReal4 u && !isReal4 v) ((pop4F ((u / 16) &&& (v % 16)) % 2) == 1))) ∧
+  check136QuadricsPartition = true ∧
+  checkAll9CssNonadOrbits = true ∧
+  120 * (168 / 21) = 960 ∧
+  1344 / 21 + 1344 / 3 + 1344 / 3 = 960 ∧
+  384 / 6 + 384 / 2 + 384 / 3 + 384 / 1 + 384 / 2 = 960 ∧
+  1 * 960 + 30 * 64 + 105 * 64 = 9600 ∧
+  30 * 448 + 105 * 192 = 33600 ∧
+  30 * 448 + 105 * 512 = 67200 ∧
+  105 * 192 = 20160 ∧
+  9600 + 33600 + 67200 + 20160 = 136 * 960 ∧
+  fnv1aAfter120 = 0x8cd989ce7f575076 ∧
+  nonadDecadFnv1a64 = 0xd5f1cc0e2ca7c449
+
 public abbrev AllBridgeTheoremsStmt : Prop :=
   T1aStmt ∧ T1bStmt ∧ T1cStmt ∧ T1dStmt ∧ T1eStmt ∧ T1fStmt ∧
   T2aStmt ∧ T2bStmt ∧ T2cStmt ∧ T2dStmt ∧
@@ -363,6 +413,7 @@ public abbrev AllBridgeTheoremsStmt : Prop :=
   T5aStmt ∧ T5bStmt ∧ T5cStmt ∧ T5dStmt ∧
   T6aStmt ∧ T6bStmt ∧ T6cStmt ∧ T6dStmt ∧
   T7aStmt ∧ T7bStmt ∧ T7cStmt ∧
-  T8aStmt ∧ T8bStmt ∧ T8cStmt ∧ T8dStmt
+  T8aStmt ∧ T8bStmt ∧ T8cStmt ∧ T8dStmt ∧
+  T9aStmt ∧ T9bStmt ∧ T9cStmt ∧ T9dStmt
 
 end Challenge

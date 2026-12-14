@@ -43,6 +43,7 @@ TRACKED_FILES: tuple[str, ...] = (
     "lean/PauliDoilyBridge/UniversalDoilies.lean",
     "lean/PauliDoilyBridge/UniversalRealSolids.lean",
     "lean/PauliDoilyBridge/OvoidSplitsAG23.lean",
+    "lean/PauliDoilyBridge/NonadS10Decad.lean",
     "lean/PauliDoilyBridge/NonVacuity.lean",
     "lean/PauliDoilyBridge/AdversarialTests.lean",
     "lean/Challenge.lean",

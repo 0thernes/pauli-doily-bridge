@@ -7,8 +7,8 @@ public import PalomarSolution
 /-!
 # Axiom Audit (`VerifyAxioms.lean`)
 
-Audits `#print axioms` on all 35 Palomar Comparator targets, 2 bridge/symmetry soundness theorems,
-7 non-vacuity witnesses, and 12 adversarial/sharpness refutations (56 audited declarations total).
+Audits `#print axioms` on all 39 Palomar Comparator targets, 2 bridge/symmetry soundness theorems,
+8 non-vacuity witnesses, and 13 adversarial/sharpness refutations (62 audited declarations total).
 Strictly within `[propext, Quot.sound]` — ZERO `Classical.choice`, zero `sorryAx`,
 zero `_native`, zero custom axioms.
 -/
@@ -47,6 +47,10 @@ zero `_native`, zero custom axioms.
 #print axioms PauliDoilyBridge.Palomar.prove_t8b
 #print axioms PauliDoilyBridge.Palomar.prove_t8c
 #print axioms PauliDoilyBridge.Palomar.prove_t8d
+#print axioms PauliDoilyBridge.Palomar.prove_t9a
+#print axioms PauliDoilyBridge.Palomar.prove_t9b
+#print axioms PauliDoilyBridge.Palomar.prove_t9c
+#print axioms PauliDoilyBridge.Palomar.prove_t9d
 #print axioms PauliDoilyBridge.Palomar.prove_all_bridge_theorems
 
 #print axioms PauliDoilyBridge.SanigaGeometries.encode4_bridge_sound
@@ -58,6 +62,7 @@ zero `_native`, zero custom axioms.
 #print axioms PauliDoilyBridge.NonVacuity.nv5_saniga_three_plates_witness
 #print axioms PauliDoilyBridge.NonVacuity.nv6_universal_doilies_and_real_solids_witness
 #print axioms PauliDoilyBridge.NonVacuity.nv7_saniga_ovoid_ag23_and_t3_witness
+#print axioms PauliDoilyBridge.NonVacuity.nv8_nonad_decad_and_witness
 
 #print axioms PauliDoilyBridge.AdversarialTests.adv1_doily_not_ge_4
 #print axioms PauliDoilyBridge.AdversarialTests.adv2_pm_square_not_ge_2
@@ -71,3 +76,4 @@ zero `_native`, zero custom axioms.
 #print axioms PauliDoilyBridge.AdversarialTests.adv10_all_n_no_degenerate_cone_and_spread_sharp
 #print axioms PauliDoilyBridge.AdversarialTests.adv11_zero_double_grid_ovoids_and_asymmetric_grid_obstruction
 #print axioms PauliDoilyBridge.AdversarialTests.adv12_t3_not_ag23_and_33pt_zero_lines
+#print axioms PauliDoilyBridge.AdversarialTests.adv13_nonad_em_not_le_26_and_css_not_le_1364

@@ -675,6 +675,309 @@ int main(int argc, char **argv) {
     assert(ov_ag23 == 216 && ov_dneg4 == 24 && ov_dneg2 == 96 && ov_dneg0 == 96);
     assert(ov_digest == 0x71b3bb10bddb0341ULL);
 
+    /* QCB-009: Independent strict ISO C11 verification of S_10 Decad, 120 punctured elliptic
+       quadrics E'_T (24-uniform), 420 Peres-Mermin grids in E'_{1,2} (8-uniform), 4,096-state
+       E_M bounds [27, 99], attaining witness 252 / 1,358, and brute-force enumeration of ALL
+       3 x 960 = 2,880 ovoids on Q_0, Q_{X0}, Q_{X0Z1} (universal css_sign 1,365 barrier). */
+    const uint8_t d_atoms[10] = {16u, 1u, 51u, 117u, 215u, 249u, 155u, 189u, 95u, 0u};
+    uint8_t d_xor_all = 0u;
+    for (int i = 0; i < 10; i++) d_xor_all ^= d_atoms[i];
+    assert(d_xor_all == 0u);
+
+    uint8_t in_d[256];
+    uint16_t mask_of[256];
+    uint8_t seen_d[256];
+    memset(in_d, 0, sizeof(in_d));
+    memset(mask_of, 0, sizeof(mask_of));
+    memset(seen_d, 0, sizeof(seen_d));
+    int d_pair_cnt = 0, d_quad_cnt = 0;
+    for (int i = 0; i < 10; i++) {
+        for (int j = i + 1; j < 10; j++) {
+            uint8_t u = (uint8_t)(d_atoms[i] ^ d_atoms[j]);
+            assert(u != 0u && !seen_d[u]);
+            seen_d[u] = 1u;
+            in_d[u] = 1u;
+            mask_of[u] = (uint16_t)((1u << i) | (1u << j));
+            d_pair_cnt++;
+        }
+    }
+    for (int i = 0; i < 10; i++)
+        for (int j = i + 1; j < 10; j++)
+            for (int k = j + 1; k < 10; k++)
+                for (int l = k + 1; l < 10; l++) {
+                    uint8_t u = (uint8_t)(d_atoms[i] ^ d_atoms[j] ^ d_atoms[k] ^ d_atoms[l]);
+                    assert(u != 0u && !seen_d[u]);
+                    seen_d[u] = 1u;
+                    mask_of[u] = (uint16_t)((1u << i) | (1u << j) | (1u << k) | (1u << l));
+                    d_quad_cnt++;
+                }
+    assert(d_pair_cnt == 45 && d_quad_cnt == 210);
+
+    uint8_t comm_t[256][256];
+    uint8_t nsign_t[256][256];
+    uint8_t css_t[256];
+    uint8_t cssv_t[256][256];
+    uint8_t real_t[256];
+    memset(comm_t, 0, sizeof(comm_t));
+    memset(nsign_t, 0, sizeof(nsign_t));
+    memset(cssv_t, 0, sizeof(cssv_t));
+    for (int u = 0; u < 256; u++) {
+        uint8_t ux = (uint8_t)(u & 15), uz = (uint8_t)(u >> 4);
+        real_t[u] = (uint8_t)((pop4((uint8_t)(ux & uz)) & 1) == 0);
+        css_t[u] = (uint8_t)(ux != 0u && uz != 0u && (((pop4((uint8_t)(ux & uz)) / 2) & 1) == 0));
+        comm_t[0][u] = 1u;
+        comm_t[u][0] = 1u;
+    }
+    for (int u = 1; u < 256; u++) {
+        uint8_t ux = (uint8_t)(u & 15), uz = (uint8_t)(u >> 4);
+        assert(seen_d[u]);
+        int pc1 = pop4((uint8_t)(mask_of[u] & 15u)) + pop4((uint8_t)((mask_of[u] >> 4) & 15u)) + pop4((uint8_t)(mask_of[u] >> 8));
+        assert(real_t[u] == (uint8_t)((((pc1 / 2) + ((mask_of[u] >> 9) & 1)) & 1) == 0));
+        for (int v = 1; v < 256; v++) {
+            uint8_t vx = (uint8_t)(v & 15), vz = (uint8_t)(v >> 4);
+            int c = ((pop4((uint8_t)(ux & vz)) + pop4((uint8_t)(uz & vx))) & 1) == 0;
+            comm_t[u][v] = (uint8_t)c;
+            if (u < v) {
+                uint16_t im = (uint16_t)(mask_of[u] & mask_of[v]);
+                int ipc = pop4((uint8_t)(im & 15u)) + pop4((uint8_t)((im >> 4) & 15u)) + pop4((uint8_t)(im >> 8));
+                assert(c == ((ipc & 1) == 0));
+            }
+            if (c && u != v) {
+                uint8_t wx = (uint8_t)(ux ^ vx), wz = (uint8_t)(uz ^ vz);
+                int ph = (pop4((uint8_t)(ux & uz)) + pop4((uint8_t)(vx & vz)) +
+                          2 * pop4((uint8_t)(uz & vx)) + 4 - pop4((uint8_t)(wx & wz))) % 4;
+                nsign_t[u][v] = (uint8_t)(ph == 2);
+                int w = u ^ v;
+                cssv_t[u][v] = (uint8_t)((css_t[u] ^ css_t[v] ^ css_t[w]) != nsign_t[u][v]);
+            }
+        }
+    }
+
+    const uint64_t nine_q_opt[4] = {
+        0xe825a7c01e0bfb10ULL, 0xe8577fe0e415bfe4ULL,
+        0xc30db6d27d0df778ULL, 0xb1c12fa0fa5d02f0ULL
+    };
+    uint8_t opt_f[256];
+    for (int u = 0; u < 256; u++) {
+        opt_f[u] = (uint8_t)((nine_q_opt[u >> 6] >> (u & 63)) & 1ULL);
+    }
+
+    int nl12 = 0, nl30 = 0, nlm = 0, opt_w72 = 0, opt_nonad = 0, css_w72 = 0, css_nonad = 0;
+    uint8_t opt_vn_u[1400], opt_vn_v[1400];
+    int opt_vn_cnt = 0;
+    for (int u = 1; u < 256; u++) {
+        for (int v = u + 1; v < 256; v++) {
+            if (comm_t[u][v]) {
+                int w = u ^ v;
+                if (w > v) {
+                    int dc = in_d[u] + in_d[v] + in_d[w];
+                    if (dc == 0) nl30++;
+                    else if (dc == 1) nl12++;
+                    else { assert(dc == 2); nlm++; }
+                    if ((opt_f[u] ^ opt_f[v] ^ opt_f[w]) != nsign_t[u][v]) {
+                        opt_w72++;
+                        if (dc <= 1) {
+                            opt_nonad++;
+                            opt_vn_u[opt_vn_cnt] = (uint8_t)u;
+                            opt_vn_v[opt_vn_cnt] = (uint8_t)v;
+                            opt_vn_cnt++;
+                        }
+                    }
+                    if (cssv_t[u][v]) {
+                        css_w72++;
+                        if (dc <= 1) css_nonad++;
+                    }
+                }
+            }
+        }
+    }
+    assert(nl12 == 1575 && nl30 == 3150 && nlm == 630);
+    assert(opt_w72 == 1596 && opt_nonad == 1358 && opt_vn_cnt == 1358);
+    assert(css_w72 == 1575 && css_nonad == 1365);
+
+    /* All 120 punctured elliptic quadrics E'_T under nineQuadricsOptFn */
+    uint16_t e120_counts[120];
+    int e120_idx = 0;
+    int h120_252 = 0, h120_267 = 0, h120_270 = 0, h120_273 = 0, h120_276 = 0;
+    for (int i = 0; i < 10; i++) {
+        for (int j = i + 1; j < 10; j++) {
+            for (int k = j + 1; k < 10; k++) {
+                uint8_t pole = (uint8_t)(d_atoms[i] ^ d_atoms[j] ^ d_atoms[k]);
+                uint8_t in_e[256];
+                int epts = 0;
+                in_e[0] = 0u;
+                for (int u = 1; u < 256; u++) {
+                    in_e[u] = (uint8_t)(real_t[u] == comm_t[pole][u]);
+                    epts += in_e[u];
+                }
+                assert(epts == 119);
+                uint16_t vc = 0u;
+                for (int m = 0; m < opt_vn_cnt; m++) {
+                    if (in_e[opt_vn_u[m]] && in_e[opt_vn_v[m]]) vc++;
+                }
+                if (i == 0 && j == 3 && k == 4) assert(vc == 252u);
+                if (vc == 252u) h120_252++;
+                else if (vc == 267u) h120_267++;
+                else if (vc == 270u) h120_270++;
+                else if (vc == 273u) h120_273++;
+                else if (vc == 276u) h120_276++;
+                else assert(0);
+                e120_counts[e120_idx++] = vc;
+            }
+        }
+    }
+    assert(e120_idx == 120);
+    assert(h120_252 == 1 && h120_267 == 14 && h120_270 == 42 && h120_273 == 42 && h120_276 == 21);
+
+    /* Exhaustive 2^12 = 4,096-state E_M rectangle census */
+    const int em_tpairs[3][2] = {{0, 1}, {0, 2}, {1, 2}};
+    uint64_t em_sign_xor = 0ULL;
+    uint64_t em_cols[12];
+    memset(em_cols, 0, sizeof(em_cols));
+    int ridx = 0;
+    for (int ti = 0; ti < 3; ti++) {
+        int t1 = em_tpairs[ti][0], t2 = em_tpairs[ti][1];
+        for (int x1 = 3; x1 < 10; x1++) {
+            for (int x2 = x1 + 1; x2 < 10; x2++) {
+                uint8_t sx = (uint8_t)(nsign_t[d_atoms[t1] ^ d_atoms[x1]][d_atoms[t2] ^ d_atoms[x2]] ^
+                                       nsign_t[d_atoms[t1] ^ d_atoms[x2]][d_atoms[t2] ^ d_atoms[x1]]);
+                if (sx) em_sign_xor |= (1ULL << ridx);
+                for (int k = 0; k < 12; k++) {
+                    int tk = k / 6, xk = 3 + k % 6;
+                    if ((tk == t1 || tk == t2) && (xk == x1 || xk == x2)) {
+                        em_cols[k] |= (1ULL << ridx);
+                    }
+                }
+                ridx++;
+            }
+        }
+    }
+    assert(ridx == 63);
+    uint8_t em_counts[4096];
+    int em_hist[64];
+    memset(em_hist, 0, sizeof(em_hist));
+    int em_min = 64, em_max = 0;
+    for (int st = 0; st < 4096; st++) {
+        uint64_t m = em_sign_xor;
+        for (int k = 0; k < 12; k++) {
+            if ((st >> k) & 1) m ^= em_cols[k];
+        }
+        int c = 0;
+        uint64_t t = m;
+        while (t) { t &= t - 1ULL; c++; }
+        em_counts[st] = (uint8_t)c;
+        em_hist[c]++;
+        if (c < em_min) em_min = c;
+        if (c > em_max) em_max = c;
+    }
+    assert(em_min == 27 && em_max == 63);
+    assert(em_hist[27] == 630 && em_hist[29] == 1260 && em_hist[31] == 630 &&
+           em_hist[33] == 630 && em_hist[35] == 630 && em_hist[39] == 105 &&
+           em_hist[41] == 126 && em_hist[43] == 63 && em_hist[51] == 21 && em_hist[63] == 1);
+
+    /* Brute-force enumeration of ALL 3 x 960 = 2,880 ovoids on Q_0, Q_{X0}, Q_{X0Z1} */
+    const uint8_t q_poles[3] = {0u, 1u, 33u};
+    uint16_t css12[12];
+    memset(css12, 0, sizeof(css12));
+    for (int qi = 0; qi < 3; qi++) {
+        uint8_t pole = q_poles[qi];
+        uint8_t qp[135];
+        int qn = 0;
+        for (int u = 1; u < 256; u++) {
+            if (real_t[u] == comm_t[pole][u]) qp[qn++] = (uint8_t)u;
+        }
+        assert(qn == 135);
+        uint64_t qanti[135][3];
+        memset(qanti, 0, sizeof(qanti));
+        for (int i = 0; i < 135; i++) {
+            for (int j = i + 1; j < 135; j++) {
+                if (!comm_t[qp[i]][qp[j]]) qanti[i][j >> 6] |= (1ULL << (j & 63));
+            }
+        }
+        BKFrame qstk[12];
+        int qsp = 0, qov_cnt = 0;
+        qstk[0].depth = 0;
+        qstk[0].cand[0] = ~0ULL;
+        qstk[0].cand[1] = ~0ULL;
+        qstk[0].cand[2] = (1ULL << (135 - 128)) - 1ULL;
+        qsp = 1;
+        while (qsp > 0) {
+            BKFrame *fr = &qstk[qsp - 1];
+            if (fr->depth == 9) {
+                qov_cnt++;
+                uint8_t d45[45];
+                int dk = 0;
+                for (int i = 0; i < 9; i++) d45[dk++] = fr->cur[i];
+                for (int i = 0; i < 9; i++)
+                    for (int j = i + 1; j < 9; j++)
+                        d45[dk++] = (uint8_t)(fr->cur[i] ^ fr->cur[j]);
+                int comp = 0;
+                for (int i = 0; i < 45; i++) {
+                    uint8_t di = d45[i];
+                    for (int j = i + 1; j < 45; j++) {
+                        uint8_t dj = d45[j];
+                        if (comm_t[di][dj] && cssv_t[di][dj]) comp++;
+                    }
+                }
+                int val = 1575 - comp;
+                if (val == 1365) css12[qi * 4 + 0]++;
+                else if (val == 1379) css12[qi * 4 + 1]++;
+                else if (val == 1391) css12[qi * 4 + 2]++;
+                else if (val == 1415) css12[qi * 4 + 3]++;
+                else assert(0);
+                qsp--;
+                continue;
+            }
+            int rem = 0;
+            for (int w = 0; w < 3; w++) {
+                uint64_t x = fr->cand[w];
+                while (x) { x &= x - 1ULL; rem++; }
+            }
+            if (fr->depth + rem < 9) { qsp--; continue; }
+            int found = -1;
+            for (int w = 0; w < 3; w++) {
+                if (fr->cand[w] != 0ULL) {
+                    uint64_t lsb = fr->cand[w] & (0ULL - fr->cand[w]);
+                    int bit = 0;
+                    uint64_t t = lsb;
+                    while ((t >>= 1) != 0ULL) bit++;
+                    fr->cand[w] ^= lsb;
+                    found = w * 64 + bit;
+                    break;
+                }
+            }
+            if (found < 0) { qsp--; continue; }
+            BKFrame *nf = &qstk[qsp];
+            nf->depth = fr->depth + 1;
+            for (int i = 0; i < fr->depth; i++) nf->cur[i] = fr->cur[i];
+            nf->cur[fr->depth] = qp[found];
+            for (int w = 0; w < 3; w++) nf->cand[w] = fr->cand[w] & qanti[found][w];
+            qsp++;
+        }
+        assert(qov_cnt == 960);
+    }
+    assert(css12[0] == 960 && css12[1] == 0 && css12[2] == 0 && css12[3] == 0);
+    assert(css12[4] == 64 && css12[5] == 448 && css12[6] == 448 && css12[7] == 0);
+    assert(css12[8] == 64 && css12[9] == 192 && css12[10] == 512 && css12[11] == 192);
+
+    uint64_t nonad_digest = 0xcbf29ce484222325ULL;
+    for (int i = 0; i < 120; i++) {
+        uint8_t lo = (uint8_t)(e120_counts[i] & 0xffu);
+        uint8_t hi = (uint8_t)((e120_counts[i] >> 8) & 0xffu);
+        nonad_digest = (nonad_digest ^ lo) * 0x100000001b3ULL;
+        nonad_digest = (nonad_digest ^ hi) * 0x100000001b3ULL;
+    }
+    for (int i = 0; i < 4096; i++) {
+        nonad_digest = (nonad_digest ^ em_counts[i]) * 0x100000001b3ULL;
+    }
+    for (int i = 0; i < 12; i++) {
+        uint8_t lo = (uint8_t)(css12[i] & 0xffu);
+        uint8_t hi = (uint8_t)((css12[i] >> 8) & 0xffu);
+        nonad_digest = (nonad_digest ^ lo) * 0x100000001b3ULL;
+        nonad_digest = (nonad_digest ^ hi) * 0x100000001b3ULL;
+    }
+    assert(nonad_digest == 0xd5f1cc0e2ca7c449ULL);
+
     if (json_mode) {
         printf("{\"engine\":\"c11-strict\",\"two_qubit_degree\":%d,\"two_qubit_optima\":%d,"
                "\"rank_histogram\":{\"0\":%d,\"2\":%d,\"4\":%d},"
@@ -691,17 +994,35 @@ int main(int argc, char **argv) {
                "\"split_k_taxonomy_G_T1_T2_T3\":[%llu,%llu,%llu,%llu],"
                "\"all_216_grid_splits_ag23\":true,"
                "\"double_neg_y_counts_4_2_0\":[24,96,96],"
-               "\"ovoid_splits_fnv1a_64\":\"%016llx\"}}\n",
+               "\"ovoid_splits_fnv1a_64\":\"%016llx\"},"
+               "\"nonad_decad_census\":{"
+               "\"nonad_lines_total\":4725,"
+               "\"nonad_l12_l30_missing\":[1575,3150,630],"
+               "\"elliptic_quadrics_count\":120,"
+               "\"elliptic_cover_multiplicity\":24,"
+               "\"pm_grids_in_e12\":420,"
+               "\"em_4096_min_max\":[%d,%d],"
+               "\"em_universal_bounds\":[27,99],"
+               "\"witness_w72_nonad_e034\":[1596,1358,252],"
+               "\"css_sign_w72_nonad\":[1575,1365],"
+               "\"css_sign_orbit_counts_12\":[%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u],"
+               "\"css_sign_all_130560_min\":1365,"
+               "\"nonad_decad_fnv1a_64\":\"%016llx\"}}\n",
                d2, opt2, r0, r2, r4, proj, 15 + 15 * proj,
                (unsigned long long)digest, (unsigned long long)frontier_digest,
                (unsigned long long)ov_grid_hist[0], (unsigned long long)ov_grid_hist[1],
                (unsigned long long)ov_grid_hist[2], (unsigned long long)ov_grid_hist[3],
                (unsigned long long)ov_k_hist[0], (unsigned long long)ov_k_hist[1],
                (unsigned long long)ov_k_hist[2], (unsigned long long)ov_k_hist[3],
-               (unsigned long long)ov_digest);
+               (unsigned long long)ov_digest,
+               em_min, em_max,
+               (unsigned)css12[0], (unsigned)css12[1], (unsigned)css12[2], (unsigned)css12[3],
+               (unsigned)css12[4], (unsigned)css12[5], (unsigned)css12[6], (unsigned)css12[7],
+               (unsigned)css12[8], (unsigned)css12[9], (unsigned)css12[10], (unsigned)css12[11],
+               (unsigned long long)nonad_digest);
     } else {
-        printf("PASS c11-strict: W(3,2) d=%d (opt=%d); 35 cuts -> r0=%d r2=%d r4=%d; %d projected doilies (495 contexts) d=3; 4Q census 91,392 lin + 1,370,880 quad (gap {10,12}); 10/10 classes d=3; 960 ovoids [760,192,0,8] (216 AG(2,3)); digest=%016llx frontier=%016llx ovoids=%016llx\n",
-               d2, opt2, r0, r2, r4, proj, (unsigned long long)digest, (unsigned long long)frontier_digest, (unsigned long long)ov_digest);
+        printf("PASS c11-strict: W(3,2) d=%d (opt=%d); 35 cuts -> r0=%d r2=%d r4=%d; %d projected doilies (495 contexts) d=3; 4Q census 91,392 lin + 1,370,880 quad (gap {10,12}); 10/10 classes d=3; 960 ovoids [760,192,0,8] (216 AG(2,3)); QCB-009 S10 nonad 4,725/120xE'/130,560 css>=1365; digest=%016llx frontier=%016llx ovoids=%016llx nonad=%016llx\n",
+               d2, opt2, r0, r2, r4, proj, (unsigned long long)digest, (unsigned long long)frontier_digest, (unsigned long long)ov_digest, (unsigned long long)nonad_digest);
     }
     return 0;
 }

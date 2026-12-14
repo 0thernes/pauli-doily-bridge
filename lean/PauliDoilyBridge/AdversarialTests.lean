@@ -10,6 +10,7 @@ public import PauliDoilyBridge.SanigaGeometries
 public import PauliDoilyBridge.UniversalDoilies
 public import PauliDoilyBridge.UniversalRealSolids
 public import PauliDoilyBridge.OvoidSplitsAG23
+public import PauliDoilyBridge.NonadS10Decad
 
 /-!
 # Adversarial Refutations & Sharpness Bounds (`PauliDoilyBridge.AdversarialTests`)
@@ -21,7 +22,7 @@ sign/wire/cut mutations are rejected. Strictly zero `Classical.choice`.
 namespace PauliDoilyBridge.AdversarialTests
 
 open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts SanigaGeometries
-open UniversalDoilies UniversalRealSolids OvoidSplitsAG23
+open UniversalDoilies UniversalRealSolids OvoidSplitsAG23 NonadS10Decad
 
 /-- Sharpness: demanding `doilyMisses f ≥ 4` for all assignments is FALSE. -/
 public theorem adv1_doily_not_ge_4 :
@@ -135,5 +136,24 @@ public theorem adv12_t3_not_ag23_and_33pt_zero_lines :
     splitIdCount (b4OrbitReps.getD 0 []) 0 = 3 ∧
     countLinesInSet all33CodesLiteral all33CodesLiteral = 0 := by
   decide +kernel
+
+/-- Adversarial refutation for `QCB-009`: NO `±1` assignment can violate `≤ 26` lines of `E_M`
+    (or `≤ 52` lines of `E'_{1,2}`), and `cssSign4` cannot break `1,365` on `O*`, whereas
+    `nineQuadricsOptFn` strictly beats `cssSign4` on `L_{1,2}` (`476 < 483`, giving `1,358 < 1,365`). -/
+public theorem adv13_nonad_em_not_le_26_and_css_not_le_1364 :
+    (∀ f : Nat → Bool, ¬ (violEM012 f ≤ 26)) ∧
+    (∀ f : Nat → Bool, ¬ (violE12 f ≤ 52)) ∧
+    (violS10Triple nineQuadricsOptFn).2.1 < (violS10Triple cssSign4).2.1 ∧
+    cssNonadViol ovoidStar > 1358 := by
+  refine ⟨?_, ?_, ?_, by decide +kernel⟩
+  · intro f hle
+    have h27 := (violEM012_range_27_99 f).1
+    omega
+  · intro f hle
+    have h53 := violE12_ge_53 f
+    omega
+  · rw [t9c_em_exact_4096_states_and_witness_252_1358.2.2.2.1,
+        t9d_css_sign_universal_1365_barrier_and_decad_digest.1]
+    decide
 
 end PauliDoilyBridge.AdversarialTests
