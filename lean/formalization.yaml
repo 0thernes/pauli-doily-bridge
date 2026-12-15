@@ -1,6 +1,6 @@
 schema_version: 1
 name: pauli-doily-bridge
-version: 2.2.0
+version: 2.3.0
 lean_toolchain: leanprover/lean4:v4.35.0
 mathlib: false
 permitted_axioms:
@@ -20,7 +20,8 @@ kernels:
   - con-ron
 palomar_config: comparator.json
 verify_axioms_script: VerifyAxioms.lean
-audited_declarations: 62
+audited_declarations: 68
+palomar_targets: 43
 challenges_closed:
   - QCB-001
   - QCB-002
@@ -31,7 +32,9 @@ challenges_closed:
   - QCB-007
   - QCB-008
   - QCB-009
+  - QCB-010
 canonical_fnv1a_64: 2d6e76ef4b00f0e0
 frontier_fnv1a_64: 6f9838ae5dbc90c6
 ovoid_splits_fnv1a_64: 71b3bb10bddb0341
 nonad_decad_fnv1a_64: d5f1cc0e2ca7c449
+qq_exact_fnv1a_64: 6dd2e4a1bc9d39bd

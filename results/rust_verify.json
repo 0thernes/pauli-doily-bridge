@@ -43,6 +43,16 @@
     "css_sign_all_130560_min": 1365,
     "nonad_decad_fnv1a_64": "d5f1cc0e2ca7c449"
   },
+  "quasi_quadric_exact": {
+    "configs": ["K_95", "K_103", "S_B^(4)", "S_B^+"],
+    "point_counts": [95, 103, 135, 143],
+    "line_counts": [635, 759, 1063, 1219],
+    "exact_degrees": [55, 107, 123, 127],
+    "circuit_counts": [150, 478, 517, 462],
+    "spectral_floors": [39, 65, 59, 95],
+    "sb4_excess_over_floor": 64,
+    "qq_exact_fnv1a_64": "6dd2e4a1bc9d39bd"
+  },
   "rank4_cuts": [
     {"left": "1235", "right": "4678", "left_neg": 7, "right_neg": 3},
     {"left": "1236", "right": "4578", "left_neg": 7, "right_neg": 5},

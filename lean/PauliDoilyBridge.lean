@@ -12,5 +12,7 @@ public import PauliDoilyBridge.UniversalDoilies
 public import PauliDoilyBridge.UniversalRealSolids
 public import PauliDoilyBridge.OvoidSplitsAG23
 public import PauliDoilyBridge.NonadS10Decad
+public import PauliDoilyBridge.QuasiQuadricExactData
+public import PauliDoilyBridge.QuasiQuadricExact
 public import PauliDoilyBridge.NonVacuity
 public import PauliDoilyBridge.AdversarialTests

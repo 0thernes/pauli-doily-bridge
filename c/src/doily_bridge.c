@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+#include "qq_exact_data.h"
 
 static const char *BASIS_8Q[4] = {
     "ZZZIXZIX", "IXIXXIXZ", "IXYIXYIZ", "XZXZYIIY"
@@ -978,6 +979,109 @@ int main(int argc, char **argv) {
     }
     assert(nonad_digest == 0xd5f1cc0e2ca7c449ULL);
 
+    /* QCB-010: Exact four-qubit quasi-quadric parity-circuit packing certificates & witnesses */
+    uint64_t qq_digest = 0xcbf29ce484222325ULL;
+    uint16_t qq_lines[4] = {0, 0, 0, 0};
+    uint16_t qq_degs[4] = {0, 0, 0, 0};
+    uint16_t qq_circs[4] = {0, 0, 0, 0};
+    for (int qi = 0; qi < 4; qi++) {
+        const QQCertConfig *qc = &QQ_CONFIGS[qi];
+        uint16_t qpts = 0;
+        for (int u = 1; u < 256; u++) {
+            if ((qc->mask[u >> 6] >> (u & 63)) & 1ULL) qpts++;
+        }
+        assert(qpts == qc->num_pts);
+
+        uint8_t ql_u[1280], ql_v[1280], ql_w[1280], ql_ns[1280];
+        uint16_t ql_cnt = 0;
+        for (int u = 1; u < 256; u++) {
+            if (!((qc->mask[u >> 6] >> (u & 63)) & 1ULL)) continue;
+            for (int v = u + 1; v < 256; v++) {
+                if (!((qc->mask[v >> 6] >> (v & 63)) & 1ULL)) continue;
+                if (!comm_t[u][v]) continue;
+                int w = u ^ v;
+                if (w > v && w < 256 && ((qc->mask[w >> 6] >> (w & 63)) & 1ULL)) {
+                    assert(ql_cnt < 1280);
+                    ql_u[ql_cnt] = (uint8_t)u;
+                    ql_v[ql_cnt] = (uint8_t)v;
+                    ql_w[ql_cnt] = (uint8_t)w;
+                    ql_ns[ql_cnt] = nsign_t[u][v];
+                    ql_cnt++;
+                }
+            }
+        }
+        assert(ql_cnt == qc->num_lines);
+
+        uint16_t wit_v = 0;
+        for (uint16_t li = 0; li < ql_cnt; li++) {
+            uint8_t bu = (uint8_t)((qc->wit[ql_u[li] >> 6] >> (ql_u[li] & 63)) & 1ULL);
+            uint8_t bv = (uint8_t)((qc->wit[ql_v[li] >> 6] >> (ql_v[li] & 63)) & 1ULL);
+            uint8_t bw = (uint8_t)((qc->wit[ql_w[li] >> 6] >> (ql_w[li] & 63)) & 1ULL);
+            if ((uint8_t)(bu ^ bv ^ bw) != ql_ns[li]) wit_v++;
+        }
+        assert(wit_v == qc->exact_d);
+
+        uint32_t qloads[1280];
+        memset(qloads, 0, sizeof(qloads));
+        uint32_t qsum_w = 0, qtot_inc = 0;
+        for (uint16_t ci = 0; ci < qc->num_circuits; ci++) {
+            uint32_t cw = (uint32_t)qc->circ_w[ci];
+            assert(cw > 0);
+            uint16_t elo = qc->circ_off[ci];
+            uint16_t ehi = qc->circ_off[ci + 1];
+            assert(elo < ehi);
+            uint64_t pm[4] = {0, 0, 0, 0};
+            uint8_t npar = 0;
+            for (uint16_t ei = elo; ei < ehi; ei++) {
+                uint16_t idx = qc->circ_edges[ei];
+                assert(idx < ql_cnt);
+                uint8_t uu = ql_u[idx], vv = ql_v[idx], ww = ql_w[idx];
+                pm[uu >> 6] ^= 1ULL << (uu & 63);
+                pm[vv >> 6] ^= 1ULL << (vv & 63);
+                pm[ww >> 6] ^= 1ULL << (ww & 63);
+                npar ^= ql_ns[idx];
+                qloads[idx] += cw;
+            }
+            assert(pm[0] == 0 && pm[1] == 0 && pm[2] == 0 && pm[3] == 0);
+            assert(npar == 1);
+            qsum_w += cw;
+            qtot_inc += cw * (uint32_t)(ehi - elo);
+        }
+        assert(qsum_w == (uint32_t)qc->sum_w);
+        assert(qtot_inc < 1048576u);
+        uint32_t qmax_l = 0;
+        for (uint16_t li = 0; li < ql_cnt; li++) {
+            if (qloads[li] > qmax_l) qmax_l = qloads[li];
+        }
+        assert(qmax_l == (uint32_t)qc->max_load);
+        assert(qmax_l <= (uint32_t)qc->D);
+        assert(qsum_w > (uint32_t)qc->D * (uint32_t)(qc->exact_d - 1u));
+
+        uint16_t hdr[7] = {
+            qc->num_pts, qc->num_lines, qc->exact_d, qc->D,
+            qc->sum_w, qc->num_circuits, (uint16_t)qmax_l
+        };
+        for (int hi = 0; hi < 7; hi++) {
+            uint8_t lo = (uint8_t)(hdr[hi] & 0xffu);
+            uint8_t hb = (uint8_t)((hdr[hi] >> 8) & 0xffu);
+            qq_digest = (qq_digest ^ lo) * 0x100000001b3ULL;
+            qq_digest = (qq_digest ^ hb) * 0x100000001b3ULL;
+        }
+        for (uint16_t li = 0; li < ql_cnt; li++) {
+            uint16_t code = (uint16_t)(((uint16_t)ql_u[li] << 8) | (uint16_t)ql_v[li]);
+            qq_digest = (qq_digest ^ (uint8_t)(code & 0xffu)) * 0x100000001b3ULL;
+            qq_digest = (qq_digest ^ (uint8_t)((code >> 8) & 0xffu)) * 0x100000001b3ULL;
+            qq_digest = (qq_digest ^ ql_ns[li]) * 0x100000001b3ULL;
+            uint16_t ld = (uint16_t)qloads[li];
+            qq_digest = (qq_digest ^ (uint8_t)(ld & 0xffu)) * 0x100000001b3ULL;
+            qq_digest = (qq_digest ^ (uint8_t)((ld >> 8) & 0xffu)) * 0x100000001b3ULL;
+        }
+        qq_lines[qi] = ql_cnt;
+        qq_degs[qi] = qc->exact_d;
+        qq_circs[qi] = qc->num_circuits;
+    }
+    assert(qq_digest == QQ_EXACT_EXPECTED_DIGEST);
+
     if (json_mode) {
         printf("{\"engine\":\"c11-strict\",\"two_qubit_degree\":%d,\"two_qubit_optima\":%d,"
                "\"rank_histogram\":{\"0\":%d,\"2\":%d,\"4\":%d},"
@@ -1007,7 +1111,16 @@ int main(int argc, char **argv) {
                "\"css_sign_w72_nonad\":[1575,1365],"
                "\"css_sign_orbit_counts_12\":[%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u],"
                "\"css_sign_all_130560_min\":1365,"
-               "\"nonad_decad_fnv1a_64\":\"%016llx\"}}\n",
+               "\"nonad_decad_fnv1a_64\":\"%016llx\"},"
+               "\"quasi_quadric_exact\":{"
+               "\"configs\":[\"K_95\",\"K_103\",\"S_B^(4)\",\"S_B^+\"],"
+               "\"point_counts\":[95,103,135,143],"
+               "\"line_counts\":[%u,%u,%u,%u],"
+               "\"exact_degrees\":[%u,%u,%u,%u],"
+               "\"circuit_counts\":[%u,%u,%u,%u],"
+               "\"spectral_floors\":[39,65,59,95],"
+               "\"sb4_excess_over_floor\":64,"
+               "\"qq_exact_fnv1a_64\":\"%016llx\"}}\n",
                d2, opt2, r0, r2, r4, proj, 15 + 15 * proj,
                (unsigned long long)digest, (unsigned long long)frontier_digest,
                (unsigned long long)ov_grid_hist[0], (unsigned long long)ov_grid_hist[1],
@@ -1019,10 +1132,14 @@ int main(int argc, char **argv) {
                (unsigned)css12[0], (unsigned)css12[1], (unsigned)css12[2], (unsigned)css12[3],
                (unsigned)css12[4], (unsigned)css12[5], (unsigned)css12[6], (unsigned)css12[7],
                (unsigned)css12[8], (unsigned)css12[9], (unsigned)css12[10], (unsigned)css12[11],
-               (unsigned long long)nonad_digest);
+               (unsigned long long)nonad_digest,
+               (unsigned)qq_lines[0], (unsigned)qq_lines[1], (unsigned)qq_lines[2], (unsigned)qq_lines[3],
+               (unsigned)qq_degs[0], (unsigned)qq_degs[1], (unsigned)qq_degs[2], (unsigned)qq_degs[3],
+               (unsigned)qq_circs[0], (unsigned)qq_circs[1], (unsigned)qq_circs[2], (unsigned)qq_circs[3],
+               (unsigned long long)qq_digest);
     } else {
-        printf("PASS c11-strict: W(3,2) d=%d (opt=%d); 35 cuts -> r0=%d r2=%d r4=%d; %d projected doilies (495 contexts) d=3; 4Q census 91,392 lin + 1,370,880 quad (gap {10,12}); 10/10 classes d=3; 960 ovoids [760,192,0,8] (216 AG(2,3)); QCB-009 S10 nonad 4,725/120xE'/130,560 css>=1365; digest=%016llx frontier=%016llx ovoids=%016llx nonad=%016llx\n",
-               d2, opt2, r0, r2, r4, proj, (unsigned long long)digest, (unsigned long long)frontier_digest, (unsigned long long)ov_digest, (unsigned long long)nonad_digest);
+        printf("PASS c11-strict: W(3,2) d=%d (opt=%d); 35 cuts -> r0=%d r2=%d r4=%d; %d projected doilies (495 contexts) d=3; 4Q census 91,392 lin + 1,370,880 quad (gap {10,12}); 10/10 classes d=3; 960 ovoids [760,192,0,8] (216 AG(2,3)); QCB-009 S10 nonad 4,725/120xE'/130,560 css>=1365; QCB-010 exact d=[55,107,123,127]; digest=%016llx frontier=%016llx ovoids=%016llx nonad=%016llx qq=%016llx\n",
+               d2, opt2, r0, r2, r4, proj, (unsigned long long)digest, (unsigned long long)frontier_digest, (unsigned long long)ov_digest, (unsigned long long)nonad_digest, (unsigned long long)qq_digest);
     }
     return 0;
 }

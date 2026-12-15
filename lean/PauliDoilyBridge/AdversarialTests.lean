@@ -11,6 +11,8 @@ public import PauliDoilyBridge.UniversalDoilies
 public import PauliDoilyBridge.UniversalRealSolids
 public import PauliDoilyBridge.OvoidSplitsAG23
 public import PauliDoilyBridge.NonadS10Decad
+public import PauliDoilyBridge.QuasiQuadricExactData
+public import PauliDoilyBridge.QuasiQuadricExact
 
 /-!
 # Adversarial Refutations & Sharpness Bounds (`PauliDoilyBridge.AdversarialTests`)
@@ -22,7 +24,7 @@ sign/wire/cut mutations are rejected. Strictly zero `Classical.choice`.
 namespace PauliDoilyBridge.AdversarialTests
 
 open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts SanigaGeometries
-open UniversalDoilies UniversalRealSolids OvoidSplitsAG23 NonadS10Decad
+open UniversalDoilies UniversalRealSolids OvoidSplitsAG23 NonadS10Decad QuasiQuadricExactData QuasiQuadricExact
 
 /-- Sharpness: demanding `doilyMisses f ≥ 4` for all assignments is FALSE. -/
 public theorem adv1_doily_not_ge_4 :
@@ -155,5 +157,30 @@ public theorem adv13_nonad_em_not_le_26_and_css_not_le_1364 :
   · rw [t9c_em_exact_4096_states_and_witness_252_1358.2.2.2.1,
         t9d_css_sign_universal_1365_barrier_and_decad_digest.1]
     decide
+
+/-- Adversarial sharpness refutations for `QCB-010`: strengthening any of the four exact
+    quasi-quadric lower bounds by `+1` (`56, 108, 124, 128`) is FALSE. -/
+public theorem adv14_quasi_quadric_sharp_refutations :
+    ¬ (∀ f : Nat → Bool, 56 ≤ cfgViolCount k95Mask f) ∧
+    ¬ (∀ f : Nat → Bool, 108 ≤ cfgViolCount k103Mask f) ∧
+    ¬ (∀ f : Nat → Bool, 124 ≤ cfgViolCount sb4FlipMask f) ∧
+    ¬ (∀ f : Nat → Bool, 128 ≤ cfgViolCount sbAugMask f) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro h
+    have h1 := h (bitAt k95WitMask)
+    have h2 := t10a_parity_circuit_packing_soundness_and_k95_exact_55.2.2.2.2
+    omega
+  · intro h
+    have h1 := h (bitAt k103WitMask)
+    have h2 := t10b_k103_exact_107.2.2.2
+    omega
+  · intro h
+    have h1 := h (bitAt sb4FlipWitMask)
+    have h2 := t10c_sb4flip_exact_123_beats_floor_by_64.2.2.2.2
+    omega
+  · intro h
+    have h1 := h (bitAt sbAugWitMask)
+    have h2 := t10d_sb_aug_exact_127_and_qq_digest.2.2.2.1
+    omega
 
 end PauliDoilyBridge.AdversarialTests

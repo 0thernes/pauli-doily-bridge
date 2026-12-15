@@ -68,6 +68,7 @@ def _run_suite_with_source(source: str, temp_base: str | None) -> subprocess.Com
         pkg = td_path / "pauli_doily_bridge"
         pkg.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / "src" / "pauli_doily_bridge" / "__init__.py", pkg / "__init__.py")
+        shutil.copy2(ROOT / "src" / "pauli_doily_bridge" / "qq_exact_data.py", pkg / "qq_exact_data.py")
         (pkg / "oracle.py").write_text(source, encoding="utf-8", newline="\n")
 
         env = os.environ.copy()

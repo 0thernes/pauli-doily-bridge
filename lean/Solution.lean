@@ -8,7 +8,7 @@ public import PauliDoilyBridge
 /-!
 # Formal Solution (`Solution.lean`)
 
-Complete zero-`sorry`, zero-`Classical.choice` proofs of all 39 target statements (`QCB-001`–`QCB-009`).
+Complete zero-`sorry`, zero-`Classical.choice` proofs of all 43 target statements (`QCB-001`–`QCB-010`).
 -/
 
 namespace Solution
@@ -23,6 +23,7 @@ open PauliDoilyBridge.UniversalDoilies
 open PauliDoilyBridge.UniversalRealSolids
 open PauliDoilyBridge.OvoidSplitsAG23
 open PauliDoilyBridge.NonadS10Decad
+open PauliDoilyBridge.QuasiQuadricExact
 
 public theorem prove_t1a : T1aStmt := Pauli1.t1a_pauli1_mul_law
 public theorem prove_t1b : T1bStmt := Pauli1.t1b_pauli1_involution
@@ -62,6 +63,10 @@ public theorem prove_t9a : T9aStmt := t9a_s10_decad_bijection_and_24_uniform_ell
 public theorem prove_t9b : T9bStmt := t9b_pm_grids_53_and_ten_section_super_pigeonhole_89
 public theorem prove_t9c : T9cStmt := t9c_em_exact_4096_states_and_witness_252_1358
 public theorem prove_t9d : T9dStmt := t9d_css_sign_universal_1365_barrier_and_decad_digest
+public theorem prove_t10a : T10aStmt := t10a_parity_circuit_packing_soundness_and_k95_exact_55
+public theorem prove_t10b : T10bStmt := t10b_k103_exact_107
+public theorem prove_t10c : T10cStmt := t10c_sb4flip_exact_123_beats_floor_by_64
+public theorem prove_t10d : T10dStmt := t10d_sb_aug_exact_127_and_qq_digest
 
 public theorem prove_all_bridge_theorems : AllBridgeTheoremsStmt :=
   ⟨prove_t1a, prove_t1b, prove_t1c, prove_t1d, prove_t1e, prove_t1f,
@@ -72,6 +77,7 @@ public theorem prove_all_bridge_theorems : AllBridgeTheoremsStmt :=
    prove_t6a, prove_t6b, prove_t6c, prove_t6d,
    prove_t7a, prove_t7b, prove_t7c,
    prove_t8a, prove_t8b, prove_t8c, prove_t8d,
-   prove_t9a, prove_t9b, prove_t9c, prove_t9d⟩
+   prove_t9a, prove_t9b, prove_t9c, prove_t9d,
+   prove_t10a, prove_t10b, prove_t10c, prove_t10d⟩
 
 end Solution

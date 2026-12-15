@@ -11,20 +11,22 @@ public import PauliDoilyBridge.UniversalDoilies
 public import PauliDoilyBridge.UniversalRealSolids
 public import PauliDoilyBridge.OvoidSplitsAG23
 public import PauliDoilyBridge.NonadS10Decad
+public import PauliDoilyBridge.QuasiQuadricExact
 
 /-!
 # Formal Challenge Statements (`Challenge.lean`)
 
-Exports all 39 canonical statement abbreviations covering challenges `QCB-001` through `QCB-009`:
+Exports all 43 canonical statement abbreviations covering challenges `QCB-001` through `QCB-010`:
 explicit matrix Pauli algebra, pure-kernel `GQ(2,2)` doily contextuality, 35-cut eight-qubit
 doily factorization, quantum probability / spectroscopy / Bell audit bridge contracts, Metod
 Saniga's three four-qubit geometric plates, universal all-`N` linear & quadratic doily rigidity,
 linear parity lock & exhaustive 4-qubit `{10, 12}` lacunary gap, universal all-`n` real-solid
 factorization, zero-cone theorem & spread-optimal measurement clique-cover bounds, the complete
-classification of all `960` ovoids of `Q⁺(7,2)` under 2+2 splits & `AG(2,3)` embeddings, and
-the `S₁₀` Decad nonad geometry, punctured elliptic quadrics `E'`, exact `4,096`-state `E_M`
-bounds `[27, 99]`, witness `252 / 1,358`, and universal `css_sign` `1,365` barrier across all
-`130,560` nonads (`QCB-009`).
+classification of all `960` ovoids of `Q⁺(7,2)` under 2+2 splits & `AG(2,3)` embeddings, the
+`S₁₀` Decad nonad geometry / `E'` / `E_M` / `css_sign` `1,365` barrier (`QCB-009`), and the
+exact four-qubit quasi-quadric contextuality degrees `d(K_95)=55`, `d(K_103)=107`,
+`d(S_B^(4))=123` (`+64` above spectral floor `59`), `d(S_B^+)=127` via carry-free base-`2^20`
+`GF(2)` negative-parity-circuit packing duality and four-way parity digest (`QCB-010`).
 -/
 
 namespace Challenge
@@ -38,6 +40,8 @@ open PauliDoilyBridge.UniversalDoilies
 open PauliDoilyBridge.UniversalRealSolids
 open PauliDoilyBridge.OvoidSplitsAG23
 open PauliDoilyBridge.NonadS10Decad
+open PauliDoilyBridge.QuasiQuadricExactData
+open PauliDoilyBridge.QuasiQuadricExact
 
 public abbrev T1aStmt : Prop :=
   ∀ p q : Pauli1, p.mat * q.mat = Mat2.smul (GInt.iPow (Pauli1.phase p q)) (Pauli1.xor p q).mat
@@ -405,6 +409,36 @@ public abbrev T9dStmt : Prop :=
   fnv1aAfter120 = 0x8cd989ce7f575076 ∧
   nonadDecadFnv1a64 = 0xd5f1cc0e2ca7c449
 
+public abbrev T10aStmt : Prop :=
+  (∀ (mask capD expectedSumW d : Nat) (lc : List (List Nat)) (cc : List (List (Nat × List Nat))),
+    checkPackingCert mask capD expectedSumW lc cc = true →
+    capD * (d - 1) < expectedSumW →
+    ∀ f : Nat → Bool, d ≤ cfgViolCount mask f) ∧
+  cfgPointCount k95Mask = 95 ∧
+  (cfgLines k95Mask).length = 635 ∧
+  (∀ f : Nat → Bool, 55 ≤ cfgViolCount k95Mask f) ∧
+  cfgViolCount k95Mask (bitAt k95WitMask) = 55
+
+public abbrev T10bStmt : Prop :=
+  cfgPointCount k103Mask = 103 ∧
+  (cfgLines k103Mask).length = 759 ∧
+  (∀ f : Nat → Bool, 107 ≤ cfgViolCount k103Mask f) ∧
+  cfgViolCount k103Mask (bitAt k103WitMask) = 107
+
+public abbrev T10cStmt : Prop :=
+  cfgPointCount sb4FlipMask = 135 ∧
+  (cfgLines sb4FlipMask).length = 1063 ∧
+  123 - 59 = 64 ∧
+  (∀ f : Nat → Bool, 123 ≤ cfgViolCount sb4FlipMask f) ∧
+  cfgViolCount sb4FlipMask (bitAt sb4FlipWitMask) = 123
+
+public abbrev T10dStmt : Prop :=
+  cfgPointCount sbAugMask = 143 ∧
+  (cfgLines sbAugMask).length = 1219 ∧
+  (∀ f : Nat → Bool, 127 ≤ cfgViolCount sbAugMask f) ∧
+  cfgViolCount sbAugMask (bitAt sbAugWitMask) = 127 ∧
+  qqExactFnv1a64 = qqExactExpectedDigest
+
 public abbrev AllBridgeTheoremsStmt : Prop :=
   T1aStmt ∧ T1bStmt ∧ T1cStmt ∧ T1dStmt ∧ T1eStmt ∧ T1fStmt ∧
   T2aStmt ∧ T2bStmt ∧ T2cStmt ∧ T2dStmt ∧
@@ -414,6 +448,7 @@ public abbrev AllBridgeTheoremsStmt : Prop :=
   T6aStmt ∧ T6bStmt ∧ T6cStmt ∧ T6dStmt ∧
   T7aStmt ∧ T7bStmt ∧ T7cStmt ∧
   T8aStmt ∧ T8bStmt ∧ T8cStmt ∧ T8dStmt ∧
-  T9aStmt ∧ T9bStmt ∧ T9cStmt ∧ T9dStmt
+  T9aStmt ∧ T9bStmt ∧ T9cStmt ∧ T9dStmt ∧
+  T10aStmt ∧ T10bStmt ∧ T10cStmt ∧ T10dStmt
 
 end Challenge

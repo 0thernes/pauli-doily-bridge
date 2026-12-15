@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Alexander Stephen Donahue
 """
 Generate the zero-CDN interactive Lean 4.35.0 Dependency Blueprint (`site/blueprint/index.html`)
-mapping Challenges QCB-001..QCB-009 and all 62 audited declarations with verbatim axioms.
+mapping Challenges QCB-001..QCB-010 and all 68 audited declarations with verbatim axioms.
 """
 
 from __future__ import annotations
@@ -62,7 +62,12 @@ NODES = [
     ("t9c", "T9c · 4,096 EM & 252/1,358", "QCB-009", "NonadS10Decad.lean", 570, 1110, ["t9b"], "2^12=4,096-state EM bounds [27,99], attaining witness (238,476,882)=1,358, E'_{0,3,4}=252, 8-step FWHT 120 hist"),
     ("t9d", "T9d · GL(4,2) 1,365 Barrier", "QCB-009", "NonadS10Decad.lean", 785, 1110, ["t9c"], "Algebraic GL(4,2)xC2 invariance, 9 orbits cover all 130,560 nonads (min 1,365), four-way digest d5f1cc0e2ca7c449"),
 
-    ("all", "All 38 Bridge Theorems", "Palomar", "PalomarSolution.lean", 450, 1215, ["t1f", "t2d", "t3e", "t4a", "t4b", "t4c", "t4d", "t5a", "t5b", "t5c", "t5d", "t6d", "t7b", "t7c", "t8d", "t9d"], "Unified Palomar Comparator contract (39 targets) + 8 NonVacuity + 13 Adversarial"),
+    ("t10a", "T10a · Packing & d(K_95)=55", "QCB-010", "QuasiQuadricExact.lean", 120, 1215, ["t5c", "t9a"], "Carry-free base-2^20 GF(2) parity-circuit packing soundness + exact d(K_95)=55 (95 pts, 635 lines, D=100, 5423>5400)"),
+    ("t10b", "T10b · Exact d(K_103)=107", "QCB-010", "QuasiQuadricExact.lean", 340, 1215, ["t10a"], "Exact d(K_103)=107 (103 pts, 759 lines, D=240, sumW=25,441>25,440, 478 circuits)"),
+    ("t10c", "T10c · d(S_B^(4))=123 (+64)", "QCB-010", "QuasiQuadricExact.lean", 570, 1215, ["t10a"], "Exact d(S_B^(4))=123 (135 pts, 1,063 lines, D=360, 44,010>43,920, +64 above spectral floor 59)"),
+    ("t10d", "T10d · d(S_B^+)=127 & 6dd2", "QCB-010", "QuasiQuadricExact.lean", 785, 1215, ["t10b", "t10c"], "Exact d(S_B^+)=127 (143 pts, 1,219 lines, D=240, 30,254>30,240) + 4-way FNV-1a digest 6dd2e4a1bc9d39bd"),
+
+    ("all", "All 42 Bridge Theorems", "Palomar", "PalomarSolution.lean", 450, 1320, ["t1f", "t2d", "t3e", "t4a", "t4b", "t4c", "t4d", "t5a", "t5b", "t5c", "t5d", "t6d", "t7b", "t7c", "t8d", "t9d", "t10d"], "Unified Palomar Comparator contract (43 targets) + 9 NonVacuity + 14 Adversarial"),
 ]
 
 
@@ -101,6 +106,7 @@ def main() -> None:
         "QCB-007": ("#dcfce7", "#15803d"),
         "QCB-008": ("#fef3c7", "#b45309"),
         "QCB-009": ("#f3e8ff", "#6b21a8"),
+        "QCB-010": ("#fce7f3", "#9d174d"),
         "Palomar": ("#1a2126", "#0f5c64"),
     }
 
@@ -150,7 +156,7 @@ def main() -> None:
     <div class="topbar-inner">
       <a class="brand" href="../index.html">
         <span>Pauli–Doily–Moonlab Observatory</span>
-        <span class="brand-badge">v2.2.0 · 6 Kernels</span>
+        <span class="brand-badge">v2.3.0 · 6 Kernels</span>
       </a>
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="../index.html">Overview</a>
@@ -171,17 +177,17 @@ def main() -> None:
       <div class="kicker">Zero-Mathlib · Zero-Classical.choice · Zero-sorry · 6-Kernel Palomar Comparator Certified</div>
       <h1>Interactive Lean 4.35.0 Dependency Blueprint</h1>
       <p class="lead">
-        Complete theorem dependency graph closing all nine formal challenges (<code>QCB-001</code>&ndash;<code>QCB-009</code>)
+        Complete theorem dependency graph closing all ten formal challenges (<code>QCB-001</code>&ndash;<code>QCB-010</code>)
         in Lean 4.35.0 with zero external dependencies, zero <code>Classical.choice</code>, zero <code>bv_check</code>/<code>native_decide</code>,
-        and full 39-target Palomar Comparator &amp; multi-kernel verification. Click any node to inspect its formal claim and audited axioms.
+        and full 43-target Palomar Comparator &amp; multi-kernel verification. Click any node to inspect its formal claim and audited axioms.
       </p>
     </section>
 
     <section class="section-card">
-      <h2>1. Theorem Dependency Graph (38 Core Theorems + Palomar Umbrella)</h2>
+      <h2>1. Theorem Dependency Graph (42 Core Theorems + Palomar Umbrella)</h2>
       <div id="nodeDetail" class="callout" aria-live="polite">Click any theorem node below to view its challenge ID, source module, and formal statement summary.</div>
       <div class="bp-wrap">
-        <svg viewBox="0 0 900 1265" width="900" height="1265" role="img" aria-label="Lean 4 theorem dependency graph">
+        <svg viewBox="0 0 900 1370" width="900" height="1370" role="img" aria-label="Lean 4 theorem dependency graph">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c8f92"/>
@@ -194,7 +200,7 @@ def main() -> None:
     </section>
 
     <section class="section-card">
-      <h2>2. Verbatim <code>#print axioms</code> Audit ({len(axioms)} / 62 Declarations)</h2>
+      <h2>2. Verbatim <code>#print axioms</code> Audit ({len(axioms)} / 68 Declarations)</h2>
       <p style="color:var(--ink-muted);margin-top:0">
         Generated verbatim from <code>lake env lean VerifyAxioms.lean</code> (Lean 4.35.0). Every audited declaration
         depends strictly on a subset of <code>[propext, Quot.sound]</code> — zero <code>Classical.choice</code>,

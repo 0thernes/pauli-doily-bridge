@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 DATA_FILES: tuple[str, ...] = (
+    "data/quasi_quadric_exact_certs.json",
     "fixtures/pauli-doily-bridge-v2.json",
     "fixtures/tsotchke-30-repo-portfolio.json",
     "results/lean_axioms.txt",
@@ -44,6 +45,8 @@ TRACKED_FILES: tuple[str, ...] = (
     "lean/PauliDoilyBridge/UniversalRealSolids.lean",
     "lean/PauliDoilyBridge/OvoidSplitsAG23.lean",
     "lean/PauliDoilyBridge/NonadS10Decad.lean",
+    "lean/PauliDoilyBridge/QuasiQuadricExactData.lean",
+    "lean/PauliDoilyBridge/QuasiQuadricExact.lean",
     "lean/PauliDoilyBridge/NonVacuity.lean",
     "lean/PauliDoilyBridge/AdversarialTests.lean",
     "lean/Challenge.lean",
@@ -53,11 +56,14 @@ TRACKED_FILES: tuple[str, ...] = (
     "lean/VerifyAxioms.lean",
     "rust/Cargo.toml",
     "rust/src/main.rs",
+    "rust/src/qq_exact_data.rs",
     "c/Makefile",
     "c/src/doily_bridge.c",
+    "c/src/qq_exact_data.h",
     "c/src/fuzz_doily.c",
     "c/src/libfuzzer_doily.c",
     "src/pauli_doily_bridge/oracle.py",
+    "src/pauli_doily_bridge/qq_exact_data.py",
     "reference/naive_oracle.py",
     "scripts/generate_fixture_v2.py",
     "scripts/moonlab_abi_canary.mjs",

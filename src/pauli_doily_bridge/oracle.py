@@ -646,3 +646,132 @@ def nonad_decad_census() -> dict[str, object]:
         "css_sign_all_130560_min": 1365,
         "nonad_decad_fnv1a_64": f"{h:016x}",
     }
+
+
+def verify_quasi_quadric_exact(
+    configs: tuple[dict[str, object], ...] | None = None,
+    *,
+    check_expected_digest: bool = True,
+) -> dict[str, object]:
+    """Independent Python verification of Challenge QCB-010:
+    Exact GF(2) negative-parity-circuit packing certificates & witnesses closing all four
+    four-qubit quasi-quadric brackets (K_95: 55, K_103: 107, S_B^(4): 123, S_B^+: 127),
+    returning canonical FNV-1a 64-bit parity digest `6dd2e4a1bc9d39bd`."""
+    from typing import cast
+
+    from .qq_exact_data import QQ_CONFIGS, QQ_EXACT_EXPECTED_DIGEST
+
+    cfgs = QQ_CONFIGS if configs is None else configs
+
+    def pop4(n: int) -> int:
+        return (n & 15).bit_count()
+
+    def comm4(u: int, v: int) -> bool:
+        return ((pop4((u & 15) & (v >> 4)) + pop4((u >> 4) & (v & 15))) & 1) == 0
+
+    def neg_sign4(u: int, v: int) -> bool:
+        ux, uz = u & 15, u >> 4
+        vx, vz = v & 15, v >> 4
+        wx, wz = ux ^ vx, uz ^ vz
+        return ((pop4(ux & uz) + pop4(vx & vz) + 2 * pop4(uz & vx) + 4 - pop4(wx & wz)) % 4) == 2
+
+    def fnv_u16(h_val: int, x: int) -> int:
+        h_val = ((h_val ^ (x & 0xFF)) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+        return ((h_val ^ ((x >> 8) & 0xFF)) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+
+    h = 0xCBF29CE484222325
+    names: list[str] = []
+    point_counts: list[int] = []
+    line_counts: list[int] = []
+    exact_degrees: list[int] = []
+    circuit_counts: list[int] = []
+
+    for cfg in cfgs:
+        mask = cast(int, cfg["mask"])
+        wit = cast(int, cfg["wit"])
+        exp_pts = cast(int, cfg["num_pts"])
+        exp_lines = cast(int, cfg["num_lines"])
+        exact_d = cast(int, cfg["exact_d"])
+        cap_d = cast(int, cfg["D"])
+        exp_sum_w = cast(int, cfg["sum_w"])
+        exp_max_load = cast(int, cfg["max_load"])
+        entries = cast(tuple[tuple[int, tuple[int, ...]], ...], cfg["entries"])
+
+        pts = [u for u in range(1, 256) if (mask >> u) & 1]
+        if len(pts) != exp_pts:
+            raise AssertionError(f"{cfg['name']}: expected {exp_pts} points, got {len(pts)}")
+        lines: list[tuple[int, int, int, bool]] = []
+        for u in pts:
+            for v in range(u + 1, 256):
+                if ((mask >> v) & 1) and comm4(u, v):
+                    w = u ^ v
+                    if w > v and w < 256 and ((mask >> w) & 1):
+                        lines.append((u, v, w, neg_sign4(u, v)))
+        if len(lines) != exp_lines:
+            raise AssertionError(f"{cfg['name']}: expected {exp_lines} lines, got {len(lines)}")
+
+        wit_viol = sum(
+            1
+            for u, v, w, ns in lines
+            if (((wit >> u) & 1) ^ ((wit >> v) & 1) ^ ((wit >> w) & 1)) != int(ns)
+        )
+        if wit_viol != exact_d:
+            raise AssertionError(f"{cfg['name']}: witness violations {wit_viol} != {exact_d}")
+
+        loads = [0] * len(lines)
+        sum_w = 0
+        tot_inc = 0
+        for w_val, edges in entries:
+            if w_val <= 0:
+                raise AssertionError(f"{cfg['name']}: non-positive weight {w_val}")
+            pm = 0
+            npar = False
+            for idx in edges:
+                u, v, ww, ns = lines[idx]
+                pm ^= (1 << u) ^ (1 << v) ^ (1 << ww)
+                npar ^= ns
+                loads[idx] += w_val
+            if pm != 0:
+                raise AssertionError(f"{cfg['name']}: non-zero point parity")
+            if not npar:
+                raise AssertionError(f"{cfg['name']}: even negative-line parity")
+            sum_w += w_val
+            tot_inc += w_val * len(edges)
+
+        if sum_w != exp_sum_w:
+            raise AssertionError(f"{cfg['name']}: sum_w {sum_w} != {exp_sum_w}")
+        if tot_inc >= 1048576:
+            raise AssertionError(f"{cfg['name']}: tot_inc {tot_inc} >= 2^20")
+        max_load = max(loads) if loads else 0
+        if max_load != exp_max_load or max_load > cap_d:
+            raise AssertionError(f"{cfg['name']}: max_load {max_load} violates cap {cap_d}")
+        if sum_w <= cap_d * (exact_d - 1):
+            raise AssertionError(f"{cfg['name']}: packing sum_w={sum_w} <= D*(d-1)={cap_d * (exact_d - 1)}")
+
+        n_circ = len(entries)
+        for hv in (exp_pts, exp_lines, exact_d, cap_d, exp_sum_w, n_circ, max_load):
+            h = fnv_u16(h, hv)
+        for idx, (u, v, _, ns) in enumerate(lines):
+            h = fnv_u16(h, (u << 8) | v)
+            h = ((h ^ int(ns)) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+            h = fnv_u16(h, loads[idx])
+
+        names.append(str(cfg["name"]))
+        point_counts.append(exp_pts)
+        line_counts.append(exp_lines)
+        exact_degrees.append(exact_d)
+        circuit_counts.append(n_circ)
+
+    if check_expected_digest and h != QQ_EXACT_EXPECTED_DIGEST:
+        raise AssertionError(f"QCB-010 digest mismatch: got {h:016x}, expected {QQ_EXACT_EXPECTED_DIGEST:016x}")
+
+    return {
+        "configs": names,
+        "point_counts": point_counts,
+        "line_counts": line_counts,
+        "exact_degrees": exact_degrees,
+        "circuit_counts": circuit_counts,
+        "spectral_floors": [39, 65, 59, 95],
+        "sb4_excess_over_floor": 64,
+        "qq_exact_fnv1a_64": f"{h:016x}",
+    }

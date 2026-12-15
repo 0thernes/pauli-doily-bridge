@@ -3,6 +3,18 @@
 All notable changes to `pauli-doily-bridge` are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] — 2026-12-15
+
+### Added
+- **Lean 4.35.0 Challenge `QCB-010` (`lean/PauliDoilyBridge/QuasiQuadricExact.lean`, `QuasiQuadricExactData.lean`, `T10a`–`T10d`):** Zero-Mathlib, zero-`Classical.choice`, zero-`sorry`, zero-`native_decide`, zero-`maxRecDepth` pure-kernel formalization (`68/68` audited declarations strictly within `[propext, Quot.sound]`, `43` Palomar Comparator targets) closing all four residual four-qubit quasi-quadric contextuality-degree brackets via carry-free base-`2^20` `GF(2)` negative-parity-circuit packing duality:
+  - **`t10a_parity_circuit_packing_soundness_and_k95_exact_55`:** Proves universal carry-free packing soundness (`parity_circuit_packing_lower_bound`, guarded by `totInc < 2^20` preventing lane wraparound) for any 4-qubit Pauli configuration mask and any `±1` assignment `f : Nat → Bool`, and closes `K_95 = S_B ∩ Q⁺(7,2)` (`95` pts, `635` lines, floor `39`) to exact `d(K_95) = 55` (`D = 100`, `sumW = 5,423 > 5,400`, `150` circuits, max load `100`).
+  - **`t10b_k103_exact_107`:** Closes `K_103 = K_95 ∪ red_8(XIXX)` (`103` pts, `759` lines, floor `65`) to exact `d(K_103) = 107` (`D = 240`, `sumW = 25,441 > 25,440`, `478` circuits, max load `240`).
+  - **`t10c_sb4flip_exact_123_beats_floor_by_64`:** Closes the unique minimum-context 4-fiber flip `S_B^(4)` (`135` pts, `1,063` lines, spectral floor `59`) to exact `d(S_B^(4)) = 123` (`D = 360`, `sumW = 44,010 > 43,920`, `517` circuits, max load `359`), exceeding its universal Hoffman/spectral floor `59` by `+64` contexts.
+  - **`t10d_sb_aug_exact_127_and_qq_digest`:** Closes Metod Saniga's augmented quasi-quadric `S_B^+ = S_B ∪ red_8(XIXX)` (`143` pts, `1,219` lines, floor `95`) to exact `d(S_B^+) = 127` (`D = 240`, `sumW = 30,254 > 30,240`, `462` circuits, max load `240`), and proves canonical 64-bit FNV-1a parity digest `qqExactFnv1a64 = 0x6dd2e4a1bc9d39bd`.
+  - Added `nv9_quasi_quadric_exact_witness` (`NonVacuity.lean`) and `adv14_quasi_quadric_sharp_refutations` (`AdversarialTests.lean`, refuting `56, 108, 124, 128`).
+- **Four-Way Bit-Exact `QCB-010` Consensus (`qq_exact_fnv1a_64 = 6dd2e4a1bc9d39bd`):** Extended Safe Rust (`rust/src/main.rs`, `rust/src/qq_exact_data.rs`, incl. capacity-tamper test), strict ISO C11 (`c/src/doily_bridge.c`, `c/src/qq_exact_data.h`, ASan/UBSan + `-Wconversion -Wshadow`), and Python (`src/pauli_doily_bridge/oracle.py`, `qq_exact_data.py`, `tests/test_bridge.py` + `data/quasi_quadric_exact_certs.json` cross-check + negative tamper controls) to match Lean 4.35.0 bit-for-bit.
+- **Manuscript, Blueprint, Observatory & Provenance:** Added Section 11 (`QCB-010`) and Table `tab:qq-exact` to `paper/main.tex` (compiled with 0 warnings), updated Blueprint (`68/68`, `43` Palomar targets), Observatory hub (`site/index.html`), `formalization.yaml`, `repo.yaml`, `CLAIMS.md`, `CITATION.cff`, `.zenodo.json`, `MANIFEST.sha256`, `data/MANIFEST.sha256`, and fresh DigiCert RFC 3161 + Bitcoin OTS timestamps.
+
 ## [2.2.0] — 2026-12-14
 
 ### Added

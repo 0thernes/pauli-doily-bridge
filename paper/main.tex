@@ -64,16 +64,16 @@
 \newcommand{\CC}{\mathcal{C}}
 \newcommand{\code}[1]{\textup{\texttt{#1}}}
 
-\title[Pauli--Doily Contextuality and Multi-Engine Verification (v2.2.0)]{%
+\title[Pauli--Doily Contextuality and Multi-Engine Verification (v2.3.0)]{%
   Machine-Checked All-$N$ Pauli--Doily Cohomology, Real-Solid Zero-Cone Theorems,%
-  \\960-Ovoid $\AG(2,3)$ Splits, $S_{10}$ Decad Nonads, and Moonlab WASM Verification}
+  \\960-Ovoid $\AG(2,3)$ Splits, $S_{10}$ Decad Nonads, Quasi-Quadric Closures, and Moonlab WASM}
 
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, WA, USA}
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 14, 2026 (Version 2.2.0; release tag \code{v2.2.0})}
+\date{December 15, 2026 (Version 2.3.0; release tag \code{v2.3.0})}
 
 \subjclass[2020]{Primary 81P13, 51E12; Secondary 68V20, 81P68, 81V73}
 \keywords{Pauli contextuality, generalized quadrangle $\GQ(2,2)$, symplectic polar spaces,
@@ -88,8 +88,8 @@ linking finite-geometry Pauli contextuality with classical quantum-circuit simul
 commuting Hamiltonian measurement grouping, and spin-response spectroscopy. Every algebraic and
 combinatorial theorem is mechanized in zero-Mathlib Lean~4.35.0 strictly within
 \code{[propext, Quot.sound]}---zero \code{Classical.choice}, zero \code{sorry}, and zero
-compiler-trusted tactics (\code{bv\_decide}/\code{native\_decide})---closing nine challenges
-(\code{QCB-001}--\code{QCB-009}) across $62$ audited declarations ($39$ Palomar targets)
+compiler-trusted tactics (\code{bv\_decide}/\code{native\_decide})---closing ten challenges
+(\code{QCB-001}--\code{QCB-010}) across $68$ audited declarations ($43$ Palomar targets)
 replayed through six independent Lean kernels. We prove:
 (i)~exact single- and $n$-qubit Pauli algebra from $2\times 2$ matrices over $\Z[\iu]$;
 (ii)~exact degree $d=3$ and $640$ optimal sheets on $\WW(3,2)\cong\GQ(2,2)$;
@@ -122,15 +122,21 @@ quadrics $E'_T$, $420$ Peres--Mermin grids ($v(E'_{1,2})\ge 53$), $10$-section s
 ($v(E')\le 251\Rightarrow\exists P,\,v(S_P)\le 89$), exact $2^{12}=4{,}096$-state $E_M$ bounds
 $[27,99]$, attaining witness $(238,476,882)$ ($1{,}358$ nonad misses, $E'_{0,3,4}=252$), and
 algebraic $\mathrm{GL}(4,2)\rtimes C_2$ invariance proving the universal $\code{css\_sign}$
-$1{,}365$ barrier across all $130{,}560$ nonads (four-way FNV-1a \code{d5f1cc0e2ca7c449}).
+$1{,}365$ barrier across all $130{,}560$ nonads (four-way FNV-1a \code{d5f1cc0e2ca7c449}); and
+(ix)~\textbf{Exact Four-Qubit Quasi-Quadric Contextuality Degrees} (\code{QCB-010}): general
+carry-free base-$2^{20}$ $\F_2$ negative-parity-circuit packing soundness closing all four
+residual four-qubit quasi-quadric brackets to exact equalities $d(K_{95})=55$, $d(K_{103})=107$,
+$d(S_B^{(4)})=123$ ($+64$ contexts above its universal spectral floor $59$), and $d(S_B^+)=127$
+(four-way FNV-1a \code{6dd2e4a1bc9d39bd}).
 Five independent engines (Lean, Safe Rust, ISO~C11 with ASan/UBSan and $100\mathrm{k}$ fuzz,
 Python/NumPy, and pinned Moonlab WASM~1.2.1 with $6$-probe ABI canary) cross-verify all $33$
 doilies, Saniga's plates, $1{,}462{,}272$ four-qubit doilies, $10$ doily classes, $960$ ovoids
-(\code{71b3bb10bddb0341}), $130{,}560$ nonad orbits (\code{d5f1cc0e2ca7c449}), $36$ Peres--Mermin
+(\code{71b3bb10bddb0341}), $130{,}560$ nonad orbits (\code{d5f1cc0e2ca7c449}), all four exact
+quasi-quadric certificates (\code{6dd2e4a1bc9d39bd}), $36$ Peres--Mermin
 lines, $8$ $\mathrm{Cl}_9$ cascades, and rank-$r$ groupings on $\mathrm{H}_2$ and Heisenberg
 rings ($8{,}298$ circuits, $66{,}384$ Born probabilities, max error $1.11\times 10^{-15}$, zero
 wrong-parity mass).
-\emph{Notice: this preprint (v2.2.0) is AI-assisted and has not undergone external peer review.}
+\emph{Notice: this preprint (v2.3.0) is AI-assisted and has not undergone external peer review.}
 \end{abstract}
 
 \maketitle
@@ -1397,9 +1403,91 @@ $d(\LL_{9Q})\ge 5\times 252=1{,}260$) to showing that no valuation with an intac
 $E'$ with $\le 251$ total misses. That remaining $19$-orbit $\WW(5,2)$ $n\le 89$ branch-and-bound
 census and zero-float exact-integer SDP verifier step closing $d(E')=252$ and
 $d(\LL_{9Q})\ge 1{,}260$ lives in our companion repository
-\nolinkurl{0thernes/pauli-contextuality-lab} (\code{v3.8.0}); the exact integer value of
+\nolinkurl{0thernes/pauli-contextuality-lab} (\code{v3.9.0}); the exact integer value of
 $d(\LL_{9Q})$ inside $[1{,}260,1{,}358]$ remains genuinely open.
 \end{remark}
+
+\FloatBarrier
+
+\section{Exact Four-Qubit Quasi-Quadric Contextuality Degrees via $\F_2$ Parity-Circuit Duality}\label{sec:qq-exact}
+
+Theorem~25 of our companion repository \nolinkurl{0thernes/pauli-contextuality-lab} studied four-qubit
+Desargues-derived quasi-quadric configurations around Metod Saniga's $135$-point quasi-quadric
+$S_B$ left four open contextuality-degree brackets: the hyperbolic intersection
+$K_{95} = S_B\cap\QQ^+(7,2)$ ($95$ points, $635$ lines, bracket $[53,55]$); its $8$-point
+red-fiber augmentation $K_{103}$ adding $\mathrm{red}_8(\code{XIXX})$ to $K_{95}$ ($103$ points,
+$759$ lines, bracket $[87,107]$); the unique minimum-context $4$-fiber flip $S_B^{(4)}$
+($135$ points, $1{,}063$ lines, universal spectral floor $59$, bracket $[112,123]$); and Metod
+Saniga's augmented quasi-quadric $S_B^+$ adding $\mathrm{red}_8(\code{XIXX})$ to $S_B$ ($143$
+points, $1{,}219$ lines, floor $95$, bracket $[121,127]$). Challenge~\code{QCB-010} (in Lean
+modules \code{QuasiQuadricExact.lean} and \code{QuasiQuadricExact\allowbreak Data.lean}) closes
+all four brackets to exact equalities inside zero-Mathlib, zero-\code{Classical.choice}
+Lean~4.35.0, independently verified bit-exactly across Safe Rust, strict ISO~C11 (ASan/UBSan),
+and Python.
+
+\begin{theorem}[Carry-Free $\F_2$ Parity-Circuit Packing Soundness and Four Exact Closures; \code{QCB-010}, \code{T10a}--\code{T10d}]\label{thm:qcb010}
+For any four-qubit observable mask $M\subseteq\WW(7,2)$ with commuting context list
+$\LL(M)$, a \emph{negative $\F_2$ parity circuit} is a finite sub-collection $C\subseteq\LL(M)$
+whose indicator vector sums to $0$ at every observable point $u\in M$ over $\F_2$ and whose
+product of line signs equals $-1$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Universal packing soundness (\code{T10a}):} For every mask $M$, integer capacity
+        $D<2^{20}$, positive-weighted circuit packing $\{(w_j,C_j)\}$ with total weighted
+        incidences $\sum_j w_j|C_j|<2^{20}$ (guaranteeing carry-free base-$2^{20}$ lane
+        extraction), maximum line load $\max_{\ell}\sum_{C_j\ni\ell} w_j\le D$ over $\ell\in\LL(M)$, and
+        total weight $W=\sum_j w_j > D(d-1)$, every valuation $f\colon\WW(7,2)\to\{+1,-1\}$
+        violates at least $d$ lines of $\LL(M)$
+        (\code{parity\_circuit\_\allowbreak packing\_\allowbreak lower\_bound}).
+  \item \textbf{All four exact four-qubit quasi-quadric closures (\code{T10a}--\code{T10d}):}
+        Combining four pure-kernel packing certificates with explicit $256$-bit attaining
+        witnesses fixes all four exact contextuality degrees (Table~\ref{tab:qq-exact}):
+        \[
+          d(K_{95})=55,\qquad
+          d(K_{103})=107,\qquad
+          d\bigl(S_B^{(4)}\bigr)=123,\qquad
+          d\bigl(S_B^+\bigr)=127.
+        \]
+        In particular, $S_B^{(4)}$ strictly exceeds its universal Hoffman/spectral floor $59$ by
+        $123-59=64$ contexts.
+  \item \textbf{Four-way canonical parity digest (\code{T10d}):} Hashing the header tuples,
+        sorted line codes, negative signs, and exact integer line loads across all four
+        configurations yields identical 64-bit FNV-1a digest \code{6dd2e4a1bc9d39bd} across
+        Lean~4.35.0, Safe Rust, ISO~C11 (ASan/UBSan), and Python.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact four-qubit quasi-quadric degrees closed in \code{QCB-010}
+    (\code{T10a}--\code{T10d}; FNV-1a digest \code{6dd2e4a1bc9d39bd}).}
+  \label{tab:qq-exact}
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lrrrrrrrr@{}}
+    \toprule
+    Configuration & Pts & Lines & Floor & Exact $d$ & Cap $D$ & $\sum w_j$ & $D(d{-}1)$ & Circuits (max load) \\
+    \midrule
+    $K_{95}=S_B\cap\QQ^+(7,2)$ & $95$ & $635$ & $39$ & $\mathbf{55}$ & $100$ & $5{,}423$ & $5{,}400$ & $150$ ($100$) \\
+    $K_{103}=K_{95}\cup\mathrm{red}_8$ & $103$ & $759$ & $65$ & $\mathbf{107}$ & $240$ & $25{,}441$ & $25{,}440$ & $478$ ($240$) \\
+    $S_B^{(4)}$ ($4$-fiber flip) & $135$ & $1{,}063$ & $59$ & $\mathbf{123}$ & $360$ & $44{,}010$ & $43{,}920$ & $517$ ($359$) \\
+    $S_B^+=S_B\cup\mathrm{red}_8$ & $143$ & $1{,}219$ & $95$ & $\mathbf{127}$ & $240$ & $30{,}254$ & $30{,}240$ & $462$ ($240$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{proof}
+Each negative parity circuit $C$ has even multiplicity at every observable $u$ and odd count of
+negative lines, so if every line of $C$ were satisfied by $f$, the product of line parities over
+$C$ would equal both $+1$ (all $f(u)$ cancel in pairs) and $-1$ (odd negative lines), a
+contradiction. Summing $w_j\cdot\mathbf{1}[\text{$C_j$ has a violated line}]\ge w_j$ over all
+circuits and exchanging sums yields $D\cdot v(\LL(M),f)\ge\sum_{\ell\text{ viol}}\mathrm{load}(\ell)
+\ge\sum_j w_j > D(d-1)$, whence $v(\LL(M),f)\ge d$ by integer division. Encoding all
+$|\LL(M)|$ loads in a single carry-free base-$2^{20}$ integer with explicit guard
+$\sum_j w_j|C_j|<2^{20}$ keeps every coordinate strictly below $2^{20}$ with zero wraparound,
+and is proved completely inside \nolinkurl{QuasiQuadricExact.lean} strictly within
+\code{[propext, Quot.sound]}. Sharpness refutations (\code{adv14}) verify that $56,108,124,128$
+are each false via the four explicit witnesses.
+\end{proof}
 
 \FloatBarrier
 
@@ -1409,8 +1497,8 @@ Figure~\ref{fig:stack} summarizes the six-layer verification and provenance arch
 Table~\ref{tab:claims} records the numbered Claims Ledger with explicit epistemic tags, and
 Table~\ref{tab:engines} summarizes the five independent software engines agreeing on canonical
 digest \code{2d6e76ef4b00f0e0}, frontier 4Q census digest \code{6f9838ae5dbc90c6},
-$960$-ovoid split digest \code{71b3bb10bddb0341}, and $S_{10}$ Decad nonad digest
-\code{d5f1cc0e2ca7c449}.
+$960$-ovoid split digest \code{71b3bb10bddb0341}, $S_{10}$ Decad nonad digest
+\code{d5f1cc0e2ca7c449}, and quasi-quadric closure digest \code{6dd2e4a1bc9d39bd}.
 
 \begin{figure}[htbp]
   \centering
@@ -1440,8 +1528,9 @@ $960$-ovoid split digest \code{71b3bb10bddb0341}, and $S_{10}$ Decad nonad diges
     C7 & \code{kernel-checked} & All-$n$ real-solid factorization, Zero-Cone law, spread covers ($5/9/9$ bases) & \code{UniversalRealSolids.lean} (\code{T7a}--\code{T7c}) \\
     C8 & \code{kernel-checked} & All $960$ $\QQ^+(7,2)$ ovoids, $13$ $B_4$-orbits, Zero-Two Gap, $216$ $\AG(2,3)$, $\mathrm{Cl}_9$ norm & \code{OvoidSplitsAG23.lean} (\code{T8a}--\code{T8d}) \\
     C9 & \code{kernel-checked} & $S_{10}$ Decad, $120$ $E'_T$ $24$-cover, $420$ PM grids ($\ge 53$), $4{,}096$ $E_M$ $[27,99]$, $130{,}560$-nonad $1{,}365$ barrier & \code{NonadS10Decad.lean} (\code{T9a}--\code{T9d}) \\
-    C10 & \code{executable-exact} & $8{,}298$ Moonlab WASM circuits ($66{,}384$ probs: doilies, plates, $10$ classes, $36$ PM, $8$ $\mathrm{Cl}_9$) & \code{replay\_*\_wasm.mjs} \\
-    C11 & \code{numerical\_approx} & Alg.~6.2 spread/$\mathrm{H}_2$/Heisenberg + $2{+}2$/$1{|}3$ ovoid ceilings + $28$ QGTL + $\mathrm{Cu(NO_3)_2}$ & \code{results/*\_receipt.json} \\
+    C10 & \code{kernel-checked} & Exact four-qubit quasi-quadrics $d(K_{95})=55$, $d(K_{103})=107$, $d(S_B^{(4)})=123$, $d(S_B^+)=127$; \code{6dd2e4a1bc9d39bd} & \code{QuasiQuadricExact.lean} (\code{T10a}--\code{T10d}) \\
+    C11 & \code{executable-exact} & $8{,}298$ Moonlab WASM circuits ($66{,}384$ probs: doilies, plates, $10$ classes, $36$ PM, $8$ $\mathrm{Cl}_9$) & \code{replay\_*\_wasm.mjs} \\
+    C12 & \code{numerical\_approx} & Alg.~6.2 spread/$\mathrm{H}_2$/Heisenberg + $2{+}2$/$1{|}3$ ovoid ceilings + $28$ QGTL + $\mathrm{Cu(NO_3)_2}$ & \code{results/*\_receipt.json} \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -1455,10 +1544,10 @@ $960$-ovoid split digest \code{71b3bb10bddb0341}, and $S_{10}$ Decad nonad diges
     \toprule
     Engine & Scope Certified & Primary Assurance Metric & Digest / Audit \\
     \midrule
-    Lean~4.35.0 & \code{QCB-001}--\code{009} ($62$ decls, $39$ targets) & Strictly \code{[propext, Quot.sound]} & $6$ independent kernels \\
-    Safe Rust & $33$ doilies, $1.46\mathrm{M}$ 4Q, $960$ ovoids, $2{,}880$ nonad ovoids & \code{forbid(unsafe\_code)}, $0$ deps, $3$-OS & \code{2d6e}/\code{6f98}/\code{71b3}/\code{d5f1} \\
-    ISO~C11 & $33$ doilies, $1.46\mathrm{M}$ 4Q, $960$+$2{,}880$ ovoids, $10^5$ fuzz & \code{-Werror -Wpedantic}, ASan/UBSan & \code{2d6e}/\code{6f98}/\code{71b3}/\code{d5f1} \\
-    Python/NumPy & $31{,}680$ probs + \code{QCB-005}--\code{009} ($2{,}880$ nonad ovoids) & Norm err $4.44\times 10^{-16}$; Hypothesis; $6/6$ mut & \code{2d6e}/\code{71b3}/\code{d5f1} \\
+    Lean~4.35.0 & \code{QCB-001}--\code{010} ($68$ decls, $43$ targets) & Strictly \code{[propext, Quot.sound]} & $6$ independent kernels \\
+    Safe Rust & $33$ doilies, $1.46\mathrm{M}$ 4Q, $960$+$2{,}880$ ovoids, $4$ QQ certs & \code{forbid(unsafe\_code)}, $0$ deps, $3$-OS & \code{2d6e}/\code{6f98}/\code{71b3}/\code{d5f1}/\code{6dd2} \\
+    ISO~C11 & $33$ doilies, $1.46\mathrm{M}$ 4Q, $960$+$2{,}880$ ovoids, $4$ QQ, $10^5$ fuzz & \code{-Werror -Wpedantic}, ASan/UBSan & \code{2d6e}/\code{6f98}/\code{71b3}/\code{d5f1}/\code{6dd2} \\
+    Python/NumPy & $31{,}680$ probs + \code{QCB-005}--\code{010} ($4$ QQ + tamper) & Norm err $4.44\times 10^{-16}$; Hypothesis; $6/6$ mut & \code{2d6e}/\code{71b3}/\code{d5f1}/\code{6dd2} \\
     Moonlab WASM & $8{,}298$ circuits + $8$ $\mathrm{Cl}_9$ cascades ($66{,}384$ probs) & ABI canary $6/6$; diff $\le 1.11\times 10^{-15}$ & \code{2d6e76ef}/\code{71b3bb10} \\
     \bottomrule
   \end{tabularx}
@@ -1483,8 +1572,8 @@ $960$-ovoid split digest \code{71b3bb10bddb0341}, and $S_{10}$ Decad nonad diges
         anti-doily $n^-=12$ witnesses) remains future work.
   \item \textbf{Statement-fidelity risk:} Mechanical kernel replay guarantees proof soundness
         relative to the formalized definitions rather than external informal usage. We mitigate
-        this by isolating challenge statements in \code{lean/Challenge.lean}, proving eight
-        non-vacuity witnesses and thirteen adversarial refutations, and recording a line-by-line
+        this by isolating challenge statements in \code{lean/Challenge.lean}, proving nine
+        non-vacuity witnesses and fourteen adversarial refutations, and recording a line-by-line
         mapping in \nolinkurl{lean/STATEMENT_FIDELITY.md}.
   \item \textbf{Ovoid witness boundary ($2+2$ vs.\ $1|3$):} While $H_O^2=9\Id_{16}$ and the
         rational-square gap $8<9$ are kernel-proved in \code{T8d}, the global $2+2$ separable
@@ -1495,7 +1584,7 @@ $960$-ovoid split digest \code{71b3bb10bddb0341}, and $S_{10}$ Decad nonad diges
         mechanizes the entire $S_{10}$ Decad reduction (\code{T9a}--\code{T9d}) in zero-Mathlib
         Lean~4.35.0; the $19$-orbit $\WW(5,2)$ $n\le 89$ census and zero-float integer SDP
         closure of $d(E')=252$ / $d(\LL_{9Q})\ge 1{,}260$ resides in companion repository
-        \nolinkurl{0thernes/pauli-contextuality-lab} (\code{v3.8.0}), and $[1{,}260,1{,}358]$
+        \nolinkurl{0thernes/pauli-contextuality-lab} (\code{v3.9.0}), and $[1{,}260,1{,}358]$
         remains open (Remark~\ref{rem:nonad-honest}).
   \item \textbf{External processed data:} The copper-nitrate $\nQFI=2.299\pm 0.491$ replay uses
         the SHA-256-pinned processed spectrum of Scheie et~al.~\cite{scheie2024tutorial} rather
@@ -1528,7 +1617,7 @@ full responsibility for all content.
 \medskip
 \noindent\textbf{Conflict of Interest, Peer-Review Status, and Licensing.}
 The author declares no competing financial interests, no external funding, and no institutional
-affiliation. This preprint (version~2.2.0) has \textbf{not undergone external peer review}.
+affiliation. This preprint (version~2.3.0) has \textbf{not undergone external peer review}.
 Source code is licensed under Apache-2.0 (\code{LICENSE}); manuscript prose and documentation
 are licensed under CC-BY-4.0 (\code{LICENSE-DOCS}); vendored \nolinkurl{tsotchke/moonlab}
 artifacts retain their upstream MIT license (\code{THIRD\_PARTY\_NOTICES.md}).
@@ -1538,7 +1627,7 @@ artifacts retain their upstream MIT license (\code{THIRD\_PARTY\_NOTICES.md}).
 All Lean~4.35.0 proofs, Safe Rust and ISO~C11 verifiers, Python/NumPy oracle, naive reference
 oracle, mutation suite, Moonlab WebAssembly replay scripts, SHA-256/RFC~3161/OTS provenance
 manifests, and the zero-CDN interactive browser observatory are publicly archived at
-\url{https://github.com/0thernes/pauli-doily-bridge} (release \code{v2.2.0}) and deployed live
+\url{https://github.com/0thernes/pauli-doily-bridge} (release \code{v2.3.0}) and deployed live
 at \url{https://0thernes.github.io/pauli-doily-bridge/}.
 
 \section*{Acknowledgments}

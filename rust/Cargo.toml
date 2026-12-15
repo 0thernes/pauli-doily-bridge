@@ -1,9 +1,9 @@
 [package]
 name = "pauli-doily-bridge"
-version = "2.2.0"
+version = "2.3.0"
 edition = "2021"
 license = "Apache-2.0"
-description = "Safe, zero-dependency Rust exact verifier for the Pauli Doily Bridge (W(3,2), 35 eight-qubit 4+4 cuts, 495 signed contexts, 3Q/4Q doily frontier census, all 960 Q+(7,2) ovoid splits & AG(2,3) embeddings, QCB-009 S10 Decad nonad / 120 punctured elliptic quadrics / 4,096-state EM / universal css_sign 1,365 barrier, and mutation controls)."
+description = "Safe, zero-dependency Rust exact verifier for the Pauli Doily Bridge (W(3,2), 35 eight-qubit 4+4 cuts, 495 signed contexts, 3Q/4Q doily frontier census, all 960 Q+(7,2) ovoid splits & AG(2,3) embeddings, QCB-009 S10 Decad nonad, QCB-010 exact four-qubit quasi-quadric degrees 55/107/123/127, and mutation controls)."
 
 [profile.release]
 opt-level = 3

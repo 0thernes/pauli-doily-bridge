@@ -15,6 +15,8 @@
 
 use std::env;
 
+mod qq_exact_data;
+
 const BASIS_8Q: [&str; 4] = ["ZZZIXZIX", "IXIXXIXZ", "IXYIXYIZ", "XZXZYIIY"];
 
 fn encode_char(c: u8) -> u8 {
@@ -267,6 +269,10 @@ struct VerificationSummary {
     nonad_decad_digest: String,
     nonad_css_orbit_counts_12: [u16; 12],
     nonad_em_min_max: (u32, u32),
+    qq_exact_digest: String,
+    qq_exact_degrees: [u16; 4],
+    qq_exact_lines: [u16; 4],
+    qq_exact_circuits: [u16; 4],
 }
 
 const STD_LINES: [(usize, usize, usize); 15] = [
@@ -1130,6 +1136,122 @@ fn run_nonad_decad_census() -> (String, [u16; 12], (u32, u32)) {
     (format!("{:016x}", h), css12, (em_min, em_max))
 }
 
+/// Independent zero-dep Safe Rust verification of Challenge QCB-010:
+/// Exact GF(2) negative-parity-circuit packing certificates & witnesses closing all four
+/// four-qubit quasi-quadric brackets: d(K_95)=55, d(K_103)=107, d(S_B^(4))=123, d(S_B^+)=127,
+/// producing canonical FNV-1a 64-bit parity digest `6dd2e4a1bc9d39bd`.
+fn verify_qq_config(cfg: &qq_exact_data::QqCertConfig, h_in: u64) -> (u64, u16, u16, u16) {
+    let bit_at = |m: &[u64; 4], k: usize| -> bool { ((m[k >> 6] >> (k & 63)) & 1) == 1 };
+    let mut num_pts = 0u16;
+    for u in 1..256usize {
+        if bit_at(&cfg.mask, u) {
+            num_pts += 1;
+        }
+    }
+    assert_eq!(num_pts, cfg.num_pts);
+
+    let mut lines: Vec<(u8, u8, u8, bool)> = Vec::with_capacity(cfg.num_lines as usize);
+    for u in 1..256usize {
+        if !bit_at(&cfg.mask, u) {
+            continue;
+        }
+        for v in (u + 1)..256usize {
+            if !bit_at(&cfg.mask, v) || !comm4_u8(u as u8, v as u8) {
+                continue;
+            }
+            let w = u ^ v;
+            if w > v && w < 256 && bit_at(&cfg.mask, w) {
+                lines.push((u as u8, v as u8, w as u8, neg4_u8(u as u8, v as u8)));
+            }
+        }
+    }
+    assert_eq!(lines.len(), cfg.num_lines as usize);
+
+    let mut wit_viol = 0u16;
+    for &(u, v, w, ns) in &lines {
+        let p = bit_at(&cfg.wit, u as usize)
+            ^ bit_at(&cfg.wit, v as usize)
+            ^ bit_at(&cfg.wit, w as usize);
+        if p != ns {
+            wit_viol += 1;
+        }
+    }
+    assert_eq!(wit_viol, cfg.exact_d);
+
+    let n_circ = cfg.circ_w.len();
+    assert_eq!(cfg.circ_off.len(), n_circ + 1);
+    let mut loads = vec![0u32; lines.len()];
+    let mut sum_w = 0u32;
+    let mut tot_inc = 0u32;
+    for ci in 0..n_circ {
+        let w = u32::from(cfg.circ_w[ci]);
+        assert!(w > 0);
+        let lo = usize::from(cfg.circ_off[ci]);
+        let hi = usize::from(cfg.circ_off[ci + 1]);
+        assert!(lo < hi && hi <= cfg.circ_edges.len());
+        let mut pmask = [0u64; 4];
+        let mut npar = false;
+        for &eidx in &cfg.circ_edges[lo..hi] {
+            let idx = usize::from(eidx);
+            assert!(idx < lines.len());
+            let (u, v, ww, ns) = lines[idx];
+            pmask[(u >> 6) as usize] ^= 1u64 << (u & 63);
+            pmask[(v >> 6) as usize] ^= 1u64 << (v & 63);
+            pmask[(ww >> 6) as usize] ^= 1u64 << (ww & 63);
+            npar ^= ns;
+            loads[idx] += w;
+        }
+        assert_eq!(pmask, [0u64; 4], "non-zero point parity in {} circuit {}", cfg.name, ci);
+        assert!(npar, "even negative parity in {} circuit {}", cfg.name, ci);
+        sum_w += w;
+        tot_inc += w * ((hi - lo) as u32);
+    }
+    assert_eq!(sum_w, u32::from(cfg.sum_w));
+    assert!(tot_inc < 1_048_576);
+    let max_load = *loads.iter().max().unwrap_or(&0);
+    assert_eq!(max_load, u32::from(cfg.max_load));
+    assert!(max_load <= u32::from(cfg.cap_d));
+    assert!(sum_w > u32::from(cfg.cap_d) * u32::from(cfg.exact_d - 1));
+
+    let mut h = h_in;
+    for val in [
+        cfg.num_pts,
+        cfg.num_lines,
+        cfg.exact_d,
+        cfg.cap_d,
+        cfg.sum_w,
+        n_circ as u16,
+        max_load as u16,
+    ] {
+        h = fnv1a_update(h, &val.to_le_bytes());
+    }
+    for (idx, &(u, v, _, ns)) in lines.iter().enumerate() {
+        let code = (u16::from(u) << 8) | u16::from(v);
+        h = fnv1a_update(h, &code.to_le_bytes());
+        h = fnv1a_update(h, &[u8::from(ns)]);
+        h = fnv1a_update(h, &(loads[idx] as u16).to_le_bytes());
+    }
+    (h, cfg.exact_d, cfg.num_lines, n_circ as u16)
+}
+
+fn run_quasi_quadric_exact() -> (String, [u16; 4], [u16; 4], [u16; 4]) {
+    let mut h: u64 = 0xcbf29ce484222325;
+    let mut degs = [0u16; 4];
+    let mut lns = [0u16; 4];
+    let mut circs = [0u16; 4];
+    for (i, cfg) in qq_exact_data::QQ_CONFIGS.iter().enumerate() {
+        let (h_next, d, nl, nc) = verify_qq_config(cfg, h);
+        h = h_next;
+        degs[i] = d;
+        lns[i] = nl;
+        circs[i] = nc;
+    }
+    assert_eq!(h, qq_exact_data::QQ_EXACT_EXPECTED_DIGEST);
+    assert_eq!(degs, [55, 107, 123, 127]);
+    assert_eq!(lns, [635, 759, 1063, 1219]);
+    (format!("{:016x}", h), degs, lns, circs)
+}
+
 fn run_verification() -> VerificationSummary {
     verify_matrix_pauli1();
 
@@ -1277,6 +1399,8 @@ fn run_verification() -> VerificationSummary {
         run_ovoid_splits_census();
     let (nonad_decad_digest, nonad_css_orbit_counts_12, nonad_em_min_max) =
         run_nonad_decad_census();
+    let (qq_exact_digest, qq_exact_degrees, qq_exact_lines, qq_exact_circuits) =
+        run_quasi_quadric_exact();
 
     VerificationSummary {
         two_qubit_deg: d2,
@@ -1302,6 +1426,10 @@ fn run_verification() -> VerificationSummary {
         nonad_decad_digest,
         nonad_css_orbit_counts_12,
         nonad_em_min_max,
+        qq_exact_digest,
+        qq_exact_degrees,
+        qq_exact_lines,
+        qq_exact_circuits,
     }
 }
 
@@ -1328,7 +1456,7 @@ fn main() {
             })
             .collect();
         println!(
-            "{{\n  \"engine\": \"rust-safe-zero-dep\",\n  \"two_qubit_degree\": {},\n  \"two_qubit_optima\": {},\n  \"rank_histogram\": {{\"0\": {}, \"2\": {}, \"4\": {}}},\n  \"projected_doilies_checked\": {},\n  \"total_signed_doily_contexts\": {},\n  \"all_projected_degree_3\": {},\n  \"all_projected_optima_640\": {},\n  \"canonical_fnv1a_64\": \"{}\",\n  \"frontier_census\": {{\n    \"three_qubit_linear_total\": 336,\n    \"three_qubit_linear_hist\": {},\n    \"three_qubit_quadratic_total\": 1008,\n    \"three_qubit_quadratic_hist\": {},\n    \"four_qubit_linear_total\": 91392,\n    \"four_qubit_linear_hist\": {},\n    \"four_qubit_quadratic_total\": 1370880,\n    \"four_qubit_quadratic_hist\": {},\n    \"four_qubit_lacunary_gap\": [10, 12],\n    \"ten_class_all_d3_opt640\": {},\n    \"frontier_fnv1a_64\": \"{}\"\n  }},\n  \"ovoid_splits_census\": {{\n    \"total_q7plus_ovoids\": 960,\n    \"grid_split_counts_0_1_2_3\": [{}, {}, {}, {}],\n    \"split_k_taxonomy_G_T1_T2_T3\": [{}, {}, {}, {}],\n    \"all_216_grid_splits_ag23\": true,\n    \"double_neg_y_counts_4_2_0\": [24, 96, 96],\n    \"ovoid_splits_fnv1a_64\": \"{}\"\n  }},\n  \"nonad_decad_census\": {{\n    \"nonad_lines_total\": 4725,\n    \"nonad_l12_l30_missing\": [1575, 3150, 630],\n    \"elliptic_quadrics_count\": 120,\n    \"elliptic_cover_multiplicity\": 24,\n    \"pm_grids_in_e12\": 420,\n    \"em_4096_min_max\": [{}, {}],\n    \"em_universal_bounds\": [27, 99],\n    \"witness_w72_nonad_e034\": [1596, 1358, 252],\n    \"css_sign_w72_nonad\": [1575, 1365],\n    \"css_sign_orbit_counts_12\": [{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}],\n    \"css_sign_all_130560_min\": 1365,\n    \"nonad_decad_fnv1a_64\": \"{}\"\n  }},\n  \"rank4_cuts\": [\n{}\n  ]\n}}",
+            "{{\n  \"engine\": \"rust-safe-zero-dep\",\n  \"two_qubit_degree\": {},\n  \"two_qubit_optima\": {},\n  \"rank_histogram\": {{\"0\": {}, \"2\": {}, \"4\": {}}},\n  \"projected_doilies_checked\": {},\n  \"total_signed_doily_contexts\": {},\n  \"all_projected_degree_3\": {},\n  \"all_projected_optima_640\": {},\n  \"canonical_fnv1a_64\": \"{}\",\n  \"frontier_census\": {{\n    \"three_qubit_linear_total\": 336,\n    \"three_qubit_linear_hist\": {},\n    \"three_qubit_quadratic_total\": 1008,\n    \"three_qubit_quadratic_hist\": {},\n    \"four_qubit_linear_total\": 91392,\n    \"four_qubit_linear_hist\": {},\n    \"four_qubit_quadratic_total\": 1370880,\n    \"four_qubit_quadratic_hist\": {},\n    \"four_qubit_lacunary_gap\": [10, 12],\n    \"ten_class_all_d3_opt640\": {},\n    \"frontier_fnv1a_64\": \"{}\"\n  }},\n  \"ovoid_splits_census\": {{\n    \"total_q7plus_ovoids\": 960,\n    \"grid_split_counts_0_1_2_3\": [{}, {}, {}, {}],\n    \"split_k_taxonomy_G_T1_T2_T3\": [{}, {}, {}, {}],\n    \"all_216_grid_splits_ag23\": true,\n    \"double_neg_y_counts_4_2_0\": [24, 96, 96],\n    \"ovoid_splits_fnv1a_64\": \"{}\"\n  }},\n  \"nonad_decad_census\": {{\n    \"nonad_lines_total\": 4725,\n    \"nonad_l12_l30_missing\": [1575, 3150, 630],\n    \"elliptic_quadrics_count\": 120,\n    \"elliptic_cover_multiplicity\": 24,\n    \"pm_grids_in_e12\": 420,\n    \"em_4096_min_max\": [{}, {}],\n    \"em_universal_bounds\": [27, 99],\n    \"witness_w72_nonad_e034\": [1596, 1358, 252],\n    \"css_sign_w72_nonad\": [1575, 1365],\n    \"css_sign_orbit_counts_12\": [{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}],\n    \"css_sign_all_130560_min\": 1365,\n    \"nonad_decad_fnv1a_64\": \"{}\"\n  }},\n  \"quasi_quadric_exact\": {{\n    \"configs\": [\"K_95\", \"K_103\", \"S_B^(4)\", \"S_B^+\"],\n    \"point_counts\": [95, 103, 135, 143],\n    \"line_counts\": [{}, {}, {}, {}],\n    \"exact_degrees\": [{}, {}, {}, {}],\n    \"circuit_counts\": [{}, {}, {}, {}],\n    \"spectral_floors\": [39, 65, 59, 95],\n    \"sb4_excess_over_floor\": 64,\n    \"qq_exact_fnv1a_64\": \"{}\"\n  }},\n  \"rank4_cuts\": [\n{}\n  ]\n}}",
             s.two_qubit_deg,
             s.two_qubit_optima,
             s.rank0,
@@ -1369,13 +1497,26 @@ fn main() {
             s.nonad_css_orbit_counts_12[10],
             s.nonad_css_orbit_counts_12[11],
             s.nonad_decad_digest,
+            s.qq_exact_lines[0],
+            s.qq_exact_lines[1],
+            s.qq_exact_lines[2],
+            s.qq_exact_lines[3],
+            s.qq_exact_degrees[0],
+            s.qq_exact_degrees[1],
+            s.qq_exact_degrees[2],
+            s.qq_exact_degrees[3],
+            s.qq_exact_circuits[0],
+            s.qq_exact_circuits[1],
+            s.qq_exact_circuits[2],
+            s.qq_exact_circuits[3],
+            s.qq_exact_digest,
             cuts_json.join(",\n")
         );
     } else {
         println!(
-            "PASS rust-safe: W(3,2) d={} (opt={}); 35 cuts -> r0={} r2={} r4={}; all {} projected 4Q doilies ({} total contexts) d=3 (opt=640); 4Q census 91,392 lin + 1,370,880 quad (gap {{10,12}}); 10/10 classes d=3; 960 ovoids [760,192,0,8] (216 AG(2,3)); QCB-009 S10 nonad 4,725/120xE'/130,560 css>=1365; digest={} frontier={} ovoids={} nonad={}",
+            "PASS rust-safe: W(3,2) d={} (opt={}); 35 cuts -> r0={} r2={} r4={}; all {} projected 4Q doilies ({} total contexts) d=3 (opt=640); 4Q census 91,392 lin + 1,370,880 quad (gap {{10,12}}); 10/10 classes d=3; 960 ovoids [760,192,0,8] (216 AG(2,3)); QCB-009 S10 nonad 4,725/120xE'/130,560 css>=1365; QCB-010 exact d=[55,107,123,127]; digest={} frontier={} ovoids={} nonad={} qq={}",
             s.two_qubit_deg, s.two_qubit_optima, s.rank0, s.rank2, s.rank4,
-            s.projected_doilies_checked, s.total_signed_doily_contexts, s.canonical_digest, s.frontier_digest, s.ovoid_splits_digest, s.nonad_decad_digest
+            s.projected_doilies_checked, s.total_signed_doily_contexts, s.canonical_digest, s.frontier_digest, s.ovoid_splits_digest, s.nonad_decad_digest, s.qq_exact_digest
         );
     }
 }
@@ -1404,6 +1545,10 @@ mod tests {
         assert_eq!(s.nonad_em_min_max, (27, 63));
         assert_eq!(s.nonad_css_orbit_counts_12, [960, 0, 0, 0, 64, 448, 448, 0, 64, 192, 512, 192]);
         assert_eq!(s.nonad_decad_digest, "d5f1cc0e2ca7c449");
+        assert_eq!(s.qq_exact_degrees, [55, 107, 123, 127]);
+        assert_eq!(s.qq_exact_lines, [635, 759, 1063, 1219]);
+        assert_eq!(s.qq_exact_circuits, [150, 478, 517, 462]);
+        assert_eq!(s.qq_exact_digest, "6dd2e4a1bc9d39bd");
     }
 
     #[test]
@@ -1416,5 +1561,13 @@ mod tests {
         let lgens: Vec<Vec<u8>> = gens8.iter().map(|g| left0.iter().map(|&s| g[s]).collect()).collect();
         let lines0 = compile_lines(&generate_words(&lgens));
         assert_eq!(lines0.len(), 35);
+        // Negative control 3 (QCB-010): tampering K_95 capacity cap_d from 100 to 99 must fail!
+        let mut tampered = qq_exact_data::QqCertConfig {
+            cap_d: 99,
+            ..qq_exact_data::QQ_CONFIGS[0]
+        };
+        let _ = &mut tampered;
+        let res = std::panic::catch_unwind(|| verify_qq_config(&tampered, 0xcbf29ce484222325));
+        assert!(res.is_err(), "Tampered QCB-010 capacity cap_d=99 must be rejected");
     }
 }

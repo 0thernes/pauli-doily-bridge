@@ -13,7 +13,7 @@
     <div class="topbar-inner">
       <a class="brand" href="./index.html">
         <span>Pauli–Doily–Moonlab Observatory</span>
-        <span class="brand-badge">v2.2.0</span>
+        <span class="brand-badge">v2.3.0</span>
       </a>
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="./index.html" aria-current="page">Overview</a>
@@ -72,12 +72,12 @@
           <div class="lbl">Verified Moonlab WASM Born probs (incl. 36 Metod PM lines &amp; 8 Cl<sub>9</sub> Givens cascades)</div>
         </div>
         <div class="metric">
-          <div class="val">62 / 62</div>
-          <div class="lbl">Lean 4.35.0 audited theorems strictly in <code>[propext, Quot.sound]</code> (39 targets, QCB-001&ndash;009)</div>
+          <div class="val">68 / 68</div>
+          <div class="lbl">Lean 4.35.0 audited theorems strictly in <code>[propext, Quot.sound]</code> (43 targets, QCB-001&ndash;010)</div>
         </div>
         <div class="metric">
-          <div class="val mono" style="font-size:0.92rem;padding-top:0.2rem">d5f1cc0e2ca7c449</div>
-          <div class="lbl">QCB-009 Nonad FNV-1a &middot; Ovoids <code>71b3bb10</code> &middot; 4Q <code>6f9838ae</code> &middot; Base <code>2d6e76ef</code></div>
+          <div class="val mono" style="font-size:0.92rem;padding-top:0.2rem">6dd2e4a1bc9d39bd</div>
+          <div class="lbl">QCB-010 Exact QQ <code>[55,107,123,127]</code> &middot; Nonad <code>d5f1cc0e</code> &middot; Ovoids <code>71b3bb10</code> &middot; Base <code>2d6e76ef</code></div>
         </div>
       </div>
     </section>
@@ -187,26 +187,26 @@
           <tbody>
             <tr>
               <td><strong>Lean 4.35.0</strong> (pure kernel, 0 Mathlib)</td>
-              <td>Challenges <code>QCB-001</code>&ndash;<code>QCB-009</code> (39 Palomar targets + umbrella + 8 non-vacuity + 13 adversarial)</td>
-              <td>62/62 audited strictly in <code>[propext, Quot.sound]</code>; zero <code>Classical.choice</code>, zero <code>sorry</code>, zero <code>_native</code></td>
+              <td>Challenges <code>QCB-001</code>&ndash;<code>QCB-010</code> (43 Palomar targets + umbrella + 9 non-vacuity + 14 adversarial)</td>
+              <td>68/68 audited strictly in <code>[propext, Quot.sound]</code>; zero <code>Classical.choice</code>, zero <code>sorry</code>, zero <code>_native</code></td>
               <td><span class="pill ok">VERIFIED</span></td>
             </tr>
             <tr>
               <td><strong>Safe Rust</strong> (<code>#![forbid(unsafe_code)]</code>)</td>
-              <td>33 doilies + 1.46M 4Q doily census + 960 ovoid splits + <code>QCB-009</code> <em>S</em><sub>10</sub> Decad nonad (2,880 ovoids across 130,560 nonads)</td>
-              <td>Digests <code>2d6e76ef</code>, <code>6f9838ae</code>, <code>71b3bb10</code> &amp; <code>d5f1cc0e</code>; <code>clippy -D warnings</code> clean; 0 deps</td>
+              <td>33 doilies + 1.46M 4Q doily census + 960 ovoid splits + <code>QCB-009</code> nonad (2,880 ovoids) + <code>QCB-010</code> 4 QQ certs (<code>55/107/123/127</code>)</td>
+              <td>Digests <code>2d6e76ef</code>, <code>6f9838ae</code>, <code>71b3bb10</code>, <code>d5f1cc0e</code> &amp; <code>6dd2e4a1</code>; <code>clippy -D warnings</code> clean; 0 deps</td>
               <td><span class="pill ok">VERIFIED</span></td>
             </tr>
             <tr>
               <td><strong>ISO C11</strong> (<code>-Wall -Wextra -Werror -Wpedantic</code>)</td>
-              <td>33 doilies + 1.46M 4Q census + 960 ovoids + <code>QCB-009</code> 2,880-ovoid nonad census + ASan/UBSan + 100k fuzz</td>
-              <td>Digests <code>2d6e76ef</code>, <code>6f9838ae</code>, <code>71b3bb10</code> &amp; <code>d5f1cc0e</code>; 0 warnings, 0 sanitizer findings</td>
+              <td>33 doilies + 1.46M 4Q census + 960 ovoids + <code>QCB-009</code> nonad + <code>QCB-010</code> 4 QQ certs + ASan/UBSan + 100k fuzz</td>
+              <td>Digests <code>2d6e76ef</code>, <code>6f9838ae</code>, <code>71b3bb10</code>, <code>d5f1cc0e</code> &amp; <code>6dd2e4a1</code>; 0 warnings, 0 sanitizer findings</td>
               <td><span class="pill ok">VERIFIED</span></td>
             </tr>
             <tr>
               <td><strong>Python + NumPy</strong> (dense 2<sup>n</sup>&times;2<sup>n</sup> projectors)</td>
-              <td>33 doilies &times; 15 contexts &times; 8 states = 3,960 cases (31,680 probs) + <code>QCB-005</code>&ndash;<code>009</code> (2,880 nonad ovoids) + Hypothesis</td>
-              <td>Digests <code>2d6e76ef</code>, <code>71b3bb10</code> &amp; <code>d5f1cc0e</code>; wrong-parity mass = <code>0.0</code>; max norm err <code>4.44&times;10<sup>&minus;16</sup></code></td>
+              <td>33 doilies &times; 15 contexts &times; 8 states = 3,960 cases (31,680 probs) + <code>QCB-005</code>&ndash;<code>010</code> (4 QQ certs + tamper) + Hypothesis</td>
+              <td>Digests <code>2d6e76ef</code>, <code>71b3bb10</code>, <code>d5f1cc0e</code> &amp; <code>6dd2e4a1</code>; wrong-parity mass = <code>0.0</code>; max norm err <code>4.44&times;10<sup>&minus;16</sup></code></td>
               <td><span class="pill ok">VERIFIED</span></td>
             </tr>
             <tr>

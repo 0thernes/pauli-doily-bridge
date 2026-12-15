@@ -11,18 +11,21 @@ public import PauliDoilyBridge.UniversalDoilies
 public import PauliDoilyBridge.UniversalRealSolids
 public import PauliDoilyBridge.OvoidSplitsAG23
 public import PauliDoilyBridge.NonadS10Decad
+public import PauliDoilyBridge.QuasiQuadricExactData
+public import PauliDoilyBridge.QuasiQuadricExact
 
 /-!
 # Non-Vacuity Witnesses (`PauliDoilyBridge.NonVacuity`)
 
 Explicit constructive witnesses demonstrating that every hypothesis bundle in
-`PauliAlgebra`, `DoilyContextuality`, `EightQubitSplits`, and `BridgeContracts` is
-non-vacuously inhabited. Strictly zero `Classical.choice`.
+`PauliAlgebra`, `DoilyContextuality`, `EightQubitSplits`, `BridgeContracts`,
+`SanigaGeometries`, `UniversalDoilies`, `UniversalRealSolids`, `OvoidSplitsAG23`,
+`NonadS10Decad`, and `QuasiQuadricExact` is non-vacuously inhabited. Strictly zero `Classical.choice`.
 -/
 
 namespace PauliDoilyBridge.NonVacuity
 
-open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts SanigaGeometries UniversalDoilies UniversalRealSolids OvoidSplitsAG23 NonadS10Decad
+open PauliAlgebra DoilyContextuality EightQubitSplits BridgeContracts SanigaGeometries UniversalDoilies UniversalRealSolids OvoidSplitsAG23 NonadS10Decad QuasiQuadricExactData QuasiQuadricExact
 
 /-- Explicit non-commuting pair (`X, Y`) and commuting real triple (`XX, YY, ZZ` with sign `-I`). -/
 public theorem nv1_pauli_triple_witness :
@@ -108,5 +111,20 @@ public theorem nv8_nonad_decad_and_witness :
    t9c_em_exact_4096_states_and_witness_252_1358.2.2.2.1,
    t9c_em_exact_4096_states_and_witness_252_1358.2.2.2.2.1,
    by decide +kernel⟩
+
+/-- Explicit `QCB-010` non-vacuity witness: all four quasi-quadric masks and witnesses attain
+    their exact contextuality degrees `(55, 107, 123, 127)` and match the four-way parity digest
+    `0x6dd2e4a1bc9d39bd`. -/
+public theorem nv9_quasi_quadric_exact_witness :
+    cfgViolCount k95Mask (bitAt k95WitMask) = 55 ∧
+    cfgViolCount k103Mask (bitAt k103WitMask) = 107 ∧
+    cfgViolCount sb4FlipMask (bitAt sb4FlipWitMask) = 123 ∧
+    cfgViolCount sbAugMask (bitAt sbAugWitMask) = 127 ∧
+    qqExactFnv1a64 = qqExactExpectedDigest :=
+  ⟨t10a_parity_circuit_packing_soundness_and_k95_exact_55.2.2.2.2,
+   t10b_k103_exact_107.2.2.2,
+   t10c_sb4flip_exact_123_beats_floor_by_64.2.2.2.2,
+   t10d_sb_aug_exact_127_and_qq_digest.2.2.2.1,
+   t10d_sb_aug_exact_127_and_qq_digest.2.2.2.2⟩
 
 end PauliDoilyBridge.NonVacuity

@@ -40,6 +40,7 @@ from pauli_doily_bridge.oracle import (  # noqa: E402
     pairing_matrix,
     pauli_word_matrix_endian,
     triple_sign,
+    verify_quasi_quadric_exact,
     words_commute,
     xor_words,
 )
@@ -448,6 +449,10 @@ def test_lean_axioms_receipt_zero_classical_choice() -> None:
     assert "PauliDoilyBridge.Palomar.prove_t8d" in txt
     assert "PauliDoilyBridge.Palomar.prove_t9a" in txt
     assert "PauliDoilyBridge.Palomar.prove_t9d" in txt
+    assert "PauliDoilyBridge.Palomar.prove_t10a" in txt
+    assert "PauliDoilyBridge.Palomar.prove_t10d" in txt
+    assert "PauliDoilyBridge.NonVacuity.nv9_quasi_quadric_exact_witness" in txt
+    assert "PauliDoilyBridge.AdversarialTests.adv14_quasi_quadric_sharp_refutations" in txt
 
 
 def test_nonad_decad_qcb009_four_way_consensus() -> None:
@@ -461,3 +466,42 @@ def test_nonad_decad_qcb009_four_way_consensus() -> None:
     assert py_rec["css_sign_w72_nonad"] == [1575, 1365]
     assert py_rec["css_sign_all_130560_min"] == 1365
     assert py_rec["em_universal_bounds"] == [27, 99]
+
+
+def test_quasi_quadric_exact_qcb010_four_way_consensus_and_tamper() -> None:
+    """Verify QCB-010 four-way bit-exact parity (Lean 4, Safe Rust, ISO C11, Python): digest 6dd2e4a1bc9d39bd."""
+    from pauli_doily_bridge.qq_exact_data import QQ_CONFIGS
+
+    py_rec = verify_quasi_quadric_exact()
+    rust_rec = json.loads((ROOT / "results" / "rust_verify.json").read_text(encoding="utf-8"))
+    c11_rec = json.loads((ROOT / "results" / "c11_verify.json").read_text(encoding="utf-8"))
+    assert py_rec == rust_rec["quasi_quadric_exact"] == c11_rec["quasi_quadric_exact"]
+    assert py_rec["qq_exact_fnv1a_64"] == "6dd2e4a1bc9d39bd"
+    assert py_rec["point_counts"] == [95, 103, 135, 143]
+    assert py_rec["line_counts"] == [635, 759, 1063, 1219]
+    assert py_rec["exact_degrees"] == [55, 107, 123, 127]
+    assert py_rec["circuit_counts"] == [150, 478, 517, 462]
+    assert py_rec["sb4_excess_over_floor"] == 64
+
+    # Cross-check raw JSON certificate file against compiled data module
+    cert_json = json.loads((ROOT / "data" / "quasi_quadric_exact_certs.json").read_text(encoding="utf-8"))
+    for key, exp_d, exp_l in (
+        ("K_95", 55, 635),
+        ("K_103", 107, 759),
+        ("S_B^(4)", 123, 1063),
+        ("S_B^+", 127, 1219),
+    ):
+        assert cert_json[key]["exact_degree"] == exp_d
+        assert cert_json[key]["num_lines"] == exp_l
+
+    # Negative tamper test: tightening K_95 capacity D from 100 to 99 must fail!
+    tampered_k95 = dict(QQ_CONFIGS[0])
+    tampered_k95["D"] = 99
+    with pytest.raises(AssertionError):
+        verify_quasi_quadric_exact((tampered_k95,), check_expected_digest=False)
+
+    # Negative tamper test: claiming d(K_95) = 56 must fail witness & packing check!
+    tampered_d = dict(QQ_CONFIGS[0])
+    tampered_d["exact_d"] = 56
+    with pytest.raises(AssertionError):
+        verify_quasi_quadric_exact((tampered_d,), check_expected_digest=False)
