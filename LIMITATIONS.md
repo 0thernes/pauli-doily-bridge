@@ -40,11 +40,17 @@
    and the algebraic `GL(4,2) ⋊ C₂` proof of the universal `css_sign` `1,365` barrier across all `130,560`
    nonads strictly within `[propext, Quot.sound]`. The remaining `19`-orbit `W(5,2)` `n ≤ 89` census and
    zero-float exact-integer SDP verifier step closing `d(E') = 252` and lifting `d(ℒ_{9Q}) ≥ 1,260`
-   lives in the companion repository `0thernes/pauli-contextuality-lab` (`v3.8.0`); the exact integer
+   lives in the companion repository `0thernes/pauli-contextuality-lab` (`v3.9.0`); the exact integer
    `d(ℒ_{9Q})` inside `[1,260, 1,358]` remains genuinely open.
-7. **Finite-Size Spin Models & External Processed Data:** The QGT spectroscopy bridge covers finite
+7. **Exact Quasi-Quadric Parity-Circuit Closures (`QCB-010`, Added in `v2.3.0`):** `QuasiQuadricExact.lean`
+   (`T10a`–`T10d`, strictly within `[propext, Quot.sound]`, zero `Classical.choice`) proves universal
+   carry-free base-$2^{20}$ $\mathbb{F}_2$ negative-parity-circuit packing soundness and retires all four
+   four-qubit quasi-quadric brackets to exact machine-checked equalities (`d(K_95) = 55`, `d(K_103) = 107`,
+   `d(S_B^(4)) = 123`, `d(S_B^+) = 127`, four-way bit-exact FNV-1a digest `6dd2e4a1bc9d39bd`). The LP
+   packing weights themselves are discovered externally by exact rational simplex and certified inside Lean.
+8. **Finite-Size Spin Models & External Processed Data:** The QGT spectroscopy bridge covers finite
    2-spin and 4-spin Heisenberg models; the copper nitrate `nQFI = 2.299 ± 0.491` replay uses the
    SHA-256-pinned processed neutron structure factor published by Scheie et al. (arXiv:2409.15249), not
    raw detector time-of-flight event files.
-8. **No External Peer Review:** This manuscript (`v2.2.0`) and repository are open-source independent
+9. **No External Peer Review:** This manuscript (`v2.3.0`) and repository are open-source independent
    research artifacts produced with disclosed AI assistance and have not undergone journal peer review.
